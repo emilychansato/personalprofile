@@ -63,7 +63,6 @@ export const stats: StatItem[] = [
   { label: "National Medals", value: 5, suffix: "x" },
   { label: "National Championships", value: 3, suffix: "x" },
   { label: "Years on Team Canada", value: 5, suffix: "" },
-  { label: "Typing Speed", value: 80, suffix: " WPM" },
 ];
 
 export const infoCards: InfoCard[] = [

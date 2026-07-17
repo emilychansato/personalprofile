@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import type { HighlightEntry } from "@/types";
-import { categoryStyles } from "@/components/sections/Highlights.styles";
 
 interface HighlightModalProps {
   highlight: HighlightEntry | null;
@@ -32,77 +31,68 @@ export function HighlightModal({ highlight, onClose }: HighlightModalProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-100 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm sm:p-6"
+          className="fixed inset-0 z-100 flex items-center justify-center bg-foreground/40 p-4 backdrop-blur-[2px] sm:p-6"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.97 }}
-            transition={{ type: "spring", stiffness: 340, damping: 30 }}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby="highlight-modal-title"
-            className="shadow-premium-lg relative max-h-[86vh] w-full max-w-lg overflow-y-auto rounded-[1.75rem] border border-border-subtle bg-surface"
+            className="relative max-h-[86vh] w-full max-w-lg overflow-y-auto border border-border-strong bg-surface p-7 sm:p-9"
           >
-            <div className={`h-32 w-full bg-gradient-to-br ${categoryStyles[highlight.category].gradient} relative`}>
-              <button
-                onClick={onClose}
-                aria-label="Close details"
-                className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-md transition-colors hover:bg-black/30"
-              >
-                <X className="h-4 w-4" />
-              </button>
-              <span className="absolute bottom-4 left-6 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
-                {highlight.category}
-              </span>
-            </div>
+            <button
+              onClick={onClose}
+              aria-label="Close details"
+              className="absolute right-6 top-7 flex h-8 w-8 items-center justify-center text-foreground-muted transition-colors hover:text-foreground sm:top-9"
+            >
+              <X className="h-4 w-4" />
+            </button>
 
-            <div className="p-6 sm:p-8">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 id="highlight-modal-title" className="font-display text-2xl font-semibold text-foreground">
-                  {highlight.title}
-                </h3>
-                <span className="rounded-full border border-border-subtle px-3 py-1 text-xs font-medium text-foreground-muted">
-                  {highlight.year}
-                </span>
-              </div>
+            <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
+              {highlight.category} — {highlight.year}
+            </span>
+            <h3 id="highlight-modal-title" className="font-serif mt-3 pr-10 text-2xl italic text-foreground sm:text-3xl">
+              {highlight.title}
+            </h3>
 
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted sm:text-base">
-                {highlight.description}
-              </p>
+            <p className="mt-5 text-sm leading-relaxed text-foreground-muted sm:text-base">
+              {highlight.description}
+            </p>
 
-              {highlight.stats && (
-                <div className="mt-6 grid grid-cols-2 gap-3">
-                  {highlight.stats.map((stat) => (
-                    <div key={stat.label} className="rounded-xl border border-border-subtle bg-background p-4 text-center">
-                      <p className="font-display text-2xl font-semibold text-primary">{stat.value}</p>
-                      <p className="mt-1 text-xs text-foreground-muted">{stat.label}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              <div className="mt-6">
-                <h4 className="text-sm font-semibold text-foreground">Details</h4>
-                <ul className="mt-3 space-y-2">
-                  {highlight.details.map((detail) => (
-                    <li key={detail} className="flex gap-2.5 text-sm leading-relaxed text-foreground-muted">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-1.5">
-                {highlight.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-primary/8 px-2.5 py-1 text-[11px] font-medium text-primary">
-                    {tag}
-                  </span>
+            {highlight.stats && (
+              <div className="mt-6 flex gap-8 border-y border-border-subtle py-5">
+                {highlight.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <p className="font-serif text-2xl italic text-primary">{stat.value}</p>
+                    <p className="mt-0.5 text-xs text-foreground-muted">{stat.label}</p>
+                  </div>
                 ))}
               </div>
+            )}
+
+            <div className="mt-6">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-foreground-subtle">Details</h4>
+              <ul className="mt-3 space-y-2">
+                {highlight.details.map((detail) => (
+                  <li key={detail} className="flex gap-2.5 text-sm leading-relaxed text-foreground-muted">
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-primary" />
+                    {detail}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 flex flex-wrap gap-x-4 gap-y-1">
+              {highlight.tags.map((tag) => (
+                <span key={tag} className="text-xs font-medium text-foreground-subtle">
+                  #{tag.toLowerCase().replace(/\s+/g, "")}
+                </span>
+              ))}
             </div>
           </motion.div>
         </motion.div>

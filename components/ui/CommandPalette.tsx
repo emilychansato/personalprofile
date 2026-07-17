@@ -15,7 +15,6 @@ import {
   Sparkles,
   Sun,
   User,
-  Wrench,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
@@ -49,7 +48,6 @@ export function CommandPalette() {
       { id: "spotlight", label: "Go to Spotlight", hint: "Section", icon: Play, action: () => goTo("#spotlight") },
       { id: "experience", label: "Go to Experience", hint: "Section", icon: Briefcase, action: () => goTo("#experience") },
       { id: "highlights", label: "Go to Highlights", hint: "Section", icon: Sparkles, action: () => goTo("#highlights") },
-      { id: "skills", label: "Go to Skills", hint: "Section", icon: Wrench, action: () => goTo("#skills") },
       { id: "education", label: "Go to Education", hint: "Section", icon: GraduationCap, action: () => goTo("#education") },
       { id: "awards", label: "Go to Awards", hint: "Section", icon: Award, action: () => goTo("#awards") },
       { id: "contact", label: "Go to Contact", hint: "Section", icon: Mail, action: () => goTo("#contact") },

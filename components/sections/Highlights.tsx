@@ -6,18 +6,10 @@ import { useMemo, useState } from "react";
 import { highlights } from "@/data/highlights";
 import type { HighlightCategory, HighlightEntry } from "@/types";
 import { Reveal } from "@/components/animations/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { HighlightModal } from "@/components/ui/HighlightModal";
-import { categoryStyles } from "@/components/sections/Highlights.styles";
 import { cn } from "@/lib/utils";
 
 const filters: ("All" | HighlightCategory)[] = ["All", "Karate", "School", "Recognition", "Leadership", "Service"];
-
-const statusStyles: Record<HighlightEntry["status"], string> = {
-  Active: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
-  Ongoing: "bg-primary/10 text-primary",
-  Completed: "bg-foreground-subtle/10 text-foreground-muted",
-};
 
 export function Highlights() {
   const [filter, setFilter] = useState<"All" | HighlightCategory>("All");
@@ -36,94 +28,77 @@ export function Highlights() {
   }, [filter, query]);
 
   return (
-    <section id="highlights" className="relative py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading
-            eyebrow="Highlights"
-            title="Highlights"
-            description="Karate titles, school recognition, and leadership roles — filter by category or search."
-          />
+    <section id="highlights" className="bg-background-alt py-28 sm:py-36">
+      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+        <div className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+          <div>
+            <Reveal>
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">
+                Highlights
+              </span>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
+                Karate titles, school recognition, and leadership — {filtered.length} of {highlights.length}.
+              </p>
+            </Reveal>
+          </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-subtle" />
+          <div className="relative w-full sm:w-56">
+            <Search className="pointer-events-none absolute left-0 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground-subtle" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search highlights..."
+              placeholder="Search..."
               suppressHydrationWarning
-              className="w-full rounded-full border border-border-subtle bg-surface py-2.5 pl-10 pr-4 text-sm text-foreground placeholder:text-foreground-subtle focus:border-primary focus:outline-none"
+              className="w-full border-b border-border-strong bg-transparent py-2 pl-6 text-sm text-foreground placeholder:text-foreground-subtle focus:border-primary focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
           {filters.map((item) => (
             <button
               key={item}
               onClick={() => setFilter(item)}
+              data-active={filter === item}
               className={cn(
-                "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
-                filter === item ? "text-primary-foreground" : "text-foreground-muted hover:text-foreground"
+                "link-underline text-xs font-semibold uppercase tracking-[0.08em] transition-colors",
+                filter === item ? "text-primary" : "text-foreground-subtle hover:text-foreground"
               )}
             >
-              {filter === item && (
-                <motion.span
-                  layoutId="highlight-filter-pill"
-                  className="absolute inset-0 rounded-full bg-primary"
-                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                />
-              )}
-              <span className="relative">{item}</span>
+              {item}
             </button>
           ))}
         </div>
 
-        <motion.div layout className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          <AnimatePresence mode="popLayout">
+        <motion.div layout className="mt-10 divide-y divide-border-subtle border-t border-border-strong">
+          <AnimatePresence mode="popLayout" initial={false}>
             {filtered.map((item, index) => (
               <motion.button
                 key={item.id}
                 layout
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.45, delay: index * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.3, delay: index * 0.02 }}
                 onClick={() => setSelected(item)}
-                className="group relative flex flex-col overflow-hidden rounded-2xl border border-border-subtle bg-surface text-left shadow-sm transition-all hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-premium-lg"
+                className="group flex w-full items-baseline gap-4 py-5 text-left sm:gap-6"
               >
-                <div
-                  className={cn(
-                    "relative h-28 w-full bg-gradient-to-br transition-transform duration-500 group-hover:scale-105",
-                    categoryStyles[item.category].gradient
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "absolute left-4 top-4 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md",
-                      statusStyles[item.status]
-                    )}
-                  >
-                    {item.status}
-                  </span>
-                  <ArrowUpRight className="absolute right-4 top-4 h-4 w-4 text-white/90 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <span className="font-serif hidden w-8 shrink-0 text-sm italic text-foreground-subtle sm:block">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-base font-medium text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                    {item.title}
+                  </p>
+                  <p className="mt-1 truncate text-sm text-foreground-muted">{item.summary}</p>
                 </div>
-
-                <div className="flex flex-1 flex-col p-5">
-                  <span className={cn("w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold", categoryStyles[item.category].badge)}>
-                    {item.category}
-                  </span>
-                  <h3 className="font-display mt-3 text-base font-semibold text-foreground">{item.title}</h3>
-                  <p className="mt-1.5 text-xs font-medium text-foreground-subtle">{item.year}</p>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-foreground-muted">{item.summary}</p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {item.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="rounded-full bg-background px-2 py-0.5 text-[10px] font-medium text-foreground-muted">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <span className="hidden shrink-0 text-xs font-medium uppercase tracking-wide text-foreground-subtle md:block">
+                  {item.category}
+                </span>
+                <span className="shrink-0 text-xs font-medium text-foreground-subtle">{item.year}</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 -translate-x-1 text-foreground-subtle opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:text-primary group-hover:opacity-100" />
               </motion.button>
             ))}
           </AnimatePresence>
@@ -131,7 +106,7 @@ export function Highlights() {
 
         {filtered.length === 0 && (
           <Reveal>
-            <div className="mt-10 rounded-2xl border border-dashed border-border-strong py-16 text-center">
+            <div className="mt-10 border-t border-dashed border-border-strong py-16 text-center">
               <p className="text-sm text-foreground-muted">No highlights match &ldquo;{query}&rdquo;.</p>
             </div>
           </Reveal>

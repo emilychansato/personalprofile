@@ -5,30 +5,32 @@ import { Play } from "lucide-react";
 import { useState } from "react";
 import { spotlightVideo } from "@/data/social";
 import { Reveal } from "@/components/animations/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
 import { useParallax } from "@/hooks/useParallax";
 
 export function Spotlight() {
   const [playing, setPlaying] = useState(false);
-  const { ref: frameRef, y: frameY } = useParallax(24);
+  const { ref: frameRef, y: frameY } = useParallax(20);
 
   return (
-    <section id="spotlight" className="relative py-28 sm:py-36">
-      <AnimatedBackground variant="reverse" className="opacity-50" />
+    <section id="spotlight" className="bg-background-alt py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
-        <SectionHeading eyebrow="Spotlight" title={spotlightVideo.title} align="center" />
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">Spotlight</span>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h2 className="font-serif mt-4 max-w-2xl text-3xl italic text-foreground sm:text-4xl">
+            {spotlightVideo.title}
+          </h2>
+        </Reveal>
         <Reveal delay={0.1}>
-          <p className="mx-auto mt-4 max-w-xl text-center text-sm text-foreground-muted sm:text-base">
-            {spotlightVideo.description}
-          </p>
+          <p className="mt-4 max-w-lg text-foreground-muted">{spotlightVideo.description}</p>
         </Reveal>
 
         <Reveal delay={0.16}>
           <motion.div
             ref={frameRef}
             style={{ y: frameY }}
-            className="shadow-premium-lg relative mt-12 aspect-video w-full overflow-hidden rounded-[1.75rem] border border-border-subtle bg-surface"
+            className="relative mt-12 aspect-video w-full overflow-hidden border border-border-strong bg-surface"
           >
             {playing ? (
               <iframe
@@ -49,11 +51,11 @@ export function Spotlight() {
                   backgroundPosition: "center",
                 }}
               >
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/10 to-slate-950/40 transition-colors group-hover:from-slate-950/80" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-black/30 transition-colors group-hover:from-black/75" />
                 <motion.span
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.96 }}
-                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-primary shadow-premium-lg backdrop-blur-md sm:h-20 sm:w-20"
+                  className="relative flex h-16 w-16 items-center justify-center rounded-full bg-white text-primary sm:h-20 sm:w-20"
                 >
                   <Play className="ml-1 h-6 w-6 fill-current sm:h-7 sm:w-7" />
                 </motion.span>

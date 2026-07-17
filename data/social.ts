@@ -11,7 +11,6 @@ export const navItems: NavItem[] = [
   { label: "Spotlight", href: "#spotlight" },
   { label: "Experience", href: "#experience" },
   { label: "Highlights", href: "#highlights" },
-  { label: "Skills", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "Awards", href: "#awards" },
   { label: "Contact", href: "#contact" },

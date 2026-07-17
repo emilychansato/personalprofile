@@ -93,14 +93,14 @@ export function LoadingScreen() {
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.5 }}
-                className="font-display text-lg font-semibold text-foreground"
+                className="font-serif text-lg italic text-foreground"
               >
                 {displayValue}
               </motion.span>
             </div>
 
             <motion.div
-              className="font-display flex items-baseline gap-0.5 text-2xl font-semibold tracking-tight text-foreground"
+              className="font-serif flex items-baseline gap-0.5 text-2xl italic text-foreground"
               initial="hidden"
               animate="visible"
               variants={{ visible: { transition: { staggerChildren: 0.045, delayChildren: 0.1 } } }}

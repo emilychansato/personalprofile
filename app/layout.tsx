@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Bricolage_Grotesque } from "next/font/google";
+import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { profile } from "@/data/profile";
@@ -22,9 +22,11 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-display",
+const fraunces = Fraunces({
+  variable: "--font-serif",
   subsets: ["latin"],
+  style: ["italic", "normal"],
+  axes: ["opsz", "SOFT", "WONK"],
   display: "swap",
 });
 
@@ -101,7 +103,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${bricolage.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

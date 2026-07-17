@@ -1,105 +1,91 @@
 "use client";
 
-import { GraduationCap, Heart, Languages, MapPin, Target } from "lucide-react";
-import { infoCards, journey, profile, stats } from "@/data/profile";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
+import { infoCards, journey, stats } from "@/data/profile";
+import { Reveal } from "@/components/animations/Reveal";
 import { useCountUp } from "@/hooks/useCountUp";
 
-const iconMap: Record<string, React.ElementType> = {
-  MapPin,
-  GraduationCap,
-  Languages,
-  Heart,
-  Target,
-};
-
-function StatCard({ label, value, suffix }: { label: string; value: number; suffix?: string }) {
+function StatPull({ value, suffix, label }: { value: number; suffix?: string; label: string }) {
   const { ref, value: animated } = useCountUp(value);
   return (
-    <div ref={ref} className="shadow-premium rounded-2xl border border-border-subtle bg-surface p-5 text-center">
-      <p className="font-display text-3xl font-semibold text-foreground sm:text-4xl">
+    <div ref={ref} className="flex flex-col">
+      <span className="font-serif text-4xl italic text-primary sm:text-5xl">
         {animated}
         {suffix}
-      </p>
-      <p className="mt-1.5 text-xs font-medium text-foreground-muted">{label}</p>
+      </span>
+      <span className="mt-1 text-xs font-medium text-foreground-subtle">{label}</span>
     </div>
   );
 }
 
 export function About() {
   return (
-    <section id="about" className="relative py-28 sm:py-36">
-      <AnimatedBackground className="opacity-60" />
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionHeading eyebrow="About" title="A bit about Emily" />
+    <section id="about" className="py-28 sm:py-36">
+      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">About</span>
+        </Reveal>
 
-        <div className="mt-16 grid grid-cols-1 gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <Reveal>
-            <div className="lg:sticky lg:top-28">
-              <div className="relative mx-auto max-w-xs lg:mx-0">
-                <div className="animate-float-slow absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/30 to-accent/30 blur-xl" />
-                <div className="glass noise shadow-premium-lg relative flex aspect-[4/5] items-center justify-center rounded-[1.75rem] border border-border-subtle">
-                  <span className="font-display bg-gradient-to-br from-primary to-accent bg-clip-text text-6xl font-semibold text-transparent">
-                    {profile.avatarInitials}
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-8 grid grid-cols-2 gap-3">
-                {stats.map((stat) => (
-                  <StatCard key={stat.label} {...stat} />
-                ))}
-              </div>
-            </div>
+        <div className="mt-8 space-y-6">
+          <Reveal delay={0.05}>
+            <p className="text-lg leading-relaxed text-foreground sm:text-xl">
+              Emily is a Grade 11 student at Sentinel Secondary School in West Vancouver. She&apos;s been on the
+              Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside
+              that, she&apos;s put in over 1,300 hours of paid work — currently as a Youth Leader at Hollyburn
+              Country Club, and before that in a restaurant kitchen at Ancora Ambleside.
+            </p>
           </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-lg leading-relaxed text-foreground-muted sm:text-xl">
+              She&apos;s fluent in Japanese, types 80+ words per minute, and is learning Mandarin in her spare time.
+              In 2026 she was a finalist at Prosper Vancouver and won the $2,500 JABC Oratory and Presentation
+              Skills Award for public speaking.
+            </p>
+          </Reveal>
+        </div>
 
-          <div>
-            <StaggerGroup className="space-y-5">
-              {profile.longBio.map((paragraph, index) => (
-                <StaggerItem key={index}>
-                  <p className="text-base leading-relaxed text-foreground-muted sm:text-lg">{paragraph}</p>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
+        <Reveal delay={0.15}>
+          <div className="mt-14 grid grid-cols-3 gap-x-6 gap-y-10 border-y border-border-subtle py-10">
+            {stats.map((stat) => (
+              <StatPull key={stat.label} {...stat} />
+            ))}
+          </div>
+        </Reveal>
 
-            <StaggerGroup className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {infoCards.map((card) => {
-                const Icon = iconMap[card.icon] ?? MapPin;
-                return (
-                  <StaggerItem key={card.label}>
-                    <div className="group flex items-start gap-3 rounded-2xl border border-border-subtle bg-surface p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-premium">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-transform group-hover:scale-110">
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <div>
-                        <p className="text-xs font-medium text-foreground-subtle">{card.label}</p>
-                        <p className="mt-0.5 text-sm font-medium text-foreground">{card.value}</p>
-                      </div>
-                    </div>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-
-            <div className="mt-14">
-              <Reveal>
-                <h3 className="font-display text-xl font-semibold text-foreground">Her journey so far</h3>
-              </Reveal>
-              <div className="relative mt-8 space-y-8 border-l border-border-subtle pl-8">
-                {journey.map((point, index) => (
-                  <Reveal key={point.year} delay={index * 0.04} y={16}>
-                    <div className="relative">
-                      <span className="absolute -left-[2.35rem] top-1 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background bg-primary shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_20%,transparent)]" />
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">{point.year}</p>
-                      <p className="mt-1 text-sm font-semibold text-foreground sm:text-base">{point.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-foreground-muted">{point.description}</p>
-                    </div>
-                  </Reveal>
-                ))}
+        <Reveal delay={0.05}>
+          <dl className="mt-10 divide-y divide-border-subtle">
+            {infoCards.map((card) => (
+              <div key={card.label} className="flex flex-col gap-1 py-3.5 sm:flex-row sm:items-baseline sm:gap-8">
+                <dt className="w-40 shrink-0 text-xs font-semibold uppercase tracking-[0.1em] text-foreground-subtle">
+                  {card.label}
+                </dt>
+                <dd className="text-sm text-foreground">{card.value}</dd>
               </div>
-            </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <div className="mt-24">
+          <Reveal>
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">
+              The record
+            </span>
+          </Reveal>
+          <div className="mt-8 divide-y divide-border-subtle">
+            {journey.map((point, index) => (
+              <Reveal key={point.year} delay={index * 0.03} y={16}>
+                <div className="grid grid-cols-[4.5rem_1fr] gap-6 py-6 sm:grid-cols-[6rem_1fr] sm:gap-10 sm:py-8">
+                  <span className="font-serif text-3xl italic text-foreground-subtle sm:text-4xl">
+                    {point.year}
+                  </span>
+                  <div>
+                    <p className="font-medium text-foreground sm:text-lg">{point.title}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-foreground-muted sm:text-base">
+                      {point.description}
+                    </p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>

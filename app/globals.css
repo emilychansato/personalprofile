@@ -4,14 +4,15 @@
 
 :root {
   --background: #fffbfc;
+  --background-alt: #fdf3f6;
   --background-elevated: #ffffff;
-  --foreground: #2a1620;
+  --foreground: #201017;
   --foreground-muted: #7a5d68;
   --foreground-subtle: #b090a0;
-  --border-subtle: #f5e1e8;
-  --border-strong: #edc3d3;
+  --border-subtle: #f0dde4;
+  --border-strong: #e0abc0;
 
-  --primary: #db2777;
+  --primary: #c81e6e;
   --primary-foreground: #ffffff;
   --accent: #f472b6;
 
@@ -22,26 +23,28 @@
 }
 
 .dark {
-  --background: #1a0e14;
+  --background: #180c12;
+  --background-alt: #1f1017;
   --background-elevated: #26141c;
-  --foreground: #fbeef2;
+  --foreground: #f7e9ee;
   --foreground-muted: #c9a3b0;
   --foreground-subtle: #8c6b76;
-  --border-subtle: #3a2029;
+  --border-subtle: #351c25;
   --border-strong: #4d2a36;
 
   --primary: #f472b6;
   --primary-foreground: #1a0e14;
   --accent: #db2777;
 
-  --surface: #26141c;
-  --surface-hover: #331b24;
+  --surface: #22121a;
+  --surface-hover: #2c1720;
 
   --shadow-color: 330deg 70% 3%;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-alt: var(--background-alt);
   --color-background-elevated: var(--background-elevated);
   --color-foreground: var(--foreground);
   --color-foreground-muted: var(--foreground-muted);
@@ -55,31 +58,14 @@
   --color-surface-hover: var(--surface-hover);
 
   --font-sans: var(--font-geist-sans);
-  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
   --font-mono: var(--font-geist-mono);
 
-  --animate-float: float 8s ease-in-out infinite;
-  --animate-float-slow: float 14s ease-in-out infinite;
-  --animate-marquee: marquee 32s linear infinite;
-  --animate-shimmer: shimmer 2.4s linear infinite;
-  --animate-blob: blob 18s ease-in-out infinite;
+  --animate-blink: blink 1.1s step-end infinite;
 
-  @keyframes float {
-    0%, 100% { transform: translateY(0) translateX(0); }
-    50% { transform: translateY(-18px) translateX(8px); }
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
-  @keyframes shimmer {
-    from { background-position: 200% 0; }
-    to { background-position: -200% 0; }
-  }
-  @keyframes blob {
-    0%, 100% { border-radius: 42% 58% 65% 35% / 45% 40% 60% 55%; transform: translate(0,0) scale(1); }
-    33% { border-radius: 60% 40% 45% 55% / 55% 60% 40% 45%; transform: translate(3%, -4%) scale(1.05); }
-    66% { border-radius: 45% 55% 60% 40% / 40% 45% 55% 60%; transform: translate(-3%, 3%) scale(0.97); }
+  @keyframes blink {
+    0%, 45% { opacity: 1; }
+    50%, 100% { opacity: 0; }
   }
 }
 
@@ -114,8 +100,9 @@ body {
   color: var(--primary-foreground);
 }
 
-.font-display {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
 }
 
 /* Scrollbar */
@@ -142,30 +129,9 @@ body {
   border-radius: 4px;
 }
 
-.text-gradient {
-  background: linear-gradient(120deg, var(--primary), var(--accent) 60%, var(--primary));
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.text-shimmer {
-  background: linear-gradient(
-    100deg,
-    var(--foreground-muted) 40%,
-    var(--foreground) 50%,
-    var(--foreground-muted) 60%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 3.5s linear infinite;
-}
-
+/* Reserved for genuine overlay contexts (command palette, toast) — not decorative cards. */
 .glass {
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
@@ -178,21 +144,50 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .shadow-premium {
   box-shadow:
-    0 1px 2px hsl(var(--shadow-color) / 0.06),
-    0 8px 24px -8px hsl(var(--shadow-color) / 0.12),
-    0 24px 48px -24px hsl(var(--shadow-color) / 0.18);
+    0 1px 2px hsl(var(--shadow-color) / 0.05),
+    0 8px 20px -10px hsl(var(--shadow-color) / 0.14);
 }
 
 .shadow-premium-lg {
   box-shadow:
-    0 2px 4px hsl(var(--shadow-color) / 0.08),
-    0 16px 40px -12px hsl(var(--shadow-color) / 0.2),
-    0 40px 80px -32px hsl(var(--shadow-color) / 0.28);
+    0 2px 4px hsl(var(--shadow-color) / 0.06),
+    0 20px 48px -16px hsl(var(--shadow-color) / 0.22);
+}
+
+/* Expanding underline for text links — used instead of pill/glass hover states */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after,
+.link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.editorial-caret {
+  display: inline-block;
+  width: 3px;
+  margin-left: 2px;
+  background: currentColor;
+  animation: var(--animate-blink);
 }

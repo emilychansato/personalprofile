@@ -1,56 +1,64 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Medal, Star, Trophy } from "lucide-react";
 import { awards } from "@/data/awards";
 import type { AwardEntry } from "@/types";
-import { StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
 import { cn } from "@/lib/utils";
 
-const tierStyles: Record<AwardEntry["tier"], { icon: React.ElementType; classes: string }> = {
-  gold: { icon: Trophy, classes: "bg-amber-500/12 text-amber-500" },
-  silver: { icon: Medal, classes: "bg-slate-400/15 text-slate-400" },
-  bronze: { icon: Medal, classes: "bg-orange-500/12 text-orange-500" },
-  honor: { icon: Star, classes: "bg-primary/10 text-primary" },
+const tierLabel: Record<AwardEntry["tier"], string> = {
+  gold: "Gold",
+  silver: "Silver",
+  bronze: "Bronze",
+  honor: "Honor",
+};
+
+const tierColor: Record<AwardEntry["tier"], string> = {
+  gold: "text-amber-600 dark:text-amber-400",
+  silver: "text-slate-500 dark:text-slate-400",
+  bronze: "text-orange-600 dark:text-orange-400",
+  honor: "text-primary",
 };
 
 export function Awards() {
   return (
-    <section id="awards" className="relative py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
-        <SectionHeading
-          eyebrow="Awards"
-          title="Awards"
-          description="Titles and honors from the last several years."
-          align="center"
-        />
+    <section id="awards" className="bg-background-alt py-28 sm:py-36">
+      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+        <Reveal>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">Awards</span>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
+            Titles and honors from the last several years.
+          </p>
+        </Reveal>
 
-        <StaggerGroup className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2" stagger={0.06}>
-          {awards.map((award) => {
-            const { icon: Icon, classes } = tierStyles[award.tier];
-            return (
-              <StaggerItem key={award.id}>
-                <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                  className="flex items-start gap-4 rounded-2xl border border-border-subtle bg-surface p-5 shadow-sm transition-colors hover:border-primary/30 hover:shadow-premium sm:p-6"
+        <div className="mt-12 hidden grid-cols-[1fr_10rem_5rem] gap-4 border-b border-border-strong pb-3 text-xs font-semibold uppercase tracking-[0.1em] text-foreground-subtle sm:grid">
+          <span>Title</span>
+          <span>Event</span>
+          <span className="text-right">Tier</span>
+        </div>
+
+        <StaggerGroup className="divide-y divide-border-subtle sm:mt-0" stagger={0.04}>
+          {awards.map((award) => (
+            <StaggerItem key={award.id}>
+              <div className="grid grid-cols-1 gap-1 py-5 sm:grid-cols-[1fr_10rem_5rem] sm:items-baseline sm:gap-4">
+                <div>
+                  <span className="font-medium text-foreground">{award.title}</span>
+                  <span className="ml-2 text-xs text-foreground-subtle">{award.year}</span>
+                  <p className="mt-1 text-sm text-foreground-muted sm:hidden">{award.description}</p>
+                </div>
+                <span className="hidden text-sm text-foreground-muted sm:block">{award.event}</span>
+                <span
+                  className={cn(
+                    "text-xs font-semibold uppercase tracking-[0.08em] sm:text-right",
+                    tierColor[award.tier]
+                  )}
                 >
-                  <div className={cn("flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl", classes)}>
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                      <h3 className="font-display text-base font-semibold text-foreground">{award.title}</h3>
-                      <span className="text-xs font-medium text-foreground-subtle">{award.year}</span>
-                    </div>
-                    <p className="mt-0.5 text-xs font-medium text-primary">{award.event}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{award.description}</p>
-                  </div>
-                </motion.div>
-              </StaggerItem>
-            );
-          })}
+                  {tierLabel[award.tier]}
+                </span>
+              </div>
+            </StaggerItem>
+          ))}
         </StaggerGroup>
       </div>
     </section>
