@@ -90,7 +90,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.4 }}
               className="mt-4 text-sm leading-relaxed text-foreground-muted"
             >
-              I&apos;m a Grade 11 student at Sentinel Secondary School, a three-time national karate champion, and
+              I&apos;m an incoming Grade 12 student at Sentinel Secondary School, a three-time national karate champion, and
               someone who&apos;s spent the last few years learning that discipline, work, and curiosity all shape a
               person more than any single title does. This archive is where I put it together.
             </motion.p>

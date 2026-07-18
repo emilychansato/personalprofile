@@ -4,7 +4,7 @@ export const education: EducationEntry[] = [
   {
     id: "sentinel",
     school: "Sentinel Secondary School",
-    credential: "Grade 11, Currently Attending",
+    credential: "Incoming Grade 12, Currently Attending",
     location: "West Vancouver, BC",
     startDate: "2021",
     endDate: "Present",

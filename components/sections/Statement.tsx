@@ -12,7 +12,7 @@ export function Statement() {
     <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <motion.p style={{ opacity }} className="text-2xl leading-snug font-medium text-foreground sm:text-[2.15rem]">
-          I&apos;m a Grade 11 student, a three-time national karate champion, and someone who&apos;s spent the last
+          I&apos;m an incoming Grade 12 student, a three-time national karate champion, and someone who&apos;s spent the last
           few years learning that most of what actually shapes a person{" "}
           <span className="font-serif text-primary italic">doesn&apos;t fit on a résumé</span>. This archive is
           organized the way my life actually feels — not chronologically, but by the different worlds I move

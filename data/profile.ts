@@ -7,7 +7,7 @@ export const profile: Profile = {
   email: "emilychansato@gmail.com",
   phone: "778-883-1673",
   taglines: [
-    "Grade 11 Student",
+    "Incoming Grade 12 Student",
     "Youth Leader",
     "National Karate Athlete",
     "Team Canada Member",
@@ -16,10 +16,10 @@ export const profile: Profile = {
   summary:
     "Motivated student with 1,300+ hours of paid work experience, able to handle tasks with minimal oversight, a great multitasker and skilled in time management. Strong written and spoken communication skills and the ability to perform effectively in fast-paced environments.",
   longBio: [
-    "Emily is a Grade 11 student at Sentinel Secondary School in West Vancouver. She's been on the Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside that, she's put in over 1,300 hours of paid work — currently as a Youth Leader at Hollyburn Country Club, and before that in a restaurant kitchen at Ancora Ambleside.",
+    "Emily is an incoming Grade 12 student at Sentinel Secondary School in West Vancouver. She's been on the Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside that, she's put in over 1,300 hours of paid work — currently as a Youth Leader at Hollyburn Country Club, and before that in a restaurant kitchen at Ancora Ambleside.",
     "She's fluent in Japanese, types 80+ words per minute, and is learning Mandarin in her spare time. In 2026 she was a finalist at Prosper Vancouver and won the $2,500 JABC Oratory and Presentation Skills Award for public speaking.",
   ],
-  currentFocus: "Grade 11 coursework, national karate training, and leading at Hollyburn Country Club.",
+  currentFocus: "Grade 12 coursework, national karate training, and leading at Hollyburn Country Club.",
   resumeUrl: "/resume/emily-chan-sato-resume.pdf",
   avatarInitials: "EC",
 };
@@ -67,8 +67,8 @@ export const stats: StatItem[] = [
 
 export const infoCards: InfoCard[] = [
   { icon: "MapPin", label: "Location", value: "West Vancouver, BC" },
-  { icon: "GraduationCap", label: "Education", value: "Grade 11, Sentinel Secondary" },
+  { icon: "GraduationCap", label: "Education", value: "Incoming Grade 12, Sentinel Secondary" },
   { icon: "Languages", label: "Languages", value: "English · Japanese · Mandarin (learning)" },
   { icon: "Heart", label: "Interests", value: "Reading, soccer, skiing, cooking" },
-  { icon: "Target", label: "Current Focus", value: "Grade 11 + national karate training" },
+  { icon: "Target", label: "Current Focus", value: "Grade 12 + national karate training" },
 ];
