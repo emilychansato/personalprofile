@@ -7,7 +7,7 @@ import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
 
-const iconMap: Record<string, React.ElementType> = {
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Mail,
   Linkedin: LinkedinIcon,
 };

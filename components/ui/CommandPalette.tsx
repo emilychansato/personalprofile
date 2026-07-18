@@ -13,7 +13,7 @@ interface CommandItem {
   id: string;
   label: string;
   hint: string;
-  icon: React.ElementType;
+  icon: React.ComponentType<{ className?: string }>;
   action: () => void;
 }
 

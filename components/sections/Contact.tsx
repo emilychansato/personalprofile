@@ -23,7 +23,7 @@ const contactSchema = z.object({
 
 type ContactForm = z.infer<typeof contactSchema>;
 
-const iconMap: Record<string, React.ElementType> = { Mail, Linkedin: LinkedinIcon };
+const iconMap: Record<string, React.ComponentType<{ className?: string }>> = { Mail, Linkedin: LinkedinIcon };
 
 export function Contact() {
   const [status, setStatus] = useState<"idle" | "success">("idle");

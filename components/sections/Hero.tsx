@@ -2,17 +2,24 @@
 
 import { motion, useTransform, useScroll } from "framer-motion";
 import { Download, Mail } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { profile } from "@/data/profile";
-import { useTilt } from "@/hooks/useTilt";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import TextType from "@/components/ui/TextType";
 import DecryptedText from "@/components/ui/DecryptedText";
+import { IdentityCard } from "@/components/sections/HeroIdentityPanel";
+
+// The lanyard scene is WebGL + a physics engine — keep it out of the initial
+// bundle and never render it server-side. `IdentityCard` (the static "EC"
+// panel) covers the gap while the chunk itself is still downloading.
+const HeroIdentityPanel = dynamic(() => import("@/components/sections/HeroIdentityPanel"), {
+  ssr: false,
+  loading: () => <IdentityCard />,
+});
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { ref: tiltRef, rotateX, rotateY, handlePointerMove: handleTiltMove, handlePointerLeave: handleTiltLeave } =
-    useTilt(6);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
   const textY = useTransform(scrollYProgress, [0, 1], [0, 60]);
@@ -138,20 +145,11 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-[300px] lg:col-span-5 lg:mx-0 lg:ml-auto"
+          className="relative mx-auto w-full max-w-[300px] lg:col-span-5 lg:mx-0 lg:ml-auto lg:max-w-[420px] lg:self-start"
         >
-          <motion.div
-            ref={tiltRef}
-            onPointerMove={handleTiltMove}
-            onPointerLeave={handleTiltLeave}
-            style={{ rotateX, rotateY, transformPerspective: 900 }}
-            className="noise shadow-premium-lg relative aspect-[4/6] w-full overflow-hidden border-[10px] border-surface bg-primary"
-          >
-            <span className="font-serif absolute -top-3 left-4 text-[7rem] leading-none text-primary-foreground/90 italic sm:text-[8rem]">
-              {profile.avatarInitials}
-            </span>
-            <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
-          </motion.div>
+          <div className="relative aspect-[4/6] w-full">
+            <HeroIdentityPanel />
+          </div>
           <div className="font-caption absolute -bottom-5 -left-8 z-20 h-40 bg-primary p-4 text-[10px] tracking-widest text-primary-foreground [writing-mode:vertical-rl]">
             Archive 01 // 2026
           </div>
