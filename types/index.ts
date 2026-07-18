@@ -117,3 +117,48 @@ export interface NavItem {
   label: string;
   href: string;
 }
+
+export interface WorldRecord {
+  heading: string;
+  intro: string;
+  stats: { label: string; value: string }[];
+  /** Reuses AwardEntry as-is — the record table is literally the awards data, filtered per world. */
+  rows: AwardEntry[];
+}
+
+export interface WorldStory {
+  heading: string;
+  /** First-draft reflective copy, grounded only in confirmed facts — for Emily to edit, not asserted memoir. */
+  paragraphs: string[];
+  pullQuote?: string;
+}
+
+export interface WorldDeeper {
+  heading: string;
+  intro?: string;
+  /** Reuses HighlightEntry as-is — the narrative timeline is the highlights data, filtered per world. */
+  timeline: HighlightEntry[];
+}
+
+export interface World {
+  slug: string;
+  number: string;
+  label: string;
+  kicker: string;
+  title: string;
+  subtitle?: string;
+  status: "published" | "draft";
+  summary: string;
+  record?: WorldRecord;
+  story?: WorldStory;
+  deeper?: WorldDeeper;
+}
+
+export interface WorldsPreviewTile {
+  slug: string;
+  number: string;
+  label: string;
+  kicker: string;
+  summary: string;
+  status: "published" | "draft";
+}

@@ -1,0 +1,46 @@
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.06),
+    0 24px 48px -28px hsl(var(--shadow-color) / 0.35);
+  cursor: pointer;
+
+  will-change: transform;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.08),
+    0 28px 56px -24px hsl(var(--shadow-color) / 0.45);
+}
+
+.card[data-front="true"] {
+  cursor: default;
+}
+
+@media (max-width: 900px) {
+  .container {
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    transform: translate(-50%, -50%) scale(0.55);
+  }
+}

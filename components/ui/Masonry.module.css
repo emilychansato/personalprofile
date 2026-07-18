@@ -1,0 +1,37 @@
+.list {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.itemWrapper {
+  position: absolute;
+  will-change: transform, width, height, opacity;
+  padding: 6px;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+}
+
+.itemWrapper > .itemImg {
+  position: relative;
+  background-size: cover;
+  background-position: center center;
+  width: 100%;
+  height: 100%;
+  border-radius: 0.5rem;
+  box-shadow:
+    0 1px 2px hsl(var(--shadow-color) / 0.06),
+    0 20px 40px -18px hsl(var(--shadow-color) / 0.3);
+}
+
+.colorOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, color-mix(in srgb, var(--primary) 55%, transparent), color-mix(in srgb, var(--accent) 55%, transparent));
+  opacity: 0;
+  pointer-events: none;
+  border-radius: 0.5rem;
+}

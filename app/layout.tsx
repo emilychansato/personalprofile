@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import { Hanken_Grotesk, Playfair_Display, Space_Mono, Epilogue, Special_Elite } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { profile } from "@/data/profile";
@@ -7,26 +7,50 @@ import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider
 import { ToastProvider } from "@/components/ui/Toast";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
+import SplashCursor from "@/components/ui/SplashCursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { Ticker } from "@/components/layout/Ticker";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Body copy — replaces Geist Sans everywhere `font-sans`/the bare body font is used.
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-body-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-serif",
+// Display/headline serif — replaces Fraunces. Every existing `font-serif italic`
+// usage across the site picks this up automatically via the CSS variable indirection.
+const playfairDisplay = Playfair_Display({
+  variable: "--font-display-serif",
   subsets: ["latin"],
   style: ["italic", "normal"],
-  axes: ["opsz", "SOFT", "WONK"],
+  display: "swap",
+});
+
+// Caption/meta/eyebrow labels (uppercase, tracked-out). Not a variable font —
+// only static 400/700 weights exist.
+const spaceMono = Space_Mono({
+  variable: "--font-mono-caption",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+// Pull-quotes and handwritten-feeling signature text.
+const epilogue = Epilogue({
+  variable: "--font-signature",
+  subsets: ["latin"],
+  style: ["italic", "normal"],
+  display: "swap",
+});
+
+// Typewriter/archive feel — used only by the Karate journey timeline's retro
+// gallery labels, so the vendored gallery never has to fetch its own font.
+const specialElite = Special_Elite({
+  variable: "--font-retro-typewriter",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -72,8 +96,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fffbfc" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a0e14" },
+    { media: "(prefers-color-scheme: light)", color: "#fcf9f8" },
+    { media: "(prefers-color-scheme: dark)", color: "#171112" },
   ],
 };
 
@@ -103,7 +127,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${hankenGrotesk.variable} ${playfairDisplay.variable} ${spaceMono.variable} ${epilogue.variable} ${specialElite.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
@@ -118,9 +142,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <ThemeProvider>
             <ToastProvider>
               <LoadingScreen />
+              <SplashCursor
+                VELOCITY_DISSIPATION={2.5}
+                PRESSURE={0.15}
+                SPLAT_RADIUS={0.11}
+                SPLAT_FORCE={4000}
+                COLOR_UPDATE_SPEED={5}
+                RAINBOW_MODE={false}
+                COLOR="#590d2a"
+              />
               <ScrollProgress />
+              <Ticker />
               <Navbar />
-              <main className="flex-1">{children}</main>
+              <main className="flex-1 lg:ml-64">{children}</main>
               <Footer />
             </ToastProvider>
           </ThemeProvider>

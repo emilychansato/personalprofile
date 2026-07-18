@@ -1,23 +1,11 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Award,
-  Briefcase,
-  Command,
-  Download,
-  GraduationCap,
-  Home,
-  Mail,
-  Moon,
-  Play,
-  Search,
-  Sparkles,
-  Sun,
-  User,
-} from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, Command, Download, Home, Mail, Moon, Search, Sun } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
+import { worlds } from "@/data/worlds";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 
@@ -35,22 +23,27 @@ export function CommandPalette() {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const { theme, toggleTheme } = useTheme();
+  const router = useRouter();
 
-  const goTo = (hash: string) => {
-    document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
-  };
+  const goTo = useCallback(
+    (href: string) => {
+      router.push(href);
+      setOpen(false);
+    },
+    [router]
+  );
 
   const items: CommandItem[] = useMemo(
     () => [
-      { id: "home", label: "Go to Home", hint: "Section", icon: Home, action: () => goTo("#home") },
-      { id: "about", label: "Go to About", hint: "Section", icon: User, action: () => goTo("#about") },
-      { id: "spotlight", label: "Go to Spotlight", hint: "Section", icon: Play, action: () => goTo("#spotlight") },
-      { id: "experience", label: "Go to Experience", hint: "Section", icon: Briefcase, action: () => goTo("#experience") },
-      { id: "highlights", label: "Go to Highlights", hint: "Section", icon: Sparkles, action: () => goTo("#highlights") },
-      { id: "education", label: "Go to Education", hint: "Section", icon: GraduationCap, action: () => goTo("#education") },
-      { id: "awards", label: "Go to Awards", hint: "Section", icon: Award, action: () => goTo("#awards") },
-      { id: "contact", label: "Go to Contact", hint: "Section", icon: Mail, action: () => goTo("#contact") },
+      { id: "home", label: "Go to Home", hint: "Page", icon: Home, action: () => goTo("/") },
+      ...worlds.map((world) => ({
+        id: world.slug,
+        label: `Go to ${world.label}`,
+        hint: world.status === "draft" ? "Coming soon" : "World",
+        icon: BookOpen,
+        action: () => goTo(`/worlds/${world.slug}`),
+      })),
+      { id: "contact", label: "Go to Contact", hint: "Section", icon: Mail, action: () => goTo("/#contact") },
       {
         id: "theme",
         label: theme === "dark" ? "Switch to Light Mode" : "Switch to Dark Mode",
@@ -72,7 +65,7 @@ export function CommandPalette() {
         },
       },
     ],
-    [theme, toggleTheme]
+    [theme, toggleTheme, goTo]
   );
 
   const filtered = items.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));

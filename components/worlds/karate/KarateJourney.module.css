@@ -1,0 +1,11 @@
+.frame {
+  position: relative;
+  filter: sepia(0.35) contrast(1.08) brightness(0.94) saturate(0.85);
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, hsl(var(--shadow-color) / 0.45) 100%);
+}

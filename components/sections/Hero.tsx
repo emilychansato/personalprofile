@@ -6,6 +6,8 @@ import { useRef } from "react";
 import { profile } from "@/data/profile";
 import { useTilt } from "@/hooks/useTilt";
 import { MagneticButton } from "@/components/ui/MagneticButton";
+import TextType from "@/components/ui/TextType";
+import DecryptedText from "@/components/ui/DecryptedText";
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -20,55 +22,99 @@ export function Hero() {
   const scrollTo = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <section id="home" ref={sectionRef} className="relative overflow-hidden pt-32 pb-24 sm:pt-40 sm:pb-32">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_360px] lg:items-start lg:gap-8">
-        <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:pt-6">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle"
-          >
-            {profile.location} — Grade 11
-          </motion.p>
+    <section
+      id="home"
+      ref={sectionRef}
+      className="relative flex min-h-screen flex-col justify-center overflow-hidden px-6 py-32 sm:px-10 sm:py-40 lg:px-16"
+    >
+      {/* Oversized ghost watermark — "cover story" typography overlap, straight out of the Stitch hero. */}
+      <span
+        aria-hidden
+        className="font-serif pointer-events-none absolute top-10 right-4 z-0 -mr-4 hidden select-none text-[11rem] leading-none text-primary/10 italic sm:block sm:text-[14rem] lg:right-10 lg:text-[18rem]"
+      >
+        Sato
+      </span>
 
-          <h1 className="mt-6 text-[2.75rem] leading-[1.05] font-semibold tracking-tight text-foreground sm:text-6xl lg:text-[4rem]">
-            <motion.span
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="block"
-            >
-              Three-time national champion.
-            </motion.span>
-            <motion.span
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif mt-1 block text-primary italic"
-            >
-              Still finishing homework
-              <span className="editorial-caret h-[0.75em] w-[2px] translate-y-[0.1em] bg-primary not-italic" />
-            </motion.span>
-          </h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="mt-8 max-w-md text-base leading-relaxed text-foreground-muted"
+      <div className="relative z-10 grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
+          <motion.div
+            initial={{ opacity: 0, y: 8, scale: 0.7 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
+            className="chip font-caption rotate-[-2deg] text-sm font-bold"
           >
-            Grade 11 at Sentinel Secondary School. On Canada&apos;s national karate team since 2022. Over 1,300
-            hours of paid work before finishing high school.
-          </motion.p>
+            <TextType as="span" text="Hey, it's..." typingSpeed={300} initialDelay={0} loop={false} />
+          </motion.div>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif -ml-1 mt-6 text-[3.25rem] leading-[0.9] font-bold tracking-tight text-foreground uppercase sm:text-8xl lg:text-[6.5rem]"
+          >
+            <DecryptedText
+              text="Emily"
+              animateOn="view"
+              sequential
+              revealDirection="center"
+              speed={900}
+              scrambleSpeed={30}
+              encryptedClassName="text-foreground-subtle"
+            />
+            <br />
+            <DecryptedText
+              text="Chan-Sato"
+              animateOn="view"
+              sequential
+              revealDirection="center"
+              speed={500}
+              scrambleSpeed={30}
+              parentClassName="text-primary italic"
+              encryptedClassName="text-foreground-subtle not-italic"
+            />
+          </motion.h1>
+
+          <div className="relative mt-10 max-w-lg">
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.3 }}
+              className="text-xl leading-tight font-medium text-foreground"
+            >
+              Meet me — the person behind the{" "}
+              <span className="bg-primary px-2 text-primary-foreground italic">achievements</span>.
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="mt-4 text-sm leading-relaxed text-foreground-muted"
+            >
+              I&apos;m a Grade 11 student at Sentinel Secondary School, a three-time national karate champion, and
+              someone who&apos;s spent the last few years learning that discipline, work, and curiosity all shape a
+              person more than any single title does. This archive is where I put it together.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              className="shadow-premium absolute -right-4 -bottom-20 hidden w-48 rotate-3 bg-surface p-5 md:block"
+            >
+              <p className="font-signature text-base leading-tight text-primary">
+                &ldquo;Discipline isn&apos;t a mood — it&apos;s something you show up for.&rdquo;
+              </p>
+              <span className="font-caption mt-2 block text-[8px] opacity-40">— a note to myself</span>
+            </motion.div>
+          </div>
 
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6 }}
-            className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4"
+            transition={{ duration: 0.7, delay: 0.7 }}
+            className="mt-24 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-16"
           >
-            <MagneticButton onClick={() => scrollTo("#highlights")}>View the record</MagneticButton>
+            <MagneticButton onClick={() => scrollTo("#worlds")}>Explore the archive</MagneticButton>
             <button
               onClick={() => scrollTo("#contact")}
               className="link-underline flex items-center gap-1.5 text-sm font-medium text-foreground"
@@ -91,34 +137,34 @@ export function Hero() {
           style={{ y: panelY }}
           initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-[280px] lg:mx-0 lg:mt-2"
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="relative mx-auto w-full max-w-[300px] lg:col-span-5 lg:mx-0 lg:ml-auto"
         >
           <motion.div
             ref={tiltRef}
             onPointerMove={handleTiltMove}
             onPointerLeave={handleTiltLeave}
             style={{ rotateX, rotateY, transformPerspective: 900 }}
-            className="noise relative aspect-[4/5] w-full overflow-hidden border border-border-strong bg-primary"
+            className="noise shadow-premium-lg relative aspect-[4/6] w-full overflow-hidden border-[10px] border-surface bg-primary"
           >
-            <span className="font-serif absolute -top-3 left-4 text-[7rem] italic leading-none text-primary-foreground/90 sm:text-[8rem]">
+            <span className="font-serif absolute -top-3 left-4 text-[7rem] leading-none text-primary-foreground/90 italic sm:text-[8rem]">
               {profile.avatarInitials}
             </span>
             <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
           </motion.div>
-          <p className="mt-3 text-[11px] font-medium uppercase tracking-[0.16em] text-foreground-subtle">
-            Team Canada · Est. 2022
-          </p>
+          <div className="font-caption absolute -bottom-5 -left-8 z-20 h-40 bg-primary p-4 text-[10px] tracking-widest text-primary-foreground [writing-mode:vertical-rl]">
+            Archive 01 // 2026
+          </div>
         </motion.div>
       </div>
 
       <motion.button
-        onClick={() => scrollTo("#statement")}
-        aria-label="Scroll down"
+        onClick={() => scrollTo("#worlds")}
+        aria-label="Scroll to the archive"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}
-        className="mt-16 hidden items-center gap-3 px-6 text-foreground-subtle sm:mt-24 sm:flex sm:px-8 lg:mx-auto lg:max-w-6xl"
+        className="relative z-10 mt-20 hidden items-center gap-3 text-foreground-subtle sm:mt-16 sm:flex"
       >
         <motion.span
           className="h-10 w-px bg-border-strong"
@@ -127,7 +173,7 @@ export function Hero() {
           transition={{ delay: 1.3, duration: 0.6 }}
           style={{ transformOrigin: "top" }}
         />
-        <span className="text-[11px] font-medium uppercase tracking-[0.2em]">Scroll</span>
+        <span className="font-caption text-[11px]">Scroll</span>
       </motion.button>
     </section>
   );

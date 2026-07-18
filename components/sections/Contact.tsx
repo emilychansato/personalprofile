@@ -65,14 +65,14 @@ export function Contact() {
     <section id="contact" className="py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
         <Reveal>
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground-subtle">Contact</span>
+          <span className="font-caption text-[11px] text-primary">Contact</span>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="font-serif mt-4 text-4xl italic text-foreground sm:text-5xl">Say hello.</h2>
+          <h2 className="font-serif mt-4 text-4xl text-foreground italic sm:text-5xl">Say hello.</h2>
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-md text-foreground-muted">
-            Whether it&apos;s about karate, school, or an opportunity — reach out and Emily will get back to you.
+            Whether it&apos;s about karate, school, or an opportunity — reach out and I&apos;ll get back to you.
           </p>
         </Reveal>
 
@@ -189,9 +189,7 @@ function inputClasses(hasError: boolean) {
 function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.1em] text-foreground-subtle">
-        {label}
-      </span>
+      <span className="font-caption mb-2 block text-[10px] text-foreground-subtle">{label}</span>
       {children}
       <AnimatePresence>
         {error && (

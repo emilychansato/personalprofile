@@ -1,0 +1,252 @@
+import type { ArchivePhoto, JourneyEntry, KarateStat } from "@/types/karate";
+
+// Grayscale stock placeholders — swap each `src` for a real photo later,
+// the seed only exists to keep placeholders visually distinct from each other.
+function placeholder(seed: string, w = 900, h = 1200) {
+  return `https://picsum.photos/seed/karate-${seed}/${w}/${h}?grayscale`;
+}
+
+export const karateStats: KarateStat[] = [
+  {
+    id: "national-titles",
+    label: "National Titles",
+    value: 3,
+    suffix: "×",
+    photo: placeholder("stat-national-titles"),
+    breakdown: [
+      {
+        year: 2022,
+        competition: "Canadian National Championships",
+        location: "St. John's, Newfoundland and Labrador",
+        result: "Gold Medal",
+        photo: placeholder("national-2022"),
+        reflection: "2022 marked my first national title and the beginning of my time representing Canada.",
+      },
+      {
+        year: 2025,
+        competition: "Canadian National Championships",
+        location: "Richmond, British Columbia",
+        result: "Gold Medal",
+        photo: placeholder("national-2025"),
+      },
+      {
+        year: 2026,
+        competition: "Canadian National Championships",
+        location: "Edmonton, Alberta",
+        result: "Gold Medal",
+        photo: placeholder("national-2026"),
+      },
+    ],
+  },
+  {
+    id: "national-medals",
+    label: "National Medals",
+    value: 5,
+    suffix: "×",
+    photo: placeholder("stat-national-medals"),
+    breakdown: [
+      {
+        year: 2022,
+        competition: "Canadian National Championships",
+        location: "St. John's, Newfoundland and Labrador",
+        result: "Gold Medal",
+      },
+      {
+        year: 2023,
+        competition: "Canadian National Championships",
+        location: "Canada",
+        result: "National Medallist",
+      },
+      {
+        year: 2024,
+        competition: "Canadian National Championships",
+        location: "Canada",
+        result: "National Medallist",
+      },
+      {
+        year: 2025,
+        competition: "Canadian National Championships",
+        location: "Richmond, British Columbia",
+        result: "Gold Medal",
+      },
+      {
+        year: 2026,
+        competition: "Canadian National Championships",
+        location: "Edmonton, Alberta",
+        result: "Gold Medal",
+      },
+    ],
+  },
+  {
+    id: "canada-open",
+    label: "Canada Open Titles",
+    value: 5,
+    suffix: "×",
+    photo: placeholder("stat-canada-open"),
+    breakdown: [2018, 2019, 2022, 2023, 2024].map((year) => ({
+      year,
+      competition: "Canada Open",
+      location: "Richmond, British Columbia",
+      result: "Gold Medal",
+      ...(year === 2018 && {
+        photo: placeholder("canada-open-2018"),
+        reflection: "2018 was my first Canada Open title — and my first taste of what winning consistently could feel like.",
+      }),
+    })),
+  },
+  {
+    id: "provincial-titles",
+    label: "Provincial Titles",
+    value: 4,
+    suffix: "×",
+    photo: placeholder("stat-provincial-titles"),
+    breakdown: [2020, 2022, 2023, 2024].map((year) => ({
+      year,
+      competition: "BC Provincial Championships",
+      location: "Richmond, British Columbia",
+      result: "Gold Medal",
+    })),
+  },
+  {
+    id: "international-appearances",
+    label: "International Appearances",
+    value: 2,
+    suffix: "×",
+    photo: placeholder("stat-international"),
+    breakdown: [
+      {
+        year: 2022,
+        competition: "PKF Junior Pan American Championships",
+        location: "Mexico City, Mexico",
+        result: "Bronze Medal",
+        photo: placeholder("mexico-city-2022"),
+        reflection:
+          "Mexico City was the first time I competed against athletes who'd trained under a completely different system — winning there mattered less than realizing how much bigger the sport was.",
+      },
+      {
+        year: 2025,
+        competition: "PKF Junior Pan American Championships",
+        location: "Asunción, Paraguay",
+        result: "5th Place",
+        photo: placeholder("asuncion-2025"),
+      },
+    ],
+  },
+];
+
+export const journeyEntries: JourneyEntry[] = [
+  {
+    year: 2015,
+    title: "Started Karate",
+    location: "White belt",
+    era: "beginnings",
+    photo: placeholder("journey-2015", 800, 600),
+    galleryText: "2015 — White Belt",
+  },
+  {
+    year: 2018,
+    title: "First Canada Open Title",
+    era: "beginnings",
+    photo: placeholder("journey-2018", 800, 600),
+    galleryText: "2018 — First Canada Open",
+  },
+  {
+    year: 2022,
+    title: "Joined the Canadian National Karate Team",
+    era: "national-team",
+    photo: placeholder("journey-2022-team", 800, 600),
+    galleryText: "2022 — Team Canada",
+  },
+  {
+    year: 2022,
+    title: "First National Championship Title",
+    location: "St. John's, NL",
+    era: "national-team",
+    photo: placeholder("journey-2022-nationals", 800, 600),
+    galleryText: "2022 — National Champion",
+  },
+  {
+    year: 2022,
+    title: "PKF Junior Pan American Championships",
+    location: "Mexico City, Mexico — Bronze medal",
+    era: "international",
+    photo: placeholder("journey-2022-panam", 800, 600),
+    galleryText: "2022 — Mexico City",
+  },
+  {
+    year: 2024,
+    title: "Five-Time Canada Open Champion",
+    location: "2018, 2019, 2022–2024",
+    era: "national-team",
+    photo: placeholder("journey-2024-co", 800, 600),
+    galleryText: "2024 — 5× Canada Open",
+  },
+  {
+    year: 2024,
+    title: "Four-Time BC Provincial Champion",
+    location: "2020, 2022–2024",
+    era: "national-team",
+    photo: placeholder("journey-2024-prov", 800, 600),
+    galleryText: "2024 — 4× Provincial",
+  },
+  {
+    year: 2025,
+    title: "National Championship Title",
+    location: "Richmond, BC",
+    era: "national-team",
+    photo: placeholder("journey-2025-nationals", 800, 600),
+    galleryText: "2025 — National Champion",
+  },
+  {
+    year: 2025,
+    title: "PKF Junior Pan American Championships",
+    location: "Asunción, Paraguay — 5th place",
+    era: "international",
+    photo: placeholder("journey-2025-panam", 800, 600),
+    galleryText: "2025 — Asunción",
+  },
+  {
+    year: 2026,
+    title: "Third National Championship Title",
+    location: "Edmonton, AB",
+    era: "national-team",
+    photo: placeholder("journey-2026-nationals", 800, 600),
+    galleryText: "2026 — 3× National Champion",
+  },
+];
+
+function archiveSet(
+  category: ArchivePhoto["category"],
+  subcategory: string,
+  count: number,
+  aspect: [number, number] = [4, 5]
+): ArchivePhoto[] {
+  const slug = subcategory.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return Array.from({ length: count }, (_, i) => ({
+    id: `${slug}-${i + 1}`,
+    src: placeholder(`${slug}-${i + 1}`, aspect[0] * 220, aspect[1] * 220),
+    alt: `${subcategory} — photo ${i + 1}`,
+    category,
+    subcategory,
+  }));
+}
+
+export const archivePhotos: ArchivePhoto[] = [
+  ...archiveSet("Competition", "National Championships", 4),
+  ...archiveSet("Competition", "Canada Open", 3, [5, 4]),
+  ...archiveSet("Competition", "Provincial Championships", 3),
+  ...archiveSet("International", "Mexico City 2022", 4, [3, 4]),
+  ...archiveSet("International", "Asunción 2025", 3, [3, 4]),
+  ...archiveSet("Behind the Mat", "Training", 4, [5, 4]),
+  ...archiveSet("Behind the Mat", "Team Canada", 3),
+  ...archiveSet("Behind the Mat", "Academy", 2, [5, 4]),
+  ...archiveSet("Behind the Mat", "Teaching", 2),
+  ...archiveSet("Beginnings", "White Belt", 3, [3, 4]),
+  ...archiveSet("Beginnings", "Childhood Photos", 3, [4, 5]),
+  ...archiveSet("Beginnings", "Early Memories", 2, [5, 4]),
+];
+
+export const karateClosingQuote = "Discipline isn't a mood — it's something you show up for.";
+
+// Full-width editorial photo breaks inside "What Karate Gave Me".
+export const storyPhotos = [placeholder("story-repetition", 1600, 1000), placeholder("story-mexico-city", 1600, 1000)];

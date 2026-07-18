@@ -38,7 +38,7 @@ export function MagneticButton({ children, className, pull = 0.35, ...props }: M
       style={{ x: springX, y: springY }}
       whileTap={{ scale: 0.96 }}
       className={cn(
-        "relative inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium",
+        "relative inline-flex items-center justify-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium",
         className
       )}
       {...props}

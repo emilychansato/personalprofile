@@ -1,0 +1,28 @@
+/* LineSidebar-style proximity effect layered onto the existing rail —
+   `--effect` (0..1) is driven per item by useProximityList's rAF loop.
+   `--rail-base` is set inline per item so the resting color exactly matches
+   the existing active/inactive Tailwind color logic; at --effect:0 nothing
+   here changes how the rail already looks. */
+
+.railItem {
+  position: relative;
+}
+
+.railItem::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -22px;
+  width: 14px;
+  height: 1px;
+  background-color: color-mix(in srgb, var(--primary) calc(var(--effect, 0) * 100%), var(--border-strong));
+  transform: translateY(-50%) scaleX(calc(0.5 + var(--effect, 0) * 0.7));
+  transform-origin: left center;
+}
+
+.railLabel {
+  display: inline-block;
+  color: color-mix(in srgb, var(--primary) calc(var(--effect, 0) * 100%), var(--rail-base, var(--foreground)));
+  transform: translateX(calc(var(--effect, 0) * 6px));
+  will-change: transform;
+}

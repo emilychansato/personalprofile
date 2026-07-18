@@ -1,0 +1,121 @@
+import { awards } from "@/data/awards";
+import { highlights } from "@/data/highlights";
+import type { World, WorldsPreviewTile } from "@/types";
+
+// Which existing award/highlight ids belong to each world's "The Record" / "Deeper"
+// data — reused directly rather than duplicated by hand.
+// `year` fields are display strings ("2022, 2025 & 2026"), not sortable dates —
+// pull the first 4-digit year out for chronological ordering.
+function firstYear(year: string): number {
+  return parseInt(year.match(/\d{4}/)?.[0] ?? "0", 10);
+}
+
+const KARATE_AWARD_IDS = [
+  "national-champion",
+  "national-medallist",
+  "pan-am",
+  "provincial-champion",
+  "bc-winter-games",
+  "canada-open",
+];
+
+export const worlds: World[] = [
+  {
+    slug: "karate",
+    number: "01",
+    label: "Karate",
+    kicker: "Discipline",
+    title: "The Dojo",
+    subtitle: "The Art of Showing Up",
+    status: "published",
+    summary:
+      "Five years on Team Canada, three national titles, and a mat that taught me discipline isn't a mood.",
+    record: {
+      heading: "The Record",
+      intro:
+        "Five years on the national roster, three national titles, and results that span two continents.",
+      stats: [
+        { label: "National Titles", value: "3×" },
+        { label: "National Medals", value: "5×" },
+        { label: "Canada Open Titles", value: "5×" },
+        { label: "Provincial Titles", value: "4×" },
+        { label: "International Appearances", value: "2×" },
+      ],
+      rows: awards.filter((award) => KARATE_AWARD_IDS.includes(award.id)),
+    },
+    story: {
+      heading: "What Karate Gave Me",
+      // DRAFT — first pass, grounded only in confirmed facts (Team Canada since 2022,
+      // 3x national champion, Canada Open since 2018, Pan-Am in Mexico City & Asunción,
+      // 3 years as a volunteer assistant instructor). Written for Emily to edit, revise,
+      // or replace with her own specific memories — not asserted as her voice yet.
+      paragraphs: [
+        "Karate is the first thing that taught me discipline isn't a mood — it's something you show up for on the mornings you don't feel like it. Long before any of the titles, it was just repetition: the same stances, the same drills, the same small corrections, over and over, until they stopped feeling like corrections and started feeling like mine.",
+        "Competing for Canada took me further than I expected — not just to Richmond and St. John's and Edmonton, but to Mexico City and Asunción, standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
+        "Somewhere in the last few years, I started showing up on the other side of the room too — three years as a volunteer assistant instructor at the academy that trained me, helping run the classes I used to sit through as a beginner. Teaching it back to someone younger taught me more about what I'd actually learned than winning ever did.",
+      ],
+      pullQuote: "Discipline isn't a mood — it's something you show up for.",
+    },
+    deeper: {
+      heading: "The Journey",
+      intro: "A chronological look back, from the first Canada Open to the third national title.",
+      timeline: highlights
+        .filter((h) => h.category === "Karate")
+        .slice()
+        .sort((a, b) => firstYear(a.year) - firstYear(b.year)),
+    },
+  },
+  {
+    slug: "work",
+    number: "02",
+    label: "Work",
+    kicker: "Stewardship",
+    title: "The Workplace",
+    subtitle: "Coming soon",
+    status: "draft",
+    summary: "Why I started working at thirteen — and what six years of shifts taught me.",
+  },
+  {
+    slug: "school",
+    number: "03",
+    label: "School",
+    kicker: "Curiosity",
+    title: "The Classroom",
+    subtitle: "Coming soon",
+    status: "draft",
+    summary: "Balancing national-level sport with a full course load, languages, and curiosity.",
+  },
+  {
+    slug: "creating",
+    number: "04",
+    label: "Creating",
+    kicker: "Ideas",
+    title: "The Studio",
+    subtitle: "Coming soon",
+    status: "draft",
+    summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
+  },
+  {
+    slug: "speaking",
+    number: "05",
+    label: "Speaking & Leadership",
+    kicker: "Resonance",
+    title: "The Stage",
+    subtitle: "Coming soon",
+    status: "draft",
+    summary: "Public speaking, mentoring, and why communication is the throughline.",
+  },
+];
+
+export const momentsPreview: WorldsPreviewTile = {
+  slug: "moments",
+  number: "06",
+  label: "Moments",
+  kicker: "Off the record.",
+  summary: "A collection of moments from in between everything else — coming soon.",
+  status: "draft",
+};
+
+export function getWorld(slug: string) {
+  return worlds.find((world) => world.slug === slug);
+}
