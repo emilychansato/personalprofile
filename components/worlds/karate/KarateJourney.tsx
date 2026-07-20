@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import { Special_Elite } from "next/font/google";
 import { useEffect, useState } from "react";
 import { journeyEntries } from "@/data/karate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import type { KarateEra } from "@/types/karate";
 import { cn } from "@/lib/utils";

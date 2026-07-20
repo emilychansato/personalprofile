@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { WorldStory as WorldStoryData } from "@/types";
 import { storyPhotos } from "@/data/karate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { useParallax } from "@/hooks/useParallax";
 
 function EditorialPhoto({ src }: { src: string }) {

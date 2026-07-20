@@ -101,9 +101,15 @@ export const worlds: World[] = [
     label: "Speaking & Leadership",
     kicker: "Resonance",
     title: "The Stage",
-    subtitle: "Coming soon",
-    status: "draft",
+    status: "published",
     summary: "Public speaking, mentoring, and why communication is the throughline.",
+    video: {
+      heading: "Watch",
+      youtubeId: "ljICGYYbBBY",
+      title: "Oratory Student Speech — Emily Chan-Sato",
+      caption:
+        "The speech that won the $2,500 JABC Oratory and Presentation Skills Award, hosted by JA British Columbia.",
+    },
   },
 ];
 
@@ -112,8 +118,8 @@ export const momentsPreview: WorldsPreviewTile = {
   number: "06",
   label: "Moments",
   kicker: "Off the record.",
-  summary: "A collection of moments from in between everything else — coming soon.",
-  status: "draft",
+  summary: "A collection of moments from in between everything else.",
+  status: "published",
 };
 
 export function getWorld(slug: string) {

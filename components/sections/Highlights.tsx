@@ -5,7 +5,7 @@ import { ArrowUpRight, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { highlights } from "@/data/highlights";
 import type { HighlightCategory, HighlightEntry } from "@/types";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { HighlightModal } from "@/components/ui/HighlightModal";
 import { cn } from "@/lib/utils";
 

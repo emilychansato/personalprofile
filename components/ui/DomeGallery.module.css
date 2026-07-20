@@ -1,0 +1,237 @@
+/* Ported from React Bits' DomeGallery, restyled for this site's editorial
+   archive language: sharper corners, the site's own easing curve, and a
+   grayscale-tile/full-color-on-open split (same motif WorldsPreview's cards
+   use) instead of one global filter switch. */
+
+.domeRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  --radius: 520px;
+  --viewer-pad: 72px;
+  --circ: calc(var(--radius) * 3.14);
+  --rot-y: calc((360deg / var(--segments-x)) / 2);
+  --rot-x: calc((360deg / var(--segments-y)) / 2);
+  --item-width: calc(var(--circ) / var(--segments-x));
+  --item-height: calc(var(--circ) / var(--segments-y));
+}
+
+.domeRoot * {
+  box-sizing: border-box;
+}
+
+.sphere,
+.item,
+.itemImage {
+  transform-style: preserve-3d;
+}
+
+.domeMain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.domeMain:active {
+  cursor: grabbing;
+}
+
+.stage {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: calc(var(--radius) * 2);
+  perspective-origin: 50% 50%;
+  contain: layout paint size;
+}
+
+.sphere {
+  transform: translateZ(calc(var(--radius) * -1));
+  will-change: transform;
+}
+
+.overlay,
+.overlayBlur {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.overlay {
+  background-image: radial-gradient(rgba(235, 235, 235, 0) 65%, var(--overlay-blur-color, var(--background)) 100%);
+}
+
+.overlayBlur {
+  -webkit-mask-image: radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, var(--background)) 90%);
+  mask-image: radial-gradient(rgba(235, 235, 235, 0) 70%, var(--overlay-blur-color, var(--background)) 90%);
+  backdrop-filter: blur(3px);
+}
+
+.item {
+  width: calc(var(--item-width) * var(--item-size-x));
+  height: calc(var(--item-height) * var(--item-size-y));
+  position: absolute;
+  top: -999px;
+  bottom: -999px;
+  left: -999px;
+  right: -999px;
+  margin: auto;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: rotateY(calc(var(--rot-y) * (var(--offset-x) + ((var(--item-size-x) - 1) / 2)) + var(--rot-y-delta, 0deg)))
+    rotateX(calc(var(--rot-x) * (var(--offset-y) - ((var(--item-size-y) - 1) / 2)) + var(--rot-x-delta, 0deg)))
+    translateZ(var(--radius));
+}
+
+.itemImage {
+  position: absolute;
+  display: block;
+  inset: 6px;
+  border-radius: var(--tile-radius, 4px);
+  background: transparent;
+  overflow: hidden;
+  backface-visibility: hidden;
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  pointer-events: auto;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.25);
+}
+
+.itemImage:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.itemImage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  backface-visibility: hidden;
+  filter: var(--tile-filter, grayscale(1));
+  transition: filter 400ms ease-out;
+}
+
+.viewer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--viewer-pad);
+}
+
+.frame {
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--enlarge-radius, 2px);
+  display: flex;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  .frame {
+    height: auto;
+    width: 100%;
+  }
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--background) 25%, black 55%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(4px);
+}
+
+.domeRoot[data-enlarging="true"] .scrim {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* Referenced from DomeGallery.tsx's imperative DOM code (styles.enlarge /
+   styles.enlargeClosing) as well as JSX — CSS Modules class tokens are just
+   strings, usable anywhere in the module, not only in className props. */
+.enlarge {
+  position: absolute;
+  z-index: 30;
+  border-radius: var(--enlarge-radius, 2px);
+  overflow: hidden;
+  transition:
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top left;
+  box-shadow: 0 20px 60px -15px rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--border-subtle);
+}
+
+.enlarge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--enlarge-filter, none);
+}
+
+.enlargeClosing img {
+  filter: var(--enlarge-filter, none);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 28px 16px 12px;
+  font-family: var(--font-caption);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  pointer-events: none;
+}
+
+.edgeFade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--overlay-blur-color, var(--background)));
+}
+
+.edgeFadeTop {
+  top: 0;
+  transform: rotate(180deg);
+}
+
+.edgeFadeBottom {
+  bottom: 0;
+}
+
+:global(body.dg-scroll-lock) {
+  overflow: hidden;
+}

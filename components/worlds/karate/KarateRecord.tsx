@@ -5,13 +5,13 @@ import { motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import type { KarateStat } from "@/types/karate";
 import { karateStats } from "@/data/karate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { useCountUp } from "@/hooks/useCountUp";
 import { KarateStatModal } from "@/components/worlds/karate/KarateStatModal";
 import { cn } from "@/lib/utils";
 
 function StatTile({ stat, index, onSelect }: { stat: KarateStat; index: number; onSelect: (stat: KarateStat) => void }) {
-  const { ref, value } = useCountUp(stat.value, 1400);
+  const { ref, value } = useCountUp(stat.value, 2800);
   const rotation = index % 2 === 0 ? -2 : 2.5;
 
   return (

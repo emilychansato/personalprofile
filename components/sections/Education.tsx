@@ -1,7 +1,7 @@
 "use client";
 
 import { certifications, education } from "@/data/education";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 
 export function Education() {
   return (

@@ -1,5 +1,5 @@
 import type { WorldStory as WorldStoryData } from "@/types";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 
 export function WorldStory({ story }: { story: WorldStoryData }) {
   return (

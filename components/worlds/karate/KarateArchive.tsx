@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { archivePhotos } from "@/data/karate";
 import type { ArchiveCategoryName } from "@/types/karate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { Lightbox } from "@/components/ui/Lightbox";
 import Masonry, { type MasonryItem } from "@/components/ui/Masonry";
 import { cn } from "@/lib/utils";

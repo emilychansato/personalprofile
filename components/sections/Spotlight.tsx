@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 import { useState } from "react";
 import { spotlightVideo } from "@/data/social";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { useParallax } from "@/hooks/useParallax";
 
 export function Spotlight() {

@@ -13,8 +13,6 @@ import { useProximityList } from "@/hooks/useProximityList";
 import { cn } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
-// Moments doesn't have a route yet (Phase 2) — render it as a non-link "soon" entry
-// everywhere instead of linking to a page that 404s.
 const railItems = [...worlds, momentsPreview];
 
 interface RailItemData {
@@ -69,10 +67,9 @@ function RailLink({
   isActive: boolean;
   itemRef: (el: HTMLElement | null) => void;
 }) {
-  const isMoments = item.slug === "moments";
   const isDraft = item.status === "draft";
 
-  const railBaseVar = { "--rail-base": isMoments ? "var(--foreground-subtle)" : isActive ? "var(--primary)" : "var(--foreground)" } as React.CSSProperties;
+  const railBaseVar = { "--rail-base": isActive ? "var(--primary)" : "var(--foreground)" } as React.CSSProperties;
 
   const content = (
     <>
@@ -89,19 +86,6 @@ function RailLink({
       {isDraft && <span className="font-caption text-[9px] text-foreground-subtle">Soon</span>}
     </>
   );
-
-  if (isMoments) {
-    return (
-      <div
-        ref={itemRef}
-        style={railBaseVar}
-        className={cn("flex cursor-default items-baseline gap-2 opacity-40", styles.railItem)}
-        aria-disabled
-      >
-        {content}
-      </div>
-    );
-  }
 
   return (
     <Link
@@ -221,7 +205,7 @@ export function Navbar() {
                 (item, index) => {
                   const href = item.slug === "" ? "/" : worldHref(item.slug);
                   const isActive = pathname === href;
-                  const isMoments = item.slug === "moments";
+                  const isDraft = item.status === "draft";
                   return (
                     <motion.li
                       key={item.slug || "home"}
@@ -230,7 +214,7 @@ export function Navbar() {
                       transition={{ delay: index * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                       className="border-b border-border-subtle py-3"
                     >
-                      {isMoments ? (
+                      {isDraft ? (
                         <span className="font-serif block text-3xl text-foreground italic opacity-40">
                           {item.label}
                           <span className="font-caption ml-3 text-xs not-italic text-foreground-subtle">Soon</span>

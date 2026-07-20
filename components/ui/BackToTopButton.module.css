@@ -1,0 +1,121 @@
+/* Adapted from a Uiverse.io button by satyamchaudharydev — hover swaps the
+   label for a cloned copy that rolls up from below, word by word, while the
+   trailing arrow rotates upright and an underline sweeps in. */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  background: none;
+  position: relative;
+  padding: 0 1.75rem 0.5em 0;
+  cursor: pointer;
+  color: var(--foreground-muted);
+  transition: color 0.2s ease-out;
+}
+
+.button:hover {
+  color: var(--foreground);
+}
+
+/* Exact one-line clipping window the text/clone rows swap inside — kept
+   separate from the button's own padding so the clone has nowhere to peek
+   through when it isn't hovered. */
+.viewport {
+  position: relative;
+  overflow: hidden;
+  height: 16px;
+  line-height: 16px;
+}
+
+.row {
+  display: flex;
+  gap: 0.3em;
+}
+
+/* .text stays in normal flow so it (not its absolutely-positioned sibling)
+   gives the zero-width .viewport its actual content size. */
+.text {
+  position: relative;
+}
+
+.clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.button:before {
+  content: "";
+  position: absolute;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  background: currentColor;
+  transition: transform 0.25s ease-out;
+}
+
+.button:hover:before {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+.clone,
+.text {
+  font-size: 0.75rem;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.clone span,
+.text span {
+  display: inline-block;
+  opacity: 1;
+  transition: 0.2s;
+}
+
+.clone span {
+  transform: translateY(16px);
+}
+
+.button:hover .clone span {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+.button:hover .text span {
+  opacity: 1;
+  transform: translateY(-16px);
+  transition: all 0.2s cubic-bezier(0.215, 0.61, 0.355, 1) 0s;
+}
+
+.button:hover .clone span:nth-child(1) {
+  transition-delay: 0.05s;
+}
+
+.button:hover .clone span:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.button:hover .clone span:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+.icon {
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  right: 0;
+  top: 45%;
+  transform: translateY(-50%) rotate(-50deg);
+  transition: transform 0.2s ease-out;
+}
+
+.button:hover .icon {
+  transform: translateY(-50%) rotate(0deg);
+}

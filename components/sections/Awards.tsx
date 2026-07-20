@@ -2,7 +2,7 @@
 
 import { awards } from "@/data/awards";
 import type { AwardEntry } from "@/types";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
 
 const tierLabel: Record<AwardEntry["tier"], string> = {

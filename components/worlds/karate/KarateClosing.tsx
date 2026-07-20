@@ -1,5 +1,5 @@
 import { karateClosingQuote } from "@/data/karate";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 
 export function KarateClosing() {
   return (

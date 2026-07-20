@@ -140,6 +140,13 @@ export interface WorldDeeper {
   timeline: HighlightEntry[];
 }
 
+export interface WorldVideo {
+  heading: string;
+  youtubeId: string;
+  title: string;
+  caption?: string;
+}
+
 export interface World {
   slug: string;
   number: string;
@@ -152,6 +159,7 @@ export interface World {
   record?: WorldRecord;
   story?: WorldStory;
   deeper?: WorldDeeper;
+  video?: WorldVideo;
 }
 
 export interface WorldsPreviewTile {

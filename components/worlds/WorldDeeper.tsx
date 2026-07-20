@@ -1,5 +1,5 @@
 import type { WorldDeeper as WorldDeeperData } from "@/types";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 
 export function WorldDeeper({ deeper }: { deeper: WorldDeeperData }) {
   return (

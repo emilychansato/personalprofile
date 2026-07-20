@@ -48,7 +48,13 @@ export default function HeroIdentityPanel() {
             panel and the card fills most of the frame, without touching the
             rope's own physics (changing joint distances there previously
             produced NaNs and crashed the simulation). */}
-        <Lanyard position={[0, 1.6, 13]} fov={20} gravity={[0, -40, 0]} />
+        <Lanyard
+          position={[0, 1.6, 13]}
+          fov={20}
+          gravity={[0, -40, 0]}
+          frontImage="/lanyard/profile-front.jpg"
+          imageZoom={1.3}
+        />
       </Suspense>
     </ErrorBoundary>
   );

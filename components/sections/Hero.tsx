@@ -50,7 +50,7 @@ export function Hero() {
             transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
             className="chip font-caption rotate-[-2deg] text-sm font-bold"
           >
-            <TextType as="span" text="Hey, it's..." typingSpeed={300} initialDelay={0} loop={false} />
+            <TextType as="span" text="Hey, it's..." typingSpeed={125} initialDelay={0} loop={false} />
           </motion.div>
 
           <motion.h1
@@ -64,7 +64,7 @@ export function Hero() {
               animateOn="view"
               sequential
               revealDirection="center"
-              speed={900}
+              speed={600}
               scrambleSpeed={30}
               encryptedClassName="text-foreground-subtle"
             />
@@ -74,7 +74,7 @@ export function Hero() {
               animateOn="view"
               sequential
               revealDirection="center"
-              speed={500}
+              speed={333}
               scrambleSpeed={30}
               parentClassName="text-primary italic"
               encryptedClassName="text-foreground-subtle not-italic"

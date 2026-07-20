@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { socialLinks } from "@/data/social";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
+import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Mail,
@@ -14,10 +15,6 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function Footer() {
   const year = new Date().getFullYear();
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
 
   return (
     <footer className="border-t border-border-subtle lg:ml-64">
@@ -37,9 +34,12 @@ export function Footer() {
               {world.label}
             </Link>
           ))}
-          <span className="font-caption text-xs text-foreground-subtle opacity-50">
+          <Link
+            href="/moments"
+            className="font-caption text-xs text-foreground-muted transition-colors hover:text-primary"
+          >
             {momentsPreview.label}
-          </span>
+          </Link>
           <Link href="/#contact" className="font-caption text-xs text-foreground-muted transition-colors hover:text-primary">
             Contact
           </Link>
@@ -62,13 +62,7 @@ export function Footer() {
               );
             })}
           </div>
-          <button
-            onClick={scrollToTop}
-            className="group flex items-center gap-1.5 text-xs font-medium text-foreground-muted transition-colors hover:text-foreground"
-          >
-            Back to top
-            <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-          </button>
+          <BackToTopButton />
         </div>
 
         <p className="font-caption mt-8 border-t border-border-subtle pt-6 text-[10px] text-foreground-subtle">

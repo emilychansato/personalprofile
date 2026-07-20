@@ -5,7 +5,7 @@ import { BookOpen, Command, Download, Home, Mail, Moon, Search, Sun } from "luci
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
-import { worlds } from "@/data/worlds";
+import { worlds, momentsPreview } from "@/data/worlds";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { cn } from "@/lib/utils";
 
@@ -43,6 +43,13 @@ export function CommandPalette() {
         icon: BookOpen,
         action: () => goTo(`/worlds/${world.slug}`),
       })),
+      {
+        id: momentsPreview.slug,
+        label: `Go to ${momentsPreview.label}`,
+        hint: momentsPreview.status === "draft" ? "Coming soon" : "World",
+        icon: BookOpen,
+        action: () => goTo("/moments"),
+      },
       { id: "contact", label: "Go to Contact", hint: "Section", icon: Mail, action: () => goTo("/#contact") },
       {
         id: "theme",

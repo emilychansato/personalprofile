@@ -1,7 +1,7 @@
 "use client";
 
 import { infoCards, journey, stats } from "@/data/profile";
-import { Reveal } from "@/components/animations/Reveal";
+import { Reveal } from "@/public/animations/Reveal";
 import { useCountUp } from "@/hooks/useCountUp";
 
 function StatPull({ value, suffix, label }: { value: number; suffix?: string; label: string }) {

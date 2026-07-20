@@ -5,6 +5,7 @@ import { WorldHero } from "@/components/worlds/WorldHero";
 import { WorldRecord } from "@/components/worlds/WorldRecord";
 import { WorldStory } from "@/components/worlds/WorldStory";
 import { WorldDeeper } from "@/components/worlds/WorldDeeper";
+import { WorldVideo } from "@/components/worlds/WorldVideo";
 
 export function WorldTemplate({ world }: { world: World }) {
   if (world.status === "draft") {
@@ -34,6 +35,7 @@ export function WorldTemplate({ world }: { world: World }) {
     <>
       <WorldHero world={world} />
       {world.record && <WorldRecord record={world.record} />}
+      {world.video && <WorldVideo video={world.video} />}
       {world.story && <WorldStory story={world.story} />}
       {world.deeper && <WorldDeeper deeper={world.deeper} />}
     </>

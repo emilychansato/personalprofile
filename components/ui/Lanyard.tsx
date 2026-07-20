@@ -45,6 +45,7 @@ export interface LanyardProps {
   frontImage?: string | null;
   backImage?: string | null;
   imageFit?: "cover" | "contain";
+  imageZoom?: number;
   lanyardImage?: string | null;
   lanyardWidth?: number;
   cardGlbUrl?: string;
@@ -58,6 +59,7 @@ export default function Lanyard({
   frontImage = null,
   backImage = null,
   imageFit = "cover",
+  imageZoom = 1,
   lanyardImage = null,
   lanyardWidth = 1,
   cardGlbUrl = DEFAULT_CARD_GLB,
@@ -85,6 +87,7 @@ export default function Lanyard({
             frontImage={frontImage}
             backImage={backImage}
             imageFit={imageFit}
+            imageZoom={imageZoom}
             lanyardImage={lanyardImage}
             lanyardWidth={lanyardWidth}
             cardGlbUrl={cardGlbUrl}
@@ -108,6 +111,7 @@ interface BandProps {
   frontImage?: string | null;
   backImage?: string | null;
   imageFit?: "cover" | "contain";
+  imageZoom?: number;
   lanyardImage?: string | null;
   lanyardWidth?: number;
   cardGlbUrl: string;
@@ -120,6 +124,7 @@ function Band({
   frontImage = null,
   backImage = null,
   imageFit = "cover",
+  imageZoom = 1,
   lanyardImage = null,
   lanyardWidth = 1,
   cardGlbUrl,
@@ -177,7 +182,7 @@ function Band({
       const rw = rect.w * w;
       const rh = rect.h * h;
       const pick = imageFit === "contain" ? Math.min : Math.max;
-      const scale = pick(rw / img.width, rh / img.height);
+      const scale = pick(rw / img.width, rh / img.height) * imageZoom;
       const dw = img.width * scale;
       const dh = img.height * scale;
       const dx = rx + (rw - dw) / 2;
@@ -199,7 +204,7 @@ function Band({
     composite.anisotropy = 16;
     composite.needsUpdate = true;
     return composite;
-  }, [frontImage, backImage, imageFit, frontTex, backTex, materials.base.map]);
+  }, [frontImage, backImage, imageFit, imageZoom, frontTex, backTex, materials.base.map]);
 
   const [curve] = useState(
     () =>
@@ -306,17 +311,20 @@ function Band({
             }}
           >
             <mesh geometry={nodes.card.geometry}>
+              {/* metalness/clearcoat are tuned way down when a real photo is
+                  supplied — the demo's high-metalness badge look picks up
+                  environment reflections that wash out an actual photograph. */}
               <meshPhysicalMaterial
                 map={cardMap}
                 map-anisotropy={16}
-                clearcoat={isMobile ? 0 : 1}
-                clearcoatRoughness={0.15}
-                roughness={0.9}
-                metalness={0.8}
+                clearcoat={frontImage || backImage ? 0.3 : isMobile ? 0 : 1}
+                clearcoatRoughness={0.25}
+                roughness={frontImage || backImage ? 0.45 : 0.9}
+                metalness={frontImage || backImage ? 0.05 : 0.8}
               />
             </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
-            <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
+            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-color="#6f0f28" material-roughness={0.3} />
+            <mesh geometry={nodes.clamp.geometry} material={materials.metal} material-color="#6f0f28" />
           </group>
         </RigidBody>
       </group>
@@ -324,10 +332,10 @@ function Band({
         <meshLineGeometry />
         <meshLineMaterial
           args={[{ resolution: new THREE.Vector2(1, 1) }]}
-          color="white"
+          color="#6f0f28"
           depthTest={false}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
-          useMap={1}
+          useMap={0}
           map={texture}
           repeat={[-4, 1]}
           lineWidth={lanyardWidth}

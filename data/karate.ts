@@ -140,21 +140,23 @@ export const journeyEntries: JourneyEntry[] = [
     title: "Started Karate",
     location: "White belt",
     era: "beginnings",
-    photo: placeholder("journey-2015", 800, 600),
+    // Photo placement is provisional — Emily's photos aren't matched to their
+    // real moments yet and titles/years will be corrected once she does.
+    photo: "/worlds/karate/timeline-1.jpg",
     galleryText: "2015 — White Belt",
   },
   {
     year: 2018,
     title: "First Canada Open Title",
     era: "beginnings",
-    photo: placeholder("journey-2018", 800, 600),
+    photo: "/worlds/karate/timeline-2.jpg",
     galleryText: "2018 — First Canada Open",
   },
   {
     year: 2022,
     title: "Joined the Canadian National Karate Team",
     era: "national-team",
-    photo: placeholder("journey-2022-team", 800, 600),
+    photo: "/worlds/karate/timeline-3.jpg",
     galleryText: "2022 — Team Canada",
   },
   {
@@ -162,7 +164,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "First National Championship Title",
     location: "St. John's, NL",
     era: "national-team",
-    photo: placeholder("journey-2022-nationals", 800, 600),
+    photo: "/worlds/karate/timeline-4.jpg",
     galleryText: "2022 — National Champion",
   },
   {
@@ -170,7 +172,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "PKF Junior Pan American Championships",
     location: "Mexico City, Mexico — Bronze medal",
     era: "international",
-    photo: placeholder("journey-2022-panam", 800, 600),
+    photo: "/worlds/karate/timeline-5.jpg",
     galleryText: "2022 — Mexico City",
   },
   {
@@ -178,7 +180,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "Five-Time Canada Open Champion",
     location: "2018, 2019, 2022–2024",
     era: "national-team",
-    photo: placeholder("journey-2024-co", 800, 600),
+    photo: "/worlds/karate/timeline-6.jpg",
     galleryText: "2024 — 5× Canada Open",
   },
   {
@@ -186,7 +188,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "Four-Time BC Provincial Champion",
     location: "2020, 2022–2024",
     era: "national-team",
-    photo: placeholder("journey-2024-prov", 800, 600),
+    photo: "/worlds/karate/timeline-7.jpg",
     galleryText: "2024 — 4× Provincial",
   },
   {
@@ -194,6 +196,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "National Championship Title",
     location: "Richmond, BC",
     era: "national-team",
+    // timeline-8 intentionally skipped — Emily's replacing this one, placeholder stays until then.
     photo: placeholder("journey-2025-nationals", 800, 600),
     galleryText: "2025 — National Champion",
   },
@@ -202,7 +205,7 @@ export const journeyEntries: JourneyEntry[] = [
     title: "PKF Junior Pan American Championships",
     location: "Asunción, Paraguay — 5th place",
     era: "international",
-    photo: placeholder("journey-2025-panam", 800, 600),
+    photo: "/worlds/karate/timeline-9.jpg",
     galleryText: "2025 — Asunción",
   },
   {
@@ -210,40 +213,41 @@ export const journeyEntries: JourneyEntry[] = [
     title: "Third National Championship Title",
     location: "Edmonton, AB",
     era: "national-team",
+    // More photos still coming — keep the placeholder until timeline-10 arrives.
     photo: placeholder("journey-2026-nationals", 800, 600),
     galleryText: "2026 — 3× National Champion",
   },
 ];
 
-function archiveSet(
+// public/worlds/{folder}/{slug}-{1..count}.{jpg,png} — bulk photo dumps, not
+// yet sorted into specific moments/subcategories. `pngIndices` covers the
+// rare file that came in as a native PNG; everything else is JPG (several
+// converted from HEIC on the way in).
+function realPhotoSet(
   category: ArchivePhoto["category"],
-  subcategory: string,
+  folder: string,
+  slug: string,
   count: number,
-  aspect: [number, number] = [4, 5]
+  pngIndices: Set<number> = new Set()
 ): ArchivePhoto[] {
-  const slug = subcategory.toLowerCase().replace(/[^a-z0-9]+/g, "-");
-  return Array.from({ length: count }, (_, i) => ({
-    id: `${slug}-${i + 1}`,
-    src: placeholder(`${slug}-${i + 1}`, aspect[0] * 220, aspect[1] * 220),
-    alt: `${subcategory} — photo ${i + 1}`,
-    category,
-    subcategory,
-  }));
+  return Array.from({ length: count }, (_, i) => {
+    const n = i + 1;
+    const ext = pngIndices.has(n) ? "png" : "jpg";
+    return {
+      id: `${slug}-${n}`,
+      src: `/worlds/${folder}/${slug}-${n}.${ext}`,
+      alt: `${category} — photo ${n}`,
+      category,
+      subcategory: category,
+    };
+  });
 }
 
 export const archivePhotos: ArchivePhoto[] = [
-  ...archiveSet("Competition", "National Championships", 4),
-  ...archiveSet("Competition", "Canada Open", 3, [5, 4]),
-  ...archiveSet("Competition", "Provincial Championships", 3),
-  ...archiveSet("International", "Mexico City 2022", 4, [3, 4]),
-  ...archiveSet("International", "Asunción 2025", 3, [3, 4]),
-  ...archiveSet("Behind the Mat", "Training", 4, [5, 4]),
-  ...archiveSet("Behind the Mat", "Team Canada", 3),
-  ...archiveSet("Behind the Mat", "Academy", 2, [5, 4]),
-  ...archiveSet("Behind the Mat", "Teaching", 2),
-  ...archiveSet("Beginnings", "White Belt", 3, [3, 4]),
-  ...archiveSet("Beginnings", "Childhood Photos", 3, [4, 5]),
-  ...archiveSet("Beginnings", "Early Memories", 2, [5, 4]),
+  ...realPhotoSet("Competition", "competition", "competition", 11),
+  ...realPhotoSet("International", "international", "international", 8),
+  ...realPhotoSet("Behind the Mat", "behind-the-mat", "behind-the-mat", 25),
+  ...realPhotoSet("Beginnings", "beginnings", "beginnings", 39, new Set([14, 39])),
 ];
 
 export const karateClosingQuote = "Discipline isn't a mood — it's something you show up for.";
