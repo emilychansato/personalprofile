@@ -21,8 +21,24 @@ const KARATE_AWARD_IDS = [
 
 export const worlds: World[] = [
   {
-    slug: "karate",
+    slug: "speaking",
     number: "01",
+    label: "Speaking & Leadership",
+    kicker: "Resonance",
+    title: "The Stage",
+    status: "published",
+    summary: "Public speaking, mentoring, and why communication is the throughline.",
+    video: {
+      heading: "Watch",
+      youtubeId: "ljICGYYbBBY",
+      title: "Oratory Student Speech — Emily Chan-Sato",
+      caption:
+        "The speech that won the $2,500 JABC Oratory and Presentation Skills Award, hosted by JA British Columbia.",
+    },
+  },
+  {
+    slug: "karate",
+    number: "02",
     label: "Karate",
     kicker: "Discipline",
     title: "The Dojo",
@@ -67,23 +83,13 @@ export const worlds: World[] = [
   },
   {
     slug: "work",
-    number: "02",
+    number: "03",
     label: "Work",
     kicker: "Stewardship",
     title: "The Workplace",
     subtitle: "Coming soon",
     status: "draft",
     summary: "Why I started working at thirteen — and what six years of shifts taught me.",
-  },
-  {
-    slug: "school",
-    number: "03",
-    label: "School",
-    kicker: "Curiosity",
-    title: "The Classroom",
-    subtitle: "Coming soon",
-    status: "draft",
-    summary: "Balancing national-level sport with a full course load, languages, and curiosity.",
   },
   {
     slug: "creating",
@@ -96,20 +102,14 @@ export const worlds: World[] = [
     summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
   },
   {
-    slug: "speaking",
+    slug: "school",
     number: "05",
-    label: "Speaking & Leadership",
-    kicker: "Resonance",
-    title: "The Stage",
-    status: "published",
-    summary: "Public speaking, mentoring, and why communication is the throughline.",
-    video: {
-      heading: "Watch",
-      youtubeId: "ljICGYYbBBY",
-      title: "Oratory Student Speech — Emily Chan-Sato",
-      caption:
-        "The speech that won the $2,500 JABC Oratory and Presentation Skills Award, hosted by JA British Columbia.",
-    },
+    label: "School",
+    kicker: "Curiosity",
+    title: "The Classroom",
+    subtitle: "Coming soon",
+    status: "draft",
+    summary: "Balancing national-level sport with a full course load, languages, and curiosity.",
   },
 ];
 
