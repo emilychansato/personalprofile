@@ -88,7 +88,7 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="text-xl leading-tight font-medium text-foreground"
             >
-              Hi, I&apos;m Emily. This is just{" "}
+              This is just{" "}
               <span className="bg-primary px-2 text-primary-foreground italic">a look into my life</span>.
             </motion.p>
             <motion.p
