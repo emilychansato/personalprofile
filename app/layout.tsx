@@ -8,6 +8,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import SplashCursor from "@/components/ui/SplashCursor";
+import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Ticker } from "@/components/layout/Ticker";
@@ -156,6 +157,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Navbar />
               <main className="flex-1 lg:ml-64">{children}</main>
               <Footer />
+              <DraftNotice />
             </ToastProvider>
           </ThemeProvider>
         </MotionConfig>
