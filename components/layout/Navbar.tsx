@@ -13,8 +13,6 @@ import { useProximityList } from "@/hooks/useProximityList";
 import { cn } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
-const railItems = [...worlds, momentsPreview];
-
 interface RailItemData {
   slug: string;
   number: string;
@@ -201,44 +199,105 @@ export function Navbar() {
             className="fixed inset-0 z-80 flex flex-col bg-background pt-28 lg:hidden"
           >
             <ul className="flex flex-1 flex-col justify-center gap-1 px-8 pb-24">
-              {[{ slug: "", number: "00", label: "Home", status: "published" as const }, ...railItems].map(
-                (item, index) => {
-                  const href = item.slug === "" ? "/" : worldHref(item.slug);
-                  const isActive = pathname === href;
-                  const isDraft = item.status === "draft";
-                  return (
-                    <motion.li
-                      key={item.slug || "home"}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: index * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                      className="border-b border-border-subtle py-3"
-                    >
-                      {isDraft ? (
-                        <span className="font-serif block text-3xl text-foreground italic opacity-40">
-                          {item.label}
-                          <span className="font-caption ml-3 text-xs not-italic text-foreground-subtle">Soon</span>
-                        </span>
-                      ) : (
-                        <Link
-                          href={href}
-                          onClick={() => setMobileOpen(false)}
-                          className={cn(
-                            "font-serif block text-3xl italic transition-colors",
-                            isActive ? "text-primary" : "text-foreground"
-                          )}
-                        >
-                          {item.label}
-                        </Link>
+              {[{ slug: "", number: "00", label: "Home", status: "published" as const }].map((item, index) => {
+                const href = "/";
+                const isActive = pathname === href;
+                return (
+                  <motion.li
+                    key="home"
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="border-b border-border-subtle py-3"
+                  >
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "font-serif block text-3xl italic transition-colors",
+                        isActive ? "text-primary" : "text-foreground"
                       )}
-                    </motion.li>
-                  );
-                }
-              )}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+
               <motion.li
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: (railItems.length + 1) * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ delay: 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                className="pt-5"
+              >
+                <span className="font-caption block text-[10px] text-foreground-subtle">My Worlds</span>
+              </motion.li>
+
+              {worlds.map((item, index) => {
+                const href = worldHref(item.slug);
+                const isActive = pathname === href;
+                const isDraft = item.status === "draft";
+                return (
+                  <motion.li
+                    key={item.slug}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: (index + 2) * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                    className="border-b border-border-subtle py-3"
+                  >
+                    {isDraft ? (
+                      <span className="font-serif block text-3xl text-foreground italic opacity-40">
+                        {item.label}
+                        <span className="font-caption ml-3 text-xs not-italic text-foreground-subtle">Soon</span>
+                      </span>
+                    ) : (
+                      <Link
+                        href={href}
+                        onClick={() => setMobileOpen(false)}
+                        className={cn(
+                          "font-serif block text-3xl italic transition-colors",
+                          isActive ? "text-primary" : "text-foreground"
+                        )}
+                      >
+                        {item.label}
+                      </Link>
+                    )}
+                  </motion.li>
+                );
+              })}
+
+              {[momentsPreview].map((item, index) => {
+                const href = worldHref(item.slug);
+                const isActive = pathname === href;
+                return (
+                  <motion.li
+                    key={item.slug}
+                    initial={{ opacity: 0, y: 12 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: (worlds.length + 2 + index) * 0.04,
+                      duration: 0.4,
+                      ease: [0.16, 1, 0.3, 1],
+                    }}
+                    className="border-b border-border-subtle py-3"
+                  >
+                    <Link
+                      href={href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "font-serif block text-3xl italic transition-colors",
+                        isActive ? "text-primary" : "text-foreground"
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.li>
+                );
+              })}
+              <motion.li
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: (worlds.length + 3) * 0.04, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                 className="py-3"
               >
                 <Link
