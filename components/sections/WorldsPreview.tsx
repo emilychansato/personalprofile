@@ -22,7 +22,7 @@ const WORLD_PHOTO: Record<string, string> = {
   work: "https://picsum.photos/seed/world-work/800/900",
   school: "https://picsum.photos/seed/world-school/800/900",
   creating: "https://picsum.photos/seed/world-creating/800/900",
-  speaking: "/worlds/speaking/candid-profile.jpg",
+  speaking: "/worlds/speaking/team-stage.jpg",
 };
 
 // Same names/summaries as before — only the card shell and interaction
