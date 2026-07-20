@@ -89,7 +89,7 @@ export function Hero() {
               className="text-xl leading-tight font-medium text-foreground"
             >
               This is just{" "}
-              <span className="bg-primary px-2 text-primary-foreground italic">a look into my life</span>.
+              <span className="bg-primary px-2 text-primary-foreground italic">a peek into my life</span>.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 16 }}
