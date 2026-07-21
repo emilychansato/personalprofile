@@ -6,6 +6,24 @@
       "headers": {
         "x-api-key": "${API_KEY_21ST}"
       }
+    },
+    "reactbits": {
+      "command": "npx",
+      "args": ["-y", "reactbits-dev-mcp-server"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN_REACTBITS:-}"
+      }
+    },
+    "aceternityui": {
+      "command": "npx",
+      "args": ["-y", "aceternityui-mcp"]
+    },
+    "magic": {
+      "command": "npx",
+      "args": ["-y", "@21st-dev/magic@latest"],
+      "env": {
+        "API_KEY": "${API_KEY_21ST_MAGIC}"
+      }
     }
   }
 }

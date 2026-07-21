@@ -33,7 +33,7 @@ export const worlds: World[] = [
       youtubeId: "ljICGYYbBBY",
       title: "Oratory Student Speech — Emily Chan-Sato",
       caption:
-        "The speech that won the $2,500 JABC Oratory and Presentation Skills Award, hosted by JA British Columbia.",
+        "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
     },
   },
   {

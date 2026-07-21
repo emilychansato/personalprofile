@@ -202,7 +202,26 @@ export default function SplashCursor({
       return status === gl.FRAMEBUFFER_COMPLETE;
     }
 
-    const { gl, ext } = getWebGLContext(canvas);
+    // This is a purely decorative effect layered over the whole site (mounted
+    // in RootLayout) — it must never be able to take the rest of the app down
+    // with it. getWebGLContext can throw outright (no WebGL support), and
+    // even when it succeeds, format detection can legitimately come back
+    // null (e.g. the browser's concurrent WebGL context budget is already
+    // exhausted by other canvases on the page, silently handing back a dead
+    // context). Bail out to "no cursor effect" in either case instead of
+    // crashing the RootLayout mount.
+    let webgl: ReturnType<typeof getWebGLContext>;
+    try {
+      webgl = getWebGLContext(canvas);
+    } catch (err) {
+      console.warn("SplashCursor: WebGL unavailable, skipping cursor effect.", err);
+      return;
+    }
+    const { gl, ext } = webgl;
+    if (!ext.formatRGBA || !ext.formatRG || !ext.formatR) {
+      console.warn("SplashCursor: required WebGL texture formats unsupported, skipping cursor effect.");
+      return;
+    }
     if (!ext.supportLinearFiltering) {
       config.DYE_RESOLUTION = 256;
       config.SHADING = false;

@@ -4,6 +4,7 @@ import { useRef, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
+import VariableProximity from "@/components/ui/VariableProximity";
 
 const IMG = {
   hallOfFame: "/worlds/speaking/hall-of-fame-screens.jpg",
@@ -47,6 +48,8 @@ function ParallaxImage({
 // already established elsewhere on the site). Written for Emily to rewrite
 // into her own specific memories — not asserted as her verbatim voice.
 export function SpeakingStory() {
+  const headlineRef = useRef<HTMLHeadingElement>(null);
+
   return (
     <div className="overflow-x-hidden">
       {/* Beat 1 — opening hero: full-bleed, headline + a smaller layered caption
@@ -67,22 +70,45 @@ export function SpeakingStory() {
 
         <div className="relative z-10 mx-auto -mt-24 max-w-4xl px-6 sm:-mt-32 sm:px-8">
           <Reveal delay={0.1}>
-            <h2 className="font-serif text-5xl leading-[0.95] tracking-tight text-foreground italic sm:text-7xl lg:text-8xl">
-              I used to think
+            <h2
+              ref={headlineRef}
+              className="font-serif text-5xl leading-[0.95] tracking-tight text-foreground italic sm:text-7xl lg:text-8xl"
+            >
+              <VariableProximity
+                label="I used to think"
+                containerRef={headlineRef}
+                fromFontVariationSettings="'wght' 500"
+                toFontVariationSettings="'wght' 900"
+              />
               <br />
-              confidence was <span className="text-primary">born</span>.
+              <VariableProximity
+                label="confidence was"
+                containerRef={headlineRef}
+                fromFontVariationSettings="'wght' 500"
+                toFontVariationSettings="'wght' 900"
+              />{" "}
+              <VariableProximity
+                label="born."
+                containerRef={headlineRef}
+                fromFontVariationSettings="'wght' 500"
+                toFontVariationSettings="'wght' 900"
+                className="text-primary"
+              />
             </h2>
           </Reveal>
           <Reveal delay={0.22}>
             <p className="font-caption mt-6 text-xs tracking-widest text-foreground-subtle uppercase">
-              Four hundred seats. Two screens. One microphone.
+              JABC Oratory &amp; Presentation Skills Award — BLBC Hall of Fame Gala
             </p>
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
-              Mine wasn&apos;t. It was built the same way anything else is — one shaking-hands introduction, one
-              competition speech, one classroom presentation at a time, until the shaking stopped meaning I
-              wasn&apos;t ready for it.
+              Junior Achievement BC gives that award to a graduate of one of their programs, and the way you
+              actually collect it is by getting up and giving a one-minute speech — on their stage, at their Hall
+              of Fame gala, in a room that runs past a thousand seats. Mine wasn&apos;t born knowing how to do
+              that. It was built the same way anything else is — one shaking-hands introduction, one competition
+              speech, one classroom presentation at a time, until the shaking stopped meaning I wasn&apos;t ready
+              for it.
             </p>
           </Reveal>
         </div>
@@ -127,6 +153,12 @@ export function SpeakingStory() {
           rules instead of shadows) rather than any of Hyer's actual colors —
           this uses the site's own --primary burgundy, not their navy/ink. */}
       <div className="border-y border-border-strong/40">
+        {/* Silk (components/ui/Silk.tsx) was tried here as an animated backdrop but
+            pulled back after a WebGLRenderer "Context Lost" error showed up in dev —
+            this site already runs a persistent global WebGL canvas (SplashCursor in
+            layout.tsx) plus other WebGL galleries elsewhere, and stacking another
+            always-on canvas risks exceeding the browser's concurrent-context budget.
+            Re-enable only after confirming in a real browser that context count is fine. */}
         <section className="bg-primary py-24 sm:py-32">
           <div className="mx-auto max-w-5xl px-6 sm:px-8">
             <div className="ml-auto max-w-xl text-right">
@@ -169,6 +201,11 @@ export function SpeakingStory() {
             {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
             <img src={IMG.galaAmbient} alt="The room, candlelight and lantern-lit ceiling" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
           </div>
+        </Reveal>
+        <Reveal delay={0.3}>
+          <p className="font-caption mt-6 text-[11px] text-foreground-subtle">
+            Business Laureates of BC Hall of Fame Gala, Vancouver
+          </p>
         </Reveal>
       </div>
 
