@@ -9,7 +9,9 @@ export interface CardItem {
   id: string | number;
   title: string;
   description: string;
-  imgSrc: string;
+  /** Omit for worlds without real photography yet — renders a branded
+   * placeholder (noise + primary + serif initial) instead of a fake photo. */
+  imgSrc?: string;
   icon: React.ReactNode;
   linkHref: string;
 }
@@ -80,13 +82,26 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
             tabIndex={0}
             data-active={activeIndex === index}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- placeholder photo, external picsum URL */}
-            <img
-              src={item.imgSrc}
-              alt={item.title}
-              className="absolute inset-0 h-full w-full scale-110 object-cover grayscale transition-all duration-300 ease-out group-data-[active=true]:scale-100 group-data-[active=true]:grayscale-0"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+            {item.imgSrc ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- external photo URL */}
+                <img
+                  src={item.imgSrc}
+                  alt={item.title}
+                  className="absolute inset-0 h-full w-full scale-110 object-cover grayscale transition-all duration-300 ease-out group-data-[active=true]:scale-100 group-data-[active=true]:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              </>
+            ) : (
+              <div className="absolute inset-0">
+                <div className="noise relative h-full w-full bg-primary">
+                  <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
+                  <span className="font-serif absolute -top-3 left-4 text-[5rem] leading-none text-primary-foreground/90 italic sm:text-[6rem]">
+                    {item.title.charAt(0)}
+                  </span>
+                </div>
+              </div>
+            )}
 
             <article className="absolute inset-0 flex flex-col justify-end gap-2 p-4">
               <h3 className="hidden origin-left rotate-90 text-sm font-light tracking-wider text-white/80 uppercase opacity-100 transition-all duration-300 ease-out group-data-[active=true]:opacity-0 md:block">

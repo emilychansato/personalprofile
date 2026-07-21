@@ -14,14 +14,11 @@ const WORLD_ICON: Record<string, LucideIcon> = {
   speaking: Mic,
 };
 
-// Stock placeholders — swap for real photography later. Left in full color
-// (not baked-in grayscale) since ExpandingCards does its own grayscale/color
-// reveal on hover via CSS.
-const WORLD_PHOTO: Record<string, string> = {
+// Real photography only — worlds without a real photo yet fall back to
+// ExpandingCards' branded placeholder (noise + primary + serif initial)
+// rather than unrelated stock photos standing in for Emily's own life.
+const WORLD_PHOTO: Partial<Record<string, string>> = {
   karate: "/worlds/karate-podium.jpg",
-  work: "https://picsum.photos/seed/world-work/800/900",
-  school: "https://picsum.photos/seed/world-school/800/900",
-  creating: "https://picsum.photos/seed/world-creating/800/900",
   speaking: "/worlds/speaking/team-stage.jpg",
 };
 
