@@ -5,6 +5,7 @@ import { profile } from "@/data/profile";
 import { WorldTemplate } from "@/components/worlds/WorldTemplate";
 import { KarateWorld } from "@/components/worlds/karate/KarateWorld";
 import { SpeakingWorld } from "@/components/worlds/speaking/SpeakingWorld";
+import { CreatingWorld } from "@/components/worlds/creating/CreatingWorld";
 
 const siteUrl = "https://emilychansato.com";
 
@@ -40,5 +41,6 @@ export default async function WorldPage({ params }: { params: Promise<{ slug: st
 
   if (world.slug === "karate") return <KarateWorld world={world} />;
   if (world.slug === "speaking") return <SpeakingWorld world={world} />;
+  if (world.slug === "creating") return <CreatingWorld world={world} />;
   return <WorldTemplate world={world} />;
 }

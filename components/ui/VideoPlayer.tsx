@@ -22,10 +22,10 @@ export function VideoPlayer({ youtubeId, title, posterSrc, className }: VideoPla
     return (
       <div className={cn("aspect-video w-full overflow-hidden border border-border-subtle bg-background-alt", className)}>
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1`}
+          src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
           title={title}
           className="h-full w-full"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
         />
       </div>

@@ -97,8 +97,7 @@ export const worlds: World[] = [
     label: "Creating",
     kicker: "Ideas",
     title: "The Studio",
-    subtitle: "Coming soon",
-    status: "draft",
+    status: "published",
     summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
   },
   {
