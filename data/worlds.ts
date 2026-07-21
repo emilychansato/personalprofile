@@ -19,6 +19,8 @@ const KARATE_AWARD_IDS = [
   "canada-open",
 ];
 
+const CREATING_AWARD_IDS = ["prosper-vancouver"];
+
 export const worlds: World[] = [
   {
     slug: "speaking",
@@ -100,6 +102,15 @@ export const worlds: World[] = [
     subtitle: "Coming soon",
     status: "draft",
     summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
+    // Only real, confirmed data goes here — no invented projects, dates, or
+    // results. Prosper Vancouver is the one award on file for this world;
+    // Story and Deeper stay unwritten until there's real material for them.
+    record: {
+      heading: "The Record",
+      intro: "Not much on the record yet — one finals finish, and the rest of this chapter is still being written.",
+      stats: [{ label: "Competition Finals", value: "1×" }],
+      rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
+    },
   },
   {
     slug: "school",
