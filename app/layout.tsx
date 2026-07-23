@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import { Hanken_Grotesk, Playfair_Display, Space_Mono, Epilogue, Special_Elite } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { profile } from "@/data/profile";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
+import { UnlockProvider } from "@/components/providers/UnlockProvider";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import SplashCursor from "@/components/ui/SplashCursor";
@@ -12,6 +14,7 @@ import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Ticker } from "@/components/layout/Ticker";
+import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 
 // Body copy — replaces Geist Sans everywhere `font-sans`/the bare body font is used.
 const hankenGrotesk = Hanken_Grotesk({
@@ -124,7 +127,12 @@ const jsonLd = {
   knowsLanguage: ["English", "Japanese"],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const cookieStore = await cookies();
+  const unlockToken = cookieStore.get(COOKIE_NAME)?.value;
+  const unlockSecret = process.env.UNLOCK_COOKIE_SECRET;
+  const isUnlocked = unlockSecret ? await verifyUnlockToken(unlockToken, unlockSecret) : false;
+
   return (
     <html
       lang="en"
@@ -142,22 +150,24 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MotionConfig reducedMotion="user">
           <ThemeProvider>
             <ToastProvider>
-              <LoadingScreen />
-              <SplashCursor
-                VELOCITY_DISSIPATION={2.5}
-                PRESSURE={0.15}
-                SPLAT_RADIUS={0.11}
-                SPLAT_FORCE={4000}
-                COLOR_UPDATE_SPEED={5}
-                RAINBOW_MODE={false}
-                COLOR="#590d2a"
-              />
-              <ScrollProgress />
-              <Ticker />
-              <Navbar />
-              <main className="flex-1 lg:ml-64">{children}</main>
-              <Footer />
-              <DraftNotice />
+              <UnlockProvider initialUnlocked={isUnlocked}>
+                <LoadingScreen />
+                <SplashCursor
+                  VELOCITY_DISSIPATION={2.5}
+                  PRESSURE={0.15}
+                  SPLAT_RADIUS={0.11}
+                  SPLAT_FORCE={4000}
+                  COLOR_UPDATE_SPEED={5}
+                  RAINBOW_MODE={false}
+                  COLOR="#590d2a"
+                />
+                <ScrollProgress />
+                <Ticker />
+                <Navbar />
+                <main className="flex-1 lg:ml-64">{children}</main>
+                <Footer />
+                <DraftNotice />
+              </UnlockProvider>
             </ToastProvider>
           </ThemeProvider>
         </MotionConfig>

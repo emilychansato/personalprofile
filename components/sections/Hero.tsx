@@ -5,7 +5,7 @@ import { Download, Mail } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { profile } from "@/data/profile";
-import { MagneticButton } from "@/components/ui/MagneticButton";
+import { MagnetizeButton } from "@/components/ui/MagnetizeButton";
 import TextType from "@/components/ui/TextType";
 import DecryptedText from "@/components/ui/DecryptedText";
 import { IdentityCard } from "@/components/sections/HeroIdentityPanel";
@@ -121,7 +121,7 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.7 }}
             className="mt-24 flex flex-wrap items-center gap-x-8 gap-y-4 md:mt-16"
           >
-            <MagneticButton onClick={() => scrollTo("#worlds")}>Explore the archive</MagneticButton>
+            <MagnetizeButton onClick={() => scrollTo("#worlds")}>Explore the archive</MagnetizeButton>
             <button
               onClick={() => scrollTo("#contact")}
               className="link-underline flex items-center gap-1.5 text-sm font-medium text-foreground"

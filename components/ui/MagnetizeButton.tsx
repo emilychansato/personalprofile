@@ -1,0 +1,99 @@
+"use client";
+
+import { motion, useAnimation, type HTMLMotionProps } from "framer-motion";
+import { Magnet } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { cn } from "@/lib/utils";
+
+interface MagnetizeButtonProps extends Omit<HTMLMotionProps<"button">, "children"> {
+  particleCount?: number;
+  children: React.ReactNode;
+}
+
+interface Particle {
+  id: number;
+  x: number;
+  y: number;
+}
+
+export function MagnetizeButton({ className, particleCount = 10, children, ...props }: MagnetizeButtonProps) {
+  const reducedMotion = usePrefersReducedMotion();
+  const [isAttracting, setIsAttracting] = useState(false);
+  const particlesControl = useAnimation();
+
+  // Start every particle at (0,0) so the server-rendered markup matches the
+  // client's first (pre-hydration) render exactly — a lazy useState initializer
+  // still runs during that first render, so Math.random() there would produce
+  // a server/client mismatch. Randomize only after mount, when this effect is
+  // guaranteed to run client-side, after hydration has already reconciled.
+  const [particles, setParticles] = useState<Particle[]>(() =>
+    Array.from({ length: particleCount }, (_, i) => ({ id: i, x: 0, y: 0 }))
+  );
+
+  useEffect(() => {
+    setParticles(
+      Array.from({ length: particleCount }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100 - 50,
+        y: Math.random() * 100 - 50,
+      }))
+    );
+    // particleCount is treated as fixed per instance, same as the rest of
+    // this button's static config — intentionally not re-run if it changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleInteractionStart = useCallback(async () => {
+    if (reducedMotion) return;
+    setIsAttracting(true);
+    await particlesControl.start({
+      x: 0,
+      y: 0,
+      transition: { type: "spring", stiffness: 50, damping: 10 },
+    });
+  }, [particlesControl, reducedMotion]);
+
+  const handleInteractionEnd = useCallback(async () => {
+    if (reducedMotion) return;
+    setIsAttracting(false);
+    await particlesControl.start((i: number) => ({
+      x: particles[i].x,
+      y: particles[i].y,
+      transition: { type: "spring", stiffness: 100, damping: 15 },
+    }));
+  }, [particlesControl, particles, reducedMotion]);
+
+  return (
+    <motion.button
+      className={cn(
+        "group relative inline-flex touch-none items-center justify-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium",
+        className
+      )}
+      onMouseEnter={handleInteractionStart}
+      onMouseLeave={handleInteractionEnd}
+      onTouchStart={handleInteractionStart}
+      onTouchEnd={handleInteractionEnd}
+      whileTap={reducedMotion ? undefined : { scale: 0.96 }}
+      {...props}
+    >
+      {!reducedMotion &&
+        particles.map((_, index) => (
+          <motion.span
+            key={index}
+            custom={index}
+            initial={{ x: particles[index].x, y: particles[index].y }}
+            animate={particlesControl}
+            className={cn(
+              "absolute h-1 w-1 rounded-full bg-primary-foreground transition-opacity duration-300",
+              isAttracting ? "opacity-70" : "opacity-25"
+            )}
+          />
+        ))}
+      <span className="relative flex items-center gap-2">
+        <Magnet className={cn("h-4 w-4 transition-transform duration-300", isAttracting && "scale-110")} />
+        {children}
+      </span>
+    </motion.button>
+  );
+}

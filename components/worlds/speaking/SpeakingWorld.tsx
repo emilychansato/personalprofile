@@ -2,6 +2,8 @@ import type { World } from "@/types";
 import { WorldHero } from "@/components/worlds/WorldHero";
 import { WorldVideo } from "@/components/worlds/WorldVideo";
 import { SpeakingStory } from "@/components/worlds/speaking/SpeakingStory";
+import { WorldTakeaways } from "@/components/worlds/WorldTakeaways";
+import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 
 // The scroll-expansion hero (components/worlds/speaking/SpeakingVideoHero.tsx,
 // built on components/ui/ScrollExpandMedia.tsx) is disabled for now — swap
@@ -13,6 +15,8 @@ export function SpeakingWorld({ world }: { world: World }) {
       <WorldHero world={world} />
       {world.video && <WorldVideo video={world.video} />}
       <SpeakingStory />
+      {world.takeaways && <WorldTakeaways takeaways={world.takeaways} />}
+      <WorldPagerNav currentSlug={world.slug} />
     </>
   );
 }

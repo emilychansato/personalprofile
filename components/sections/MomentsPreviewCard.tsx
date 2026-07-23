@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { momentsPreview } from "@/data/worlds";
+import { ImageTrail } from "@/components/ui/ImageTrail";
+
+interface MomentsPreviewCardProps {
+  photoCount: number;
+  trailPhotos: string[];
+  /** When provided, clicking the card calls this instead of navigating
+   * (used to intercept the locked destination in place). */
+  onNavigate?: () => void;
+}
+
+type TrailMode = "off" | "hover" | "auto";
+
+// A launching card for the Moments archive, sitting alongside the six
+// worlds. At rest it's pure typography — an oversized italic "moments"
+// wordmark, the same watermark motif used behind the /moments page's own
+// hero. On devices that can hover, a trail of real photos drifts across it
+// as the cursor moves; on touch devices (which can't hover) the same trail
+// plays on its own in a slow drifting loop, so the interaction isn't lost.
+export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: MomentsPreviewCardProps) {
+  const [trailMode, setTrailMode] = useState<TrailMode>("off");
+
+  useEffect(() => {
+    const hoverCapable = window.matchMedia("(hover: hover)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const mode: TrailMode = reducedMotion ? "off" : hoverCapable ? "hover" : "auto";
+    // One-time client-only feature detection — the effect exists solely to
+    // avoid an SSR/hydration mismatch (window is unavailable server-side),
+    // not to synchronize with an external store.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setTrailMode(mode);
+  }, []);
+
+  return (
+    <Link
+      href="/moments"
+      onClick={(e) => {
+        if (onNavigate) {
+          e.preventDefault();
+          onNavigate();
+        }
+      }}
+      className="group bg-surface shadow-premium hover:shadow-premium-lg relative block overflow-hidden rounded-lg border border-border-subtle px-8 pt-9 transition-shadow duration-300 sm:px-11 sm:pt-10"
+    >
+      <span className="chip font-caption text-[11px]">{momentsPreview.kicker}</span>
+      <h3 className="font-serif mt-3 text-3xl text-foreground italic sm:text-4xl">
+        {momentsPreview.label.toLowerCase()}
+      </h3>
+      <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground-muted">
+        {momentsPreview.summary}
+      </p>
+
+      <div className="relative mt-6 h-[180px] sm:h-[220px]">
+        <span
+          aria-hidden
+          className="font-serif pointer-events-none absolute -bottom-6 left-1/2 w-full -translate-x-1/2 rotate-[-3deg] text-center text-[5.5rem] leading-none text-primary/[0.07] italic select-none sm:text-[7.5rem]"
+        >
+          {momentsPreview.label}
+        </span>
+        {trailMode !== "off" && (
+          <ImageTrail
+            items={trailPhotos}
+            variant={1}
+            autoplay={trailMode === "auto"}
+            className="absolute inset-0"
+          />
+        )}
+      </div>
+
+      <div className="relative flex items-center justify-between border-t border-border-subtle py-4">
+        <span className="font-caption text-[11px] text-foreground-subtle">
+          {photoCount} photos, off the record
+        </span>
+        <span className="bg-primary text-primary-foreground flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover:scale-[1.08]">
+          <ArrowRight size={18} />
+        </span>
+      </div>
+    </Link>
+  );
+}
