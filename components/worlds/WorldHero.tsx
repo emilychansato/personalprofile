@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { profile } from "@/data/profile";
 import { useTilt } from "@/hooks/useTilt";
+import { ShinyPill } from "@/components/ui/ShinyPill";
 import type { World } from "@/types";
 
 export function WorldHero({ world }: { world: World }) {
@@ -20,15 +21,30 @@ export function WorldHero({ world }: { world: World }) {
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-12">
         <div>
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="chip font-caption rotate-[-2deg] text-[11px]"
-          >
-            <span className="mr-2 font-semibold">{world.number}</span>
-            {world.kicker}
-          </motion.div>
+          <div className="flex flex-wrap items-center gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="chip font-caption rotate-[-2deg] text-[11px]"
+            >
+              <span className="mr-2 font-semibold">{world.number}</span>
+              {world.kicker}
+            </motion.div>
+
+            {world.takeaways && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.05 }}
+              >
+                <ShinyPill href="#takeaways">
+                  <span aria-hidden className="h-1 w-1 rounded-full bg-primary" />
+                  skip to takeaways
+                </ShinyPill>
+              </motion.div>
+            )}
+          </div>
 
           <motion.h1
             initial={{ opacity: 0, y: 20 }}

@@ -2,6 +2,8 @@ import type { World } from "@/types";
 import { WorldHero } from "@/components/worlds/WorldHero";
 import { WorldRecord } from "@/components/worlds/WorldRecord";
 import { WorldStory } from "@/components/worlds/WorldStory";
+import { WorldTakeaways } from "@/components/worlds/WorldTakeaways";
+import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 
 // Early scaffold — Record and Story are grounded in real, confirmed
 // material; Deeper/timeline isn't written yet. Mirrors WorldTemplate's
@@ -19,6 +21,8 @@ export function CreatingWorld({ world }: { world: World }) {
           <p className="mt-4 text-foreground-muted">The timeline is next — check back soon.</p>
         </div>
       </section>
+      {world.takeaways && <WorldTakeaways takeaways={world.takeaways} />}
+      <WorldPagerNav currentSlug={world.slug} />
     </>
   );
 }

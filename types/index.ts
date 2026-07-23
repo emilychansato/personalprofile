@@ -147,6 +147,12 @@ export interface WorldVideo {
   caption?: string;
 }
 
+export interface WorldTakeaways {
+  heading: string;
+  /** Short, discrete bullet points — one lesson per line, not flowing prose. */
+  points: string[];
+}
+
 export interface World {
   slug: string;
   number: string;
@@ -160,6 +166,7 @@ export interface World {
   story?: WorldStory;
   deeper?: WorldDeeper;
   video?: WorldVideo;
+  takeaways?: WorldTakeaways;
 }
 
 export interface WorldsPreviewTile {

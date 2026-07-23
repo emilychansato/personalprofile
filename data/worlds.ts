@@ -37,6 +37,18 @@ export const worlds: World[] = [
       caption:
         "The speech that won the $2,500 JABC Oratory and Presentation Skills Award, hosted by JA British Columbia.",
     },
+    // PLACEHOLDER — layout/design scaffolding only, not real content.
+    // Emily asked for bracketed placeholders here specifically so the
+    // Takeaways section's design is visible before real answers exist —
+    // replace every bullet with an actual reflection before this ships.
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+      ],
+    },
   },
   {
     slug: "karate",
@@ -73,6 +85,19 @@ export const worlds: World[] = [
         "Somewhere in the last few years, I started showing up on the other side of the room too — three years as a volunteer assistant instructor at the academy that trained me, helping run the classes I used to sit through as a beginner. Teaching it back to someone younger taught me more about what I'd actually learned than winning ever did.",
       ],
       pullQuote: "Discipline isn't a mood — it's something you show up for.",
+    },
+    // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
+    // content. Replace before this ships (Emily gave a real answer for one
+    // of these in conversation — "sometimes quitting is essential to remind
+    // you how much you love it" — but asked for the whole section to stay
+    // placeholder for now while she decides on the rest).
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+      ],
     },
     deeper: {
       heading: "The Journey",
@@ -122,6 +147,15 @@ export const worlds: World[] = [
         "The part where I explain what any of that actually felt like isn't written yet. Didn't want to fake it just to fill the space.",
       ],
       pullQuote: "Still figuring out how to tell this one.",
+    },
+    // PLACEHOLDER — same rule as above: design scaffolding only.
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+      ],
     },
   },
   {
