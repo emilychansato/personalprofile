@@ -14,6 +14,7 @@ import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Ticker } from "@/components/layout/Ticker";
+import { UnlockGate } from "@/components/ui/UnlockGate";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 
 // Body copy — replaces Geist Sans everywhere `font-sans`/the bare body font is used.
@@ -166,6 +167,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <Navbar />
                 <main className="flex-1 lg:ml-64">{children}</main>
                 <Footer />
+                <UnlockGate />
                 <DraftNotice />
               </UnlockProvider>
             </ToastProvider>

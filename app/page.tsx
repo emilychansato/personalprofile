@@ -4,7 +4,6 @@ import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
 import { WorldsPreview } from "@/components/sections/WorldsPreview";
 import { Contact } from "@/components/sections/Contact";
-import { UnlockGate } from "@/components/ui/UnlockGate";
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
 
@@ -36,7 +35,6 @@ export default function Home() {
       <Statement />
       <WorldsPreview momentsPhotoCount={momentsPhotoCount} momentsTrailPhotos={momentsTrailPhotos} />
       <Contact />
-      <UnlockGate />
     </>
   );
 }
