@@ -71,3 +71,12 @@ export async function POST(request: Request) {
   });
   return response;
 }
+
+export async function DELETE() {
+  const response = NextResponse.json({ success: true });
+  // `path` must match the original cookie's path ("/", set in POST above) —
+  // otherwise the browser treats this as a different cookie and the real
+  // one is never actually cleared.
+  response.cookies.delete({ name: COOKIE_NAME, path: "/" });
+  return response;
+}
