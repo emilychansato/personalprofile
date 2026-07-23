@@ -8,19 +8,24 @@ import { useUnlockGate } from "@/components/providers/UnlockProvider";
 type LockPhase = "closed" | "spinning" | "released";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
+const POP_EASE = [0.22, 1.15, 0.34, 1] as const;
+
+const SHACKLE_CLOSED = { y: 0, x: 0, rotate: 0 };
+const SHACKLE_TEASE_OPEN = { y: -7, x: -3, rotate: -24 };
+const SHACKLE_RESTING_OPEN = { y: -10, x: -16, rotate: -68 };
 
 // The discreet, standalone entry point to the archive — a small padlock
 // tucked in the corner, separate from clicking a locked link directly (which
 // opens the same modal instantly via useUnlockGate elsewhere). This one gets
 // the full spin/pop flourish since it's the one place on the page that's
-// actually a lock graphic; deliberately small so it reads as an easter egg,
-// not a call to action.
+// actually a lock graphic. It stays on screen permanently: locked, it invites
+// a click to unlock; unlocked, its shackle rests open, and a click re-locks
+// the archive and returns to the public view.
 export function UnlockGate() {
-  const { isUnlocked, requestUnlock } = useUnlockGate();
+  const { isUnlocked, requestUnlock, lockGate } = useUnlockGate();
   const reducedMotion = usePrefersReducedMotion();
   const [phase, setPhase] = useState<LockPhase>("closed");
-
-  if (isUnlocked) return null;
+  const [relocking, setRelocking] = useState(false);
 
   function fire() {
     if (phase !== "closed") return;
@@ -36,19 +41,35 @@ export function UnlockGate() {
     }, 1500);
   }
 
+  function handleClick() {
+    if (isUnlocked) {
+      if (relocking) return;
+      setRelocking(true);
+      lockGate();
+      return;
+    }
+    fire();
+  }
+
+  const shackleAnimate = isUnlocked
+    ? SHACKLE_RESTING_OPEN
+    : phase === "released"
+      ? SHACKLE_TEASE_OPEN
+      : SHACKLE_CLOSED;
+
   return (
     <button
       type="button"
-      onClick={fire}
-      aria-haspopup="dialog"
-      aria-label="Unlock the full archive"
+      onClick={handleClick}
+      aria-haspopup={isUnlocked ? undefined : "dialog"}
+      aria-label={isUnlocked ? "Lock the archive and return to public view" : "Unlock the full archive"}
       className="group fixed bottom-[142px] right-6 z-30 flex h-16 w-14 flex-col items-center justify-end opacity-80 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none sm:bottom-[152px] sm:right-8"
     >
       <motion.svg
         viewBox="0 0 92 108"
         className="absolute left-1/2 top-0 h-[36px] w-[31px] -translate-x-1/2 drop-shadow-sm"
-        animate={phase === "released" ? { y: -7, x: -3, rotate: -24 } : { y: 0, x: 0, rotate: 0 }}
-        transition={{ duration: 0.55, ease: phase === "released" ? [0.22, 1.15, 0.34, 1] : EXPO_OUT }}
+        animate={shackleAnimate}
+        transition={{ duration: 0.55, ease: phase === "released" || isUnlocked ? POP_EASE : EXPO_OUT }}
       >
         <path
           d="M18 108 V44 A28 28 0 0 1 74 44 V108"

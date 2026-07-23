@@ -11,6 +11,7 @@ type SubmitStatus = "idle" | "checking" | "error" | "success";
 interface UnlockContextValue {
   isUnlocked: boolean;
   requestUnlock: (targetHref?: string) => void;
+  lockGate: () => void;
 }
 
 const UnlockContext = createContext<UnlockContextValue | null>(null);
@@ -48,6 +49,18 @@ export function UnlockProvider({
     setStatus("idle");
     setError(null);
     setModalOpen(true);
+  }, []);
+
+  const lockGate = useCallback(async () => {
+    try {
+      await fetch("/api/unlock", { method: "DELETE" });
+    } catch {
+      // Soft passcode gate, not real auth — proceed with the client-side
+      // lock even if the network request failed; the stale cookie will
+      // simply expire on its own (see TOKEN_MAX_AGE_SECONDS).
+    }
+    setIsUnlocked(false);
+    window.location.assign("/");
   }, []);
 
   // Fallback path: a direct/bookmarked visit to a gated URL still goes through
@@ -120,7 +133,7 @@ export function UnlockProvider({
   }
 
   return (
-    <UnlockContext.Provider value={{ isUnlocked, requestUnlock }}>
+    <UnlockContext.Provider value={{ isUnlocked, requestUnlock, lockGate }}>
       {children}
 
       <AnimatePresence>
