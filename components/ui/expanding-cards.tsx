@@ -19,10 +19,13 @@ export interface CardItem {
 interface ExpandingCardsProps extends React.HTMLAttributes<HTMLUListElement> {
   items: CardItem[];
   defaultActiveIndex?: number;
+  /** When provided, clicking a card's "Dive deeper" link calls this instead
+   * of navigating (used to intercept locked destinations in place). */
+  onItemLinkClick?: (item: CardItem, event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsProps>(
-  ({ className, items, defaultActiveIndex = 0, ...props }, ref) => {
+  ({ className, items, defaultActiveIndex = 0, onItemLinkClick, ...props }, ref) => {
     const [activeIndex, setActiveIndex] = React.useState<number | null>(defaultActiveIndex);
 
     const [isDesktop, setIsDesktop] = React.useState(false);
@@ -122,7 +125,13 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
 
               <Link
                 href={item.linkHref}
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onItemLinkClick) {
+                    e.preventDefault();
+                    onItemLinkClick(item, e);
+                  }
+                }}
                 tabIndex={activeIndex === index ? 0 : -1}
                 className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-white opacity-0 transition-all duration-300 ease-out delay-300 group-data-[active=true]:opacity-100"
               >

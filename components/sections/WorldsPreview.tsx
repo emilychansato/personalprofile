@@ -5,6 +5,7 @@ import { Briefcase, GraduationCap, Lightbulb, Mic, Swords, type LucideIcon } fro
 import { worlds, momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
+import { useUnlockGate } from "@/components/providers/UnlockProvider";
 
 const WORLD_ICON: Record<string, LucideIcon> = {
   karate: Swords,
@@ -39,6 +40,8 @@ const cardItems: CardItem[] = worlds.map((world) => {
 });
 
 export function WorldsPreview() {
+  const { isUnlocked, requestUnlock } = useUnlockGate();
+
   return (
     <section id="worlds" className="overflow-hidden py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
@@ -62,7 +65,12 @@ export function WorldsPreview() {
 
       {/* Wider than the reading column above — these are meant to dominate the section. */}
       <div className="mx-auto flex max-w-6xl justify-center px-6 sm:px-8">
-        <ExpandingCards items={cardItems} defaultActiveIndex={0} className="mt-12" />
+        <ExpandingCards
+          items={cardItems}
+          defaultActiveIndex={0}
+          className="mt-12"
+          onItemLinkClick={isUnlocked ? undefined : (item) => requestUnlock(item.linkHref)}
+        />
       </div>
     </section>
   );
