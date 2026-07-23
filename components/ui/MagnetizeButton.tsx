@@ -2,7 +2,7 @@
 
 import { motion, useAnimation, type HTMLMotionProps } from "framer-motion";
 import { Magnet } from "lucide-react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
@@ -22,16 +22,27 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
   const [isAttracting, setIsAttracting] = useState(false);
   const particlesControl = useAnimation();
 
-  // Lazy initializer: runs once at mount, outside render's purity contract —
-  // the one place Math.random() is allowed here. particleCount is treated as
-  // fixed per instance, same as the rest of this button's static config.
-  const [particles] = useState<Particle[]>(() =>
-    Array.from({ length: particleCount }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100 - 50,
-      y: Math.random() * 100 - 50,
-    }))
+  // Start every particle at (0,0) so the server-rendered markup matches the
+  // client's first (pre-hydration) render exactly — a lazy useState initializer
+  // still runs during that first render, so Math.random() there would produce
+  // a server/client mismatch. Randomize only after mount, when this effect is
+  // guaranteed to run client-side, after hydration has already reconciled.
+  const [particles, setParticles] = useState<Particle[]>(() =>
+    Array.from({ length: particleCount }, (_, i) => ({ id: i, x: 0, y: 0 }))
   );
+
+  useEffect(() => {
+    setParticles(
+      Array.from({ length: particleCount }, (_, i) => ({
+        id: i,
+        x: Math.random() * 100 - 50,
+        y: Math.random() * 100 - 50,
+      }))
+    );
+    // particleCount is treated as fixed per instance, same as the rest of
+    // this button's static config — intentionally not re-run if it changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleInteractionStart = useCallback(async () => {
     if (reducedMotion) return;
