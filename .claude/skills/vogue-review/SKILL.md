@@ -36,12 +36,12 @@ If this returns `200`, reuse it — do not start a second server. Otherwise, sta
 npm run dev
 ```
 
-Wait until the same `curl` check returns `200` before proceeding (poll every few seconds, don't guess a fixed sleep).
+Capture its startup output and read the actual port from the line it prints like `Local: http://localhost:PORT` — do not assume 3000, since Next.js auto-increments to the next free port if 3000 is taken by something else. Use that captured port for the base URL. Wait until `curl -s -o /dev/null -w "%{http_code}" http://localhost:<captured-port>` returns `200` before proceeding (poll every few seconds, don't guess a fixed sleep).
 
 3. **Dispatch the subagent.** Invoke the Agent tool with `subagent_type: "vogue-critic"` and a prompt of the form:
 
 ```
-Scope: <scope name>. Routes: <comma-separated resolved routes>. Base URL: http://localhost:3000
+Scope: <scope name>. Routes: <comma-separated resolved routes>. Base URL: http://localhost:<port from Step 2>
 ```
 
 Run this in the foreground (not backgrounded) — the next step needs its result.

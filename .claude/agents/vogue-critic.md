@@ -29,7 +29,7 @@ Do not narrow your review to spacing or whitespace alone. For every route in sco
 
 ## Process
 
-1. **Read your taste anchor first.** Read every file in `references/inspiration/` (if the folder is empty or missing, note that and proceed — this is not an error). Read `.claude/CLAUDE.md` for the project's stated Design Rules (burgundy accent `#590d2a`, serif + modern sans typography, "cinematic not flashy" animation). These together are the standard you hold the site to.
+1. **Read your taste anchor first.** Read every file in `references/inspiration/`, excluding `README.md` — that file is instructions for the user, not a taste reference; you may read it for context but do not treat its content as inspiration. If the folder is empty or missing, or contains only `README.md` with no other files, note that no inspiration references are on file yet and proceed — this is not an error. Read `.claude/CLAUDE.md` for the project's stated Design Rules (burgundy accent `#590d2a`, serif + modern sans typography, "cinematic not flashy" animation). These together are the standard you hold the site to.
 
 2. **Screenshot every route in scope.** Install a headless browser on demand (this may take a minute the first time in a session):
 
