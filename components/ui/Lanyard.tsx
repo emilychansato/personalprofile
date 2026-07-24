@@ -24,6 +24,15 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 // exact paths, or override via the `lanyardImage`/frontImage`/`backImage` props.
 const DEFAULT_CARD_GLB = "/lanyard/card.glb";
 const DEFAULT_LANYARD_PNG = "/lanyard/lanyard.png";
+// The card's base texture used to live embedded inside card.glb, which forces
+// GLTFLoader to decode it via an internal Blob + createObjectURL — a known,
+// intermittent source of "THREE.GLTFLoader: Couldn't load texture blob:..."
+// console errors industry-wide (embedded/blob-sourced GLTF textures are a
+// documented flaky spot in the three.js ecosystem). Extracted byte-for-byte
+// to a real static file and loaded the same proven way as lanyard.png/
+// profile-front.jpg below, which never hit this failure mode, instead of
+// working around a race inside a third-party loader.
+const DEFAULT_CARD_BASE_PNG = "/lanyard/card-base.png";
 
 // 1x1 transparent pixel — lets useTexture be called unconditionally when a
 // front/back image isn't supplied.
@@ -158,11 +167,12 @@ function Band({
   // isn't supplied for a given face, then skip compositing it below.
   const frontTex = useTexture(frontImage || BLANK_PIXEL);
   const backTex = useTexture(backImage || BLANK_PIXEL);
+  const baseTex = useTexture(DEFAULT_CARD_BASE_PNG);
 
   // Composite the front/back images into the card's texture atlas (front =
   // left half, back = right half). Each image is drawn aspect-preserving.
   const cardMap = useMemo(() => {
-    const baseMap = materials.base.map as THREE.Texture;
+    const baseMap = baseTex;
     if (!frontImage && !backImage) return baseMap;
     const baseImg = baseMap.image as HTMLImageElement;
     const w = baseImg.width;
@@ -200,11 +210,14 @@ function Band({
 
     const composite = new THREE.CanvasTexture(canvas);
     composite.colorSpace = THREE.SRGBColorSpace;
-    composite.flipY = baseMap.flipY;
+    // Hardcoded false (glTF convention), not read from baseMap.flipY — this
+    // useMemo can run before the effect that sets baseTex.flipY has run,
+    // so copying the live property here could bake in the wrong value.
+    composite.flipY = false;
     composite.anisotropy = 16;
     composite.needsUpdate = true;
     return composite;
-  }, [frontImage, backImage, imageFit, imageZoom, frontTex, backTex, materials.base.map]);
+  }, [frontImage, backImage, imageFit, imageZoom, frontTex, backTex, baseTex]);
 
   const [curve] = useState(
     () =>
@@ -267,11 +280,19 @@ function Band({
   // `texture` are mutable three.js objects held in stable containers (useState/
   // useTexture) — not React state in the reactivity sense — so configuring
   // them here is standard R3F practice, not a state-immutability violation.
+  // baseTex needs the same treatment: GLTFLoader would normally set flipY/
+  // colorSpace on an embedded material map automatically, but useTexture
+  // (plain THREE.TextureLoader) doesn't know this came from a glTF asset, so
+  // they're set explicitly here to match what the GLB originally specified —
+  // flipY: false is the glTF image-orientation convention, and SRGBColorSpace
+  // is correct for a visible base color map.
   /* eslint-disable react-hooks/immutability */
   useEffect(() => {
     curve.curveType = "chordal";
     texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
-  }, [curve, texture]);
+    baseTex.flipY = false;
+    baseTex.colorSpace = THREE.SRGBColorSpace;
+  }, [curve, texture, baseTex]);
   /* eslint-enable react-hooks/immutability */
 
   return (

@@ -32,6 +32,10 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
   );
 
   useEffect(() => {
+    // This can't move to render: the whole point is running Math.random()
+    // only after the deterministic (0,0) placeholder above has already been
+    // committed and hydrated, so server and client agree on the first paint.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setParticles(
       Array.from({ length: particleCount }, (_, i) => ({
         id: i,
