@@ -11,7 +11,7 @@ type SubmitStatus = "idle" | "checking" | "error" | "success";
 interface UnlockContextValue {
   isUnlocked: boolean;
   requestUnlock: (targetHref?: string) => void;
-  lockGate: () => void;
+  lockGate: () => Promise<void>;
 }
 
 const UnlockContext = createContext<UnlockContextValue | null>(null);
