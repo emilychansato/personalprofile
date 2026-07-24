@@ -11,8 +11,10 @@ const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const POP_EASE = [0.22, 1.15, 0.34, 1] as const;
 
 const SHACKLE_CLOSED = { y: 0, x: 0, rotate: 0 };
-const SHACKLE_TEASE_OPEN = { y: -7, x: -3, rotate: -24 };
-const SHACKLE_RESTING_OPEN = { y: -10, x: -16, rotate: -68 };
+// Offsets scaled ×1.3 alongside the icon's size bump (see UnlockGate size
+// comment below) — rotate stays in degrees so it's scale-invariant.
+const SHACKLE_TEASE_OPEN = { y: -9, x: -4, rotate: -24 };
+const SHACKLE_RESTING_OPEN = { y: -13, x: -21, rotate: -68 };
 
 // The discreet, standalone entry point to the archive — a small padlock
 // tucked in the corner, separate from clicking a locked link directly (which
@@ -63,11 +65,11 @@ export function UnlockGate() {
       onClick={handleClick}
       aria-haspopup={isUnlocked ? undefined : "dialog"}
       aria-label={isUnlocked ? "Lock the archive and return to public view" : "Unlock the full archive"}
-      className="group fixed bottom-[142px] right-6 z-30 flex h-16 w-14 flex-col items-center justify-end opacity-80 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none sm:bottom-[152px] sm:right-8"
+      className="group fixed bottom-[142px] right-6 z-30 flex h-[83px] w-[73px] flex-col items-center justify-end opacity-80 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none sm:bottom-[152px] sm:right-8"
     >
       <motion.svg
         viewBox="0 0 92 108"
-        className="absolute left-1/2 top-0 h-[36px] w-[31px] -translate-x-1/2 drop-shadow-sm"
+        className="absolute left-1/2 top-0 h-[47px] w-[40px] -translate-x-1/2 drop-shadow-sm"
         animate={shackleAnimate}
         transition={{ duration: 0.55, ease: phase === "released" || isUnlocked ? POP_EASE : EXPO_OUT }}
       >
@@ -89,23 +91,23 @@ export function UnlockGate() {
       </motion.svg>
 
       <div
-        className="relative h-11 w-14 overflow-hidden rounded-[10px] shadow-[inset_0_2px_3px_rgba(255,255,255,0.3),inset_0_-7px_11px_rgba(0,0,0,0.35),0_10px_18px_-10px_rgba(0,0,0,0.45)]"
+        className="relative h-[57px] w-[73px] overflow-hidden rounded-[10px] shadow-[inset_0_2px_3px_rgba(255,255,255,0.3),inset_0_-7px_11px_rgba(0,0,0,0.35),0_10px_18px_-10px_rgba(0,0,0,0.45)]"
         style={{
           background:
             "linear-gradient(160deg, color-mix(in srgb, var(--accent) 100%, white 4%) 0%, var(--primary) 45%, color-mix(in srgb, var(--primary) 100%, black 12%) 100%)",
         }}
       >
-        <div className="pointer-events-none absolute inset-[6px] rounded-[6px] border border-white/20" />
+        <div className="pointer-events-none absolute inset-[8px] rounded-[6px] border border-white/20" />
 
         <motion.div
-          className="absolute bottom-1.5 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),inset_0_-4px_6px_rgba(0,0,0,0.3),0_2px_4px_rgba(0,0,0,0.3)]"
+          className="absolute bottom-2 left-1/2 h-[26px] w-[26px] -translate-x-1/2 rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.5),inset_0_-4px_6px_rgba(0,0,0,0.3),0_2px_4px_rgba(0,0,0,0.3)]"
           style={{
             background: "radial-gradient(circle at 34% 28%, rgba(255,255,255,0.6), transparent 45%), var(--border-strong)",
           }}
           animate={phase === "spinning" || phase === "released" ? { rotate: 950 } : { rotate: 0 }}
           transition={{ duration: 1, ease: EXPO_OUT }}
         >
-          <span className="absolute left-1/2 top-0.5 h-[5px] w-[1px] -translate-x-1/2 rounded-full bg-primary" />
+          <span className="absolute left-1/2 top-[3px] h-[7px] w-[1px] -translate-x-1/2 rounded-full bg-primary" />
         </motion.div>
 
         <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
