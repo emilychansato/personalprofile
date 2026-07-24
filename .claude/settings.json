@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 15,
+            "statusMessage": "Checking branch sync with GitHub...",
+            "command": "cd \"$(git rev-parse --show-toplevel 2>/dev/null)\" 2>/dev/null || exit 0\nBRANCH=$(git branch --show-current 2>/dev/null)\n[ -z \"$BRANCH\" ] && exit 0\ngit fetch origin 2>/dev/null\nWARNINGS=\"\"\nif [ \"$BRANCH\" != \"main\" ] && git rev-parse --verify origin/main >/dev/null 2>&1 && ! git merge-base --is-ancestor origin/main HEAD 2>/dev/null; then\n  WARNINGS=\"${WARNINGS}main has commits this branch has not merged in yet. \"\nfi\nif git rev-parse --verify \"origin/$BRANCH\" >/dev/null 2>&1 && ! git merge-base --is-ancestor \"origin/$BRANCH\" HEAD 2>/dev/null; then\n  WARNINGS=\"${WARNINGS}the GitHub copy of this branch (origin/$BRANCH) has commits this local checkout does not have. \"\nfi\nif [ -n \"$WARNINGS\" ]; then\n  MSG=\"GIT SYNC WARNING on branch '$BRANCH': ${WARNINGS}Reconcile before starting new work (git fetch + git merge-base --is-ancestor checks) -- see .claude/CLAUDE.md's Git Workflow section for why this matters.\"\n  ESCAPED=\"${MSG//\\\"/\\\\\\\"}\"\n  printf '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"%s\"}}' \"$ESCAPED\"\nfi\nexit 0"
+          }
+        ]
+      }
+    ]
+  }
+}

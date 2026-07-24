@@ -40,3 +40,10 @@ Never remove, shorten, or replace the real technical output — the translation 
 - Use burgundy accent (#590d2a)
 - Serif + modern sans typography
 - Animations should feel cinematic, not flashy
+
+## Git Workflow
+
+- Never commit directly to `main`. Always work on a feature branch, even for small fixes.
+- Before starting work in a new session, `git fetch` and check the current branch against both `main` and its own remote-tracking ref (`git merge-base --is-ancestor <branch> main`, and the same against `origin/<branch>`). If either has diverged, reconcile it immediately — small, fresh divergence is easy to merge; letting it compound across sessions is not.
+- Before deleting any branch, confirm every commit on it is actually contained in the branch it was merged into (`git merge-base --is-ancestor <branch> main`) — don't rely on git's default `-d` safety check alone, since it only compares against the branch's own upstream, not against `main` directly.
+- Why this matters: on 2026-07-23, `main` had accumulated two commits directly (bypassing any feature branch) while a separate long-running feature branch also kept evolving in parallel, unsynced. By the time this surfaced, 5 files had diverged independently — including one that nearly discarded 250 lines of real, already-written personal content, and one that had *deleted this exact file*. Untangling it took a full side-by-side review and several rounds of manual conflict resolution that would have been trivial if caught a session or two earlier.
