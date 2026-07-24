@@ -8,6 +8,9 @@
 // Env vars:
 //   BASE_URL     - defaults to http://localhost:3000
 //   ROUTES       - comma-separated paths to check, defaults to every known route
+//   VIEWPORT     - optional, "WIDTHxHEIGHT" (e.g. "375x667") to test a specific
+//                  screen size instead of Playwright's default. Use for
+//                  mobile-specific items ("nav overlaps logo below 375px").
 //   UNLOCK_CODE  - if set, unlocks the archive before visiting routes (needed
 //                  for /worlds/* and /moments, which are gated). Read it from
 //                  .env.local with:
@@ -27,9 +30,20 @@ const DEFAULT_ROUTES = [
 ];
 const ROUTES = process.env.ROUTES ? process.env.ROUTES.split(",") : DEFAULT_ROUTES;
 
+function parseViewport(value) {
+  if (!value) return undefined;
+  const match = value.match(/^(\d+)x(\d+)$/);
+  if (!match) {
+    throw new Error(`VIEWPORT must be in WIDTHxHEIGHT form (e.g. "375x667"), got "${value}"`);
+  }
+  return { width: Number(match[1]), height: Number(match[2]) };
+}
+const VIEWPORT = parseViewport(process.env.VIEWPORT);
+
 const browser = await chromium.launch();
-const context = await browser.newContext();
+const context = await browser.newContext(VIEWPORT ? { viewport: VIEWPORT } : {});
 const page = await context.newPage();
+if (VIEWPORT) console.log(`Viewport: ${VIEWPORT.width}x${VIEWPORT.height}`);
 
 const problems = [];
 page.on("pageerror", (err) => problems.push(`[pageerror] ${page.url()} :: ${err.message}`));

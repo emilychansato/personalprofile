@@ -58,6 +58,7 @@ Runs a real headless browser across every page of the site and reports console e
 |---|---|
 | Full site, need to be logged in | `UNLOCK_CODE=... node ./__verify-site.mjs` |
 | One or two pages only | add `MSYS_NO_PATHCONV=1 ROUTES="/path1,/path2"` |
+| Mobile/specific viewport | add `VIEWPORT="375x667"` |
 | Public pages only, no login | drop `UNLOCK_CODE` |
 | Different port/host | add `BASE_URL="http://localhost:3001"` |
 
