@@ -71,8 +71,17 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
       </div>
 
       {/* The sixth world — Moments doesn't fit the ExpandingCards shell (it's
-          an archive, not a chapter), so it gets its own launching card instead. */}
-      <div className="mx-auto mt-6 max-w-6xl px-6 sm:px-8">
+          an archive, not a chapter), so it gets its own launching card
+          instead. A centered hairline plus real breathing room marks this as
+          its own deliberate beat, rather than a crowded afterthought stacked
+          right under the panels. */}
+      <div className="mx-auto mt-16 flex max-w-6xl justify-center px-6 sm:mt-20 sm:px-8">
+        <Reveal delay={0.1}>
+          <div className="h-px w-16 bg-border-strong" />
+        </Reveal>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-6xl px-6 sm:mt-10 sm:px-8">
         <Reveal delay={0.15}>
           <MomentsPreviewCard
             photoCount={momentsPhotoCount}
