@@ -29,15 +29,23 @@ function StatTile({ stat, index, onSelect }: { stat: KarateStat; index: number; 
         }}
         className="group relative flex aspect-[4/5] w-full cursor-pointer flex-col justify-end overflow-hidden border border-border-strong bg-surface p-5 text-left transition-shadow duration-300 hover:shadow-premium-lg sm:p-6"
       >
+        {/* Outer wrapper owns the absolute positioning — .noise itself hardcodes
+            position:relative (needed for its own ::before texture overlay), which
+            as unlayered CSS beats Tailwind's `absolute` utility in the cascade and
+            silently collapses the element to 0 height if placed on the same node. */}
         <motion.div
           initial={{ opacity: 0, scale: 1.08, rotate: rotation }}
           whileInView={{ opacity: 0.16, scale: 1, rotate: rotation }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="noise absolute inset-[-10%] bg-cover bg-center grayscale transition-opacity duration-500 group-hover:opacity-30"
-          style={{ backgroundImage: `url(${stat.photo})` }}
+          className="absolute inset-[-10%] transition-opacity duration-500 group-hover:opacity-30"
           aria-hidden
-        />
+        >
+          <div
+            className="noise relative h-full w-full bg-cover bg-center grayscale"
+            style={{ backgroundImage: `url(${stat.photo})` }}
+          />
+        </motion.div>
 
         <Plus className="absolute right-5 top-5 h-4 w-4 text-foreground-subtle opacity-0 transition-all duration-300 group-hover:rotate-45 group-hover:text-primary group-hover:opacity-100" />
 

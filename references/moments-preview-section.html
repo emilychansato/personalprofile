@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Moments preview section</title>
+<style>
+  :root {
+    --background: #fcf9f8;
+    --background-alt: #f6f3f2;
+    --foreground: #1c1b1b;
+    --foreground-muted: #4f4446;
+    --foreground-subtle: #817475;
+    --border-subtle: #e5e2e1;
+    --border-strong: #d3c2c4;
+    --primary: #6f0f28;
+    --primary-foreground: #ffffff;
+    --accent: #f7c8d0;
+    --surface: #ffffff;
+    --shadow-color: 350deg 55% 15%;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--background);
+    font-family: Georgia, serif;
+    padding: 48px 24px;
+    display: flex;
+    justify-content: center;
+  }
+  .wrap { width: 100%; max-width: 900px; }
+
+  /* --- section above, for context only, not part of the deliverable --- */
+  .ghost-worlds {
+    opacity: 0.35;
+    text-align: center;
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 12px;
+    color: var(--foreground-subtle);
+    padding-bottom: 40px;
+    border-bottom: 1px dashed var(--border-subtle);
+    margin-bottom: 40px;
+  }
+
+  /* --- the actual moments teaser card --- */
+  .moments-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 4px;
+    padding: 40px 44px 0;
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-color) / 0.05),
+      0 8px 20px -10px hsl(var(--shadow-color) / 0.14);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--accent);
+    color: var(--primary);
+    padding: 0.3rem 0.9rem;
+    border-radius: 0.25rem;
+    font-family: "Courier New", monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    margin-bottom: 20px;
+  }
+
+  .moments-title {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-style: italic;
+    color: var(--foreground);
+    margin: 0 0 12px;
+  }
+
+  .moments-desc {
+    font-family: -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--foreground-muted);
+    max-width: 46ch;
+    margin: 0 0 32px;
+  }
+
+  .photo-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    padding: 0 0 0 4px;
+  }
+
+  .photo-row img {
+    width: 108px;
+    height: 140px;
+    object-fit: cover;
+    background: var(--background-alt);
+    border: 6px solid var(--surface);
+    box-shadow:
+      0 1px 2px hsl(var(--shadow-color) / 0.08),
+      0 14px 28px -14px hsl(var(--shadow-color) / 0.35);
+  }
+  .photo-row img:nth-child(1) { transform: rotate(-4deg); }
+  .photo-row img:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+  .photo-row img:nth-child(3) { transform: rotate(-2deg) translateY(-6px); height: 150px; }
+  .photo-row img:nth-child(4) { transform: rotate(3deg) translateY(6px); }
+  .photo-row img:nth-child(5) { transform: rotate(-3deg); display: none; }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border-subtle);
+    margin-top: 32px;
+    padding: 16px 0;
+  }
+
+  .count-label {
+    font-family: "Courier New", monospace;
+    font-size: 12px;
+    color: var(--foreground-subtle);
+    letter-spacing: 0.04em;
+  }
+
+  .go-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    text-decoration: none;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+  .go-btn:hover { transform: scale(1.08); }
+
+  @media (max-width: 640px) {
+    .moments-card { padding: 32px 24px 0; }
+    .moments-title { font-size: 32px; }
+    .photo-row { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="ghost-worlds">↑ worlds section sits here ↑</div>
+
+  <div class="moments-card">
+    <span class="chip">the moments in between</span>
+    <h2 class="moments-title">moments</h2>
+    <p class="moments-desc">
+      The small joys in between everything else — school, karate, work, and projects,
+      and the things that don't really belong anywhere else.
+    </p>
+
+    <div class="photo-row">
+      <img src="https://picsum.photos/seed/karate-behind-the-mat-3/300/400?grayscale" alt="">
+      <img src="https://picsum.photos/seed/karate-competition-5/300/400?grayscale" alt="">
+      <img src="https://picsum.photos/seed/karate-international-2/300/420?grayscale" alt="">
+      <img src="https://picsum.photos/seed/karate-beginnings-9/300/400?grayscale" alt="">
+    </div>
+
+    <div class="card-footer">
+      <span class="count-label">83 photos across 4 chapters</span>
+      <a class="go-btn" href="#" aria-label="View the full moments archive">→</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

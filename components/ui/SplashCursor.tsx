@@ -33,6 +33,13 @@ function pointerPrototype(): PointerState {
   };
 }
 
+// Module-level, not a fresh literal per render — this is the default for a
+// prop callers routinely omit (see app/layout.tsx), and it sits in the setup
+// effect's dependency array below. A new object identity every render would
+// re-fire that effect (tearing down and rebuilding the whole WebGL context)
+// on every unrelated re-render of this component, not just real prop changes.
+const DEFAULT_BACK_COLOR = { r: 0.5, g: 0, b: 0 };
+
 export interface SplashCursorProps {
   SIM_RESOLUTION?: number;
   DYE_RESOLUTION?: number;
@@ -65,7 +72,7 @@ export default function SplashCursor({
   SPLAT_FORCE = 6000,
   SHADING = true,
   COLOR_UPDATE_SPEED = 10,
-  BACK_COLOR = { r: 0.5, g: 0, b: 0 },
+  BACK_COLOR = DEFAULT_BACK_COLOR,
   TRANSPARENT = true,
   RAINBOW_MODE = true,
   COLOR = "#ff0000",
@@ -124,7 +131,7 @@ export default function SplashCursor({
         gl = (canvas.getContext("webgl", params) ||
           canvas.getContext("experimental-webgl", params)) as WebGLRenderingContext | null;
       }
-      if (!gl) throw new Error("WebGL is not supported");
+      if (!gl) return null;
 
       let halfFloat: { HALF_FLOAT_OES: number } | null = null;
       let supportLinearFiltering: unknown;
@@ -204,24 +211,22 @@ export default function SplashCursor({
 
     // This is a purely decorative effect layered over the whole site (mounted
     // in RootLayout) — it must never be able to take the rest of the app down
-    // with it. getWebGLContext can throw outright (no WebGL support), and
-    // even when it succeeds, format detection can legitimately come back
-    // null (e.g. the browser's concurrent WebGL context budget is already
+    // with it. getWebGLContext returns null instead of throwing when WebGL
+    // isn't available, and format detection can legitimately come back null
+    // too (e.g. the browser's concurrent WebGL context budget is already
     // exhausted by other canvases on the page, silently handing back a dead
     // context). Bail out to "no cursor effect" in either case instead of
     // crashing the RootLayout mount.
-    let webgl: ReturnType<typeof getWebGLContext>;
-    try {
-      webgl = getWebGLContext(canvas);
-    } catch (err) {
-      console.warn("SplashCursor: WebGL unavailable, skipping cursor effect.", err);
+    const webgl = getWebGLContext(canvas);
+    if (!webgl) {
+      console.warn("SplashCursor: WebGL unavailable, skipping cursor effect.");
       return;
     }
-    const { gl, ext } = webgl;
-    if (!ext.formatRGBA || !ext.formatRG || !ext.formatR) {
+    if (!webgl.ext.formatRGBA || !webgl.ext.formatRG || !webgl.ext.formatR) {
       console.warn("SplashCursor: required WebGL texture formats unsupported, skipping cursor effect.");
       return;
     }
+    const { gl, ext } = webgl;
     if (!ext.supportLinearFiltering) {
       config.DYE_RESOLUTION = 256;
       config.SHADING = false;
@@ -1183,13 +1188,13 @@ export default function SplashCursor({
       window.removeEventListener("touchmove", handleTouchMove);
       window.removeEventListener("touchend", handleTouchEnd);
 
-      // Same leak this component would otherwise share with CircularGallery —
-      // React 19 strict-mode double-invokes effects in dev (mount → cleanup →
-      // mount), and this component is mounted once for the whole app's
-      // lifetime in the root layout, so a lost context here is a one-time
-      // dev-mode cost rather than a per-navigation leak, but it's still free
-      // to avoid.
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      // Deliberately NOT calling WEBGL_lose_context here. This component
+      // stays mounted for the app's whole lifetime and reuses the same
+      // <canvas> across every re-fire of this effect (React 19 strict-mode's
+      // dev-only mount→cleanup→mount, or a genuine prop change) — canvas
+      // .getContext() returns that same underlying context, lost or not.
+      // Forcing context loss on cleanup would poison the one context every
+      // subsequent setup call has to reuse, breaking WebGL format detection.
     };
   }, [
     reducedMotion,

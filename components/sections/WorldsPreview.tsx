@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { Briefcase, GraduationCap, Lightbulb, Mic, Swords, type LucideIcon } from "lucide-react";
-import { worlds, momentsPreview } from "@/data/worlds";
+import { worlds } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
+import { MomentsPreviewCard } from "@/components/sections/MomentsPreviewCard";
+import { useUnlockGate } from "@/components/providers/UnlockProvider";
 
 const WORLD_ICON: Record<string, LucideIcon> = {
   karate: Swords,
@@ -14,14 +15,11 @@ const WORLD_ICON: Record<string, LucideIcon> = {
   speaking: Mic,
 };
 
-// Stock placeholders — swap for real photography later. Left in full color
-// (not baked-in grayscale) since ExpandingCards does its own grayscale/color
-// reveal on hover via CSS.
-const WORLD_PHOTO: Record<string, string> = {
+// Real photography only — worlds without a real photo yet fall back to
+// ExpandingCards' branded placeholder (noise + primary + serif initial)
+// rather than unrelated stock photos standing in for Emily's own life.
+const WORLD_PHOTO: Partial<Record<string, string>> = {
   karate: "/worlds/karate-podium.jpg",
-  work: "https://picsum.photos/seed/world-work/800/900",
-  school: "https://picsum.photos/seed/world-school/800/900",
-  creating: "https://picsum.photos/seed/world-creating/800/900",
   speaking: "/worlds/speaking/team-stage.jpg",
 };
 
@@ -41,7 +39,14 @@ const cardItems: CardItem[] = worlds.map((world) => {
   };
 });
 
-export function WorldsPreview() {
+interface WorldsPreviewProps {
+  momentsPhotoCount: number;
+  momentsTrailPhotos: string[];
+}
+
+export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsPreviewProps) {
+  const { isUnlocked, requestUnlock } = useUnlockGate();
+
   return (
     <section id="worlds" className="overflow-hidden py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
@@ -53,19 +58,28 @@ export function WorldsPreview() {
             Six worlds, one person. Start wherever pulls you in.
           </p>
         </Reveal>
-        <Reveal delay={0.1}>
-          <Link
-            href="/moments"
-            className="link-underline font-caption mt-4 inline-block text-[10px] text-foreground-subtle transition-colors hover:text-primary"
-          >
-            {momentsPreview.kicker} {momentsPreview.summary}
-          </Link>
-        </Reveal>
       </div>
 
       {/* Wider than the reading column above — these are meant to dominate the section. */}
       <div className="mx-auto flex max-w-6xl justify-center px-6 sm:px-8">
-        <ExpandingCards items={cardItems} defaultActiveIndex={0} className="mt-12" />
+        <ExpandingCards
+          items={cardItems}
+          defaultActiveIndex={0}
+          className="mt-12"
+          onItemLinkClick={isUnlocked ? undefined : (item) => requestUnlock(item.linkHref)}
+        />
+      </div>
+
+      {/* The sixth world — Moments doesn't fit the ExpandingCards shell (it's
+          an archive, not a chapter), so it gets its own launching card instead. */}
+      <div className="mx-auto mt-6 max-w-6xl px-6 sm:px-8">
+        <Reveal delay={0.15}>
+          <MomentsPreviewCard
+            photoCount={momentsPhotoCount}
+            trailPhotos={momentsTrailPhotos}
+            onNavigate={isUnlocked ? undefined : () => requestUnlock("/moments")}
+          />
+        </Reveal>
       </div>
     </section>
   );

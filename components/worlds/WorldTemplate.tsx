@@ -6,6 +6,8 @@ import { WorldRecord } from "@/components/worlds/WorldRecord";
 import { WorldStory } from "@/components/worlds/WorldStory";
 import { WorldDeeper } from "@/components/worlds/WorldDeeper";
 import { WorldVideo } from "@/components/worlds/WorldVideo";
+import { WorldTakeaways } from "@/components/worlds/WorldTakeaways";
+import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 
 export function WorldTemplate({ world }: { world: World }) {
   if (world.status === "draft") {
@@ -27,6 +29,7 @@ export function WorldTemplate({ world }: { world: World }) {
             </Link>
           </div>
         </section>
+        <WorldPagerNav currentSlug={world.slug} />
       </>
     );
   }
@@ -38,6 +41,8 @@ export function WorldTemplate({ world }: { world: World }) {
       {world.video && <WorldVideo video={world.video} />}
       {world.story && <WorldStory story={world.story} />}
       {world.deeper && <WorldDeeper deeper={world.deeper} />}
+      {world.takeaways && <WorldTakeaways takeaways={world.takeaways} />}
+      <WorldPagerNav currentSlug={world.slug} />
     </>
   );
 }

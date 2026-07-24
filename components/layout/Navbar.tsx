@@ -10,6 +10,7 @@ import { profile } from "@/data/profile";
 import { useTheme } from "@/components/theme/ThemeProvider";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { useProximityList } from "@/hooks/useProximityList";
+import { useUnlockGate } from "@/components/providers/UnlockProvider";
 import { cn } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
@@ -66,6 +67,9 @@ function RailLink({
   itemRef: (el: HTMLElement | null) => void;
 }) {
   const isDraft = item.status === "draft";
+  const { isUnlocked, requestUnlock } = useUnlockGate();
+  const href = worldHref(item.slug);
+  const locked = item.slug !== "prologue" && !isUnlocked;
 
   const railBaseVar = { "--rail-base": isActive ? "var(--primary)" : "var(--foreground)" } as React.CSSProperties;
 
@@ -88,7 +92,13 @@ function RailLink({
   return (
     <Link
       ref={itemRef}
-      href={worldHref(item.slug)}
+      href={href}
+      onClick={(e) => {
+        if (locked) {
+          e.preventDefault();
+          requestUnlock(href);
+        }
+      }}
       style={railBaseVar}
       className={cn(
         "group flex items-baseline gap-2 transition-all",
@@ -106,6 +116,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollY } = useScroll();
   const pathname = usePathname();
+  const { isUnlocked, requestUnlock } = useUnlockGate();
   const { containerRef: railRef, itemRef: railItemRef, handlePointerMove, handlePointerLeave } = useProximityList({
     proximityRadius: 70,
     falloff: "smooth",
@@ -253,7 +264,13 @@ export function Navbar() {
                     ) : (
                       <Link
                         href={href}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={(e) => {
+                          setMobileOpen(false);
+                          if (!isUnlocked) {
+                            e.preventDefault();
+                            requestUnlock(href);
+                          }
+                        }}
                         className={cn(
                           "font-serif block text-3xl italic transition-colors",
                           isActive ? "text-primary" : "text-foreground"
@@ -283,7 +300,13 @@ export function Navbar() {
                   >
                     <Link
                       href={href}
-                      onClick={() => setMobileOpen(false)}
+                      onClick={(e) => {
+                        setMobileOpen(false);
+                        if (!isUnlocked) {
+                          e.preventDefault();
+                          requestUnlock(href);
+                        }
+                      }}
                       className={cn(
                         "font-serif block text-3xl italic transition-colors",
                         isActive ? "text-primary" : "text-foreground"

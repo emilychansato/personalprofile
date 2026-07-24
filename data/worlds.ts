@@ -19,6 +19,8 @@ const KARATE_AWARD_IDS = [
   "canada-open",
 ];
 
+const CREATING_AWARD_IDS = ["prosper-vancouver"];
+
 export const worlds: World[] = [
   {
     slug: "speaking",
@@ -34,6 +36,18 @@ export const worlds: World[] = [
       title: "Oratory Student Speech — Emily Chan-Sato",
       caption:
         "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
+    },
+    // PLACEHOLDER — layout/design scaffolding only, not real content.
+    // Emily asked for bracketed placeholders here specifically so the
+    // Takeaways section's design is visible before real answers exist —
+    // replace every bullet with an actual reflection before this ships.
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+      ],
     },
   },
   {
@@ -72,6 +86,19 @@ export const worlds: World[] = [
       ],
       pullQuote: "Discipline isn't a mood — it's something you show up for.",
     },
+    // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
+    // content. Replace before this ships (Emily gave a real answer for one
+    // of these in conversation — "sometimes quitting is essential to remind
+    // you how much you love it" — but asked for the whole section to stay
+    // placeholder for now while she decides on the rest).
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+      ],
+    },
     deeper: {
       heading: "The Journey",
       intro: "A chronological look back, from the first Canada Open to the third national title.",
@@ -99,6 +126,36 @@ export const worlds: World[] = [
     title: "The Studio",
     status: "published",
     summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
+    // Only real, confirmed data goes here — no invented projects, dates, or
+    // results. Prosper Vancouver is the one award on file for this world;
+    // Story and Deeper stay unwritten until there's real material for them.
+    record: {
+      heading: "The Record",
+      intro: "Not much on the record yet — one finals finish, and the rest of this chapter is still being written.",
+      stats: [{ label: "Competition Finals", value: "1×" }],
+      rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
+    },
+    // Deliberately short and self-aware rather than invented — there isn't
+    // enough confirmed material yet for real reflective narrative the way
+    // Karate's Story section has. Says only what's true, flags the rest as
+    // unwritten instead of guessing at how it felt.
+    story: {
+      heading: "The Short Version, For Now",
+      paragraphs: [
+        "Here's what's actually true: there's a Junior Achievement program in here, a handful of presentations, a few projects I built, and a Prosper Vancouver final that still catches me off guard when I think about it.",
+        "The part where I explain what any of that actually felt like isn't written yet. Didn't want to fake it just to fill the space.",
+      ],
+      pullQuote: "Still figuring out how to tell this one.",
+    },
+    // PLACEHOLDER — same rule as above: design scaffolding only.
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+      ],
+    },
   },
   {
     slug: "school",

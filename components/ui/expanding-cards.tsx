@@ -9,7 +9,9 @@ export interface CardItem {
   id: string | number;
   title: string;
   description: string;
-  imgSrc: string;
+  /** Omit for worlds without real photography yet — renders a branded
+   * placeholder (noise + primary + serif initial) instead of a fake photo. */
+  imgSrc?: string;
   icon: React.ReactNode;
   linkHref: string;
 }
@@ -17,10 +19,13 @@ export interface CardItem {
 interface ExpandingCardsProps extends React.HTMLAttributes<HTMLUListElement> {
   items: CardItem[];
   defaultActiveIndex?: number;
+  /** When provided, clicking a card's "Dive deeper" link calls this instead
+   * of navigating (used to intercept locked destinations in place). */
+  onItemLinkClick?: (item: CardItem, event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
 export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsProps>(
-  ({ className, items, defaultActiveIndex = 0, ...props }, ref) => {
+  ({ className, items, defaultActiveIndex = 0, onItemLinkClick, ...props }, ref) => {
     const [activeIndex, setActiveIndex] = React.useState<number | null>(defaultActiveIndex);
 
     const [isDesktop, setIsDesktop] = React.useState(false);
@@ -80,13 +85,26 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
             tabIndex={0}
             data-active={activeIndex === index}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- placeholder photo, external picsum URL */}
-            <img
-              src={item.imgSrc}
-              alt={item.title}
-              className="absolute inset-0 h-full w-full scale-110 object-cover grayscale transition-all duration-300 ease-out group-data-[active=true]:scale-100 group-data-[active=true]:grayscale-0"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+            {item.imgSrc ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element -- external photo URL */}
+                <img
+                  src={item.imgSrc}
+                  alt={item.title}
+                  className="absolute inset-0 h-full w-full scale-110 object-cover grayscale transition-all duration-300 ease-out group-data-[active=true]:scale-100 group-data-[active=true]:grayscale-0"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              </>
+            ) : (
+              <div className="absolute inset-0">
+                <div className="noise relative h-full w-full bg-primary">
+                  <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
+                  <span className="font-serif absolute -top-3 left-4 text-[5rem] leading-none text-primary-foreground/90 italic sm:text-[6rem]">
+                    {item.title.charAt(0)}
+                  </span>
+                </div>
+              </div>
+            )}
 
             <article className="absolute inset-0 flex flex-col justify-end gap-2 p-4">
               <h3 className="hidden origin-left rotate-90 text-sm font-light tracking-wider text-white/80 uppercase opacity-100 transition-all duration-300 ease-out group-data-[active=true]:opacity-0 md:block">
@@ -107,7 +125,13 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
 
               <Link
                 href={item.linkHref}
-                onClick={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onItemLinkClick) {
+                    e.preventDefault();
+                    onItemLinkClick(item, e);
+                  }
+                }}
                 tabIndex={activeIndex === index ? 0 : -1}
                 className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-white opacity-0 transition-all duration-300 ease-out delay-300 group-data-[active=true]:opacity-100"
               >

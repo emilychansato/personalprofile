@@ -5,6 +5,8 @@ import { KarateStory } from "@/components/worlds/karate/KarateStory";
 import { KarateJourney } from "@/components/worlds/karate/KarateJourney";
 import { KarateArchive } from "@/components/worlds/karate/KarateArchive";
 import { KarateClosing } from "@/components/worlds/karate/KarateClosing";
+import { WorldTakeaways } from "@/components/worlds/WorldTakeaways";
+import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 
 export function KarateWorld({ world }: { world: World }) {
   return (
@@ -15,6 +17,8 @@ export function KarateWorld({ world }: { world: World }) {
       <KarateJourney />
       <KarateArchive />
       <KarateClosing />
+      {world.takeaways && <WorldTakeaways takeaways={world.takeaways} />}
+      <WorldPagerNav currentSlug={world.slug} />
     </>
   );
 }

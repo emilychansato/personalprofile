@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { worlds, momentsPreview } from "@/data/worlds";
 
+// /worlds/[slug] and /moments are gated behind the archive's unlock code
+// (see middleware.ts) — deliberately left out of the sitemap so search
+// engines aren't pointed at URLs that just redirect them away.
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = "https://emilychansato.com";
   const lastModified = new Date();
@@ -11,18 +13,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified,
       changeFrequency: "monthly",
       priority: 1,
-    },
-    ...worlds.map((world) => ({
-      url: `${siteUrl}/worlds/${world.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: world.status === "published" ? 0.9 : 0.3,
-    })),
-    {
-      url: `${siteUrl}/moments`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: momentsPreview.status === "published" ? 0.7 : 0.3,
     },
   ];
 }
