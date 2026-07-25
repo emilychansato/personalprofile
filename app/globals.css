@@ -17,6 +17,10 @@
   --primary: #6f0f28;
   --primary-foreground: #ffffff;
   --accent: #f7c8d0;
+  /* Manila folder tan — from the Stitch homepage mockup's "brand-manila"
+     token, used for folder/file surfaces (Hero card) instead of the pink
+     --accent, which reads more like a blush UI accent than a paper file. */
+  --manila: #f3e5ab;
 
   --surface: #ffffff;
   --surface-hover: #f6f3f2;
@@ -40,6 +44,9 @@
   --primary: #e9bbc3;
   --primary-foreground: #2e131a;
   --accent: #af2b3e;
+  /* Dark-mode manila — a muted, desaturated take on the same tan rather
+     than the bright light-mode value, matching how --accent also darkens. */
+  --manila: #4a4020;
 
   --surface: #211a1a;
   --surface-hover: #2c2224;
@@ -59,6 +66,7 @@
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
+  --color-manila: var(--manila);
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
 

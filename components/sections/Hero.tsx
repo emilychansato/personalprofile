@@ -49,9 +49,9 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-accent/25 p-8 sm:p-12 lg:p-16"
+        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-manila/40 p-8 sm:p-12 lg:p-16"
       >
-        <div className="folder-tab font-caption absolute -top-7 left-8 flex h-11 w-52 items-end bg-accent px-5 pb-2 text-[10px] tracking-widest text-primary sm:left-12">
+        <div className="folder-tab font-caption absolute -top-7 left-8 flex h-11 w-52 items-end bg-manila px-5 pb-2 text-[10px] tracking-widest text-primary sm:left-12">
           Volume I // 2026
         </div>
 
@@ -158,18 +158,6 @@ export function Hero() {
             <div className="relative aspect-[4/6] w-full">
               <HeroIdentityPanel />
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              className="noise shadow-premium-lg relative z-20 mt-8 w-48 rotate-3 border border-border-subtle bg-surface p-5 sm:ml-auto"
-            >
-              <p className="font-signature text-base leading-tight text-primary">
-                &ldquo;Discipline isn&apos;t a mood — it&apos;s something you show up for.&rdquo;
-              </p>
-              <span className="font-caption mt-2 block text-[8px] opacity-40">— a note to myself</span>
-            </motion.div>
           </motion.div>
         </div>
       </motion.div>
