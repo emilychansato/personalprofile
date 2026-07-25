@@ -23,9 +23,36 @@ function walk(dir: string, baseDir: string): string[] {
   return files;
 }
 
+// FNV-1a — a simple, fast, deterministic string hash. Used to derive a
+// stable sort key per filename, not for anything security-sensitive.
+function hashString(input: string): number {
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < input.length; i++) {
+    hash ^= input.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return hash >>> 0;
+}
+
+// Bumping this reshuffles every photo's position — only do that
+// deliberately, not as a side effect of an unrelated change.
+const SHUFFLE_SEED = "moments-v1";
+
+/**
+ * Same scrambled order every time (not Math.random(), which would reorder
+ * on every request) — photos that were shot back-to-back at the same place
+ * sort right next to each other alphabetically/chronologically, which is
+ * exactly what this avoids, without the gallery order changing on refresh.
+ * Adding a new photo doesn't reshuffle the existing ones relative to each
+ * other, since each file's sort key only depends on its own name.
+ */
+function shuffleStable(files: string[]): string[] {
+  return [...files].sort((a, b) => hashString(SHUFFLE_SEED + a) - hashString(SHUFFLE_SEED + b));
+}
+
 /** Relative paths under public/photos, e.g. "EATS/kimbap during sunset overlooking Seoul .jpg". */
 export function listPhotoFiles(): string[] {
-  return walk(PHOTOS_DIR, PHOTOS_DIR).sort();
+  return shuffleStable(walk(PHOTOS_DIR, PHOTOS_DIR));
 }
 
 export function absolutePhotoPath(relativePath: string): string {
