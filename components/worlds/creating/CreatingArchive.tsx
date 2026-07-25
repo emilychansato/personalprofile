@@ -1,0 +1,211 @@
+"use client";
+
+import { useState } from "react";
+import { Reveal } from "@/public/animations/Reveal";
+import { cn } from "@/lib/utils";
+
+// Adapted from the Stitch "Creating World Archive" mockup's file-cabinet
+// concept — folder tabs, overlapping asymmetric grid, hover-lift-and-dim —
+// rebuilt in this site's own tokens/fonts rather than the mockup's palette.
+// Only ONE project is real and confirmed (Mind Over Media, condensed from
+// the now-deleted CreatingStory.tsx). The rest are honest "filing pending"
+// stubs — not fabricated projects — matching the bracketed-placeholder
+// convention already used elsewhere in data/worlds.ts.
+
+// A labeled empty frame for assets that don't exist yet — same pattern as
+// the old CreatingStory.tsx's PlaceholderFrame, kept because there's still
+// no real product photography confirmed to drop in (public/worlds/creating/).
+function PlaceholderFrame({
+  label,
+  className,
+  aspect = "aspect-[4/3]",
+}: {
+  label: string;
+  className?: string;
+  aspect?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "flex items-center justify-center border border-dashed border-border-strong bg-background p-6 text-center",
+        aspect,
+        className
+      )}
+    >
+      <span className="font-caption text-[10px] text-foreground-subtle">{label}</span>
+    </div>
+  );
+}
+
+// Folder die-cut tab, same clip-path shape as the Stitch reference.
+function FolderTab({
+  label,
+  className,
+  rotate = "-rotate-1",
+}: {
+  label: string;
+  className?: string;
+  rotate?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "absolute -top-7 left-4 flex h-10 w-40 items-end bg-accent px-4 pb-1.5",
+        rotate,
+        className
+      )}
+      style={{ clipPath: "polygon(0% 100%, 0% 20%, 5% 0%, 30% 0%, 35% 20%, 100% 20%, 100% 100%)" }}
+    >
+      <span className="font-caption truncate text-[9px] text-primary">{label}</span>
+    </div>
+  );
+}
+
+interface FolderCardProps {
+  index: number;
+  hovered: number | null;
+  onHover: (index: number | null) => void;
+  tab: string;
+  rotate?: string;
+  className?: string;
+  children: React.ReactNode;
+}
+
+function FolderCard({ index, hovered, onHover, tab, rotate, className, children }: FolderCardProps) {
+  const dimmed = hovered !== null && hovered !== index;
+
+  return (
+    <div
+      onMouseEnter={() => onHover(index)}
+      onMouseLeave={() => onHover(null)}
+      className={cn(
+        "relative mt-10 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        hovered === index ? "z-20 -translate-y-3 scale-[1.02]" : "z-10",
+        dimmed && "opacity-60 blur-[1px]",
+        className
+      )}
+    >
+      <FolderTab label={tab} rotate={rotate} />
+      <div
+        className={cn(
+          "flex h-full flex-col border border-border-strong bg-background-alt p-6 sm:p-8",
+          hovered === index && "shadow-premium-lg"
+        )}
+      >
+        {children}
+      </div>
+    </div>
+  );
+}
+
+const SAMPLE_QUESTIONS = [
+  "Would people still act morally if no one was watching?",
+  "Are we born with a purpose, or is it up to ourselves to find it?",
+];
+
+export function CreatingArchive() {
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  return (
+    <section className="border-t border-border-subtle py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <Reveal>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
+            <span className="font-caption text-[11px] text-primary">Loc: /Creating/Drawer_04</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 01 confirmed</span>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
+          {/* P-01 — Mind Over Media. The one real, confirmed project. */}
+          <Reveal className="lg:col-span-2">
+            <FolderCard index={0} hovered={hovered} onHover={setHovered} tab="P-01: Mind Over Media" rotate="-rotate-1">
+              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+                <div>
+                  <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Mind Over Media</h3>
+                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
+                    Junior Achievement — VP of Finance
+                  </p>
+                </div>
+                <span className="font-caption text-[10px] text-primary">In production</span>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[1fr_1fr]">
+                <div>
+                  <p className="text-base leading-relaxed text-foreground-muted">
+                    A deck of open-ended philosophy questions — no right answers, no app deciding what you think
+                    about next. I priced it at $15 against competitors at $27 and $40, built the cost structure
+                    (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every sale for
+                    Foundry BC, a nonprofit providing free youth mental health support. Built around two UN
+                    Sustainable Development Goals — Good Health &amp; Well-Being, and Quality Education.
+                  </p>
+
+                  <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
+                    <div>
+                      <span className="font-serif block text-2xl text-primary italic">$15</span>
+                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27–$40</span>
+                    </div>
+                    <div>
+                      <span className="font-serif block text-2xl text-primary italic">44→68%</span>
+                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">margin at scale</span>
+                    </div>
+                    <div>
+                      <span className="font-serif block text-2xl text-primary italic">10%</span>
+                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to Foundry BC</span>
+                    </div>
+                  </div>
+                </div>
+
+                <PlaceholderFrame label="Product photo — pending" aspect="aspect-square" />
+              </div>
+
+              <div className="mt-6 space-y-2 border-t border-border-subtle pt-6">
+                <span className="font-caption text-[9px] text-foreground-subtle">A couple cards from the deck</span>
+                {SAMPLE_QUESTIONS.map((question) => (
+                  <p key={question} className="font-signature text-lg text-foreground sm:text-xl">
+                    &ldquo;{question}&rdquo;
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+                <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
+                <span aria-hidden className="text-primary">
+                  —
+                </span>
+              </div>
+            </FolderCard>
+          </Reveal>
+
+          {/* P-02 / P-03 — honest stubs, not fabricated projects. */}
+          <Reveal delay={0.08}>
+            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Filing pending" rotate="rotate-1">
+              <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
+              <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
+                Nothing filed here yet — this drawer has room for more than one project once there&apos;s real
+                material to put in it.
+              </p>
+              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+                <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
+              </div>
+            </FolderCard>
+          </Reveal>
+
+          <Reveal delay={0.14}>
+            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Filing pending" rotate="-rotate-1">
+              <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
+              <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
+                Same as the last one — a slot reserved for whatever gets built next, not a project that exists yet.
+              </p>
+              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+                <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
+              </div>
+            </FolderCard>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default CreatingArchive;
