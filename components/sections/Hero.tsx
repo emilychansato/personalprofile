@@ -70,7 +70,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif -ml-1 mt-6 text-[3.25rem] leading-[0.9] font-bold tracking-tight text-foreground uppercase sm:text-8xl lg:text-[6.5rem]"
+              className="font-serif mt-6 text-4xl leading-tight font-normal text-foreground sm:text-5xl lg:text-6xl"
             >
               <DecryptedText
                 text="Emily"

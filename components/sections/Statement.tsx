@@ -21,14 +21,7 @@ export function Statement() {
           <h2 className="font-serif border-b border-border-subtle pb-4 text-3xl text-foreground italic sm:text-4xl">
             The Collector&apos;s Note
           </h2>
-          <motion.p style={{ opacity }} className="text-xl leading-tight font-medium text-foreground sm:text-2xl">
-            This is just{" "}
-            <span className="bg-primary px-2 text-primary-foreground italic">a peek into my life</span>.
-          </motion.p>
-          <motion.p
-            style={{ opacity }}
-            className="mt-6 text-lg leading-relaxed font-medium text-foreground sm:text-xl"
-          >
+          <motion.p style={{ opacity }} className="text-xl leading-relaxed font-medium text-foreground sm:text-2xl">
             I&apos;m an incoming Grade 12 student at Sentinel Secondary School, a three-time national karate
             champion, and someone who&apos;s spent the last few years learning that discipline, work, and curiosity
             all shape a person more than any single title does. This archive is where I put it together.
