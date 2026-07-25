@@ -106,7 +106,7 @@ export function Hero() {
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.6 }}
-              className="shadow-premium absolute -right-4 -bottom-20 hidden w-48 rotate-3 bg-surface p-5 md:block"
+              className="noise shadow-premium-lg absolute -right-4 -bottom-20 hidden w-48 rotate-3 border border-border-subtle bg-surface p-5 md:block"
             >
               <p className="font-signature text-base leading-tight text-primary">
                 &ldquo;Discipline isn&apos;t a mood — it&apos;s something you show up for.&rdquo;
@@ -150,8 +150,11 @@ export function Hero() {
           <div className="relative aspect-[4/6] w-full">
             <HeroIdentityPanel />
           </div>
-          <div className="font-caption absolute -bottom-5 -left-8 z-20 h-40 bg-primary p-4 text-[10px] tracking-widest text-primary-foreground [writing-mode:vertical-rl]">
-            Archive 01 // 2026
+          {/* Die-cut folder tab, same shape/class as the Creating-world archive
+              grid — replaces the old vertical side tag with the protruding
+              tab treatment from the Stitch homepage mockup. */}
+          <div className="folder-tab font-caption absolute -top-4 left-6 z-20 flex h-9 w-44 items-end bg-primary px-4 pb-1.5 text-[10px] tracking-widest text-primary-foreground">
+            Volume I // 2026
           </div>
         </motion.div>
       </div>

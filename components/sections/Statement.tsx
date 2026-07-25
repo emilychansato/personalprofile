@@ -10,15 +10,29 @@ export function Statement() {
 
   return (
     <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <motion.p style={{ opacity }} className="text-2xl leading-snug font-medium text-foreground sm:text-[2.15rem]">
-          I&apos;m an incoming Grade 12 student, a three-time national karate champion, and someone who&apos;s spent the last
-          few years learning that most of what actually shapes a person{" "}
-          <span className="font-serif text-primary italic">doesn&apos;t fit on a résumé</span>. This archive is
-          organized the way my life actually feels — not chronologically, but by the different worlds I move
-          between.
-        </motion.p>
-        <p className="font-signature mt-8 text-lg text-primary">— Emily</p>
+      <div className="mx-auto max-w-3xl px-6 sm:px-8">
+        {/* "The Collector's Note" — archival-card treatment adapted from the
+            Stitch homepage mockup's narrative section. Same real bio copy
+            that lived here before; only the frame changed. */}
+        <div className="shadow-premium relative border border-border-subtle bg-surface p-8 sm:p-14">
+          <span className="font-caption absolute top-6 right-6 text-[9px] tracking-widest text-foreground-subtle opacity-60 sm:top-8 sm:right-10">
+            Item ref: 008-collector
+          </span>
+          <h2 className="font-serif border-b border-border-subtle pb-4 text-3xl text-foreground italic sm:text-4xl">
+            The Collector&apos;s Note
+          </h2>
+          <motion.p
+            style={{ opacity }}
+            className="mt-8 text-xl leading-relaxed font-medium text-foreground sm:text-2xl"
+          >
+            I&apos;m an incoming Grade 12 student, a three-time national karate champion, and someone who&apos;s spent
+            the last few years learning that most of what actually shapes a person{" "}
+            <span className="font-serif text-primary italic">doesn&apos;t fit on a résumé</span>. This archive is
+            organized the way my life actually feels — not chronologically, but by the different worlds I move
+            between.
+          </motion.p>
+          <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">— Emily</p>
+        </div>
       </div>
     </section>
   );

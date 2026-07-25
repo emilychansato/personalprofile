@@ -137,6 +137,13 @@ body {
   border-radius: 0.25rem;
 }
 
+/* Die-cut manila folder tab — shared by the Hero archive tag and the
+   Creating-world archive grid (components/worlds/creating/CreatingArchive.tsx)
+   so both stay visually identical rather than drifting apart. */
+.folder-tab {
+  clip-path: polygon(0% 100%, 0% 20%, 5% 0%, 30% 0%, 35% 20%, 100% 20%, 100% 100%);
+}
+
 /* Thick-bordered photo/panel frame used sparingly as an accent, not a default. */
 .polaroid-frame {
   background: var(--surface);

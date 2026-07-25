@@ -50,11 +50,10 @@ function FolderTab({
   return (
     <div
       className={cn(
-        "absolute -top-7 left-4 flex h-10 w-40 items-end bg-accent px-4 pb-1.5",
+        "folder-tab absolute -top-7 left-4 flex h-10 w-40 items-end bg-accent px-4 pb-1.5",
         rotate,
         className
       )}
-      style={{ clipPath: "polygon(0% 100%, 0% 20%, 5% 0%, 30% 0%, 35% 20%, 100% 20%, 100% 100%)" }}
     >
       <span className="font-caption truncate text-[9px] text-primary">{label}</span>
     </div>
