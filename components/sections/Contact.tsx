@@ -11,7 +11,6 @@ import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
 import { useToast } from "@/components/ui/Toast";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
-import { LocationPopup } from "@/components/ui/LocationPopup";
 import { MagneticButton } from "@/components/ui/MagneticButton";
 import { cn } from "@/lib/utils";
 
@@ -90,48 +89,44 @@ export function Contact() {
 
           <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr]">
             <Reveal delay={0.1}>
-              <div className="flex flex-row items-start gap-6">
-                <div className="min-w-0">
-                  <button
-                    onClick={copyEmail}
-                    className="group flex items-center gap-2 border-b border-border-strong pb-2 text-left text-lg text-foreground transition-colors hover:text-primary"
-                  >
-                    {profile.email}
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.span
-                        key={copied ? "check" : "copy"}
-                        initial={{ scale: 0.6, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        exit={{ scale: 0.6, opacity: 0 }}
-                        transition={{ duration: 0.15 }}
-                        className="text-foreground-subtle"
+              <div className="min-w-0">
+                <button
+                  onClick={copyEmail}
+                  className="group flex items-center gap-2 border-b border-border-strong pb-2 text-left text-lg text-foreground transition-colors hover:text-primary"
+                >
+                  {profile.email}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={copied ? "check" : "copy"}
+                      initial={{ scale: 0.6, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      exit={{ scale: 0.6, opacity: 0 }}
+                      transition={{ duration: 0.15 }}
+                      className="text-foreground-subtle"
+                    >
+                      {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                    </motion.span>
+                  </AnimatePresence>
+                </button>
+
+                <p className="mt-6 text-sm text-foreground-muted">{profile.location}</p>
+
+                <div className="mt-8 flex gap-5">
+                  {socialLinks.map((link) => {
+                    const Icon = iconMap[link.icon] ?? Mail;
+                    return (
+                      <a
+                        key={link.label}
+                        href={link.href}
+                        aria-label={link.label}
+                        className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
                       >
-                        {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
-                      </motion.span>
-                    </AnimatePresence>
-                  </button>
-
-                  <p className="mt-6 text-sm text-foreground-muted">{profile.location}</p>
-
-                  <div className="mt-8 flex gap-5">
-                    {socialLinks.map((link) => {
-                      const Icon = iconMap[link.icon] ?? Mail;
-                      return (
-                        <a
-                          key={link.label}
-                          href={link.href}
-                          aria-label={link.label}
-                          className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
-                        >
-                          <Icon className="h-4 w-4" />
-                          {link.label}
-                        </a>
-                      );
-                    })}
-                  </div>
+                        <Icon className="h-4 w-4" />
+                        {link.label}
+                      </a>
+                    );
+                  })}
                 </div>
-
-                <LocationPopup caption={profile.location} className="mt-1" />
               </div>
             </Reveal>
 
