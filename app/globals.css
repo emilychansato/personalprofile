@@ -83,6 +83,17 @@
     0%, 45% { opacity: 1; }
     50%, 100% { opacity: 0; }
   }
+
+  /* Slow continuous record-player spin — Tailwind's built-in animate-spin
+     is a fast 1s loading-spinner speed, wrong feel for a vinyl. No static
+     rotate class on the same element — a "to: 360deg" keyframe animates
+     from whatever transform is already there, which would jump on every
+     loop restart if a static rotation were also set. */
+  --animate-vinyl-spin: vinyl-spin 3s linear infinite;
+
+  @keyframes vinyl-spin {
+    to { transform: rotate(360deg); }
+  }
 }
 
 * {

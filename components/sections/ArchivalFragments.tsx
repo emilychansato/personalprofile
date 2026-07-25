@@ -102,13 +102,16 @@ export function ArchivalFragments() {
               </span>
 
               <div className="relative">
-                <div className="float-element absolute -top-3 -right-3 z-20 h-16 w-16 rotate-12">
+                {/* Bigger and hangs off further than before, but the top
+                    offset stays modest so it doesn't creep back up into
+                    the "Current fav song" heading above. */}
+                <div className="float-element absolute -top-5 -right-9 z-20 h-28 w-28 rotate-12">
                   <Image
                     src="/homepage/miffy-headphones.png"
                     alt=""
                     aria-hidden
                     fill
-                    sizes="64px"
+                    sizes="112px"
                     className="object-contain drop-shadow-md"
                   />
                 </div>
@@ -123,12 +126,15 @@ export function ArchivalFragments() {
                   />
                 </div>
 
-                {/* data-spin: hook for the future spinning animation.
-                    Hangs off the corner on purpose. */}
-                <div
-                  data-spin="pending"
-                  className="absolute -right-6 -bottom-6 z-10 h-20 w-20 rotate-12 drop-shadow-lg"
-                >
+                {/* Spinning vinyl — animate-vinyl-spin (3s linear infinite,
+                    defined in globals.css) instead of Tailwind's built-in
+                    animate-spin, which is a fast 1s loading-spinner speed.
+                    No static rotate class here on purpose: a "to: 360deg"
+                    keyframe animates from whatever transform is already on
+                    the element, so a static rotate would make it jump once
+                    per loop instead of spinning seamlessly. Hangs off the
+                    bottom-left corner deliberately. */}
+                <div className="absolute -bottom-8 -left-8 z-10 h-20 w-20 animate-vinyl-spin drop-shadow-lg">
                   <Image
                     src="/homepage/vinyl-record.png"
                     alt="A vinyl record"
