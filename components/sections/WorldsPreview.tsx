@@ -52,14 +52,17 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
 
   return (
     <section id="worlds" className="overflow-hidden py-28 sm:py-36">
-      <div className="mx-auto max-w-4xl px-6 sm:px-8">
+      {/* "MY WORLDS INDEX" — flanking hairlines, per the Stitch mockup's
+          Dossier Index heading. No subheading; the panels speak for themselves. */}
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Reveal>
-          <span className="font-caption text-[11px] text-primary">My Worlds</span>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-            Six worlds, one person. Start wherever pulls you in.
-          </p>
+          <div className="flex items-center gap-6">
+            <span className="h-px flex-grow bg-border-strong" />
+            <h2 className="font-caption text-center text-xs tracking-[0.4em] text-foreground-muted uppercase">
+              My Worlds Index
+            </h2>
+            <span className="h-px flex-grow bg-border-strong" />
+          </div>
         </Reveal>
       </div>
 
