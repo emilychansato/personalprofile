@@ -45,20 +45,23 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
           onNavigate();
         }
       }}
-      className="group bg-surface shadow-premium hover:shadow-premium-lg relative block overflow-hidden rounded-lg border border-border-subtle px-8 pt-9 transition-shadow duration-300 sm:px-11 sm:pt-10"
+      className="group shadow-premium hover:shadow-premium-lg relative block overflow-hidden border border-white/10 bg-[#171112] px-8 pt-9 text-[#f3f0ef] transition-shadow duration-300 sm:px-11 sm:pt-10"
     >
-      <span className="chip font-caption text-[11px]">{momentsPreview.kicker}</span>
-      <h3 className="font-serif mt-3 text-3xl text-foreground italic sm:text-4xl">
+      {/* "Off the Record" dark-card treatment from the Stitch mockup — the
+          real cursor-trail interaction below is unchanged, same as keeping
+          the Hero's lanyard in the mockup's photo slot. */}
+      <span className="font-caption text-[11px] tracking-widest text-[#d4c78f] uppercase">
+        {momentsPreview.kicker}
+      </span>
+      <h3 className="font-serif mt-3 text-3xl text-[#f3f0ef] italic sm:text-4xl">
         {momentsPreview.label.toLowerCase()}
       </h3>
-      <p className="mt-3 max-w-md text-[15px] leading-relaxed text-foreground-muted">
-        {momentsPreview.summary}
-      </p>
+      <p className="mt-3 max-w-md text-[15px] leading-relaxed text-[#c2a9ad]">{momentsPreview.summary}</p>
 
       <div className="relative mt-6 h-[180px] sm:h-[220px]">
         <span
           aria-hidden
-          className="font-serif pointer-events-none absolute -bottom-6 left-1/2 w-full -translate-x-1/2 rotate-[-3deg] text-center text-[5.5rem] leading-none text-primary/[0.07] italic select-none sm:text-[7.5rem]"
+          className="font-serif pointer-events-none absolute -bottom-6 left-1/2 w-full -translate-x-1/2 rotate-[-3deg] text-center text-[5.5rem] leading-none text-white/5 italic select-none sm:text-[7.5rem]"
         >
           {momentsPreview.label}
         </span>
@@ -72,11 +75,9 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
         )}
       </div>
 
-      <div className="relative flex items-center justify-between border-t border-border-subtle py-4">
-        <span className="font-caption text-[11px] text-foreground-subtle">
-          {photoCount} photos, off the record
-        </span>
-        <span className="bg-primary text-primary-foreground flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full transition-transform duration-300 ease-out group-hover:scale-[1.08]">
+      <div className="relative flex items-center justify-between border-t border-white/10 py-4">
+        <span className="font-caption text-[11px] text-[#8f7579]">{photoCount} photos, off the record</span>
+        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#d4c78f] text-[#171112] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
           <ArrowRight size={18} />
         </span>
       </div>
