@@ -7,10 +7,9 @@ import { Reveal } from "@/public/animations/Reveal";
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
 // Per Emily: use the mockup's placeholder text for now (Little Joys, Quick
 // Intel, Future Wishes) — she'll swap in her own real answers later — with
-// one real substitution already in: the "Now Playing" song. The mockup's
-// two purely-photographic cards (an analog camera polaroid, a vinyl/photo
-// backdrop behind the rotation note) are dropped rather than faked, since
-// there's no real photo for either yet.
+// one real substitution already in: the "Now Playing" song. Two aesthetic
+// quote images and four corkboard pin/clip decorations (also supplied by
+// Emily) are layered on top for the scrapbook feel.
 const LITTLE_JOYS = ["Fresh matcha", "Rainy days in Vancouver", "The perfect kata", "Ink on heavy paper"];
 
 const QUICK_INTEL = ["Fluent in 3 languages", "Started working at 13", "Night owl by design"];
@@ -31,9 +30,13 @@ export function ArchivalFragments() {
           </div>
         </Reveal>
 
-        <div className="mt-16 flex flex-wrap items-start justify-center gap-10 sm:gap-14">
+        <div className="mt-20 flex flex-wrap items-start justify-center gap-x-10 gap-y-16 sm:gap-x-14">
           <Reveal delay={0.05}>
-            <div className="noise shadow-premium w-60 -rotate-2 border border-border-subtle bg-surface p-6">
+            <div className="noise shadow-premium relative w-60 -rotate-2 border border-border-subtle bg-surface p-6">
+              {/* Wooden pushpin (references/stitch-home-v1/layout/pin3.png) */}
+              <div className="absolute -top-8 left-1/2 h-12 w-12 -translate-x-1/2 -rotate-6">
+                <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+              </div>
               <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] tracking-widest text-primary uppercase">
                 Little joys // log
               </h3>
@@ -46,7 +49,19 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="noise shadow-premium w-48 rotate-3 bg-manila p-5">
+            <div className="noise shadow-premium relative w-48 rotate-3 bg-manila p-5">
+              {/* Paperclip (references/stitch-home-v1/layout/pin2.png),
+                  clipped onto the top edge like a real note. */}
+              <div className="absolute -top-6 -right-3 h-14 w-14 rotate-45">
+                <Image
+                  src="/homepage/pin-paperclip.png"
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="56px"
+                  className="object-contain"
+                />
+              </div>
               <h3 className="font-caption text-[10px] font-bold uppercase">Quick intel</h3>
               <div className="font-mono mt-3 space-y-2 text-xs text-foreground italic">
                 {QUICK_INTEL.map((fact) => (
@@ -77,7 +92,18 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="noise shadow-premium w-56 rotate-2 border border-border-subtle bg-surface p-6">
+            <div className="noise shadow-premium relative w-56 rotate-2 border border-border-subtle bg-surface p-6">
+              {/* Safety pin (references/stitch-home-v1/layout/pin4.png) */}
+              <div className="absolute -top-6 left-6 h-12 w-12 rotate-90">
+                <Image
+                  src="/homepage/pin-safetypin.png"
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="48px"
+                  className="object-contain"
+                />
+              </div>
               <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] tracking-widest text-primary uppercase">
                 Future wishes // log
               </h3>
@@ -86,6 +112,43 @@ export function ArchivalFragments() {
                   <li key={wish}>- {wish}</li>
                 ))}
               </ul>
+            </div>
+          </Reveal>
+
+          {/* Two aesthetic quote images Emily added — pinned to the board
+              like the rest of the fragments rather than laid out as
+              separate "content" cards. */}
+          <Reveal delay={0.25}>
+            <div className="shadow-premium-lg relative w-44 rotate-3 bg-white p-2 pb-4">
+              <div className="absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
+                <Image src="/homepage/pin-clip.png" alt="" aria-hidden fill sizes="56px" className="object-contain" />
+              </div>
+              <div className="relative aspect-[736/910] w-full overflow-hidden">
+                <Image
+                  src="/homepage/quote-card-1.jpg"
+                  alt="&ldquo;If not now, when?&rdquo; — a printed quote card"
+                  fill
+                  sizes="176px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.3}>
+            <div className="shadow-premium-lg relative w-56 -rotate-2 bg-white p-2 pb-3">
+              <div className="absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
+                <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+              </div>
+              <div className="relative aspect-[455/307] w-full overflow-hidden">
+                <Image
+                  src="/homepage/quote-card-2.jpg"
+                  alt="A postcard reading &ldquo;always find time for the things that make you feel happy to be alive&rdquo;"
+                  fill
+                  sizes="224px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </Reveal>
         </div>
