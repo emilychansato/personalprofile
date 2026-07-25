@@ -31,13 +31,13 @@ export function WeeklyDispatch() {
                 inset percentages below line up with the screen exactly.
                 Swap the placeholder div for a real <Image> once there's a
                 photo to drop in. */}
-            <div className="relative mx-auto w-[180px] shrink-0 -rotate-6 sm:mr-[-1rem] sm:w-[220px]">
+            <div className="relative mx-auto w-[220px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[280px]">
               <div className="relative aspect-[360/640] w-full">
                 <Image
                   src="/homepage/digicam-border.png"
                   alt="A digital camera, back-facing, with its LCD screen visible, decorated with stars and a flower"
                   fill
-                  sizes="220px"
+                  sizes="280px"
                   className="object-contain drop-shadow-lg"
                   priority
                 />
@@ -51,7 +51,7 @@ export function WeeklyDispatch() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <div className="noise shadow-premium z-10 w-full max-w-[300px] rotate-3 border border-border-subtle bg-manila p-5">
+            <div className="noise shadow-premium z-10 w-full max-w-[220px] rotate-6 border border-border-subtle bg-manila p-5">
               <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] font-bold tracking-widest uppercase">
                 Specimen label: 042
               </h3>
