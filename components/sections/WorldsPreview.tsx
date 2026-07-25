@@ -14,11 +14,12 @@ const WORLD_PHOTO: Partial<Record<string, string>> = {
   speaking: "/worlds/speaking/team-stage.jpg",
 };
 
-// Exact per-folder colors lifted from the Stitch mockup's hex values
-// (references/stitch-home-v1/layout.html), matched by world identity rather
-// than position — Karate keeps its tan folder, Creating keeps its black
-// one, etc. Deliberately literal hex, not the site's adapted tokens, per
-// explicit request to match the mockup exactly, colors included.
+// Soft neutral-warm palette — light pink, beige, light brown, taupe, and a
+// warm off-white — chosen after several rounds of side-by-side comparison
+// (see the palette-comparison artifacts from that session). Deliberately
+// one coordinated family rather than five unrelated hues, per explicit
+// request ("too many colors will make the entire website look
+// uncoordinated"), and deliberately no burgundy/coral/mustard.
 const WORLD_THEME: Record<
   string,
   {
@@ -33,57 +34,56 @@ const WORLD_THEME: Record<
   }
 > = {
   karate: {
-    panel: "bg-[#f2e7c3]",
-    tabText: "text-[#4a473b]/80",
-    spine: "bg-[#e8dbb0]",
-    spineText: "text-[#4a473b]/70",
-    eyebrow: "text-[#5e1224]",
-    title: "text-[#1b1c1c]",
-    paragraph: "text-[#4a473b]",
-    link: "text-[#5e1224]",
+    panel: "bg-[#f2d9dd]",
+    tabText: "text-[#5c2a34]/80",
+    spine: "bg-[#e0bcc2]",
+    spineText: "text-[#5c2a34]/70",
+    eyebrow: "text-[#7a3a46]",
+    title: "text-[#5c2a34]",
+    paragraph: "text-[#5c2a34]/80",
+    link: "text-[#7a3a46]",
   },
   speaking: {
-    panel: "bg-[#e4e2e1]",
-    tabText: "text-[#4a473b]/80",
-    spine: "bg-[#dcd9d9]",
-    spineText: "text-[#4a473b]/70",
-    eyebrow: "text-[#9a4150]",
-    title: "text-[#1b1c1c]",
-    paragraph: "text-[#4a473b]",
-    link: "text-[#5e1224]",
+    panel: "bg-[#e8dcc8]",
+    tabText: "text-[#4a3d28]/80",
+    spine: "bg-[#d6c6ac]",
+    spineText: "text-[#4a3d28]/70",
+    eyebrow: "text-[#6e5a3c]",
+    title: "text-[#4a3d28]",
+    paragraph: "text-[#4a3d28]/80",
+    link: "text-[#6e5a3c]",
   },
   work: {
-    panel: "bg-[#d5c4ad]",
-    tabText: "text-[#4a473b]/80",
-    spine: "bg-[#c8b7a0]",
-    spineText: "text-[#4a473b]/80",
-    eyebrow: "text-[#504534]",
-    title: "text-[#1b1c1c]",
-    paragraph: "text-[#4a473b]",
-    link: "text-[#5e1224]",
+    panel: "bg-[#c9a789]",
+    tabText: "text-[#3c2818]/80",
+    spine: "bg-[#b3906f]",
+    spineText: "text-[#3c2818]/80",
+    eyebrow: "text-[#5c3d24]",
+    title: "text-[#3c2818]",
+    paragraph: "text-[#3c2818]/80",
+    link: "text-[#5c3d24]",
   },
   creating: {
-    // Deep warm espresso brown instead of the mockup's flat black — still
-    // reads as the moody, moodier folder, but the warm undertone actually
-    // sits with the tan/cream family instead of clashing against it.
-    panel: "bg-[#3a2a18]",
-    tabText: "text-white/60",
-    spine: "bg-[#2a1e11]",
-    spineText: "text-white/40",
-    eyebrow: "text-[#d4c78f]",
-    title: "text-[#fcf9f8]",
-    paragraph: "text-[#fcf9f8]/70",
-    link: "text-[#d4c78f]",
+    // Taupe — the deepest/anchor tone in this palette, standing in for the
+    // mockup's black without introducing an unrelated hue.
+    panel: "bg-[#8a7566]",
+    tabText: "text-white/70",
+    spine: "bg-[#6e5c50]",
+    spineText: "text-white/50",
+    eyebrow: "text-[#e0d4c6]",
+    title: "text-[#f3ece4]",
+    paragraph: "text-[#f3ece4]/80",
+    link: "text-[#e0d4c6]",
   },
   school: {
-    panel: "bg-[#fcf9f2]",
-    tabText: "text-[#4a473b]/80",
-    spine: "bg-[#f5f1e6]",
-    spineText: "text-[#4a473b]/70",
-    eyebrow: "text-[#5e1224]",
-    title: "text-[#1b1c1c]",
-    paragraph: "text-[#4a473b]",
-    link: "text-[#5e1224]",
+    panel: "bg-[#dcd0c4]",
+    tabText: "text-[#3f3628]/80",
+    spine: "bg-[#c7b9a8]",
+    spineText: "text-[#3f3628]/70",
+    eyebrow: "text-[#5c4e3c]",
+    title: "text-[#3f3628]",
+    paragraph: "text-[#3f3628]/80",
+    link: "text-[#5c4e3c]",
   },
 };
 
