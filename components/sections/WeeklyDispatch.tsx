@@ -31,7 +31,7 @@ export function WeeklyDispatch() {
                 inset percentages below line up with the screen exactly.
                 Swap the placeholder div for a real <Image> once there's a
                 photo to drop in. */}
-            <div className="relative mx-auto w-full max-w-[220px] -rotate-6 sm:-mr-4">
+            <div className="relative mx-auto w-[180px] shrink-0 -rotate-6 sm:mr-[-1rem] sm:w-[220px]">
               <div className="relative aspect-[360/640] w-full">
                 <Image
                   src="/homepage/digicam-border.png"
