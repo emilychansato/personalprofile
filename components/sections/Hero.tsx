@@ -94,29 +94,6 @@ export function Hero() {
               />
             </motion.h1>
 
-            <div className="relative mt-10 max-w-lg">
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
-                className="text-xl leading-tight font-medium text-foreground"
-              >
-                This is just{" "}
-                <span className="bg-primary px-2 text-primary-foreground italic">a peek into my life</span>.
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-                className="mt-4 text-sm leading-relaxed text-foreground-muted"
-              >
-                I&apos;m an incoming Grade 12 student at Sentinel Secondary School, a three-time national karate
-                champion, and someone who&apos;s spent the last few years learning that discipline, work, and
-                curiosity all shape a person more than any single title does. This archive is where I put it
-                together.
-              </motion.p>
-            </div>
-
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
