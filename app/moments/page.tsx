@@ -1,5 +1,4 @@
-import { readdirSync, readFileSync } from "fs";
-import path from "path";
+import { readFileSync } from "fs";
 import type { Metadata } from "next";
 import exifr from "exifr";
 import { profile } from "@/data/profile";
@@ -7,19 +6,18 @@ import { momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { MomentsGallery } from "@/components/sections/MomentsGallery";
 import type { DomeImage } from "@/components/ui/DomeGallery";
+import { listPhotoFiles, absolutePhotoPath, captionFromFilename } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: momentsPreview.label,
   description: momentsPreview.summary,
 };
 
-const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
-
-// "Month Year", e.g. "June 2025" — the brief caption shown when a photo is
-// opened. Pulled from EXIF capture date where the file still has it (some of
-// the originally-HEIC photos lost their EXIF block during conversion, so
-// this is best-effort, not guaranteed per photo).
-async function getCaption(absolutePath: string): Promise<string | undefined> {
+// "Month Year", e.g. "June 2025" — fallback caption for photos Emily hasn't
+// deliberately named yet. Pulled from EXIF capture date where the file still
+// has it (some of the originally-HEIC photos lost their EXIF block during
+// conversion, so this is best-effort, not guaranteed per photo).
+async function getExifCaption(absolutePath: string): Promise<string | undefined> {
   try {
     // exifr's own path-reading branch depends on dynamically requiring `fs`/
     // `zlib`, which fails silently under Next's server bundling ("Couldn't
@@ -36,19 +34,25 @@ async function getCaption(absolutePath: string): Promise<string | undefined> {
 }
 
 // Reads public/photos directly at build/request time, so dropping new photos
-// in that folder is the entire "add a photo" workflow — no data file to maintain.
+// in that folder is the entire "add a photo" workflow — no data file to
+// maintain. A deliberately-named file (e.g. "kimbap during sunset
+// overlooking Seoul .jpg") becomes its own caption; camera-default names
+// (IMG_1234.jpg) fall back to the EXIF capture date instead.
 async function getPhotos(): Promise<DomeImage[]> {
-  const dir = path.join(process.cwd(), "public", "photos");
-  const files = readdirSync(dir)
-    .filter((file) => IMAGE_EXTENSIONS.has(path.extname(file).toLowerCase()))
-    .sort();
+  const files = listPhotoFiles();
 
   return Promise.all(
     files.map(async (file, i) => {
-      const caption = await getCaption(path.join(dir, file));
+      const namedCaption = captionFromFilename(file);
+      const caption = namedCaption ?? (await getExifCaption(absolutePhotoPath(file)));
+      const alt = namedCaption
+        ? namedCaption
+        : caption
+          ? `A moment from ${caption}`
+          : `A moment from Emily's archive, ${i + 1} of ${files.length}`;
       return {
         src: `/photos/${file}`,
-        alt: caption ? `A moment from ${caption}` : `A moment from Emily's archive, ${i + 1} of ${files.length}`,
+        alt,
         caption,
       };
     })
