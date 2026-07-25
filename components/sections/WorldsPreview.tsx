@@ -44,7 +44,7 @@ const WORLD_THEME: Record<
   },
   speaking: {
     panel: "bg-[#e4e2e1]",
-    tabText: "text-white",
+    tabText: "text-[#4a473b]/80",
     spine: "bg-[#dcd9d9]",
     spineText: "text-[#4a473b]/70",
     eyebrow: "text-[#9a4150]",
@@ -87,12 +87,6 @@ const WORLD_THEME: Record<
   },
 };
 
-// speaking's folder tab is the one exception that's burgundy instead of
-// matching the panel color, per the mockup.
-const TAB_BG_OVERRIDE: Partial<Record<string, string>> = {
-  speaking: "bg-[#5e1224]",
-};
-
 // Same names/summaries as before — only the card shell and interaction
 // changed. Draft worlds keep their "coming soon" signal, just folded into
 // the description since this card layout has no separate status tab.
@@ -110,7 +104,7 @@ const cardItems: CardItem[] = worlds.map((world) => {
     linkHref: `/worlds/${world.slug}`,
     theme: {
       panel: theme.panel,
-      tab: TAB_BG_OVERRIDE[world.slug] ?? theme.panel,
+      tab: theme.panel,
       tabText: theme.tabText,
       spine: theme.spine,
       spineText: theme.spineText,
