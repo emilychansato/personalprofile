@@ -65,119 +65,151 @@ export function Contact() {
   return (
     <section id="contact" className="py-28 sm:py-36">
       <div className="mx-auto max-w-4xl px-6 sm:px-8">
-        <Reveal>
-          <span className="font-caption text-[11px] text-primary">Contact</span>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="font-serif mt-4 text-4xl text-foreground italic sm:text-5xl">Say hello.</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-4 max-w-md text-foreground-muted">
-            Whether it&apos;s about karate, school, or an opportunity — reach out and I&apos;ll get back to you.
-          </p>
-        </Reveal>
+        {/* "Archive Inquiry" card treatment, adapted from the Stitch mockup's
+            contact section — same real fields, schema, and /api/contact
+            submit logic as before, just framed like the rest of the archive. */}
+        <div className="noise shadow-premium-lg relative border border-border-subtle bg-manila/25 p-8 sm:p-12 lg:p-16">
+          <div className="folder-tab font-caption absolute -top-6 left-8 flex h-9 w-40 items-end bg-primary px-4 pb-1.5 text-[10px] tracking-widest text-primary-foreground sm:left-12">
+            Form // Inquiry
+          </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+          <Reveal>
+            <span className="font-caption text-[11px] text-primary">Contact</span>
+          </Reveal>
+          <Reveal delay={0.05}>
+            <h2 className="font-serif mt-4 text-4xl text-foreground italic sm:text-5xl">Say hello.</h2>
+          </Reveal>
           <Reveal delay={0.1}>
-            <div className="flex flex-row items-start gap-6">
-              <div className="min-w-0">
-                <button
-                  onClick={copyEmail}
-                  className="group flex items-center gap-2 border-b border-border-strong pb-2 text-left text-lg text-foreground transition-colors hover:text-primary"
-                >
-                  {profile.email}
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={copied ? "check" : "copy"}
-                      initial={{ scale: 0.6, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      exit={{ scale: 0.6, opacity: 0 }}
-                      transition={{ duration: 0.15 }}
-                      className="text-foreground-subtle"
-                    >
-                      {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
-                    </motion.span>
-                  </AnimatePresence>
-                </button>
-
-                <p className="mt-6 text-sm text-foreground-muted">{profile.location}</p>
-
-                <div className="mt-8 flex gap-5">
-                  {socialLinks.map((link) => {
-                    const Icon = iconMap[link.icon] ?? Mail;
-                    return (
-                      <a
-                        key={link.label}
-                        href={link.href}
-                        aria-label={link.label}
-                        className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
-                      >
-                        <Icon className="h-4 w-4" />
-                        {link.label}
-                      </a>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <LocationPopup caption={profile.location} className="mt-1" />
-            </div>
+            <p className="mt-4 max-w-md text-foreground-muted">
+              Whether it&apos;s about karate, school, or an opportunity — reach out and I&apos;ll get back to you.
+            </p>
           </Reveal>
 
-          <Reveal delay={0.15}>
-            <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
-              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-                <Field label="Name" error={errors.name?.message}>
-                  <input {...register("name")} type="text" placeholder="Your name" className={inputClasses(!!errors.name)} />
-                </Field>
-                <Field label="Email" error={errors.email?.message}>
+          <div className="mt-14 grid grid-cols-1 gap-14 lg:grid-cols-[0.8fr_1.2fr]">
+            <Reveal delay={0.1}>
+              <div className="flex flex-row items-start gap-6">
+                <div className="min-w-0">
+                  <button
+                    onClick={copyEmail}
+                    className="group flex items-center gap-2 border-b border-border-strong pb-2 text-left text-lg text-foreground transition-colors hover:text-primary"
+                  >
+                    {profile.email}
+                    <AnimatePresence mode="wait" initial={false}>
+                      <motion.span
+                        key={copied ? "check" : "copy"}
+                        initial={{ scale: 0.6, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.6, opacity: 0 }}
+                        transition={{ duration: 0.15 }}
+                        className="text-foreground-subtle"
+                      >
+                        {copied ? <Check className="h-4 w-4 text-emerald-500" /> : <Copy className="h-4 w-4" />}
+                      </motion.span>
+                    </AnimatePresence>
+                  </button>
+
+                  <p className="mt-6 text-sm text-foreground-muted">{profile.location}</p>
+
+                  <div className="mt-8 flex gap-5">
+                    {socialLinks.map((link) => {
+                      const Icon = iconMap[link.icon] ?? Mail;
+                      return (
+                        <a
+                          key={link.label}
+                          href={link.href}
+                          aria-label={link.label}
+                          className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
+                        >
+                          <Icon className="h-4 w-4" />
+                          {link.label}
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <LocationPopup caption={profile.location} className="mt-1" />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.15}>
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-7">
+                <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
+                  <Field label="Name" error={errors.name?.message}>
+                    <input
+                      {...register("name")}
+                      type="text"
+                      placeholder="Your name"
+                      className={inputClasses(!!errors.name)}
+                    />
+                  </Field>
+                  <Field label="Email" error={errors.email?.message}>
+                    <input
+                      {...register("email")}
+                      type="email"
+                      placeholder="you@example.com"
+                      className={inputClasses(!!errors.email)}
+                    />
+                  </Field>
+                </div>
+                <Field label="Subject" error={errors.subject?.message}>
                   <input
-                    {...register("email")}
-                    type="email"
-                    placeholder="you@example.com"
-                    className={inputClasses(!!errors.email)}
+                    {...register("subject")}
+                    type="text"
+                    placeholder="What's this about?"
+                    className={inputClasses(!!errors.subject)}
                   />
                 </Field>
-              </div>
-              <Field label="Subject" error={errors.subject?.message}>
-                <input
-                  {...register("subject")}
-                  type="text"
-                  placeholder="What's this about?"
-                  className={inputClasses(!!errors.subject)}
-                />
-              </Field>
-              <Field label="Message" error={errors.message?.message}>
-                <textarea
-                  {...register("message")}
-                  rows={4}
-                  placeholder="Write your message..."
-                  className={cn(inputClasses(!!errors.message), "resize-none")}
-                />
-              </Field>
+                <Field label="Message" error={errors.message?.message}>
+                  <textarea
+                    {...register("message")}
+                    rows={4}
+                    placeholder="Write your message..."
+                    className={cn(inputClasses(!!errors.message), "resize-none")}
+                  />
+                </Field>
 
-              <MagneticButton type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
-                <AnimatePresence mode="wait" initial={false}>
-                  {isSubmitting ? (
-                    <motion.span key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Sending...
-                    </motion.span>
-                  ) : status === "success" ? (
-                    <motion.span key="success" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
-                      <Check className="h-4 w-4" />
-                      Sent!
-                    </motion.span>
-                  ) : (
-                    <motion.span key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex items-center gap-2">
-                      <Send className="h-4 w-4" />
-                      Send Message
-                    </motion.span>
-                  )}
-                </AnimatePresence>
-              </MagneticButton>
-            </form>
-          </Reveal>
+                <MagneticButton type="submit" disabled={isSubmitting} className="w-full sm:w-auto">
+                  <AnimatePresence mode="wait" initial={false}>
+                    {isSubmitting ? (
+                      <motion.span
+                        key="loading"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2"
+                      >
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Sending...
+                      </motion.span>
+                    ) : status === "success" ? (
+                      <motion.span
+                        key="success"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2"
+                      >
+                        <Check className="h-4 w-4" />
+                        Sent!
+                      </motion.span>
+                    ) : (
+                      <motion.span
+                        key="idle"
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="flex items-center gap-2"
+                      >
+                        <Send className="h-4 w-4" />
+                        Send Message
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </MagneticButton>
+              </form>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>
