@@ -1,11 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
-
-// Real track — https://open.spotify.com/track/1K6oXSGIexEyNnv2cS6vKr
-const SPOTIFY_TRACK_ID = "1K6oXSGIexEyNnv2cS6vKr";
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
@@ -40,10 +37,27 @@ const QUICK_INTEL = [
 const FUTURE_WISHES = ["A long-haired dachshund bestfriend", "Yogurt prices drop", "[ placeholder for etc ]"];
 
 export function ArchivalFragments() {
-  // Click-to-play on Miffy — toggles a Spotify embed instead of hosting the
-  // actual song file ourselves (Emily's call, over self-hosting an mp3:
-  // this way playback/licensing is Spotify's, not this domain's).
+  // Click-to-play on Miffy — a real <audio> element (hidden, no visible
+  // player), same approach as the franceszhao.ca/about reference Emily
+  // pointed to. Spotify's iframe embed was tried first but doesn't
+  // reliably autoplay (cross-origin iframes largely ignore the calling
+  // page's user-gesture context), so this is a locally-hosted ~25s clip
+  // instead — audio autoplay IS reliably allowed here specifically because
+  // play() is called directly from within the click handler.
   const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const toggleSong = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play();
+      setIsPlaying(true);
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
 
   return (
     <section className="border-t border-border-subtle py-24 sm:py-32">
@@ -147,12 +161,12 @@ export function ArchivalFragments() {
                     the "Current fav song" heading above. Now interactive:
                     hover shows a tooltip (pure CSS group-hover, same
                     pattern as the lock icon's hover caption elsewhere on
-                    the site), click toggles the Spotify embed below. */}
+                    the site), click starts/stops the hidden audio clip. */}
                 <button
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
-                    setIsPlaying((playing) => !playing);
+                    toggleSong();
                   }}
                   aria-label={isPlaying ? "Pause Transform by Daniel Caesar" : "Play Transform by Daniel Caesar"}
                   aria-pressed={isPlaying}
@@ -205,19 +219,16 @@ export function ArchivalFragments() {
                 Transform — Daniel Caesar
               </p>
 
-              {isPlaying && (
-                <div className="shadow-premium-lg mt-3 overflow-hidden rounded-xl" onClick={(e) => e.stopPropagation()}>
-                  <iframe
-                    title="Transform — Daniel Caesar, on Spotify"
-                    src={`https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator&autoplay=1`}
-                    width="100%"
-                    height="80"
-                    frameBorder={0}
-                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                    loading="lazy"
-                  />
-                </div>
-              )}
+              {/* Hidden — no visible player, just the click-to-play/pause
+                  behavior on Miffy above. A ~25s clip (public/audio/
+                  transform-daniel-caesar.mp3), not the full track. */}
+              <audio
+                ref={audioRef}
+                src="/audio/transform-daniel-caesar.mp3"
+                preload="none"
+                onEnded={() => setIsPlaying(false)}
+                className="hidden"
+              />
             </div>
           </Reveal>
 
