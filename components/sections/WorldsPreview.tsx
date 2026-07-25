@@ -1,34 +1,101 @@
 "use client";
 
-import { Briefcase, GraduationCap, Lightbulb, Mic, Swords, type LucideIcon } from "lucide-react";
 import { worlds } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
 import { MomentsPreviewCard } from "@/components/sections/MomentsPreviewCard";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
 
-const WORLD_ICON: Record<string, LucideIcon> = {
-  karate: Swords,
-  work: Briefcase,
-  school: GraduationCap,
-  creating: Lightbulb,
-  speaking: Mic,
-};
-
-// Real photography only — worlds without a real photo yet fall back to
-// ExpandingCards' branded placeholder (noise + primary + serif initial)
-// rather than unrelated stock photos standing in for Emily's own life.
+// Real photography only — worlds without a real photo yet simply have no
+// photo inset, matching the mockup's folders (none of which use a fake
+// stand-in image).
 const WORLD_PHOTO: Partial<Record<string, string>> = {
   karate: "/worlds/karate-podium.jpg",
   speaking: "/worlds/speaking/team-stage.jpg",
+};
+
+// Exact per-folder colors lifted from the Stitch mockup's hex values
+// (references/stitch-home-v1/layout.html), matched by world identity rather
+// than position — Karate keeps its tan folder, Creating keeps its black
+// one, etc. Deliberately literal hex, not the site's adapted tokens, per
+// explicit request to match the mockup exactly, colors included.
+const WORLD_THEME: Record<
+  string,
+  {
+    panel: string;
+    tabText: string;
+    spine: string;
+    spineText: string;
+    eyebrow: string;
+    title: string;
+    paragraph: string;
+    link: string;
+  }
+> = {
+  karate: {
+    panel: "bg-[#f2e7c3]",
+    tabText: "text-[#4a473b]/80",
+    spine: "bg-[#e8dbb0]",
+    spineText: "text-[#4a473b]/70",
+    eyebrow: "text-[#5e1224]",
+    title: "text-[#1b1c1c]",
+    paragraph: "text-[#4a473b]",
+    link: "text-[#5e1224]",
+  },
+  speaking: {
+    panel: "bg-[#e4e2e1]",
+    tabText: "text-white",
+    spine: "bg-[#dcd9d9]",
+    spineText: "text-[#4a473b]/70",
+    eyebrow: "text-[#9a4150]",
+    title: "text-[#1b1c1c]",
+    paragraph: "text-[#4a473b]",
+    link: "text-[#5e1224]",
+  },
+  work: {
+    panel: "bg-[#d5c4ad]",
+    tabText: "text-[#4a473b]/80",
+    spine: "bg-[#c8b7a0]",
+    spineText: "text-[#4a473b]/80",
+    eyebrow: "text-[#504534]",
+    title: "text-[#1b1c1c]",
+    paragraph: "text-[#4a473b]",
+    link: "text-[#5e1224]",
+  },
+  creating: {
+    panel: "bg-[#1e1e1e]",
+    tabText: "text-white/60",
+    spine: "bg-black",
+    spineText: "text-white/40",
+    eyebrow: "text-[#d4c78f]",
+    title: "text-[#fcf9f8]",
+    paragraph: "text-[#fcf9f8]/70",
+    link: "text-[#d4c78f]",
+  },
+  school: {
+    panel: "bg-[#fcf9f2]",
+    tabText: "text-[#4a473b]/80",
+    spine: "bg-[#f5f1e6]",
+    spineText: "text-[#4a473b]/70",
+    eyebrow: "text-[#5e1224]",
+    title: "text-[#1b1c1c]",
+    paragraph: "text-[#4a473b]",
+    link: "text-[#5e1224]",
+  },
+};
+
+// speaking's folder tab is the one exception that's burgundy instead of
+// matching the panel color, per the mockup.
+const TAB_BG_OVERRIDE: Partial<Record<string, string>> = {
+  speaking: "bg-[#5e1224]",
 };
 
 // Same names/summaries as before — only the card shell and interaction
 // changed. Draft worlds keep their "coming soon" signal, just folded into
 // the description since this card layout has no separate status tab.
 const cardItems: CardItem[] = worlds.map((world) => {
-  const Icon = WORLD_ICON[world.slug];
   const isDraft = world.status === "draft";
+  const theme = WORLD_THEME[world.slug];
   return {
     id: world.slug,
     number: world.number,
@@ -37,8 +104,18 @@ const cardItems: CardItem[] = worlds.map((world) => {
     kicker: world.kicker,
     description: isDraft ? `Coming soon — ${world.summary}` : world.summary,
     imgSrc: WORLD_PHOTO[world.slug],
-    icon: <Icon size={24} />,
     linkHref: `/worlds/${world.slug}`,
+    theme: {
+      panel: theme.panel,
+      tab: TAB_BG_OVERRIDE[world.slug] ?? theme.panel,
+      tabText: theme.tabText,
+      spine: theme.spine,
+      spineText: theme.spineText,
+      eyebrow: theme.eyebrow,
+      title: theme.title,
+      paragraph: theme.paragraph,
+      link: theme.link,
+    },
   };
 });
 

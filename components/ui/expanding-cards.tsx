@@ -4,6 +4,18 @@ import * as React from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+export interface CardTheme {
+  panel: string;
+  tab: string;
+  tabText: string;
+  spine: string;
+  spineText: string;
+  eyebrow: string;
+  title: string;
+  paragraph: string;
+  link: string;
+}
+
 export interface CardItem {
   id: string | number;
   /** Chapter number, e.g. world.number ("01"–"05") — folder tab + eyebrow. */
@@ -20,9 +32,23 @@ export interface CardItem {
   /** Omit for worlds without real photography yet — the panel simply has no
    * photo inset rather than a fake one standing in. */
   imgSrc?: string;
-  icon: React.ReactNode;
   linkHref: string;
+  /** Exact per-item color overrides (literal hex from the Stitch mockup)
+   * — falls back to the site's own tokens if omitted. */
+  theme?: CardTheme;
 }
+
+const DEFAULT_THEME: CardTheme = {
+  panel: "bg-background-alt",
+  tab: "bg-manila",
+  tabText: "text-primary",
+  spine: "bg-manila/20",
+  spineText: "text-foreground-subtle",
+  eyebrow: "text-primary",
+  title: "text-foreground",
+  paragraph: "text-foreground-muted",
+  link: "text-foreground",
+};
 
 interface ExpandingCardsProps extends React.HTMLAttributes<HTMLUListElement> {
   items: CardItem[];
@@ -79,109 +105,122 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         ref={ref}
         {...props}
       >
-        {items.map((item, index) => (
-          <li
-            key={item.id}
-            className={cn(
-              "group relative mt-7 flex cursor-pointer overflow-hidden border border-border-strong bg-background-alt text-foreground transition-shadow duration-300 ease-out",
-              "data-[active=true]:shadow-premium-lg",
-              "md:min-w-[80px]",
-              "min-h-0 min-w-0"
-            )}
-            onMouseEnter={() => handleInteraction(index)}
-            onFocus={() => handleInteraction(index)}
-            onClick={() => handleInteraction(index)}
-            tabIndex={0}
-            data-active={activeIndex === index}
-          >
-            {/* Die-cut folder tab, same shared class as Hero and the
-                Creating-world archive grid — real chapter number + name,
-                not the invented per-project codes from the Stitch mockup. */}
-            <div className="folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end bg-manila px-3 pb-1 text-[9px] tracking-widest text-primary sm:w-40">
-              {item.number} {"//"} {item.label.toUpperCase()}
-            </div>
-
-            {/* Always-visible vertical spine — this is what shows while the
-                panel is collapsed, and stays put once it expands, per the
-                mockup's "ARCHIVE LOG" / "SIGNAL" side bands. */}
-            <div className="flex w-14 shrink-0 items-center justify-center border-r border-border-subtle bg-manila/20 sm:w-16">
-              <span className="font-caption rotate-90 text-[11px] whitespace-nowrap text-foreground-subtle uppercase tracking-widest">
-                {item.label}
-              </span>
-            </div>
-
-            <div className="min-w-0 flex-1 overflow-hidden">
-              <article
+        {items.map((item, index) => {
+          const theme = item.theme ?? DEFAULT_THEME;
+          return (
+            <li
+              key={item.id}
+              className={cn(
+                "group relative mt-7 flex cursor-pointer overflow-hidden border border-border-strong text-foreground transition-shadow duration-300 ease-out",
+                theme.panel,
+                "data-[active=true]:shadow-premium-lg",
+                "md:min-w-[80px]",
+                "min-h-0 min-w-0"
+              )}
+              onMouseEnter={() => handleInteraction(index)}
+              onFocus={() => handleInteraction(index)}
+              onClick={() => handleInteraction(index)}
+              tabIndex={0}
+              data-active={activeIndex === index}
+            >
+              {/* Die-cut folder tab, same shared class as Hero and the
+                  Creating-world archive grid — real chapter number + name,
+                  not the invented per-project codes from the Stitch mockup. */}
+              <div
                 className={cn(
-                  "flex h-full flex-col justify-start gap-4 p-6 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:p-10",
-                  "group-data-[active=true]:opacity-100"
+                  "folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end px-3 pb-1 text-[9px] tracking-widest sm:w-40",
+                  theme.tab,
+                  theme.tabText
                 )}
               >
-                <div className="text-primary">{item.icon}</div>
+                {item.number} {"//"} {item.label.toUpperCase()}
+              </div>
 
-                <span className="font-caption text-[11px] tracking-widest text-primary uppercase">
-                  {item.number} {"//"} {item.kicker}
-                </span>
-
-                <h3 className="font-serif text-3xl font-normal text-foreground italic sm:text-4xl">{item.title}</h3>
-
-                <div className="max-w-md space-y-4">
-                  <p className="text-sm leading-relaxed text-foreground-muted sm:text-base">{item.description}</p>
-
-                  <Link
-                    href={item.linkHref}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      if (onItemLinkClick) {
-                        e.preventDefault();
-                        onItemLinkClick(item, e);
-                      }
-                    }}
-                    tabIndex={activeIndex === index ? 0 : -1}
-                    className="group/dive inline-flex w-fit items-center gap-1.5 text-sm font-medium text-foreground"
-                  >
-                    <span className="relative">
-                      Dive deeper
-                      <span
-                        aria-hidden
-                        className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none"
-                      />
-                    </span>
-                    <svg
-                      aria-hidden
-                      viewBox="0 0 16 16"
-                      className="h-4 w-4 overflow-visible opacity-50 transition-opacity duration-300 ease-out group-hover/dive:opacity-100 motion-reduce:transition-none"
-                    >
-                      <path
-                        d="M4 12 L12 4 M6 4 H12 V10"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth={1.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        pathLength={1}
-                        strokeDasharray={1}
-                        className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none"
-                      />
-                    </svg>
-                  </Link>
-
-                  {/* The real photo that used to be the whole panel's
-                      background now sits here instead — a small insert
-                      under the text, like a photo tucked into a case file. */}
-                  {item.imgSrc && (
-                    // eslint-disable-next-line @next/next/no-img-element -- external photo URL
-                    <img
-                      src={item.imgSrc}
-                      alt={item.title}
-                      className="mt-6 h-28 w-40 border border-border-subtle object-cover sm:h-32 sm:w-48"
-                    />
+              {/* Always-visible vertical spine — this is what shows while the
+                  panel is collapsed, and stays put once it expands, per the
+                  mockup's "ARCHIVE LOG" / "SIGNAL" side bands. */}
+              <div className={cn("flex w-14 shrink-0 items-center justify-center border-r border-black/5 sm:w-16", theme.spine)}>
+                <span
+                  className={cn(
+                    "font-caption rotate-90 text-[11px] whitespace-nowrap uppercase tracking-widest",
+                    theme.spineText
                   )}
-                </div>
-              </article>
-            </div>
-          </li>
-        ))}
+                >
+                  {item.label}
+                </span>
+              </div>
+
+              <div className="min-w-0 flex-1 overflow-hidden">
+                <article
+                  className={cn(
+                    "flex h-full flex-col justify-start gap-4 p-6 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:p-10",
+                    "group-data-[active=true]:opacity-100"
+                  )}
+                >
+                  <span className={cn("font-caption text-xs font-bold uppercase tracking-widest", theme.eyebrow)}>
+                    {item.number} {"//"} {item.kicker}
+                  </span>
+
+                  <h3 className={cn("font-serif text-3xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
+
+                  <div className="max-w-md space-y-4">
+                    <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
+
+                    <Link
+                      href={item.linkHref}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        if (onItemLinkClick) {
+                          e.preventDefault();
+                          onItemLinkClick(item, e);
+                        }
+                      }}
+                      tabIndex={activeIndex === index ? 0 : -1}
+                      className={cn("group/dive inline-flex w-fit items-center gap-1.5 text-sm font-medium", theme.link)}
+                    >
+                      <span className="relative">
+                        Dive deeper
+                        <span
+                          aria-hidden
+                          className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none"
+                        />
+                      </span>
+                      <svg
+                        aria-hidden
+                        viewBox="0 0 16 16"
+                        className="h-4 w-4 overflow-visible opacity-50 transition-opacity duration-300 ease-out group-hover/dive:opacity-100 motion-reduce:transition-none"
+                      >
+                        <path
+                          d="M4 12 L12 4 M6 4 H12 V10"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={1.5}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          pathLength={1}
+                          strokeDasharray={1}
+                          className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none"
+                        />
+                      </svg>
+                    </Link>
+
+                    {/* The real photo that used to be the whole panel's
+                        background now sits here instead — a small insert
+                        under the text, like a photo tucked into a case file. */}
+                    {item.imgSrc && (
+                      // eslint-disable-next-line @next/next/no-img-element -- external photo URL
+                      <img
+                        src={item.imgSrc}
+                        alt={item.title}
+                        className="mt-6 h-28 w-40 border border-black/10 object-cover sm:h-32 sm:w-48"
+                      />
+                    )}
+                  </div>
+                </article>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     );
   }
