@@ -72,22 +72,52 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="noise shadow-premium relative w-52 -rotate-1 bg-manila p-5">
-              {/* Miffy-with-headphones sticker (references/stitch-home-v1/
-                  layout/miffy musicc.png) — tucked onto the corner like a
-                  real sticker, since this card is literally about music. */}
-              <div className="absolute -top-12 -right-10 h-28 w-28 rotate-12">
+            {/* "Current fav song" — now-playing widget image (references/
+                stitch-home-v1/layout/"now playing.png") with the vinyl
+                record ("record player.png") and the Miffy sticker layered
+                on top, plus a small attached note. The vinyl is a plain
+                static image for now — Emily's flagged it to be animated
+                spinning later. */}
+            <div className="relative mt-8 w-40 -rotate-1">
+              <div className="absolute -top-9 -right-8 z-20 h-24 w-24 rotate-12">
                 <Image
                   src="/homepage/miffy-headphones.png"
                   alt=""
                   aria-hidden
                   fill
-                  sizes="112px"
+                  sizes="96px"
                   className="object-contain drop-shadow-md"
                 />
               </div>
-              <h3 className="font-caption text-[10px] font-bold tracking-widest uppercase">Current fav song</h3>
-              <p className="font-mono mt-3 text-sm text-foreground italic">Transform — Daniel Caesar</p>
+
+              <div className="shadow-premium-lg relative aspect-[417/641] w-full overflow-hidden bg-white">
+                <Image
+                  src="/homepage/now-playing-widget.png"
+                  alt="A music player widget"
+                  fill
+                  sizes="160px"
+                  className="object-cover"
+                />
+              </div>
+
+              {/* data-spin: hook for the future spinning animation. */}
+              <div
+                data-spin="pending"
+                className="absolute -bottom-10 -left-10 z-10 h-24 w-24 rotate-12 drop-shadow-lg"
+              >
+                <Image
+                  src="/homepage/vinyl-record.png"
+                  alt="A vinyl record"
+                  fill
+                  sizes="96px"
+                  className="object-contain"
+                />
+              </div>
+
+              <div className="noise shadow-premium absolute -bottom-14 left-1/2 z-30 w-36 -translate-x-1/2 rotate-2 bg-manila px-3 py-2 text-center">
+                <h3 className="font-caption text-[9px] font-bold tracking-widest uppercase">Current fav song</h3>
+                <p className="font-mono mt-1 text-[11px] text-foreground italic">Transform — Daniel Caesar</p>
+              </div>
             </div>
           </Reveal>
 
