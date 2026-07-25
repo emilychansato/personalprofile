@@ -11,6 +11,10 @@ import { Reveal } from "@/public/animations/Reveal";
 export function WeeklyDispatch() {
   return (
     <section className="border-t border-border-subtle py-24 sm:py-32">
+      {/* Section-wide fade-up on top of the individual staggered Reveals
+          below, so the whole section reads as one entrance rather than
+          just its inner pieces. */}
+      <Reveal>
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <Reveal>
           <div className="flex items-center gap-6">
@@ -31,13 +35,13 @@ export function WeeklyDispatch() {
                 inset percentages below line up with the screen exactly.
                 Swap the placeholder div for a real <Image> once there's a
                 photo to drop in. */}
-            <div className="relative mx-auto w-[220px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[280px]">
+            <div className="relative mx-auto w-[260px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[340px]">
               <div className="relative aspect-[360/640] w-full">
                 <Image
                   src="/homepage/digicam-border.png"
                   alt="A digital camera, back-facing, with its LCD screen visible, decorated with stars and a flower"
                   fill
-                  sizes="280px"
+                  sizes="340px"
                   className="object-contain drop-shadow-lg"
                   priority
                 />
@@ -74,6 +78,7 @@ export function WeeklyDispatch() {
           </p>
         </Reveal>
       </div>
+      </Reveal>
     </section>
   );
 }
