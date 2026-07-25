@@ -17,9 +17,12 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border-subtle lg:ml-64">
+    <footer className="border-t-2 border-border-strong bg-background-alt lg:ml-64">
       <div className="mx-auto max-w-4xl px-6 py-16 sm:px-8">
-        <Link href="/" className="font-serif block text-4xl text-foreground italic sm:text-5xl">
+        <span className="font-caption text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
+          Emily Chan-Sato Archives
+        </span>
+        <Link href="/" className="font-serif mt-2 block text-4xl text-foreground italic sm:text-5xl">
           {profile.name}
         </Link>
         <p className="mt-3 max-w-sm text-sm text-foreground-muted">{profile.currentFocus}</p>
