@@ -91,7 +91,7 @@ export function ArchivalFragments() {
                 />
               </div>
 
-              <div className="shadow-premium-lg relative aspect-[417/641] w-full overflow-hidden bg-white">
+              <div className="shadow-premium-lg relative aspect-[417/641] w-full overflow-hidden">
                 <Image
                   src="/homepage/now-playing-widget.png"
                   alt="A music player widget"
