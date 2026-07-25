@@ -138,7 +138,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                   Dive deeper
                   <span
                     aria-hidden
-                    className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none motion-reduce:scale-x-100"
+                    className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none"
                   />
                 </span>
                 <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 overflow-visible">
@@ -151,7 +151,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                     strokeLinejoin="round"
                     pathLength={1}
                     strokeDasharray={1}
-                    className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none motion-reduce:[stroke-dashoffset:0]"
+                    className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none"
                   />
                 </svg>
               </Link>
