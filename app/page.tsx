@@ -3,6 +3,8 @@ import path from "path";
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
 import { WorldsPreview } from "@/components/sections/WorldsPreview";
+import { ArchivalFragments } from "@/components/sections/ArchivalFragments";
+import { WeeklyDispatch } from "@/components/sections/WeeklyDispatch";
 import { Contact } from "@/components/sections/Contact";
 
 const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -34,6 +36,8 @@ export default function Home() {
       <Hero />
       <Statement />
       <WorldsPreview momentsPhotoCount={momentsPhotoCount} momentsTrailPhotos={momentsTrailPhotos} />
+      <ArchivalFragments />
+      <WeeklyDispatch />
       <Contact />
     </>
   );
