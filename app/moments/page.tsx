@@ -59,13 +59,6 @@ async function getPhotos(): Promise<DomeImage[]> {
   );
 }
 
-const currentlyEnjoying = [
-  "discovering new cucumber recipes",
-  "learning After Effects (all the motion on this website is made with it!)",
-  "aquatic sports (my first love)",
-  "finding music that becomes the soundtrack to a season",
-];
-
 export default async function MomentsPage() {
   const photos = await getPhotos();
 
@@ -88,12 +81,8 @@ export default async function MomentsPage() {
 
         <Reveal delay={0.1}>
           <h1 className="font-serif mt-8 text-4xl leading-[1.05] font-semibold text-foreground italic sm:text-5xl">
-            The small joys in my life.
+            The moments in between everything else.
           </h1>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <p className="mt-3 text-lg text-foreground-muted">The moments in between everything else.</p>
         </Reveal>
 
         <Reveal delay={0.2}>
@@ -103,28 +92,13 @@ export default async function MomentsPage() {
             reminders that life is made up of more than achievements.
           </p>
         </Reveal>
-
-        <Reveal delay={0.3}>
-          <div className="mt-12 border-t border-border-subtle pt-8">
-            <span className="font-caption text-[10px] tracking-widest text-primary uppercase">
-              Currently enjoying...
-            </span>
-            <ul className="mt-4 space-y-2.5">
-              {currentlyEnjoying.map((item) => (
-                <li key={item} className="flex items-baseline gap-3 text-sm text-foreground-muted">
-                  <span aria-hidden className="text-primary">
-                    —
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
 
       <Reveal delay={0.15}>
         <div className="relative mt-20 w-full px-2 sm:mt-24 sm:px-4">
+          <p className="font-caption mb-4 text-center text-[10px] tracking-widest text-foreground-subtle uppercase">
+            Click a photo for details
+          </p>
           <MomentsGallery images={photos} />
           <p className="font-caption mt-6 text-center text-[10px] tracking-widest text-foreground-subtle uppercase">
             {photos.length} moments, and counting — {profile.firstName}&apos;s archive, volume I

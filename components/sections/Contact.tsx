@@ -68,8 +68,11 @@ export function Contact() {
         {/* "Archive Inquiry" card treatment, adapted from the Stitch mockup's
             contact section — same real fields, schema, and /api/contact
             submit logic as before, just framed like the rest of the archive. */}
-        <div className="noise shadow-premium-lg relative border border-border-subtle bg-manila/25 p-8 sm:p-12 lg:p-16">
-          <div className="folder-tab font-caption absolute -top-6 left-8 flex h-9 w-40 items-end bg-primary px-4 pb-1.5 text-[10px] tracking-widest text-primary-foreground sm:left-12">
+        <div className="noise shadow-premium-lg relative border border-border-subtle bg-[#e8dcc8]/25 p-8 sm:p-12 lg:p-16">
+          {/* Same beige as Hero's tab and the Speaking folder (#e8dcc8) —
+              was burgundy, which didn't match any of the five Worlds Index
+              colors either. */}
+          <div className="folder-tab font-caption absolute -top-6 left-8 flex h-9 w-40 items-end bg-[#e8dcc8] px-4 pb-1.5 text-[10px] tracking-widest text-[#4a3d28] sm:left-12">
             Form // Inquiry
           </div>
 

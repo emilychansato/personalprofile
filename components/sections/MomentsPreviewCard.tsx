@@ -45,7 +45,7 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
           onNavigate();
         }
       }}
-      className="group shadow-premium hover:shadow-premium-lg relative block overflow-hidden border border-white/10 bg-[#171112] px-8 pt-9 text-[#f3f0ef] transition-shadow duration-300 sm:px-11 sm:pt-10"
+      className="group shadow-premium hover:shadow-premium-lg relative block overflow-hidden border border-white/10 bg-[#1c130c] px-8 pt-9 text-[#f3f0ef] transition-shadow duration-300 sm:px-11 sm:pt-10"
     >
       {/* "Off the Record" dark-card treatment from the Stitch mockup — the
           real cursor-trail interaction below is unchanged, same as keeping
@@ -77,7 +77,7 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
 
       <div className="relative flex items-center justify-between border-t border-white/10 py-4">
         <span className="font-caption text-[11px] text-[#8f7579]">{photoCount} photos, off the record</span>
-        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#d4c78f] text-[#171112] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
+        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#f2d9dd] text-[#5c2a34] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
           <ArrowRight size={18} />
         </span>
       </div>
