@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
 
@@ -9,6 +9,11 @@ type LockPhase = "closed" | "spinning" | "released";
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 const POP_EASE = [0.22, 1.15, 0.34, 1] as const;
+
+const CAPTION_TEXT = "unlock files";
+// Deliberately excludes letters/digits — keeps the scramble reading as noise,
+// not almost-words, while it's mid-flicker.
+const SCRAMBLE_CHARS = "!<>-_\\/[]{}—=+*^?#";
 
 const SHACKLE_CLOSED = { y: 0, x: 0, rotate: 0 };
 // Offsets scaled ×1.3 alongside the icon's size bump (see UnlockGate size
@@ -28,6 +33,30 @@ export function UnlockGate() {
   const reducedMotion = usePrefersReducedMotion();
   const [phase, setPhase] = useState<LockPhase>("closed");
   const [relocking, setRelocking] = useState(false);
+  const [showCaption, setShowCaption] = useState(false);
+  const [captionText, setCaptionText] = useState(CAPTION_TEXT);
+
+  // While the caption is showing, continuously scramble it — settles back to
+  // plain text the instant the pointer/focus leaves. Skipped entirely under
+  // reduced motion, where the caption just reads plainly from the start.
+  useEffect(() => {
+    if (!showCaption || reducedMotion) {
+      // Resets the caption the instant hover/focus ends or reduced-motion is
+      // on — not a derivable render value, since it must also override
+      // whatever mid-scramble string the interval below last produced.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCaptionText(CAPTION_TEXT);
+      return;
+    }
+    const interval = setInterval(() => {
+      setCaptionText(
+        CAPTION_TEXT.split("")
+          .map((ch) => (ch === " " || Math.random() > 0.35 ? ch : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]))
+          .join("")
+      );
+    }, 55);
+    return () => clearInterval(interval);
+  }, [showCaption, reducedMotion]);
 
   function fire() {
     if (phase !== "closed") return;
@@ -65,8 +94,22 @@ export function UnlockGate() {
       onClick={handleClick}
       aria-haspopup={isUnlocked ? undefined : "dialog"}
       aria-label={isUnlocked ? "Lock the archive and return to public view" : "Unlock the full archive"}
+      onMouseEnter={() => setShowCaption(true)}
+      onMouseLeave={() => setShowCaption(false)}
+      onFocus={() => setShowCaption(true)}
+      onBlur={() => setShowCaption(false)}
       className="group fixed bottom-[142px] right-6 z-30 flex h-[83px] w-[73px] flex-col items-center justify-end opacity-80 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none sm:bottom-[152px] sm:right-8"
     >
+      {!isUnlocked && showCaption && (
+        <span
+          aria-hidden
+          className="bg-surface/80 border-accent/40 text-accent shadow-premium pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-sm border px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wide uppercase backdrop-blur-sm"
+        >
+          {captionText}
+          <span className="bg-surface/80 border-accent/40 absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 border-b border-r backdrop-blur-sm" />
+        </span>
+      )}
+
       <motion.svg
         viewBox="0 0 92 108"
         className="absolute left-1/2 top-0 h-[47px] w-[40px] -translate-x-1/2 drop-shadow-sm"
