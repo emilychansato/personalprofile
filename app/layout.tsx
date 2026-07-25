@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
-import { Hanken_Grotesk, Playfair_Display, Space_Mono, Epilogue, Special_Elite } from "next/font/google";
+import { Hanken_Grotesk, Playfair_Display, Space_Mono, Epilogue, Special_Elite, Pinyon_Script } from "next/font/google";
 import { MotionConfig } from "framer-motion";
 import "./globals.css";
 import { profile } from "@/data/profile";
@@ -54,6 +54,15 @@ const epilogue = Epilogue({
 // gallery labels, so the vendored gallery never has to fetch its own font.
 const specialElite = Special_Elite({
   variable: "--font-retro-typewriter",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
+// Flowing script for the Hero's big "Portfolio" wordmark — the mockup's
+// "Creative" cursive treatment, reused for a different word.
+const pinyonScript = Pinyon_Script({
+  variable: "--font-cursive",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
@@ -137,7 +146,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   return (
     <html
       lang="en"
-      className={`${hankenGrotesk.variable} ${playfairDisplay.variable} ${spaceMono.variable} ${epilogue.variable} ${specialElite.variable} h-full antialiased`}
+      className={`${hankenGrotesk.variable} ${playfairDisplay.variable} ${spaceMono.variable} ${epilogue.variable} ${specialElite.variable} ${pinyonScript.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>

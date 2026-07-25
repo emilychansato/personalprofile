@@ -75,6 +75,7 @@
   --font-mono: var(--font-mono-caption);
   --font-caption: var(--font-mono-caption);
   --font-signature: var(--font-signature);
+  --font-cursive: var(--font-cursive);
 
   --animate-blink: blink 1.1s step-end infinite;
 

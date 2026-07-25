@@ -23,7 +23,7 @@ interface RailItemData {
 
 // The landing page's own rail entry — separate from "My Worlds" below it,
 // since the homepage introduction isn't one of the six life "worlds".
-const prologueItem: RailItemData = { slug: "prologue", number: "00", label: "The Prologue", status: "published" };
+const prologueItem: RailItemData = { slug: "prologue", number: "00", label: "Prologue", status: "published" };
 
 function worldHref(slug: string) {
   if (slug === "prologue") return "/";

@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { profile } from "@/data/profile";
 import { MagnetizeButton } from "@/components/ui/MagnetizeButton";
-import TextType from "@/components/ui/TextType";
 import DecryptedText from "@/components/ui/DecryptedText";
 import { IdentityCard } from "@/components/sections/HeroIdentityPanel";
 
@@ -57,20 +56,23 @@ export function Hero() {
 
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-end lg:gap-8">
           <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 8, scale: 0.7 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ type: "spring", stiffness: 260, damping: 14, delay: 0.1 }}
-              className="chip font-caption rotate-[-2deg] text-sm font-bold"
+            {/* Big cursive wordmark, replacing the mockup's "Creative" script
+                treatment with "Portfolio" instead — name stays below, same
+                as it already was. */}
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.1 }}
+              className="font-cursive text-6xl leading-none text-primary sm:text-7xl lg:text-8xl"
             >
-              <TextType as="span" text="Hey, it's..." typingSpeed={125} initialDelay={0} loop={false} />
-            </motion.div>
+              Portfolio
+            </motion.p>
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif -ml-1 mt-6 text-3xl leading-[0.9] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl"
+              className="font-serif -ml-1 mt-1 text-3xl leading-[0.9] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl"
             >
               <DecryptedText
                 text="Emily"

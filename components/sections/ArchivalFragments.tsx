@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
@@ -56,7 +57,20 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div className="noise shadow-premium w-52 -rotate-1 bg-manila p-5">
+            <div className="noise shadow-premium relative w-52 -rotate-1 bg-manila p-5">
+              {/* Miffy-with-headphones sticker (references/stitch-home-v1/
+                  layout/miffy musicc.png) — tucked onto the corner like a
+                  real sticker, since this card is literally about music. */}
+              <div className="absolute -top-7 -right-6 h-16 w-16 rotate-12">
+                <Image
+                  src="/homepage/miffy-headphones.png"
+                  alt=""
+                  aria-hidden
+                  fill
+                  sizes="64px"
+                  className="object-contain drop-shadow-md"
+                />
+              </div>
               <h3 className="font-caption text-[10px] font-bold tracking-widest uppercase">Now playing // rotation</h3>
               <p className="font-mono mt-3 text-sm text-foreground italic">Transform — Daniel Caesar</p>
             </div>
