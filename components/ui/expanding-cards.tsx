@@ -6,7 +6,16 @@ import { cn } from "@/lib/utils";
 
 export interface CardItem {
   id: string | number;
+  /** Chapter number, e.g. world.number ("01"–"05") — folder tab + eyebrow. */
+  number: string;
+  /** Categorical name, e.g. world.label ("Karate") — folder tab + the
+   * vertical label shown while the card is collapsed. */
+  label: string;
+  /** Poetic chapter title, e.g. world.title ("The Dojo") — the big serif
+   * headline shown once the card is expanded. */
   title: string;
+  /** One-word theme, e.g. world.kicker ("Discipline") — expanded eyebrow. */
+  kicker: string;
   description: string;
   /** Omit for worlds without real photography yet — renders a branded
    * placeholder (noise + primary + serif initial) instead of a fake photo. */
@@ -57,7 +66,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
     return (
       <ul
         className={cn(
-          "w-full max-w-6xl gap-2",
+          "w-full max-w-6xl gap-3",
           "grid",
           "h-[600px] md:h-[500px]",
           "transition-[grid-template-columns,grid-template-rows] duration-500 ease-out",
@@ -74,7 +83,8 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
           <li
             key={item.id}
             className={cn(
-              "group relative cursor-pointer overflow-hidden rounded-lg border border-border-subtle bg-surface text-foreground shadow-sm",
+              "group relative mt-7 cursor-pointer overflow-hidden border border-border-strong bg-background-alt text-foreground transition-shadow duration-300 ease-out",
+              "data-[active=true]:shadow-premium-lg",
               "md:min-w-[80px]",
               "min-h-0 min-w-0"
             )}
@@ -84,6 +94,13 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
             tabIndex={0}
             data-active={activeIndex === index}
           >
+            {/* Die-cut folder tab, same shared class as Hero and the
+                Creating-world archive grid — real chapter number + name,
+                not the invented per-project codes from the Stitch mockup. */}
+            <div className="folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end bg-manila px-3 pb-1 text-[9px] tracking-widest text-primary sm:w-40">
+              {item.number} {"//"} {item.label.toUpperCase()}
+            </div>
+
             {item.imgSrc ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element -- external photo URL */}
@@ -99,22 +116,26 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                 <div className="noise relative h-full w-full bg-primary">
                   <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
                   <span className="font-serif absolute -top-3 left-4 text-[5rem] leading-none text-primary-foreground/90 italic sm:text-[6rem]">
-                    {item.title.charAt(0)}
+                    {item.label.charAt(0)}
                   </span>
                 </div>
               </div>
             )}
 
             <article className="absolute inset-0 flex flex-col justify-end gap-2 p-4">
-              <h3 className="hidden origin-left rotate-90 text-sm font-light tracking-wider text-white/80 uppercase opacity-100 transition-all duration-300 ease-out group-data-[active=true]:opacity-0 md:block">
-                {item.title}
+              <h3 className="font-caption hidden origin-left rotate-90 text-[11px] tracking-widest text-white/70 uppercase opacity-100 transition-all duration-300 ease-out group-data-[active=true]:opacity-0 md:block">
+                {item.label}
               </h3>
 
               <div className="text-white/90 opacity-0 transition-all duration-300 ease-out delay-75 group-data-[active=true]:opacity-100">
                 {item.icon}
               </div>
 
-              <h3 className="text-xl font-bold text-white opacity-0 transition-all duration-300 ease-out delay-150 group-data-[active=true]:opacity-100">
+              <span className="font-caption text-[11px] tracking-widest text-white/70 uppercase opacity-0 transition-all duration-300 ease-out delay-100 group-data-[active=true]:opacity-100">
+                {item.number} {"//"} {item.kicker}
+              </span>
+
+              <h3 className="font-serif text-3xl font-normal text-white italic opacity-0 transition-all duration-300 ease-out delay-150 group-data-[active=true]:opacity-100">
                 {item.title}
               </h3>
 

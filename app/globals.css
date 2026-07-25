@@ -104,17 +104,8 @@ html {
   }
 }
 
-/* Paper-like page texture — Emily's own grainy-background reference image
-   (public/textures/grainy-background.avif), matching the Stitch homepage
-   mockup's felt.png body background. Fixed so it doesn't scroll/shift with
-   page content. The earlier synthetic SVG-noise attempt read as flat grey
-   rather than paper grain, so this replaces it with the real asset. */
 body {
-  background-color: var(--background);
-  background-image: url("/textures/grainy-background.avif");
-  background-repeat: repeat;
-  background-size: 700px auto;
-  background-attachment: fixed;
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }

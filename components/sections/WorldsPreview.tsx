@@ -31,7 +31,10 @@ const cardItems: CardItem[] = worlds.map((world) => {
   const isDraft = world.status === "draft";
   return {
     id: world.slug,
-    title: world.label,
+    number: world.number,
+    label: world.label,
+    title: world.title,
+    kicker: world.kicker,
     description: isDraft ? `Coming soon — ${world.summary}` : world.summary,
     imgSrc: WORLD_PHOTO[world.slug],
     icon: <Icon size={24} />,
