@@ -111,7 +111,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
             <li
               key={item.id}
               className={cn(
-                "group relative mt-7 flex cursor-pointer overflow-hidden border border-border-strong text-foreground transition-shadow duration-300 ease-out",
+                "group relative mt-7 flex cursor-pointer border border-border-strong text-foreground transition-shadow duration-300 ease-out",
                 theme.panel,
                 "data-[active=true]:shadow-premium-lg",
                 "md:min-w-[80px]",
