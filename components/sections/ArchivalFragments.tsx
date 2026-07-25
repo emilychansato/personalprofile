@@ -1,7 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
+
+// Real track — https://open.spotify.com/track/1K6oXSGIexEyNnv2cS6vKr
+const SPOTIFY_TRACK_ID = "1K6oXSGIexEyNnv2cS6vKr";
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
@@ -36,6 +40,11 @@ const QUICK_INTEL = [
 const FUTURE_WISHES = ["A long-haired dachshund bestfriend", "Yogurt prices drop", "[ placeholder for etc ]"];
 
 export function ArchivalFragments() {
+  // Click-to-play on Miffy — toggles a Spotify embed instead of hosting the
+  // actual song file ourselves (Emily's call, over self-hosting an mp3:
+  // this way playback/licensing is Spotify's, not this domain's).
+  const [isPlaying, setIsPlaying] = useState(false);
+
   return (
     <section className="border-t border-border-subtle py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
@@ -135,8 +144,20 @@ export function ArchivalFragments() {
               <div className="relative">
                 {/* Bigger and hangs off further than before, but the top
                     offset stays modest so it doesn't creep back up into
-                    the "Current fav song" heading above. */}
-                <div className="float-element absolute -top-6 -right-10 z-20 h-32 w-32 rotate-12">
+                    the "Current fav song" heading above. Now interactive:
+                    hover shows a tooltip (pure CSS group-hover, same
+                    pattern as the lock icon's hover caption elsewhere on
+                    the site), click toggles the Spotify embed below. */}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setIsPlaying((playing) => !playing);
+                  }}
+                  aria-label={isPlaying ? "Pause Transform by Daniel Caesar" : "Play Transform by Daniel Caesar"}
+                  aria-pressed={isPlaying}
+                  className="group float-element absolute -top-6 -right-10 z-20 h-32 w-32 rotate-12 cursor-pointer"
+                >
                   <Image
                     src="/homepage/miffy-headphones.png"
                     alt=""
@@ -145,7 +166,10 @@ export function ArchivalFragments() {
                     sizes="128px"
                     className="object-contain drop-shadow-md"
                   />
-                </div>
+                  <span className="font-caption pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 -translate-y-full rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+                    {isPlaying ? "Click to pause" : "Click to play"}
+                  </span>
+                </button>
 
                 <div className="shadow-premium-lg relative aspect-square w-full overflow-hidden">
                   <Image
@@ -180,6 +204,20 @@ export function ArchivalFragments() {
               <p className="font-mono mt-3 text-center text-[11px] text-foreground italic">
                 Transform — Daniel Caesar
               </p>
+
+              {isPlaying && (
+                <div className="shadow-premium-lg mt-3 overflow-hidden rounded-xl" onClick={(e) => e.stopPropagation()}>
+                  <iframe
+                    title="Transform — Daniel Caesar, on Spotify"
+                    src={`https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator&autoplay=1`}
+                    width="100%"
+                    height="80"
+                    frameBorder={0}
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                  />
+                </div>
+              )}
             </div>
           </Reveal>
 
