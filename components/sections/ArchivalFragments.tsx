@@ -7,9 +7,16 @@ import { Reveal } from "@/public/animations/Reveal";
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
 // Per Emily: use the mockup's placeholder text for now (Little Joys, Quick
 // Intel, Future Wishes) — she'll swap in her own real answers later — with
-// one real substitution already in: the "Now Playing" song. Two aesthetic
-// quote images and four corkboard pin/clip decorations (also supplied by
-// Emily) are layered on top for the scrapbook feel.
+// one real substitution already in: the "Current fav song" card. Two
+// aesthetic quote images and four corkboard pin/clip decorations (also
+// supplied by Emily) are layered on top for the scrapbook feel.
+//
+// Each card carries the mockup's own hover-wiggle interaction (wobbles
+// around its resting tilt on hover — see .hover-wiggle/@keyframes wiggle in
+// globals.css) via an inline --orig-rotation matching its Tailwind rotate
+// class, and each pinned decoration gets the mockup's .float-element
+// ambient bob. Missed both on the first pass — Reveal only covers the
+// scroll-in fade, not these.
 const LITTLE_JOYS = ["Fresh matcha", "Rainy days in Vancouver", "The perfect kata", "Ink on heavy paper"];
 
 const QUICK_INTEL = ["Fluent in 3 languages", "Started working at 13", "Night owl by design"];
@@ -32,9 +39,12 @@ export function ArchivalFragments() {
 
         <div className="mt-20 flex flex-wrap items-start justify-center gap-x-10 gap-y-16 sm:gap-x-14">
           <Reveal delay={0.05}>
-            <div className="noise shadow-premium relative w-60 -rotate-2 border border-border-subtle bg-surface p-6">
+            <div
+              className="noise shadow-premium hover-wiggle relative w-60 -rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+              style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
+            >
               {/* Wooden pushpin (references/stitch-home-v1/layout/pin3.png) */}
-              <div className="absolute -top-8 left-1/2 h-12 w-12 -translate-x-1/2 -rotate-6">
+              <div className="float-element absolute -top-8 left-1/2 h-12 w-12 -translate-x-1/2 -rotate-6">
                 <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
               </div>
               <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] tracking-widest text-primary uppercase">
@@ -49,10 +59,13 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="noise shadow-premium relative w-48 rotate-3 bg-manila p-5">
+            <div
+              className="noise shadow-premium hover-wiggle relative w-48 rotate-3 cursor-pointer bg-manila p-5"
+              style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
+            >
               {/* Paperclip (references/stitch-home-v1/layout/pin2.png),
                   clipped onto the top edge like a real note. */}
-              <div className="absolute -top-6 -right-3 h-14 w-14 rotate-45">
+              <div className="float-element absolute -top-6 -right-3 h-14 w-14 rotate-45">
                 <Image
                   src="/homepage/pin-paperclip.png"
                   alt=""
@@ -72,70 +85,73 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.15}>
-            {/* "Current fav song" — now-playing widget image (references/
-                stitch-home-v1/layout/"now playing.png") as the base frame,
-                the real album art ("transfoorm.jpg") composited into its
-                art box, the vinyl record ("record player.png") layered on
-                the bottom-right corner, and Miffy on the top-right. The
-                vinyl is a plain static image for now — Emily's flagged it
-                to be animated spinning later. */}
-            <div className="relative mt-8 w-40 -rotate-1">
-              <div className="absolute -top-9 -right-8 z-20 h-24 w-24 rotate-12">
-                <Image
-                  src="/homepage/miffy-headphones.png"
-                  alt=""
-                  aria-hidden
-                  fill
-                  sizes="96px"
-                  className="object-contain drop-shadow-md"
-                />
-              </div>
+            {/* "Current fav song" — the real album art ("transfoorm.jpg")
+                as the base image (no widget frame), Miffy tucked on the
+                top-right corner of the image itself (not overlapping the
+                heading above), and the vinyl record hanging off the
+                bottom-right corner — left hanging off deliberately, since
+                Emily's going to animate it spinning later. Heading sits
+                above, song credit below — split instead of one combined
+                note. */}
+            <div
+              className="hover-wiggle mt-8 w-40 -rotate-1 cursor-pointer"
+              style={{ "--orig-rotation": "-1deg" } as React.CSSProperties}
+            >
+              <span className="font-caption mb-2 block text-center text-[9px] font-bold tracking-widest text-primary uppercase">
+                Current fav song
+              </span>
 
-              <div className="shadow-premium-lg relative aspect-[417/641] w-full overflow-hidden">
-                <Image
-                  src="/homepage/now-playing-widget.png"
-                  alt="A music player widget"
-                  fill
-                  sizes="160px"
-                  className="object-contain"
-                />
-                {/* Real album art, composited into the widget's art box. */}
-                <div className="absolute top-[24%] left-[10%] h-[53%] w-[80%] overflow-hidden">
+              <div className="relative">
+                <div className="float-element absolute -top-3 -right-3 z-20 h-16 w-16 rotate-12">
+                  <Image
+                    src="/homepage/miffy-headphones.png"
+                    alt=""
+                    aria-hidden
+                    fill
+                    sizes="64px"
+                    className="object-contain drop-shadow-md"
+                  />
+                </div>
+
+                <div className="shadow-premium-lg relative aspect-square w-full overflow-hidden">
                   <Image
                     src="/homepage/transform-album-art.jpg"
                     alt="Transform — Daniel Caesar (album art)"
                     fill
-                    sizes="128px"
+                    sizes="160px"
                     className="object-cover"
+                  />
+                </div>
+
+                {/* data-spin: hook for the future spinning animation.
+                    Hangs off the corner on purpose. */}
+                <div
+                  data-spin="pending"
+                  className="absolute -right-6 -bottom-6 z-10 h-20 w-20 rotate-12 drop-shadow-lg"
+                >
+                  <Image
+                    src="/homepage/vinyl-record.png"
+                    alt="A vinyl record"
+                    fill
+                    sizes="80px"
+                    className="object-contain"
                   />
                 </div>
               </div>
 
-              {/* data-spin: hook for the future spinning animation. */}
-              <div
-                data-spin="pending"
-                className="absolute -right-8 -bottom-8 z-10 h-20 w-20 rotate-12 drop-shadow-lg"
-              >
-                <Image
-                  src="/homepage/vinyl-record.png"
-                  alt="A vinyl record"
-                  fill
-                  sizes="80px"
-                  className="object-contain"
-                />
-              </div>
-
-              <div className="noise shadow-premium relative z-30 mx-auto mt-3 w-36 rotate-2 bg-manila px-3 py-2 text-center">
-                <h3 className="font-caption text-[9px] font-bold tracking-widest uppercase">Current fav song</h3>
-                <p className="font-mono mt-1 text-[11px] text-foreground italic">Transform — Daniel Caesar</p>
-              </div>
+              <p className="font-mono mt-3 text-center text-[11px] text-foreground italic">
+                Transform — Daniel Caesar
+              </p>
             </div>
           </Reveal>
 
           <Reveal delay={0.2}>
-            <div className="noise shadow-premium relative w-56 rotate-2 border border-border-subtle bg-surface p-6">
+            <div
+              className="noise shadow-premium hover-wiggle relative w-56 rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+              style={{ "--orig-rotation": "2deg" } as React.CSSProperties}
+            >
               {/* Safety pin (references/stitch-home-v1/layout/pin4.png) */}
-              <div className="absolute -top-6 left-6 h-12 w-12 rotate-90">
+              <div className="float-element absolute -top-6 left-6 h-12 w-12 rotate-90">
                 <Image
                   src="/homepage/pin-safetypin.png"
                   alt=""
@@ -160,8 +176,11 @@ export function ArchivalFragments() {
               like the rest of the fragments rather than laid out as
               separate "content" cards. */}
           <Reveal delay={0.25}>
-            <div className="shadow-premium-lg relative w-44 rotate-3 bg-white p-2 pb-4">
-              <div className="absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
+            <div
+              className="shadow-premium-lg hover-wiggle relative w-44 rotate-3 cursor-pointer bg-white p-2 pb-4"
+              style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
+            >
+              <div className="float-element absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
                 <Image src="/homepage/pin-clip.png" alt="" aria-hidden fill sizes="56px" className="object-contain" />
               </div>
               <div className="relative aspect-[736/910] w-full overflow-hidden">
@@ -177,8 +196,11 @@ export function ArchivalFragments() {
           </Reveal>
 
           <Reveal delay={0.3}>
-            <div className="shadow-premium-lg relative w-56 -rotate-2 bg-white p-2 pb-3">
-              <div className="absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
+            <div
+              className="shadow-premium-lg hover-wiggle relative w-56 -rotate-2 cursor-pointer bg-white p-2 pb-3"
+              style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
+            >
+              <div className="float-element absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
                 <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
               </div>
               <div className="relative aspect-[455/307] w-full overflow-hidden">

@@ -226,6 +226,28 @@ body {
     0 8px 20px -10px hsl(var(--shadow-color) / 0.14);
 }
 
+/* Corkboard interactions from the Stitch mockup — hover-wiggle on the
+   Archival Fragments cards, gentle ambient float on their pinned
+   decorations. Cards keep their resting tilt via --orig-rotation (set
+   inline to match whatever Tailwind rotate class is already on them) and
+   wobble around it on hover, rather than swapping to a different angle. */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(var(--orig-rotation, 0deg)); }
+  25% { transform: rotate(calc(var(--orig-rotation, 0deg) + 2deg)); }
+  75% { transform: rotate(calc(var(--orig-rotation, 0deg) - 2deg)); }
+}
+.hover-wiggle:hover {
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+@keyframes subtle-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+.float-element {
+  animation: subtle-float 4s ease-in-out infinite;
+}
+
 .shadow-premium-lg {
   box-shadow:
     0 2px 4px hsl(var(--shadow-color) / 0.06),
