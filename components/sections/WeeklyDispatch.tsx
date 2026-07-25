@@ -25,33 +25,37 @@ export function WeeklyDispatch() {
               — the grey rectangle is its actual LCD screen. Sized to the
               photo's own aspect ratio so the inset percentages below line
               up with the screen exactly. Swap the placeholder div for a
-              real <Image> once there's a photo to drop in. */}
-          <div className="relative mx-auto mt-10 aspect-[267/203] w-full max-w-[520px] -rotate-1">
+              real <Image> once there's a photo to drop in. Native source is
+              only 267x203 — kept under ~380px wide (roughly 1.4x) rather
+              than the earlier 520px (~2x) so the upscale doesn't visibly
+              soften it; a higher-resolution source would let this go bigger. */}
+          <div className="relative mx-auto mt-10 aspect-[267/203] w-full max-w-[380px] -rotate-1">
             <Image
               src="/homepage/camera-border.png"
               alt="A digital camera, back-facing, with its LCD screen visible"
               fill
-              sizes="(min-width: 640px) 520px, 100vw"
+              sizes="(min-width: 640px) 380px, 70vw"
               className="object-contain drop-shadow-lg"
               priority
             />
             <div className="absolute top-[27%] left-[7%] flex h-[58%] w-[50%] items-center justify-center border border-black/10 bg-foreground-subtle/20">
-              <span className="font-caption px-1 text-center text-[10px] leading-tight text-foreground-subtle/70 uppercase">
+              <span className="font-caption px-1 text-center text-[9px] leading-tight text-foreground-subtle/70 uppercase">
                 Photo pending
               </span>
             </div>
           </div>
         </Reveal>
 
-        {/* Specimen label — a caption now, not a card. */}
+        {/* Specimen label — back to a card, just smaller than the original. */}
         <Reveal delay={0.12}>
-          <div className="mx-auto mt-6 max-w-[520px] border-t border-border-subtle pt-3">
-            <p className="font-mono text-sm text-foreground-muted italic">
+          <div className="noise shadow-premium mx-auto mt-8 max-w-[380px] rotate-1 border border-border-subtle bg-manila p-5">
+            <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] font-bold tracking-widest uppercase">
+              Specimen label: 042
+            </h3>
+            <p className="font-mono mt-3 text-sm text-foreground italic">
               &ldquo;Item 042 // Weekly Highlight: Finding the right light in the archives.&rdquo;
             </p>
-            <div className="font-caption mt-2 flex items-center gap-4 text-[10px] text-foreground-subtle uppercase">
-              <span>Specimen 042</span>
-              <span aria-hidden>·</span>
+            <div className="font-caption mt-3 flex items-center gap-3 border-t border-primary/10 pt-3 text-[9px] text-foreground-subtle uppercase">
               <span>2026.07.25</span>
               <span aria-hidden>·</span>
               <span className="text-primary">Curated</span>

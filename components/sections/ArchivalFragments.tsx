@@ -71,7 +71,7 @@ export function ArchivalFragments() {
                   className="object-contain drop-shadow-md"
                 />
               </div>
-              <h3 className="font-caption text-[10px] font-bold tracking-widest uppercase">Now playing // rotation</h3>
+              <h3 className="font-caption text-[10px] font-bold tracking-widest uppercase">Current fav song</h3>
               <p className="font-mono mt-3 text-sm text-foreground italic">Transform — Daniel Caesar</p>
             </div>
           </Reveal>
