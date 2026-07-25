@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface CardItem {
@@ -133,10 +132,28 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                   }
                 }}
                 tabIndex={activeIndex === index ? 0 : -1}
-                className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-white opacity-0 transition-all duration-300 ease-out delay-300 group-data-[active=true]:opacity-100"
+                className="group/dive inline-flex w-fit items-center gap-1.5 text-sm font-medium text-white opacity-0 transition-all duration-300 ease-out delay-300 group-data-[active=true]:opacity-100"
               >
-                Dive deeper
-                <ArrowUpRight className="h-4 w-4" />
+                <span className="relative">
+                  Dive deeper
+                  <span
+                    aria-hidden
+                    className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none motion-reduce:scale-x-100"
+                  />
+                </span>
+                <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 overflow-visible">
+                  <path
+                    d="M4 12 L12 4 M6 4 H12 V10"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    pathLength={1}
+                    strokeDasharray={1}
+                    className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none motion-reduce:[stroke-dashoffset:0]"
+                  />
+                </svg>
               </Link>
             </article>
           </li>
