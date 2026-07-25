@@ -141,7 +141,11 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                     className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-primary transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none"
                   />
                 </span>
-                <svg aria-hidden viewBox="0 0 16 16" className="h-4 w-4 overflow-visible">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 16 16"
+                  className="h-4 w-4 overflow-visible opacity-50 transition-opacity duration-300 ease-out group-hover/dive:opacity-100 motion-reduce:transition-none"
+                >
                   <path
                     d="M4 12 L12 4 M6 4 H12 V10"
                     fill="none"
