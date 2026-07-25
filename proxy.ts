@@ -6,6 +6,15 @@ export const config = {
 };
 
 export async function proxy(request: NextRequest) {
+  // The matcher below covers /worlds/:path* and /moments/:path*, but public/
+  // assets are served at those same paths too (e.g. /worlds/karate-podium.jpg,
+  // a homepage preview photo meant to stay visible without unlocking). Only
+  // gate actual page requests — anything with a file extension is a static
+  // asset and must pass through untouched.
+  if (/\.[^/]+$/.test(request.nextUrl.pathname)) {
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get(COOKIE_NAME)?.value;
   const secret = process.env.UNLOCK_COOKIE_SECRET;
   const valid = secret ? await verifyUnlockToken(token, secret) : false;
