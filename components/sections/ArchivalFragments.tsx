@@ -21,11 +21,19 @@ import { Reveal } from "@/public/animations/Reveal";
 // on purpose — a real corkboard/poster collage doesn't line things up in a
 // tidy row, and the two quote images specifically shouldn't sit side by
 // side.
-const LITTLE_JOYS = ["Fresh matcha", "Rainy days in Vancouver", "The perfect kata", "Ink on heavy paper"];
+const LITTLE_JOYS = ["Seeing little kids with glasses", "A perfect watermelon", "Long car / airplane rides with a good playlist"];
 
-const QUICK_INTEL = ["Fluent in 3 languages", "Started working at 13", "Night owl by design"];
+// Emily wanted this less resume-y and more "get to know me" like Little
+// Joys/Future Wishes, but didn't have specific answers yet — these are
+// fun-prompt categories (bracketed, same convention as the site's other
+// placeholders) for her to fill in, not invented facts about her.
+const QUICK_INTEL = [
+  "Go-to comfort food: [ fill in ]",
+  "Most-used emoji: [ fill in ]",
+  "Guilty pleasure show: [ fill in ]",
+];
 
-const FUTURE_WISHES = ["Somehow find a golden retriever x dachshund", "Yogurt prices drop", "[ placeholder for etc ]"];
+const FUTURE_WISHES = ["A long-haired dachshund bestfriend", "Yogurt prices drop", "[ placeholder for etc ]"];
 
 export function ArchivalFragments() {
   return (
@@ -117,10 +125,10 @@ export function ArchivalFragments() {
                 bottom-left corner. Heading sits above, song credit below —
                 split instead of one combined note. */}
             <div
-              className="hover-wiggle mt-8 w-40 -rotate-1 cursor-pointer"
+              className="hover-wiggle mt-8 w-56 -rotate-1 cursor-pointer"
               style={{ "--orig-rotation": "-1deg" } as React.CSSProperties}
             >
-              <span className="font-caption mb-2 block text-center text-[9px] font-bold tracking-widest text-primary uppercase">
+              <span className="font-caption mb-2 block text-center text-[10px] font-bold tracking-widest text-primary uppercase">
                 Current fav song
               </span>
 
@@ -128,13 +136,13 @@ export function ArchivalFragments() {
                 {/* Bigger and hangs off further than before, but the top
                     offset stays modest so it doesn't creep back up into
                     the "Current fav song" heading above. */}
-                <div className="float-element absolute -top-5 -right-9 z-20 h-28 w-28 rotate-12">
+                <div className="float-element absolute -top-6 -right-10 z-20 h-32 w-32 rotate-12">
                   <Image
                     src="/homepage/miffy-headphones.png"
                     alt=""
                     aria-hidden
                     fill
-                    sizes="112px"
+                    sizes="128px"
                     className="object-contain drop-shadow-md"
                   />
                 </div>
@@ -144,7 +152,7 @@ export function ArchivalFragments() {
                     src="/homepage/transform-album-art.jpg"
                     alt="Transform — Daniel Caesar (album art)"
                     fill
-                    sizes="160px"
+                    sizes="224px"
                     className="object-cover"
                   />
                 </div>
@@ -158,12 +166,12 @@ export function ArchivalFragments() {
                     per loop instead of spinning seamlessly. Pulled further
                     left (not just down) so it clears the "Transform —
                     Daniel Caesar" caption below instead of covering it. */}
-                <div className="absolute -bottom-4 -left-14 z-10 h-20 w-20 animate-vinyl-spin drop-shadow-lg">
+                <div className="absolute -bottom-5 -left-16 z-10 h-24 w-24 animate-vinyl-spin drop-shadow-lg">
                   <Image
                     src="/homepage/vinyl-record.png"
                     alt="A vinyl record"
                     fill
-                    sizes="80px"
+                    sizes="96px"
                     className="object-contain"
                   />
                 </div>
