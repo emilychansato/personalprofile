@@ -73,11 +73,12 @@ export function ArchivalFragments() {
 
           <Reveal delay={0.15}>
             {/* "Current fav song" — now-playing widget image (references/
-                stitch-home-v1/layout/"now playing.png") with the vinyl
-                record ("record player.png") and the Miffy sticker layered
-                on top, plus a small attached note. The vinyl is a plain
-                static image for now — Emily's flagged it to be animated
-                spinning later. */}
+                stitch-home-v1/layout/"now playing.png") as the base frame,
+                the real album art ("transfoorm.jpg") composited into its
+                art box, the vinyl record ("record player.png") layered on
+                the bottom-right corner, and Miffy on the top-right. The
+                vinyl is a plain static image for now — Emily's flagged it
+                to be animated spinning later. */}
             <div className="relative mt-8 w-40 -rotate-1">
               <div className="absolute -top-9 -right-8 z-20 h-24 w-24 rotate-12">
                 <Image
@@ -96,25 +97,35 @@ export function ArchivalFragments() {
                   alt="A music player widget"
                   fill
                   sizes="160px"
-                  className="object-cover"
+                  className="object-contain"
                 />
+                {/* Real album art, composited into the widget's art box. */}
+                <div className="absolute top-[24%] left-[10%] h-[53%] w-[80%] overflow-hidden">
+                  <Image
+                    src="/homepage/transform-album-art.jpg"
+                    alt="Transform — Daniel Caesar (album art)"
+                    fill
+                    sizes="128px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
               {/* data-spin: hook for the future spinning animation. */}
               <div
                 data-spin="pending"
-                className="absolute -bottom-10 -left-10 z-10 h-24 w-24 rotate-12 drop-shadow-lg"
+                className="absolute -right-8 -bottom-8 z-10 h-20 w-20 rotate-12 drop-shadow-lg"
               >
                 <Image
                   src="/homepage/vinyl-record.png"
                   alt="A vinyl record"
                   fill
-                  sizes="96px"
+                  sizes="80px"
                   className="object-contain"
                 />
               </div>
 
-              <div className="noise shadow-premium absolute -bottom-14 left-1/2 z-30 w-36 -translate-x-1/2 rotate-2 bg-manila px-3 py-2 text-center">
+              <div className="noise shadow-premium relative z-30 mx-auto mt-3 w-36 rotate-2 bg-manila px-3 py-2 text-center">
                 <h3 className="font-caption text-[9px] font-bold tracking-widest uppercase">Current fav song</h3>
                 <p className="font-mono mt-1 text-[11px] text-foreground italic">Transform — Daniel Caesar</p>
               </div>
