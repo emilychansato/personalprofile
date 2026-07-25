@@ -45,7 +45,7 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
           onNavigate();
         }
       }}
-      className="group shadow-premium hover:shadow-premium-lg relative block overflow-hidden border border-white/10 bg-[#1c130c] px-8 pt-9 text-[#f3f0ef] transition-shadow duration-300 sm:px-11 sm:pt-10"
+      className="group shadow-premium hover:shadow-premium-lg relative block overflow-hidden border border-white/10 bg-[#281d13] px-8 pt-9 text-[#f3f0ef] transition-shadow duration-300 sm:px-11 sm:pt-10"
     >
       {/* "Off the Record" dark-card treatment from the Stitch mockup — the
           real cursor-trail interaction below is unchanged, same as keeping
