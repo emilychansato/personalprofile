@@ -61,13 +61,13 @@ export function ArchivalFragments() {
               {/* Miffy-with-headphones sticker (references/stitch-home-v1/
                   layout/miffy musicc.png) — tucked onto the corner like a
                   real sticker, since this card is literally about music. */}
-              <div className="absolute -top-7 -right-6 h-16 w-16 rotate-12">
+              <div className="absolute -top-12 -right-10 h-28 w-28 rotate-12">
                 <Image
                   src="/homepage/miffy-headphones.png"
                   alt=""
                   aria-hidden
                   fill
-                  sizes="64px"
+                  sizes="112px"
                   className="object-contain drop-shadow-md"
                 />
               </div>
