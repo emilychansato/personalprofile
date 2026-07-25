@@ -63,9 +63,12 @@ const WORLD_THEME: Record<
     link: "text-[#5e1224]",
   },
   creating: {
-    panel: "bg-[#1e1e1e]",
+    // Deep warm espresso brown instead of the mockup's flat black — still
+    // reads as the moody, moodier folder, but the warm undertone actually
+    // sits with the tan/cream family instead of clashing against it.
+    panel: "bg-[#3a2a18]",
     tabText: "text-white/60",
-    spine: "bg-black",
+    spine: "bg-[#2a1e11]",
     spineText: "text-white/40",
     eyebrow: "text-[#d4c78f]",
     title: "text-[#fcf9f8]",
