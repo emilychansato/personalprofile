@@ -3,8 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
-import { DachshundRain } from "@/components/sections/DachshundRain";
+import { ImageRain } from "@/components/ui/ImageRain";
 import { cn } from "@/lib/utils";
+
+const DACHSHUND_IMAGES = [
+  "/animations/dachshund/dachshund.png",
+  "/animations/dachshund/dachshund 2.png",
+  "/animations/dachshund/dachshund 3.png",
+];
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
@@ -42,8 +48,8 @@ const FUTURE_WISHES = [DACHSHUND_WISH, "Yogurt prices drop", "[ placeholder for 
 export function ArchivalFragments() {
   // Clicking the dachshund wish rains her three real dachshund photos down
   // the screen with actual physics (Matter.js) — bumping this counter is
-  // what tells DachshundRain to spawn a new batch; see that component for
-  // the engine/canvas setup itself.
+  // what tells ImageRain to spawn a new batch; see components/ui/ImageRain
+  // for the engine/canvas setup itself.
   const [dachshundTrigger, setDachshundTrigger] = useState(0);
 
   // Click-to-play on Miffy — a real <audio> element (hidden, no visible
@@ -350,7 +356,7 @@ export function ArchivalFragments() {
           </Reveal>
         </div>
       </div>
-      <DachshundRain trigger={dachshundTrigger} />
+      <ImageRain images={DACHSHUND_IMAGES} trigger={dachshundTrigger} spawnCount={32} />
     </section>
   );
 }

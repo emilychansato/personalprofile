@@ -3,7 +3,13 @@
 import { motion } from "framer-motion";
 import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
+import { ImageRain } from "@/components/ui/ImageRain";
 import { cn } from "@/lib/utils";
+
+// Real CAD bills — rains down once, automatically, the moment this page
+// mounts (spawnOnMount), rather than needing a click like the dachshund
+// rain on the homepage.
+const MONEY_IMAGES = ["/animations/money/100cad.png", "/animations/money/50cad.jpg", "/animations/money/20cad.jpg"];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila
 // side-tag, oversized ghost watermark, and stats-banner layout are real to
@@ -77,6 +83,7 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 export function WorkHero({ world }: { world: World }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <ImageRain images={MONEY_IMAGES} trigger={0} spawnOnMount spawnCount={20} />
       <span
         aria-hidden
         className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
