@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
+import { MagneticLink } from "@/components/ui/MagneticLink";
 import { cn } from "@/lib/utils";
 
 export interface CardTheme {
@@ -166,8 +166,9 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                   <div className="max-w-md space-y-4">
                     <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
 
-                    <Link
+                    <MagneticLink
                       href={item.linkHref}
+                      pull={0.3}
                       onClick={(e) => {
                         e.stopPropagation();
                         if (onItemLinkClick) {
@@ -200,7 +201,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                           strokeLinejoin="round"
                         />
                       </svg>
-                    </Link>
+                    </MagneticLink>
 
                     {/* The real photo that used to be the whole panel's
                         background now sits here instead — a small insert
