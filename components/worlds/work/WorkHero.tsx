@@ -6,18 +6,13 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { ImageRain } from "@/components/ui/ImageRain";
 import { cn } from "@/lib/utils";
 
-// Real CAD bills — rains down once, automatically, the moment this page
-// mounts (spawnOnMount), rather than needing a click like the dachshund
-// rain on the homepage. The $10 is Canada's real 2018 vertical-format bill
-// (Viola Desmond) — genuinely a different aspect ratio than the others,
-// not a sideways scan, so it gets its own smaller scale instead of being
-// "fixed" to match everyone else's proportions.
-const MONEY_IMAGES = [
-  "/animations/money/100cad.png",
-  "/animations/money/50cad.jpg",
-  "/animations/money/20cad.jpg",
-  { src: "/animations/money/10cad.jpg", scale: 0.5 },
-];
+// Swapped from real CAD bills to a single USD $1 bill — the CAD palette
+// (blues/greens/purples across denominations) clashed with the site's
+// burgundy/cream scheme, and USD's uniform green reads more consistently.
+// Rains down once, automatically, the moment this page mounts
+// (spawnOnMount), rather than needing a click like the dachshund rain on
+// the homepage.
+const MONEY_IMAGES = ["/animations/money/new money.jpg"];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila
 // side-tag, oversized ghost watermark, and stats-banner layout are real to
