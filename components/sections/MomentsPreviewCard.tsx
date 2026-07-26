@@ -76,7 +76,10 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
       </div>
 
       <div className="relative flex items-center justify-between border-t border-white/10 py-4">
-        <span className="font-caption text-[11px] text-[#8f7579]">{photoCount} photos, off the record</span>
+        <span className="font-caption text-[11px] text-[#8f7579]">
+          {photoCount} photos, off the record
+          {trailMode === "hover" && <span className="text-[#8f7579]/70"> · hover to view</span>}
+        </span>
         <span className="flex items-center gap-2.5">
           <span className="font-caption text-[11px] text-[#8f7579] transition-colors duration-300 ease-out group-hover:text-[#f2d9dd]">
             View all
