@@ -86,7 +86,13 @@ export function ImageRain({
       const aspect = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 0.6;
       const width = size;
       const height = size * aspect;
-      const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 300;
+      // A fixed 300px spawn width read fine for a smaller batch (dachshunds,
+      // 32) but packed a larger batch (money, 80) into the same narrow band,
+      // making it clump straight down instead of spraying across the top.
+      // Scaling with viewport width keeps it looking like actual rain
+      // regardless of how many images are in a given batch.
+      const spreadWidth = Math.min(window.innerWidth * 0.8, 1200);
+      const startX = window.innerWidth / 2 + (Math.random() - 0.5) * spreadWidth;
       const body = Matter.Bodies.circle(startX, -60 - Math.random() * 200, Math.max(width, height) / 2.4, {
         restitution: 0.55,
         friction: 0.25,

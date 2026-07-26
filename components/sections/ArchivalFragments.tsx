@@ -346,7 +346,7 @@ export function ArchivalFragments() {
                         onClick={() => setDachshundTrigger((t) => t + 1)}
                         animate={{ scale: [1, 1.04, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                        className="cursor-pointer text-left font-bold underline decoration-2 underline-offset-2"
+                        className="cursor-pointer text-left underline decoration-2 decoration-[#4f4446] underline-offset-2"
                       >
                         -{" "}
                         <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
