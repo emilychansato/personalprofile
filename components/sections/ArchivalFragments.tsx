@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
 import { ImageRain } from "@/components/ui/ImageRain";
@@ -340,14 +341,16 @@ export function ArchivalFragments() {
                 {FUTURE_WISHES.map((wish) =>
                   wish === DACHSHUND_WISH ? (
                     <li key={wish}>
-                      <button
+                      <motion.button
                         type="button"
                         onClick={() => setDachshundTrigger((t) => t + 1)}
-                        className="cursor-pointer text-left underline decoration-dotted underline-offset-2"
+                        animate={{ scale: [1, 1.04, 1] }}
+                        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                        className="cursor-pointer text-left font-bold underline decoration-2 underline-offset-2"
                       >
                         -{" "}
                         <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
-                      </button>
+                      </motion.button>
                     </li>
                   ) : (
                     <li key={wish}>- {wish}</li>
