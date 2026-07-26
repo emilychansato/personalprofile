@@ -118,9 +118,9 @@ export const worlds: World[] = [
     label: "Work",
     kicker: "Stewardship",
     title: "The Workplace",
-    subtitle: "Coming soon",
-    status: "draft",
-    summary: "Why I started working at thirteen — and what six years of shifts taught me.",
+    subtitle: "The Shift",
+    status: "published",
+    summary: "First job at 13 (dishwasher lol), 1400+ hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
