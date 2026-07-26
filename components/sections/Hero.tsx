@@ -82,7 +82,7 @@ export function Hero() {
                 animateOn="view"
                 sequential
                 revealDirection="center"
-                speed={600}
+                speed={300}
                 scrambleSpeed={30}
                 encryptedClassName="text-foreground-subtle"
               />
@@ -92,7 +92,7 @@ export function Hero() {
                 animateOn="view"
                 sequential
                 revealDirection="center"
-                speed={333}
+                speed={167}
                 scrambleSpeed={30}
                 parentClassName="text-primary italic"
                 encryptedClassName="text-foreground-subtle not-italic"

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
+import { cn } from "@/lib/utils";
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
 // mockup's "Archival Fragments" section (references/stitch-home-v1).
@@ -46,6 +47,46 @@ export function ArchivalFragments() {
   // play() is called directly from within the click handler.
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+
+  // The "Click to play" hint is a pure CSS group-hover tooltip, which
+  // touch devices can't trigger at all — there's no hover state, so mobile
+  // visitors had zero indication Miffy was clickable. On touch devices only,
+  // auto-reveal the hint 2s after the button actually scrolls into view,
+  // then fade it back out after a few seconds rather than leaving it
+  // permanently on screen.
+  const [showMobileHint, setShowMobileHint] = useState(false);
+  const miffyButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const hoverCapable = window.matchMedia("(hover: hover)").matches;
+    if (hoverCapable) return;
+
+    const button = miffyButtonRef.current;
+    if (!button) return;
+
+    let revealTimeout: ReturnType<typeof setTimeout>;
+    let hideTimeout: ReturnType<typeof setTimeout>;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          revealTimeout = setTimeout(() => {
+            setShowMobileHint(true);
+            hideTimeout = setTimeout(() => setShowMobileHint(false), 4000);
+          }, 2000);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(button);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(revealTimeout);
+      clearTimeout(hideTimeout);
+    };
+  }, []);
 
   const toggleSong = () => {
     const audio = audioRef.current;
@@ -163,6 +204,7 @@ export function ArchivalFragments() {
                     pattern as the lock icon's hover caption elsewhere on
                     the site), click starts/stops the hidden audio clip. */}
                 <button
+                  ref={miffyButtonRef}
                   type="button"
                   onClick={(e) => {
                     e.stopPropagation();
@@ -180,7 +222,12 @@ export function ArchivalFragments() {
                     sizes="128px"
                     className="object-contain drop-shadow-md"
                   />
-                  <span className="font-caption pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 -translate-y-full rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background opacity-0 shadow-lg transition-opacity duration-200 group-hover:opacity-100">
+                  <span
+                    className={cn(
+                      "font-caption pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 -translate-y-full rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background shadow-lg transition-opacity duration-200 group-hover:opacity-100",
+                      showMobileHint ? "opacity-100" : "opacity-0"
+                    )}
+                  >
                     {isPlaying ? "Click to pause" : "Click to play"}
                   </span>
                 </button>

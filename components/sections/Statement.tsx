@@ -26,9 +26,7 @@ export function Statement() {
             style={{ opacity }}
             className="font-mono text-lg leading-loose font-normal text-foreground sm:text-xl"
           >
-            I&apos;m an incoming Grade 12 student with a curiosity that outweighs my storage capacity. This archive
-            isn&apos;t just a record of achievements; it&apos;s a mapping of movements, from the precision of a
-            karate kata to the cadence of public speech.
+            I&apos;m an incoming Grade 12 student with a curiosity that outweighs my storage capacity.
           </motion.p>
           <motion.p style={{ opacity }} className="font-mono mt-6 text-lg leading-loose font-normal text-foreground sm:text-xl">
             What you see here is a curation of &apos;Volumes&apos;. Each section represents a world I

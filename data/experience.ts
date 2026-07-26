@@ -26,7 +26,7 @@ export const experience: ExperienceEntry[] = [
     description: "Worked up to 20 hours a week across 8-hour shifts in a high-volume restaurant kitchen, keeping pace with constant ticket flow.",
     achievements: [
       "Upheld strict cleanliness and food-safety standards under fast-paced kitchen conditions",
-      "Supported full kitchen operations — food prep, dishwashing, and real-time restocking — to keep service running without delay",
+      "Supported full kitchen operations, including food prep, dishwashing, and real-time restocking, to keep service running without delay",
     ],
     tags: ["Teamwork", "Time Management", "Food Safety"],
   },

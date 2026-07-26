@@ -125,7 +125,7 @@ export function WorkHero({ world }: { world: World }) {
             </div>
 
             <p className="font-signature mt-6 text-base text-foreground-subtle italic">
-              Loving to travel also means loving to clock in and out.
+              Loving to travel also means having to love clocking in and out.
             </p>
           </div>
 
