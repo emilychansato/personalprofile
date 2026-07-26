@@ -16,8 +16,11 @@ export function useCountUp(target: number, duration = 1600) {
     const step = (timestamp: number) => {
       if (start === null) start = timestamp;
       const progress = Math.min((timestamp - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setValue(Math.round(eased * target));
+      // Linear, not eased — an ease-out curve front-loads almost all the
+      // visible counting into the first half of `duration`, so the number
+      // reads as "done" well before the animation actually finishes. A
+      // steady ramp keeps it visibly counting for the whole duration.
+      setValue(Math.round(progress * target));
       if (progress < 1) frame = requestAnimationFrame(step);
     };
 

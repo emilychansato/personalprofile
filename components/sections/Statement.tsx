@@ -19,7 +19,7 @@ export function Statement() {
             Item ref: 008-collector
           </span>
           <h2 className="font-serif border-b border-border-subtle pb-4 text-3xl text-foreground italic sm:text-4xl">
-            The Collector&apos;s Note
+            Hey!
           </h2>
           <motion.p
             style={{ opacity }}
