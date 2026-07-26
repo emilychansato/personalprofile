@@ -27,7 +27,8 @@ export const worlds: World[] = [
     number: "01",
     label: "Speaking & Leadership",
     kicker: "Resonance",
-    title: "The Stage",
+    title: "01 Speaking & Leadership:",
+    subtitle: "The Stage",
     status: "published",
     summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
     video: {
@@ -48,6 +49,9 @@ export const worlds: World[] = [
         "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
         "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
       ],
+      // Emily's own line — she asked to write this herself rather than
+      // have one drafted for her.
+      mantra: "[ PLACEHOLDER — your own mantra/line goes here ]",
     },
   },
   {
@@ -58,8 +62,7 @@ export const worlds: World[] = [
     title: "The Dojo",
     subtitle: "The Art of Showing Up",
     status: "published",
-    summary:
-      "Five years on Team Canada, three national titles, and the privilege of traveling the world — competing internationally, making friends, and trying new food along the way.",
+    summary: "Five years on Team Canada, three national titles, and a lifetime of memories.",
     record: {
       heading: "The Record",
       intro:
@@ -69,7 +72,7 @@ export const worlds: World[] = [
         { label: "National Medals", value: "5×" },
         { label: "Canada Open Titles", value: "5×" },
         { label: "Provincial Titles", value: "4×" },
-        { label: "International Appearances", value: "2×" },
+        { label: "International Placements", value: "2×" },
       ],
       rows: awards.filter((award) => KARATE_AWARD_IDS.includes(award.id)),
     },
@@ -114,8 +117,8 @@ export const worlds: World[] = [
     label: "Work",
     kicker: "Stewardship",
     title: "The Workplace",
-    subtitle: "Coming soon",
-    status: "draft",
+    subtitle: "The Shift",
+    status: "published",
     summary: "First job at 13 (dishwasher lol), 1400+ hours and nearly $30k earned since.",
   },
   {

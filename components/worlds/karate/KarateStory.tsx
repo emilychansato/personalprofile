@@ -5,8 +5,17 @@ import type { WorldStory as WorldStoryData } from "@/types";
 import { storyPhotos } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
 import { useParallax } from "@/hooks/useParallax";
+import { cn } from "@/lib/utils";
 
-function EditorialPhoto({ src }: { src: string }) {
+function EditorialPhoto({
+  src,
+  grayscale = true,
+  objectPosition = "object-center",
+}: {
+  src: string;
+  grayscale?: boolean;
+  objectPosition?: string;
+}) {
   const { ref, y } = useParallax(50);
 
   return (
@@ -20,7 +29,7 @@ function EditorialPhoto({ src }: { src: string }) {
         whileInView={{ scale: 1.05, opacity: 1 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className="h-[calc(100%+6rem)] w-full object-cover grayscale"
+        className={cn("h-[calc(100%+6rem)] w-full object-cover", objectPosition, grayscale && "grayscale")}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
     </div>
@@ -46,7 +55,7 @@ export function KarateStory({ story }: { story: WorldStoryData }) {
 
       {storyPhotos[0] && (
         <div className="mt-20 sm:mt-28">
-          <EditorialPhoto src={storyPhotos[0]} />
+          <EditorialPhoto src={storyPhotos[0]} objectPosition="object-bottom" />
         </div>
       )}
 
@@ -78,7 +87,7 @@ export function KarateStory({ story }: { story: WorldStoryData }) {
 
       {storyPhotos[1] && (
         <div className="mt-20 sm:mt-28">
-          <EditorialPhoto src={storyPhotos[1]} />
+          <EditorialPhoto src={storyPhotos[1]} grayscale={false} />
         </div>
       )}
     </section>

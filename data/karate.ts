@@ -54,14 +54,14 @@ export const karateStats: KarateStat[] = [
       {
         year: 2023,
         competition: "Canadian National Championships",
-        location: "Canada",
-        result: "National Medallist",
+        location: "Laval, Quebec",
+        result: "Bronze Medal",
       },
       {
         year: 2024,
         competition: "Canadian National Championships",
-        location: "Canada",
-        result: "National Medallist",
+        location: "Laval, Quebec",
+        result: "Bronze Medal",
       },
       {
         year: 2025,
@@ -109,7 +109,7 @@ export const karateStats: KarateStat[] = [
   },
   {
     id: "international-appearances",
-    label: "International Appearances",
+    label: "International Placements",
     value: 2,
     suffix: "×",
     photo: placeholder("stat-international"),
@@ -248,9 +248,75 @@ export const archivePhotos: ArchivePhoto[] = [
   ...realPhotoSet("International", "international", "international", 8),
   ...realPhotoSet("Behind the Mat", "behind-the-mat", "behind-the-mat", 25),
   ...realPhotoSet("Beginnings", "beginnings", "beginnings", 39, new Set([14, 39])),
+  // Extra photos found sitting in the same folders under their original
+  // camera filenames, not yet part of the sequential -N sets above.
+  {
+    id: "competition-extra-1",
+    // Converted from IMG_5114.HEIC — the same file also sat in
+    // international/ under an identical name/hash; only kept here to avoid
+    // showing the exact same photo twice under two different categories.
+    src: "/worlds/competition/IMG_5114.jpg",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  {
+    id: "competition-extra-2",
+    src: "/worlds/competition/IMG_5311.jpg",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  {
+    id: "international-extra-1",
+    src: "/worlds/international/IMG_2576.jpg",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-3",
+    src: "/worlds/international/IMG_5205.jpg",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-4",
+    src: "/worlds/international/IMG_5219.jpg",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-2",
+    src: "/worlds/international/a7b984fd-7c91-4d58-a95c-d70e4b7442d6.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "behind-the-mat-extra-1",
+    src: "/worlds/behind-the-mat/IMG_5074.JPG",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  {
+    id: "behind-the-mat-extra-2",
+    src: "/worlds/behind-the-mat/IMG_5818.JPG",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  {
+    id: "beginnings-extra-1",
+    src: "/worlds/beginnings/IMG_7434.JPG",
+    alt: "Beginnings — photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+  },
 ];
 
-export const karateClosingQuote = "Discipline isn't a mood — it's something you show up for.";
-
 // Full-width editorial photo breaks inside "What Karate Gave Me".
-export const storyPhotos = [placeholder("story-repetition", 1600, 1000), placeholder("story-mexico-city", 1600, 1000)];
+export const storyPhotos = ["/worlds/competition/IMG_5311.jpg", "/worlds/international/IMG_2900.jpg"];
