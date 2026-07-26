@@ -73,6 +73,12 @@ export function ArchivalFragments() {
   const [showMobileHint, setShowMobileHint] = useState(false);
   const miffyButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Same touch-device reveal pattern as Miffy's "Click to play" hint —
+  // group-hover tooltips are invisible on touch (no hover state), so this
+  // one also needs its own auto-reveal-then-fade on an IntersectionObserver.
+  const [showDachshundHint, setShowDachshundHint] = useState(false);
+  const dachshundButtonRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
     const hoverCapable = window.matchMedia("(hover: hover)").matches;
     if (hoverCapable) return;
@@ -89,6 +95,37 @@ export function ArchivalFragments() {
           revealTimeout = setTimeout(() => {
             setShowMobileHint(true);
             hideTimeout = setTimeout(() => setShowMobileHint(false), 4000);
+          }, 2000);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(button);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(revealTimeout);
+      clearTimeout(hideTimeout);
+    };
+  }, []);
+
+  useEffect(() => {
+    const hoverCapable = window.matchMedia("(hover: hover)").matches;
+    if (hoverCapable) return;
+
+    const button = dachshundButtonRef.current;
+    if (!button) return;
+
+    let revealTimeout: ReturnType<typeof setTimeout>;
+    let hideTimeout: ReturnType<typeof setTimeout>;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          revealTimeout = setTimeout(() => {
+            setShowDachshundHint(true);
+            hideTimeout = setTimeout(() => setShowDachshundHint(false), 4000);
           }, 2000);
           observer.disconnect();
         }
@@ -340,16 +377,25 @@ export function ArchivalFragments() {
               <ul className="font-mono mt-4 space-y-2 text-[13px] text-foreground-muted">
                 {FUTURE_WISHES.map((wish) =>
                   wish === DACHSHUND_WISH ? (
-                    <li key={wish}>
+                    <li key={wish} className="relative">
                       <motion.button
+                        ref={dachshundButtonRef}
                         type="button"
                         onClick={() => setDachshundTrigger((t) => t + 1)}
                         animate={{ scale: [1, 1.04, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                        className="cursor-pointer text-left underline decoration-2 decoration-[#4f4446] underline-offset-2"
+                        className="group cursor-pointer text-left"
                       >
                         -{" "}
                         <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
+                        <span
+                          className={cn(
+                            "font-caption pointer-events-none absolute -top-2 left-6 -translate-y-full rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background shadow-lg transition-opacity duration-200 group-hover:opacity-100",
+                            showDachshundHint ? "opacity-100" : "opacity-0"
+                          )}
+                        >
+                          Click for a surprise
+                        </span>
                       </motion.button>
                     </li>
                   ) : (
