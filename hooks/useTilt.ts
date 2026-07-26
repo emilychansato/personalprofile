@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { useMotionValue, useSpring, useTransform } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-export function useTilt(strength = 10) {
-  const ref = useRef<HTMLDivElement>(null);
+export function useTilt<T extends HTMLElement = HTMLDivElement>(strength = 10) {
+  const ref = useRef<T>(null);
   const reducedMotion = usePrefersReducedMotion();
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
@@ -15,7 +15,7 @@ export function useTilt(strength = 10) {
   const rotateX = useTransform(springY, [0, 1], [strength, -strength]);
   const rotateY = useTransform(springX, [0, 1], [-strength, strength]);
 
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const handlePointerMove = (e: React.PointerEvent<T>) => {
     if (reducedMotion || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
     x.set((e.clientX - rect.left) / rect.width);

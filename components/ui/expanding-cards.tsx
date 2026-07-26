@@ -2,6 +2,8 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
+import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/utils";
 
 export interface CardTheme {
@@ -58,6 +60,143 @@ interface ExpandingCardsProps extends React.HTMLAttributes<HTMLUListElement> {
   onItemLinkClick?: (item: CardItem, event: React.MouseEvent<HTMLAnchorElement>) => void;
 }
 
+// A subtle cursor tilt on top of the panel's own expand/collapse transition
+// -- kept gentle (strength 4, well under the corkboard's 6-8) since these
+// panels are already animating width/height; a strong tilt on top of that
+// would fight the grid-resize motion rather than complement it.
+function CardPanel({
+  item,
+  index,
+  activeIndex,
+  theme,
+  onInteraction,
+  onItemLinkClick,
+}: {
+  item: CardItem;
+  index: number;
+  activeIndex: number | null;
+  theme: CardTheme;
+  onInteraction: (index: number) => void;
+  onItemLinkClick?: (item: CardItem, event: React.MouseEvent<HTMLAnchorElement>) => void;
+}) {
+  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt<HTMLLIElement>(4);
+
+  return (
+    <motion.li
+      ref={ref}
+      style={{ rotateX, rotateY, transformPerspective: 1200 }}
+      className={cn(
+        "group relative mt-7 flex cursor-pointer border border-border-strong text-foreground transition-shadow duration-300 ease-out",
+        theme.panel,
+        "data-[active=true]:shadow-premium-lg",
+        "md:min-w-[80px]",
+        "min-h-0 min-w-0"
+      )}
+      onMouseEnter={() => onInteraction(index)}
+      onFocus={() => onInteraction(index)}
+      onClick={() => onInteraction(index)}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      tabIndex={0}
+      data-active={activeIndex === index}
+    >
+      {/* Die-cut folder tab, same shared class as Hero and the
+          Creating-world archive grid — real chapter number + name,
+          not the invented per-project codes from the Stitch mockup. */}
+      <div
+        className={cn(
+          "folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end overflow-hidden px-3 pb-1 text-[9px] whitespace-nowrap tracking-widest text-ellipsis sm:w-40",
+          theme.tab,
+          theme.tabText
+        )}
+      >
+        {item.number} {"//"} {item.label.toUpperCase()}
+      </div>
+
+      {/* Always-visible vertical spine — this is what shows while the
+          panel is collapsed, and stays put once it expands, per the
+          mockup's "ARCHIVE LOG" / "SIGNAL" side bands. */}
+      <div className={cn("flex w-14 shrink-0 items-center justify-center border-r border-black/5 sm:w-16", theme.spine)}>
+        <span
+          className={cn(
+            "font-caption rotate-90 text-[11px] whitespace-nowrap uppercase tracking-widest",
+            theme.spineText
+          )}
+        >
+          {item.label}
+        </span>
+      </div>
+
+      <div className="min-w-0 flex-1 overflow-hidden">
+        <article
+          className={cn(
+            "flex h-full flex-col justify-start gap-4 p-6 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:p-10",
+            "group-data-[active=true]:opacity-100"
+          )}
+        >
+          <span className={cn("font-caption text-xs font-bold uppercase tracking-widest", theme.eyebrow)}>
+            {item.number} {"//"} {item.kicker}
+          </span>
+
+          <h3 className={cn("font-serif text-3xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
+
+          <div className="max-w-md space-y-4">
+            <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
+
+            <Link
+              href={item.linkHref}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (onItemLinkClick) {
+                  e.preventDefault();
+                  onItemLinkClick(item, e);
+                }
+              }}
+              tabIndex={activeIndex === index ? 0 : -1}
+              className={cn(
+                "group/dive inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-current px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-current/30 hover:shadow-sm",
+                theme.link
+              )}
+            >
+              {/* Ticket stub — a dashed-border pill in the world's own link
+                  color (using border-current/bg-current so it works for any
+                  per-world hex without needing new Tailwind literals per
+                  theme), the arrow steps forward on hover. */}
+              Dive deeper
+              <svg
+                aria-hidden
+                viewBox="0 0 16 16"
+                className="h-3.5 w-3.5 overflow-visible transition-transform duration-300 ease-out group-hover/dive:translate-x-0.5"
+              >
+                <path
+                  d="M4 12 L12 4 M6 4 H12 V10"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={1.5}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+
+            {/* The real photo that used to be the whole panel's
+                background now sits here instead — a small insert
+                under the text, like a photo tucked into a case file. */}
+            {item.imgSrc && (
+              // eslint-disable-next-line @next/next/no-img-element -- external photo URL
+              <img
+                src={item.imgSrc}
+                alt={item.title}
+                className="mt-6 h-28 w-40 border border-black/10 object-cover sm:h-32 sm:w-48"
+              />
+            )}
+          </div>
+        </article>
+      </div>
+    </motion.li>
+  );
+}
+
 export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsProps>(
   ({ className, items, defaultActiveIndex = 0, onItemLinkClick, ...props }, ref) => {
     const [activeIndex, setActiveIndex] = React.useState<number | null>(defaultActiveIndex);
@@ -105,120 +244,17 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         ref={ref}
         {...props}
       >
-        {items.map((item, index) => {
-          const theme = item.theme ?? DEFAULT_THEME;
-          return (
-            <li
-              key={item.id}
-              className={cn(
-                "group relative mt-7 flex cursor-pointer border border-border-strong text-foreground transition-shadow duration-300 ease-out",
-                theme.panel,
-                "data-[active=true]:shadow-premium-lg",
-                "md:min-w-[80px]",
-                "min-h-0 min-w-0"
-              )}
-              onMouseEnter={() => handleInteraction(index)}
-              onFocus={() => handleInteraction(index)}
-              onClick={() => handleInteraction(index)}
-              tabIndex={0}
-              data-active={activeIndex === index}
-            >
-              {/* Die-cut folder tab, same shared class as Hero and the
-                  Creating-world archive grid — real chapter number + name,
-                  not the invented per-project codes from the Stitch mockup. */}
-              <div
-                className={cn(
-                  "folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end overflow-hidden px-3 pb-1 text-[9px] whitespace-nowrap tracking-widest text-ellipsis sm:w-40",
-                  theme.tab,
-                  theme.tabText
-                )}
-              >
-                {item.number} {"//"} {item.label.toUpperCase()}
-              </div>
-
-              {/* Always-visible vertical spine — this is what shows while the
-                  panel is collapsed, and stays put once it expands, per the
-                  mockup's "ARCHIVE LOG" / "SIGNAL" side bands. */}
-              <div className={cn("flex w-14 shrink-0 items-center justify-center border-r border-black/5 sm:w-16", theme.spine)}>
-                <span
-                  className={cn(
-                    "font-caption rotate-90 text-[11px] whitespace-nowrap uppercase tracking-widest",
-                    theme.spineText
-                  )}
-                >
-                  {item.label}
-                </span>
-              </div>
-
-              <div className="min-w-0 flex-1 overflow-hidden">
-                <article
-                  className={cn(
-                    "flex h-full flex-col justify-start gap-4 p-6 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:p-10",
-                    "group-data-[active=true]:opacity-100"
-                  )}
-                >
-                  <span className={cn("font-caption text-xs font-bold uppercase tracking-widest", theme.eyebrow)}>
-                    {item.number} {"//"} {item.kicker}
-                  </span>
-
-                  <h3 className={cn("font-serif text-3xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
-
-                  <div className="max-w-md space-y-4">
-                    <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
-
-                    <Link
-                      href={item.linkHref}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (onItemLinkClick) {
-                          e.preventDefault();
-                          onItemLinkClick(item, e);
-                        }
-                      }}
-                      tabIndex={activeIndex === index ? 0 : -1}
-                      className={cn(
-                        "group/dive inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-current px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-current/30 hover:shadow-sm",
-                        theme.link
-                      )}
-                    >
-                      {/* Ticket stub — a dashed-border pill in the world's own link
-                          color (using border-current/bg-current so it works for any
-                          per-world hex without needing new Tailwind literals per
-                          theme), the arrow steps forward on hover. */}
-                      Dive deeper
-                      <svg
-                        aria-hidden
-                        viewBox="0 0 16 16"
-                        className="h-3.5 w-3.5 overflow-visible transition-transform duration-300 ease-out group-hover/dive:translate-x-0.5"
-                      >
-                        <path
-                          d="M4 12 L12 4 M6 4 H12 V10"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.5}
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                    </Link>
-
-                    {/* The real photo that used to be the whole panel's
-                        background now sits here instead — a small insert
-                        under the text, like a photo tucked into a case file. */}
-                    {item.imgSrc && (
-                      // eslint-disable-next-line @next/next/no-img-element -- external photo URL
-                      <img
-                        src={item.imgSrc}
-                        alt={item.title}
-                        className="mt-6 h-28 w-40 border border-black/10 object-cover sm:h-32 sm:w-48"
-                      />
-                    )}
-                  </div>
-                </article>
-              </div>
-            </li>
-          );
-        })}
+        {items.map((item, index) => (
+          <CardPanel
+            key={item.id}
+            item={item}
+            index={index}
+            activeIndex={activeIndex}
+            theme={item.theme ?? DEFAULT_THEME}
+            onInteraction={handleInteraction}
+            onItemLinkClick={onItemLinkClick}
+          />
+        ))}
       </ul>
     );
   }
