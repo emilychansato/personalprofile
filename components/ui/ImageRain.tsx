@@ -30,6 +30,8 @@ interface ImageRainProps {
   spawnCount?: number;
   maxAlive?: number;
   lifetimeMs?: number;
+  minSize?: number;
+  maxSize?: number;
 }
 
 export function ImageRain({
@@ -39,12 +41,20 @@ export function ImageRain({
   spawnCount = 16,
   maxAlive = 120,
   lifetimeMs = 9000,
+  minSize = 46,
+  maxSize = 72,
 }: ImageRainProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Matter.Engine | null>(null);
   const bodiesRef = useRef<FallingImage[]>([]);
   const imagesRef = useRef<HTMLImageElement[]>([]);
-  const isFirstRun = useRef(true);
+  // Tracks the last `trigger` value actually spawned for, not just "has this
+  // effect run before" — a plain boolean flag isn't safe here because React's
+  // Strict Mode dev double-invoke (mount -> cleanup -> mount) runs this
+  // effect body twice for the very same trigger value, and a boolean flip
+  // to false on the first pass would make the second pass spawn a batch it
+  // shouldn't (that's what was raining dachshunds on page load in dev).
+  const lastSpawnedTrigger = useRef(trigger);
 
   const spawnBatch = () => {
     const engine = engineRef.current;
@@ -53,7 +63,7 @@ export function ImageRain({
 
     for (let i = 0; i < spawnCount; i++) {
       const img = loadedImages[i % loadedImages.length];
-      const size = 46 + Math.random() * 26;
+      const size = minSize + Math.random() * (maxSize - minSize);
       const aspect = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 0.6;
       const width = size;
       const height = size * aspect;
@@ -147,13 +157,11 @@ export function ImageRain({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Spawns a batch on every increment of `trigger` — skips the initial
-  // mount value so it doesn't double-fire alongside `spawnOnMount`.
+  // Spawns a batch only when `trigger` has actually changed from the last
+  // value this effect spawned for — not just "this effect has run before".
   useEffect(() => {
-    if (isFirstRun.current) {
-      isFirstRun.current = false;
-      return;
-    }
+    if (trigger === lastSpawnedTrigger.current) return;
+    lastSpawnedTrigger.current = trigger;
     spawnBatch();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [trigger]);

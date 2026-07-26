@@ -83,7 +83,7 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 export function WorkHero({ world }: { world: World }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <ImageRain images={MONEY_IMAGES} trigger={0} spawnOnMount spawnCount={20} />
+      <ImageRain images={MONEY_IMAGES} trigger={0} spawnOnMount spawnCount={40} minSize={24} maxSize={38} />
       <span
         aria-hidden
         className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
