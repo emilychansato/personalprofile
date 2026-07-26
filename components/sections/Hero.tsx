@@ -81,8 +81,8 @@ export function Hero() {
                 text="Emily"
                 animateOn="view"
                 sequential
-                revealDirection="center"
-                speed={300}
+                revealDirection="start"
+                speed={180}
                 scrambleSpeed={30}
                 encryptedClassName="text-foreground-subtle"
               />
@@ -91,8 +91,8 @@ export function Hero() {
                 text="Chan-Sato"
                 animateOn="view"
                 sequential
-                revealDirection="center"
-                speed={167}
+                revealDirection="start"
+                speed={100}
                 scrambleSpeed={30}
                 parentClassName="text-primary italic"
                 encryptedClassName="text-foreground-subtle not-italic"

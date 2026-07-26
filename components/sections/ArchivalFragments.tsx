@@ -6,7 +6,26 @@ import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
 import { ImageRain } from "@/components/ui/ImageRain";
 import ShinyText from "@/components/ui/ShinyText";
+import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/utils";
+
+// Wraps a corkboard card in a cursor-reactive 3D tilt — separate from the
+// card's own hover-wiggle CSS animation (which still rotates the inner div
+// around its resting angle on hover). This outer wrapper only ever adds a
+// perspective rotateX/rotateY, so it can't fight the inner transform.
+function CorkboardTilt({ children }: { children: React.ReactNode }) {
+  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(6);
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ rotateX, rotateY, transformPerspective: 800 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const DACHSHUND_IMAGES = [
   "/animations/dachshund/dachshund.png",
@@ -168,70 +187,76 @@ export function ArchivalFragments() {
 
         <div className="mt-20 flex flex-wrap items-start justify-center gap-x-10 gap-y-16 sm:gap-x-14">
           <Reveal delay={0.05}>
-            <div
-              className="noise shadow-premium hover-wiggle relative w-60 -rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
-              style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
-            >
-              {/* Wooden pushpin (references/stitch-home-v1/layout/pin3.png) */}
-              <div className="float-element absolute -top-8 left-1/2 h-12 w-12 -translate-x-1/2 -rotate-6">
-                <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+            <CorkboardTilt>
+              <div
+                className="noise shadow-premium hover-wiggle relative w-60 -rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+                style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
+              >
+                {/* Wooden pushpin (references/stitch-home-v1/layout/pin3.png) */}
+                <div className="float-element absolute -top-8 left-1/2 h-12 w-12 -translate-x-1/2 -rotate-6">
+                  <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+                </div>
+                <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] tracking-widest text-primary uppercase">
+                  Little joys // log
+                </h3>
+                <ul className="font-mono mt-4 space-y-2 text-sm text-foreground-muted">
+                  {LITTLE_JOYS.map((joy) => (
+                    <li key={joy}>• {joy}</li>
+                  ))}
+                </ul>
               </div>
-              <h3 className="font-caption border-b border-primary/20 pb-2 text-[10px] tracking-widest text-primary uppercase">
-                Little joys // log
-              </h3>
-              <ul className="font-mono mt-4 space-y-2 text-sm text-foreground-muted">
-                {LITTLE_JOYS.map((joy) => (
-                  <li key={joy}>• {joy}</li>
-                ))}
-              </ul>
-            </div>
+            </CorkboardTilt>
           </Reveal>
 
           {/* Quote image 1 — moved up here so it isn't next to quote image 2. */}
           <Reveal delay={0.1}>
-            <div
-              className="shadow-premium-lg hover-wiggle relative mt-16 w-44 rotate-3 cursor-pointer bg-white p-2 pb-4"
-              style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
-            >
-              <div className="float-element absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
-                <Image src="/homepage/pin-clip.png" alt="" aria-hidden fill sizes="56px" className="object-contain" />
+            <CorkboardTilt>
+              <div
+                className="shadow-premium-lg hover-wiggle relative mt-16 w-44 rotate-3 cursor-pointer bg-white p-2 pb-4"
+                style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
+              >
+                <div className="float-element absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
+                  <Image src="/homepage/pin-clip.png" alt="" aria-hidden fill sizes="56px" className="object-contain" />
+                </div>
+                <div className="relative aspect-[736/910] w-full overflow-hidden">
+                  <Image
+                    src="/homepage/quote-card-1.jpg"
+                    alt="&ldquo;If not now, when?&rdquo; — a printed quote card"
+                    fill
+                    sizes="176px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
-              <div className="relative aspect-[736/910] w-full overflow-hidden">
-                <Image
-                  src="/homepage/quote-card-1.jpg"
-                  alt="&ldquo;If not now, when?&rdquo; — a printed quote card"
-                  fill
-                  sizes="176px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            </CorkboardTilt>
           </Reveal>
 
           <Reveal delay={0.15}>
-            <div
-              className="noise shadow-premium hover-wiggle relative mt-6 w-48 rotate-3 cursor-pointer bg-manila p-5"
-              style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
-            >
-              {/* Paperclip (references/stitch-home-v1/layout/pin2.png),
-                  clipped onto the top edge like a real note. */}
-              <div className="float-element absolute -top-6 -right-3 h-14 w-14 rotate-45">
-                <Image
-                  src="/homepage/pin-paperclip.png"
-                  alt=""
-                  aria-hidden
-                  fill
-                  sizes="56px"
-                  className="object-contain"
-                />
+            <CorkboardTilt>
+              <div
+                className="noise shadow-premium hover-wiggle relative mt-6 w-48 rotate-3 cursor-pointer bg-manila p-5"
+                style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
+              >
+                {/* Paperclip (references/stitch-home-v1/layout/pin2.png),
+                    clipped onto the top edge like a real note. */}
+                <div className="float-element absolute -top-6 -right-3 h-14 w-14 rotate-45">
+                  <Image
+                    src="/homepage/pin-paperclip.png"
+                    alt=""
+                    aria-hidden
+                    fill
+                    sizes="56px"
+                    className="object-contain"
+                  />
+                </div>
+                <h3 className="font-caption text-[10px] font-bold uppercase">Quick intel</h3>
+                <div className="font-mono mt-3 space-y-2 text-xs text-foreground italic">
+                  {QUICK_INTEL.map((fact) => (
+                    <p key={fact}>— {fact}</p>
+                  ))}
+                </div>
               </div>
-              <h3 className="font-caption text-[10px] font-bold uppercase">Quick intel</h3>
-              <div className="font-mono mt-3 space-y-2 text-xs text-foreground italic">
-                {QUICK_INTEL.map((fact) => (
-                  <p key={fact}>— {fact}</p>
-                ))}
-              </div>
-            </div>
+            </CorkboardTilt>
           </Reveal>
 
           <Reveal delay={0.2}>
@@ -241,6 +266,7 @@ export function ArchivalFragments() {
                 heading above), and the vinyl record hanging off the
                 bottom-left corner. Heading sits above, song credit below —
                 split instead of one combined note. */}
+            <CorkboardTilt>
             <div
               className="hover-wiggle mt-8 w-56 -rotate-1 cursor-pointer"
               style={{ "--orig-rotation": "-1deg" } as React.CSSProperties}
@@ -330,32 +356,36 @@ export function ArchivalFragments() {
                 className="hidden"
               />
             </div>
+            </CorkboardTilt>
           </Reveal>
 
           {/* Quote image 2 — separated from quote image 1 by three other
               cards, with a very different tilt/margin so nothing reads as
               a matched pair. */}
           <Reveal delay={0.25}>
-            <div
-              className="shadow-premium-lg hover-wiggle relative mt-2 w-56 -rotate-2 cursor-pointer bg-white p-2 pb-3"
-              style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
-            >
-              <div className="float-element absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
-                <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+            <CorkboardTilt>
+              <div
+                className="shadow-premium-lg hover-wiggle relative mt-2 w-56 -rotate-2 cursor-pointer bg-white p-2 pb-3"
+                style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
+              >
+                <div className="float-element absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
+                  <Image src="/homepage/pin-pushpin.png" alt="" aria-hidden fill sizes="48px" className="object-contain" />
+                </div>
+                <div className="relative aspect-[455/307] w-full overflow-hidden">
+                  <Image
+                    src="/homepage/quote-card-2.jpg"
+                    alt="A postcard reading &ldquo;always find time for the things that make you feel happy to be alive&rdquo;"
+                    fill
+                    sizes="224px"
+                    className="object-cover"
+                  />
+                </div>
               </div>
-              <div className="relative aspect-[455/307] w-full overflow-hidden">
-                <Image
-                  src="/homepage/quote-card-2.jpg"
-                  alt="A postcard reading &ldquo;always find time for the things that make you feel happy to be alive&rdquo;"
-                  fill
-                  sizes="224px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
+            </CorkboardTilt>
           </Reveal>
 
           <Reveal delay={0.3}>
+            <CorkboardTilt>
             <div
               className="noise shadow-premium hover-wiggle relative mt-14 w-56 rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
               style={{ "--orig-rotation": "2deg" } as React.CSSProperties}
@@ -404,6 +434,7 @@ export function ArchivalFragments() {
                 )}
               </ul>
             </div>
+            </CorkboardTilt>
           </Reveal>
         </div>
       </div>
