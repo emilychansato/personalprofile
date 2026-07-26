@@ -8,13 +8,15 @@ import { cn } from "@/lib/utils";
 
 // Real CAD bills — rains down once, automatically, the moment this page
 // mounts (spawnOnMount), rather than needing a click like the dachshund
-// rain on the homepage.
+// rain on the homepage. The $10 is Canada's real 2018 vertical-format bill
+// (Viola Desmond) — genuinely a different aspect ratio than the others,
+// not a sideways scan, so it gets its own smaller scale instead of being
+// "fixed" to match everyone else's proportions.
 const MONEY_IMAGES = [
   "/animations/money/100cad.png",
   "/animations/money/50cad.jpg",
   "/animations/money/20cad.jpg",
-  "/animations/money/10cad.jpg",
-  "/animations/money/5cad.jpg",
+  { src: "/animations/money/10cad.jpg", scale: 0.55 },
 ];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila

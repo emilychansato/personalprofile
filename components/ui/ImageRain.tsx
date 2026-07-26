@@ -20,8 +20,18 @@ interface FallingImage {
   createdAt: number;
 }
 
+interface LoadedImage {
+  el: HTMLImageElement;
+  scale: number;
+}
+
+/** A plain URL, or `{ src, scale }` to shrink/grow just that one image relative
+ * to the others — for a source image with a genuinely different real-world
+ * aspect ratio (e.g. Canada's vertical $10 bill) rather than a sizing bug. */
+type ImageRainSource = string | { src: string; scale?: number };
+
 interface ImageRainProps {
-  images: string[];
+  images: ImageRainSource[];
   /** Bump this to spawn a new batch — increment it on click, e.g. `setTrigger((t) => t + 1)`. */
   trigger: number;
   /** Fire a batch immediately on mount too, instead of only on `trigger` changes — for
@@ -47,7 +57,7 @@ export function ImageRain({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Matter.Engine | null>(null);
   const bodiesRef = useRef<FallingImage[]>([]);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const imagesRef = useRef<LoadedImage[]>([]);
   // Tracks the last `trigger` value actually spawned for, not just "has this
   // effect run before" — a plain boolean flag isn't safe here because React's
   // Strict Mode dev double-invoke (mount -> cleanup -> mount) runs this
@@ -62,16 +72,11 @@ export function ImageRain({
     if (!engine || loadedImages.length === 0) return;
 
     for (let i = 0; i < spawnCount; i++) {
-      const img = loadedImages[i % loadedImages.length];
-      const size = minSize + Math.random() * (maxSize - minSize);
+      const { el: img, scale } = loadedImages[i % loadedImages.length];
+      const size = (minSize + Math.random() * (maxSize - minSize)) * scale;
       const aspect = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 0.6;
-      // `size` bounds whichever dimension is larger, not always the width —
-      // a portrait-oriented scan (e.g. a bill photographed sideways) has
-      // aspect > 1, and fixing its width to `size` would make its height
-      // balloon far past every landscape image's, reading as a much bigger
-      // falling object even though `size` was meant to bound them all evenly.
-      const width = aspect > 1 ? size / aspect : size;
-      const height = aspect > 1 ? size : size * aspect;
+      const width = size;
+      const height = size * aspect;
       const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 300;
       const body = Matter.Bodies.circle(startX, -60 - Math.random() * 200, Math.max(width, height) / 2.4, {
         restitution: 0.55,
@@ -117,10 +122,11 @@ export function ImageRain({
     });
     Matter.Composite.add(engine.world, [ground, leftWall, rightWall]);
 
-    imagesRef.current = images.map((src) => {
+    imagesRef.current = images.map((source) => {
+      const isObject = typeof source === "object";
       const img = new window.Image();
-      img.src = src;
-      return img;
+      img.src = isObject ? source.src : source;
+      return { el: img, scale: (isObject && source.scale) || 1 };
     });
 
     const runner = Matter.Runner.create();
@@ -142,7 +148,18 @@ export function ImageRain({
         ctx.globalAlpha = fadeOut;
         ctx.translate(x, y);
         ctx.rotate(d.body.angle);
-        ctx.drawImage(d.img, -d.width / 2, -d.height / 2, d.width, d.height);
+        // A missing/broken image (404, deleted asset, etc.) can throw when
+        // drawn — without this guard, one bad src silently killed the
+        // entire requestAnimationFrame loop, stopping every falling image,
+        // not just its own. complete/naturalWidth also skips draws before
+        // the image has actually finished loading.
+        if (d.img.complete && d.img.naturalWidth > 0) {
+          try {
+            ctx.drawImage(d.img, -d.width / 2, -d.height / 2, d.width, d.height);
+          } catch {
+            // Broken image — skip drawing it, keep the loop alive.
+          }
+        }
         ctx.restore();
         return true;
       });
