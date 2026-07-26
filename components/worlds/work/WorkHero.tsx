@@ -91,7 +91,7 @@ export function WorkHero({ world }: { world: World }) {
         trigger={0}
         spawnOnMount
         waitForAppLoad
-        spawnCount={80}
+        spawnCount={120}
         minSize={24}
         maxSize={38}
         gravityScale={0.75}
