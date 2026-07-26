@@ -26,9 +26,14 @@ export function Statement() {
           <h2 className="font-serif border-b border-border-subtle pb-4 text-3xl text-foreground italic sm:text-4xl">
             Hey!
           </h2>
-          <motion.p style={{ opacity }} className="font-serif mt-6 text-lg leading-loose font-normal text-foreground sm:text-xl">
+          <motion.p style={{ opacity }} className="font-mono mt-6 text-lg leading-loose font-normal text-foreground sm:text-xl">
             I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. You&apos;ll
             find my different worlds here, so come get to know me!
+          </motion.p>
+          <motion.p style={{ opacity }} className="font-serif mt-6 text-lg leading-loose font-normal text-foreground-muted italic sm:text-xl">
+            What you see here is a curation of &lsquo;Volumes.&rsquo; Each section represents a world I
+            inhabit, sometimes simultaneously. I believe in the tactile nature of digital spaces: that pixels
+            should feel like paper and interfaces should invite discovery rather than just consumption.
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">— Emily</p>
         </div>
