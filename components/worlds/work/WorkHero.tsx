@@ -123,6 +123,10 @@ export function WorkHero({ world }: { world: World }) {
                 <StatTile key={stat.id} stat={stat} index={index} />
               ))}
             </div>
+
+            <p className="font-signature mt-6 text-base text-foreground-subtle italic">
+              Loving to travel also means loving to clock in and out.
+            </p>
           </div>
 
           <motion.div

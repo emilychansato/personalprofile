@@ -29,7 +29,7 @@ const LITTLE_JOYS = ["Seeing little kids with glasses", "A perfect watermelon", 
 // fun-prompt categories (bracketed, same convention as the site's other
 // placeholders) for her to fill in, not invented facts about her.
 const QUICK_INTEL = [
-  "Go-to comfort food: [ fill in ]",
+  "Fav hobby: Traveling",
   "Most-used emoji: [ fill in ]",
   "Guilty pleasure show: [ fill in ]",
 ];

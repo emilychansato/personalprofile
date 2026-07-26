@@ -15,6 +15,13 @@ import {
 import { MeshLineGeometry, MeshLineMaterial } from "meshline";
 import * as THREE from "three";
 import styles from "./Lanyard.module.css";
+import { useTheme } from "@/components/theme/ThemeProvider";
+
+// Three.js materials need a real hex value, not a CSS custom property, so
+// this can't just read var(--primary) — it has to mirror globals.css's own
+// light/dark --primary values by hand.
+const LANYARD_COLOR_LIGHT = "#6f0f28";
+const LANYARD_COLOR_DARK = "#e9bbc3";
 
 extend({ MeshLineGeometry, MeshLineMaterial });
 
@@ -138,6 +145,9 @@ function Band({
   lanyardWidth = 1,
   cardGlbUrl,
 }: BandProps) {
+  const { theme } = useTheme();
+  const lanyardColor = theme === "dark" ? LANYARD_COLOR_DARK : LANYARD_COLOR_LIGHT;
+
   const band = useRef<THREE.Mesh>(null);
   const fixed = useRef<RapierRigidBody>(null);
   const j1 = useRef<RapierRigidBody>(null);
@@ -344,8 +354,8 @@ function Band({
                 metalness={frontImage || backImage ? 0.05 : 0.8}
               />
             </mesh>
-            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-color="#6f0f28" material-roughness={0.3} />
-            <mesh geometry={nodes.clamp.geometry} material={materials.metal} material-color="#6f0f28" />
+            <mesh geometry={nodes.clip.geometry} material={materials.metal} material-color={lanyardColor} material-roughness={0.3} />
+            <mesh geometry={nodes.clamp.geometry} material={materials.metal} material-color={lanyardColor} />
           </group>
         </RigidBody>
       </group>
@@ -353,7 +363,7 @@ function Band({
         <meshLineGeometry />
         <meshLineMaterial
           args={[{ resolution: new THREE.Vector2(1, 1) }]}
-          color="#6f0f28"
+          color={lanyardColor}
           depthTest={false}
           resolution={isMobile ? [1000, 2000] : [1000, 1000]}
           useMap={0}

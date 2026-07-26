@@ -27,9 +27,13 @@ export function WorkTimeline() {
           </div>
         </Reveal>
 
+        {/* pt-6 matters here, not just cosmetic — setting overflow-x without
+            an explicit overflow-y makes browsers treat overflow-y as "auto"
+            too (a CSS spec quirk), which was clipping the date badge's
+            -top-3 protrusion above each card. */}
         <div
           ref={scrollRef}
-          className="mt-12 flex gap-8 overflow-x-auto pb-8"
+          className="mt-6 flex gap-8 overflow-x-auto pt-6 pb-8"
           style={{ scrollSnapType: "x mandatory" }}
         >
           {PAID_ROLES.map((role, index) => {

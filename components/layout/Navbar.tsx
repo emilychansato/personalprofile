@@ -49,7 +49,25 @@ function ThemeAndPaletteControls() {
             transition={{ duration: 0.2 }}
             className="flex"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? (
+              <Sun className="h-4 w-4" />
+            ) : (
+              <motion.span
+                animate={{
+                  scale: [1, 1.2, 1],
+                  rotate: [0, -10, 10, 0],
+                  filter: [
+                    "drop-shadow(0 0 0px rgba(111,15,40,0))",
+                    "drop-shadow(0 0 6px rgba(111,15,40,0.8))",
+                    "drop-shadow(0 0 0px rgba(111,15,40,0))",
+                  ],
+                }}
+                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                className="flex"
+              >
+                <Moon className="h-4 w-4" />
+              </motion.span>
+            )}
           </motion.span>
         </AnimatePresence>
       </button>
