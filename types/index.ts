@@ -151,6 +151,9 @@ export interface WorldTakeaways {
   heading: string;
   /** Short, discrete bullet points — one lesson per line, not flowing prose. */
   points: string[];
+  /** Optional short personal mantra/line, shown as a floating handwritten-style
+   * note next to the list (only SpeakingTakeaways renders this so far). */
+  mantra?: string;
 }
 
 export interface World {

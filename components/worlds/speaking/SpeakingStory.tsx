@@ -4,10 +4,9 @@ import { useRef, type CSSProperties } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
-import VariableProximity from "@/components/ui/VariableProximity";
 
 const IMG = {
-  hallOfFame: "/worlds/speaking/hall-of-fame-screens.jpg",
+  hallOfFame: "/worlds/speaking/gala-room-establishing.jpg",
   candidProfile: "/worlds/speaking/candid-profile.jpg",
   teamStage: "/worlds/speaking/team-stage.jpg",
   galaWide: "/worlds/speaking/gala-wide.jpg",
@@ -48,20 +47,17 @@ function ParallaxImage({
 // already established elsewhere on the site). Written for Emily to rewrite
 // into her own specific memories — not asserted as her verbatim voice.
 export function SpeakingStory() {
-  const headlineRef = useRef<HTMLHeadingElement>(null);
-
   return (
     <div className="overflow-x-hidden">
-      {/* Beat 1 — opening hero: full-bleed, headline + a smaller layered caption
-          on the lower edge. Promoted to the opening spot after the original
-          hero photo was dropped — this was already the strongest wide shot
-          in the set (the symmetrical dual-screen composition). */}
+      {/* Beat 1 — opening hero: full-bleed, then a smaller layered caption on
+          the lower edge. The scale first — a wide view of the ballroom
+          before zooming into the stage in the beats that follow. */}
       <section className="relative pt-4 pb-24 sm:pt-8 sm:pb-32">
         <Reveal y={0} className="w-full">
           <div className="noise relative aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
             <ParallaxImage
               src={IMG.hallOfFame}
-              alt="On stage at the BC Business Laureates Hall of Fame, the room seated behind two flanking screens"
+              alt="A wide view of the ballroom, hanging lantern lights, before the speech"
               range={22}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
@@ -69,33 +65,6 @@ export function SpeakingStory() {
         </Reveal>
 
         <div className="relative z-10 mx-auto -mt-24 max-w-4xl px-6 sm:-mt-32 sm:px-8">
-          <Reveal delay={0.1}>
-            <h2
-              ref={headlineRef}
-              className="font-serif text-5xl leading-[0.95] tracking-tight text-foreground italic sm:text-7xl lg:text-8xl"
-            >
-              <VariableProximity
-                label="I used to think"
-                containerRef={headlineRef}
-                fromFontVariationSettings="'wght' 500"
-                toFontVariationSettings="'wght' 900"
-              />
-              <br />
-              <VariableProximity
-                label="confidence was"
-                containerRef={headlineRef}
-                fromFontVariationSettings="'wght' 500"
-                toFontVariationSettings="'wght' 900"
-              />{" "}
-              <VariableProximity
-                label="born."
-                containerRef={headlineRef}
-                fromFontVariationSettings="'wght' 500"
-                toFontVariationSettings="'wght' 900"
-                className="text-primary"
-              />
-            </h2>
-          </Reveal>
           <Reveal delay={0.22}>
             <p className="font-caption mt-6 text-xs tracking-widest text-foreground-subtle uppercase">
               JABC Oratory &amp; Presentation Skills Award — BLBC Hall of Fame Gala
@@ -114,19 +83,50 @@ export function SpeakingStory() {
         </div>
       </section>
 
-      {/* Beat 2 — in the moment: asymmetric pair, one image overlapping the other */}
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
+      {/* Beat 2 — the room, with her on it: a wide shot with a second,
+          smaller photo tucked over its corner. Follows straight from Beat 1's
+          empty-room scale shot with the same room now showing exactly how
+          big the stage/screens were relative to one person standing on it. */}
+      <div className="relative mx-auto mt-24 max-w-4xl px-6 sm:mt-32 sm:px-8">
+        <Reveal delay={0.05} y={0}>
+          <div className="aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8]">
+            <ParallaxImage src={IMG.galaWide} alt="On stage at the BC Business Laureates Hall of Fame, both jumbotron screens live behind" range={20} />
+          </div>
+        </Reveal>
+        <Reveal delay={0.22} y={0} className="relative z-10 mt-[-2.5rem] ml-auto mr-4 w-1/2 sm:mt-[-3.5rem] sm:w-2/5 lg:w-1/3">
+          <div className="polaroid-frame rotate-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+            <img src={IMG.galaAmbient} alt="The room, candlelight and lantern-lit ceiling" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+          </div>
+        </Reveal>
+        <Reveal delay={0.3}>
+          <p className="font-caption mt-6 text-[11px] text-foreground-subtle">
+            Business Laureates of BC Hall of Fame Gala, Vancouver
+          </p>
+        </Reveal>
+      </div>
+
+      {/* Beat 3 — in the moment: asymmetric pair, one image overlapping the
+          other. The zoom continues: from the whole stage down to her
+          specifically, mid-gesture, with the team. */}
+      <div className="mx-auto mt-24 max-w-5xl px-6 sm:mt-32 sm:px-8">
         <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-8">
           <div className="relative lg:col-span-7">
             <Reveal delay={0.05} y={0}>
               <div className="aspect-[4/5] w-full overflow-hidden">
-                <ParallaxImage src={IMG.candidProfile} alt="Mid-sentence, profile, teammates soft-focus behind" />
+                <ParallaxImage src={IMG.teamStage} alt="On stage with the team, the Hall of Fame title card behind" />
               </div>
             </Reveal>
             <Reveal delay={0.25} y={0} className="absolute -right-6 -bottom-10 z-10 hidden w-40 rotate-3 sm:-right-10 sm:-bottom-14 sm:block sm:w-56">
               <div className="polaroid-frame">
                 {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-                <img src={IMG.teamStage} alt="On stage with the team" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
+                <img
+                  src={IMG.candidProfile}
+                  alt="Mid-sentence, profile, teammates soft-focus behind"
+                  loading="lazy"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover object-left"
+                />
               </div>
             </Reveal>
           </div>
@@ -145,68 +145,6 @@ export function SpeakingStory() {
             </Reveal>
           </div>
         </div>
-      </div>
-
-      {/* Full-bleed dark manifesto band — the one deliberate departure from
-          the rest of the site's all-cream canvas, borrowed as a structural
-          idea (oscillate light/dark for rhythm, right-aligned column, hairline
-          rules instead of shadows) rather than any of Hyer's actual colors —
-          this uses the site's own --primary burgundy, not their navy/ink. */}
-      <div className="border-y border-border-strong/40">
-        {/* Silk (components/ui/Silk.tsx) was tried here as an animated backdrop but
-            pulled back after a WebGLRenderer "Context Lost" error showed up in dev —
-            this site already runs a persistent global WebGL canvas (SplashCursor in
-            layout.tsx) plus other WebGL galleries elsewhere, and stacking another
-            always-on canvas risks exceeding the browser's concurrent-context budget.
-            Re-enable only after confirming in a real browser that context count is fine. */}
-        <section className="bg-primary py-24 sm:py-32">
-          <div className="mx-auto max-w-5xl px-6 sm:px-8">
-            <div className="ml-auto max-w-xl text-right">
-              <Reveal delay={0.05}>
-                <span className="font-caption text-[11px] text-primary-foreground/60">Support</span>
-              </Reveal>
-              <Reveal delay={0.15}>
-                <p className="font-serif mt-4 text-3xl leading-[1.05] text-primary-foreground italic sm:text-5xl">
-                  None of it happened alone.
-                </p>
-              </Reveal>
-              <Reveal delay={0.28} y={16}>
-                <p className="mt-6 text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
-                  Every competition had a team standing just off camera — the people who ran lines with me, who
-                  told me honestly when a joke didn&apos;t land, who were somehow more nervous than I was.
-                </p>
-              </Reveal>
-              <Reveal delay={0.38} y={16}>
-                <p className="mt-4 text-sm leading-relaxed text-primary-foreground/60">
-                  Karate taught me how to perform under pressure by myself. This taught me how to do it with
-                  other people counting on me too.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      {/* Beat 3 — the room: a wide shot with a second, smaller photo tucked
-          over its corner — same overlap language as Beat 2, different
-          proportions, so the page has rhythm rather than a repeated template. */}
-      <div className="relative mx-auto mt-24 max-w-4xl px-6 sm:mt-32 sm:px-8">
-        <Reveal delay={0.05} y={0}>
-          <div className="aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8]">
-            <ParallaxImage src={IMG.galaWide} alt="The room, before the speech" range={20} />
-          </div>
-        </Reveal>
-        <Reveal delay={0.22} y={0} className="relative z-10 mt-[-2.5rem] ml-auto mr-4 w-1/2 sm:mt-[-3.5rem] sm:w-2/5 lg:w-1/3">
-          <div className="polaroid-frame rotate-2">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-            <img src={IMG.galaAmbient} alt="The room, candlelight and lantern-lit ceiling" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
-          </div>
-        </Reveal>
-        <Reveal delay={0.3}>
-          <p className="font-caption mt-6 text-[11px] text-foreground-subtle">
-            Business Laureates of BC Hall of Fame Gala, Vancouver
-          </p>
-        </Reveal>
       </div>
 
       {/* Beat 4 — quiet close: a loose, small-scale cluster, not a hero image */}
