@@ -11,7 +11,10 @@ import { cn } from "@/lib/utils";
 // consultancy," "12+ clients," "450 sessions," "2,140 hours logged,"
 // "98.2% efficiency") is all invented and doesn't match her real jobs, so
 // none of it carries over — only real, confirmed numbers are used here
-// (1,400+ hours, age 13, four years — all her own words, not derived).
+// (1,400+ hours, ~$30K earned, age 13 — all her own words, not derived).
+// "Years of shifts" was dropped from this trio — it's the least striking
+// of the four real numbers on file, so the panel leads with the three
+// that actually land.
 // There's no real photo for the manila "physical copy" card yet
 // (public/worlds/work/ doesn't exist), so it's an honest PlaceholderFrame
 // rather than a fabricated stock photo standing in for her actual job.
@@ -30,9 +33,9 @@ function PlaceholderFrame({ label, className }: { label: string; className?: str
 }
 
 const HERO_STATS = [
-  { id: "years", label: "Years of Shifts", value: 4, suffix: "" },
-  { id: "hours", label: "Hours Logged", value: 1400, suffix: "+" },
-  { id: "age", label: "Starting Age", value: 13, suffix: "" },
+  { id: "hours", label: "Paid Hours Logged", value: 1400, prefix: "", suffix: "+" },
+  { id: "earned", label: "Earned Since", value: 30, prefix: "$", suffix: "K+" },
+  { id: "age", label: "Starting Age", value: 13, prefix: "", suffix: "" },
 ];
 
 function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: number }) {
@@ -54,6 +57,7 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
         )}
       >
         <span className={cn("font-serif block text-4xl italic", dark ? "text-background" : "text-primary")}>
+          {stat.prefix}
           {value.toLocaleString()}
           {stat.suffix}
         </span>

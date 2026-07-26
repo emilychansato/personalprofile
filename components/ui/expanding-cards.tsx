@@ -128,7 +128,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                   not the invented per-project codes from the Stitch mockup. */}
               <div
                 className={cn(
-                  "folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end px-3 pb-1 text-[9px] tracking-widest sm:w-40",
+                  "folder-tab font-caption absolute -top-6 left-2 z-10 flex h-8 w-32 items-end overflow-hidden px-3 pb-1 text-[9px] whitespace-nowrap tracking-widest text-ellipsis sm:w-40",
                   theme.tab,
                   theme.tabText
                 )}
