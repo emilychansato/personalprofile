@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
+import { DachshundRain } from "@/components/sections/DachshundRain";
 import { cn } from "@/lib/utils";
 
 // Corkboard of small personal notes, adapted from the Stitch homepage
@@ -35,9 +36,16 @@ const QUICK_INTEL = [
   "Guilty pleasure show: [ fill in ]",
 ];
 
-const FUTURE_WISHES = ["A long-haired dachshund bestfriend", "Yogurt prices drop", "[ placeholder for etc ]"];
+const DACHSHUND_WISH = "A long-haired dachshund bestfriend";
+const FUTURE_WISHES = [DACHSHUND_WISH, "Yogurt prices drop", "[ placeholder for etc ]"];
 
 export function ArchivalFragments() {
+  // Clicking the dachshund wish rains her three real dachshund photos down
+  // the screen with actual physics (Matter.js) — bumping this counter is
+  // what tells DachshundRain to spawn a new batch; see that component for
+  // the engine/canvas setup itself.
+  const [dachshundTrigger, setDachshundTrigger] = useState(0);
+
   // Click-to-play on Miffy — a real <audio> element (hidden, no visible
   // player), same approach as the franceszhao.ca/about reference Emily
   // pointed to. Spotify's iframe embed was tried first but doesn't
@@ -322,14 +330,27 @@ export function ArchivalFragments() {
                 Future wishes // log
               </h3>
               <ul className="font-mono mt-4 space-y-2 text-[13px] text-foreground-muted">
-                {FUTURE_WISHES.map((wish) => (
-                  <li key={wish}>- {wish}</li>
-                ))}
+                {FUTURE_WISHES.map((wish) =>
+                  wish === DACHSHUND_WISH ? (
+                    <li key={wish}>
+                      <button
+                        type="button"
+                        onClick={() => setDachshundTrigger((t) => t + 1)}
+                        className="cursor-pointer text-left underline decoration-dotted underline-offset-2 hover:text-primary"
+                      >
+                        - {wish}
+                      </button>
+                    </li>
+                  ) : (
+                    <li key={wish}>- {wish}</li>
+                  )
+                )}
               </ul>
             </div>
           </Reveal>
         </div>
       </div>
+      <DachshundRain trigger={dachshundTrigger} />
     </section>
   );
 }
