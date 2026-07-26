@@ -357,7 +357,7 @@ export function ArchivalFragments() {
 
           <Reveal delay={0.3}>
             <div
-              className="noise shadow-premium hover-wiggle relative mt-14 w-72 rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+              className="noise shadow-premium hover-wiggle relative mt-14 w-56 rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
               style={{ "--orig-rotation": "2deg" } as React.CSSProperties}
             >
               {/* Safety pin (references/stitch-home-v1/layout/pin4.png) */}
@@ -384,9 +384,9 @@ export function ArchivalFragments() {
                         onClick={() => setDachshundTrigger((t) => t + 1)}
                         animate={{ scale: [1, 1.04, 1] }}
                         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-                        className="group cursor-pointer text-left whitespace-nowrap"
+                        className="group flex cursor-pointer gap-1 text-left"
                       >
-                        -{" "}
+                        <span className="shrink-0">-</span>
                         <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
                         <span
                           className={cn(
