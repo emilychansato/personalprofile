@@ -65,8 +65,13 @@ export function ImageRain({
       const img = loadedImages[i % loadedImages.length];
       const size = minSize + Math.random() * (maxSize - minSize);
       const aspect = img.naturalWidth && img.naturalHeight ? img.naturalHeight / img.naturalWidth : 0.6;
-      const width = size;
-      const height = size * aspect;
+      // `size` bounds whichever dimension is larger, not always the width —
+      // a portrait-oriented scan (e.g. a bill photographed sideways) has
+      // aspect > 1, and fixing its width to `size` would make its height
+      // balloon far past every landscape image's, reading as a much bigger
+      // falling object even though `size` was meant to bound them all evenly.
+      const width = aspect > 1 ? size / aspect : size;
+      const height = aspect > 1 ? size : size * aspect;
       const startX = window.innerWidth / 2 + (Math.random() - 0.5) * 300;
       const body = Matter.Bodies.circle(startX, -60 - Math.random() * 200, Math.max(width, height) / 2.4, {
         restitution: 0.55,
