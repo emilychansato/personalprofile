@@ -9,7 +9,13 @@ import { cn } from "@/lib/utils";
 // Real CAD bills — rains down once, automatically, the moment this page
 // mounts (spawnOnMount), rather than needing a click like the dachshund
 // rain on the homepage.
-const MONEY_IMAGES = ["/animations/money/100cad.png", "/animations/money/50cad.jpg", "/animations/money/20cad.jpg"];
+const MONEY_IMAGES = [
+  "/animations/money/100cad.png",
+  "/animations/money/50cad.jpg",
+  "/animations/money/20cad.jpg",
+  "/animations/money/10cad.jpg",
+  "/animations/money/5cad.jpg",
+];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila
 // side-tag, oversized ghost watermark, and stats-banner layout are real to
