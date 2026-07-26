@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { FolderOpen, Plus } from "lucide-react";
+import { ChevronDown, FolderOpen, Plus } from "lucide-react";
 import type { World } from "@/types";
 import type { KarateStat } from "@/types/karate";
 import { karateStats, archivePhotos } from "@/data/karate";
@@ -114,12 +114,20 @@ export function KarateHero({ world }: { world: World }) {
               {world.summary}
             </motion.p>
 
-            <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="mt-14 flex items-center gap-1.5">
+              <p className="font-caption text-[10px] text-foreground-subtle italic">Click any panel below for details</p>
+              <motion.span
+                animate={{ y: [0, 3, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <ChevronDown className="h-3.5 w-3.5 text-foreground-subtle" />
+              </motion.span>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
               {heroStats.map((stat, index) => (
                 <StatSquare key={stat.id} stat={stat} index={index} onSelect={setSelected} />
               ))}
             </div>
-            <p className="font-caption mt-6 text-[10px] text-foreground-subtle">Tap any number for the year-by-year record.</p>
           </div>
 
           {folderPhoto && (
@@ -138,11 +146,11 @@ export function KarateHero({ world }: { world: World }) {
                 <img src={folderPhoto.src} alt={folderPhoto.alt} className="h-full w-full object-cover" />
               </div>
               <p className="font-caption mt-4 text-[9px] leading-relaxed text-foreground-subtle">
-                SUB-ARCHIVE: COMPETITION SAMPLES
+                SUB-ARCHIVE: NATIONALS — EDMONTON, ALBERTA
                 <br />
-                DATE: 2018–2026
+                DATE: APRIL 2026
                 <br />
-                STATUS: ARCHIVED / ACTIVE
+                STATUS: ARCHIVED
               </p>
             </motion.div>
           )}

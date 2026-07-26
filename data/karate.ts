@@ -54,14 +54,14 @@ export const karateStats: KarateStat[] = [
       {
         year: 2023,
         competition: "Canadian National Championships",
-        location: "Canada",
-        result: "National Medallist",
+        location: "Laval, Quebec",
+        result: "Bronze Medal",
       },
       {
         year: 2024,
         competition: "Canadian National Championships",
-        location: "Canada",
-        result: "National Medallist",
+        location: "Laval, Quebec",
+        result: "Bronze Medal",
       },
       {
         year: 2025,
@@ -109,7 +109,7 @@ export const karateStats: KarateStat[] = [
   },
   {
     id: "international-appearances",
-    label: "International Appearances",
+    label: "International Placements",
     value: 2,
     suffix: "×",
     photo: placeholder("stat-international"),

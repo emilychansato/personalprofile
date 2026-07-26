@@ -82,9 +82,7 @@ export function KarateStatModal({ stat, onClose }: KarateStatModalProps) {
                     <p className="text-sm text-foreground-muted">{entry.location}</p>
                     <p className="font-caption mt-1.5 text-[10px] text-primary">{entry.result}</p>
                     {entry.reflection && (
-                      <p className="font-signature mt-2.5 text-base text-foreground-muted italic">
-                        &ldquo;{entry.reflection}&rdquo;
-                      </p>
+                      <p className="font-signature mt-2.5 text-base text-foreground-muted italic">{entry.reflection}</p>
                     )}
                   </div>
                 </div>

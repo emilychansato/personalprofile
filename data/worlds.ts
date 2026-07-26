@@ -58,8 +58,7 @@ export const worlds: World[] = [
     title: "The Dojo",
     subtitle: "The Art of Showing Up",
     status: "published",
-    summary:
-      "Five years on Team Canada, three national titles, and a mat that taught me discipline isn't a mood.",
+    summary: "Five years on Team Canada, three national titles, and a lifetime of memories.",
     record: {
       heading: "The Record",
       intro:
@@ -69,7 +68,7 @@ export const worlds: World[] = [
         { label: "National Medals", value: "5×" },
         { label: "Canada Open Titles", value: "5×" },
         { label: "Provincial Titles", value: "4×" },
-        { label: "International Appearances", value: "2×" },
+        { label: "International Placements", value: "2×" },
       ],
       rows: awards.filter((award) => KARATE_AWARD_IDS.includes(award.id)),
     },
