@@ -11,10 +11,9 @@ export function Statement() {
   return (
     <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
-        {/* "The Collector's Note" — archival-card treatment adapted from the
-            Stitch homepage mockup's narrative section. Text is copied
-            verbatim from the mockup (references/stitch-home-v1/layout.html)
-            per Emily's explicit request — she prefers it to what was here. */}
+        {/* "The Collector's Note" — kept short and plain on purpose. Earlier
+            drafts (the mockup's own copy, then three rewritten directions)
+            all read as trying too hard; this is just a quick, real intro. */}
         <div className="shadow-premium relative border border-border-subtle bg-surface p-8 sm:p-14">
           <span className="font-caption absolute top-6 right-6 text-[9px] tracking-widest text-foreground-subtle opacity-60 sm:top-8 sm:right-10">
             Item ref: 008-collector
@@ -26,12 +25,9 @@ export function Statement() {
             style={{ opacity }}
             className="font-mono text-lg leading-loose font-normal text-foreground sm:text-xl"
           >
-            I&apos;m an incoming Grade 12 student with a curiosity that outweighs my storage capacity.
-          </motion.p>
-          <motion.p style={{ opacity }} className="font-mono mt-6 text-lg leading-loose font-normal text-foreground sm:text-xl">
-            What you see here is a curation of &apos;Volumes&apos;. Each section represents a world I
-            inhabit—sometimes simultaneously. I believe in the tactile nature of digital spaces—that pixels should
-            feel like paper and interfaces should invite discovery rather than just consumption.
+            I&apos;m an incoming Grade 12 student with a curiosity that outweighs my storage capacity. This is
+            where I keep track of it all: karate, the jobs I&apos;ve worked, speeches I&apos;ve given, and
+            whatever I&apos;m building next.
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">— Emily</p>
         </div>
