@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Matter from "matter-js";
+import { onAppLoaded } from "@/lib/appLoaded";
 
 // Generalized from Emily's Matter.js "ball pool" reference + her original
 // DachshundRainPhysics.jsx draft — a real npm dependency + client component
@@ -37,22 +38,30 @@ interface ImageRainProps {
   /** Fire a batch immediately on mount too, instead of only on `trigger` changes — for
    * page-entrance effects (money rain) rather than click-triggered ones (dachshund rain). */
   spawnOnMount?: boolean;
+  /** Hold off the `spawnOnMount` batch until LoadingScreen has actually finished
+   * (see lib/appLoaded.ts) — otherwise a page-entrance rain fires while the
+   * loading overlay is still covering the whole viewport, wasting it. */
+  waitForAppLoad?: boolean;
   spawnCount?: number;
   maxAlive?: number;
   lifetimeMs?: number;
   minSize?: number;
   maxSize?: number;
+  /** Multiplies gravity — 1 is normal fall speed, <1 falls slower. */
+  gravityScale?: number;
 }
 
 export function ImageRain({
   images,
   trigger,
   spawnOnMount = false,
+  waitForAppLoad = false,
   spawnCount = 16,
   maxAlive = 120,
   lifetimeMs = 9000,
   minSize = 46,
   maxSize = 72,
+  gravityScale = 1,
 }: ImageRainProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const engineRef = useRef<Matter.Engine | null>(null);
@@ -104,6 +113,7 @@ export function ImageRain({
     if (!canvas || !ctx) return;
 
     const engine = Matter.Engine.create();
+    engine.gravity.y = gravityScale;
     engineRef.current = engine;
 
     const resize = () => {
@@ -167,11 +177,19 @@ export function ImageRain({
     };
     render();
 
-    if (spawnOnMount) spawnBatch();
+    let unsubscribeAppLoaded: (() => void) | undefined;
+    if (spawnOnMount) {
+      if (waitForAppLoad) {
+        unsubscribeAppLoaded = onAppLoaded(spawnBatch);
+      } else {
+        spawnBatch();
+      }
+    }
 
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      unsubscribeAppLoaded?.();
       Matter.Runner.stop(runner);
       Matter.Engine.clear(engine);
       bodiesRef.current = [];

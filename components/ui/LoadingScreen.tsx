@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { markAppLoaded } from "@/lib/appLoaded";
 
 const MIN_DISPLAY_MS = 1100;
 
@@ -48,7 +49,10 @@ export function LoadingScreen() {
       hideScheduledRef.current = true;
       const elapsed = performance.now() - startRef.current;
       const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
-      const timer = setTimeout(() => setVisible(false), remaining + 300);
+      const timer = setTimeout(() => {
+        setVisible(false);
+        markAppLoaded();
+      }, remaining + 300);
       return () => clearTimeout(timer);
     }
   }, [progress]);

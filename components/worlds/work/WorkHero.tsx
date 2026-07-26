@@ -16,7 +16,7 @@ const MONEY_IMAGES = [
   "/animations/money/100cad.png",
   "/animations/money/50cad.jpg",
   "/animations/money/20cad.jpg",
-  { src: "/animations/money/10cad.jpg", scale: 0.55 },
+  { src: "/animations/money/10cad.jpg", scale: 0.5 },
 ];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila
@@ -91,7 +91,16 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 export function WorkHero({ world }: { world: World }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      <ImageRain images={MONEY_IMAGES} trigger={0} spawnOnMount spawnCount={80} minSize={24} maxSize={38} />
+      <ImageRain
+        images={MONEY_IMAGES}
+        trigger={0}
+        spawnOnMount
+        waitForAppLoad
+        spawnCount={80}
+        minSize={24}
+        maxSize={38}
+        gravityScale={0.75}
+      />
       <span
         aria-hidden
         className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"

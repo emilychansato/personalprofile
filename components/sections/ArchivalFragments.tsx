@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
 import { ImageRain } from "@/components/ui/ImageRain";
+import ShinyText from "@/components/ui/ShinyText";
 import { cn } from "@/lib/utils";
 
 const DACHSHUND_IMAGES = [
   "/animations/dachshund/dachshund.png",
-  "/animations/dachshund/dachshund 2.png",
+  { src: "/animations/dachshund/dachshund 2.png", scale: 1.15 },
   "/animations/dachshund/dachshund 3.png",
 ];
 
@@ -342,9 +343,10 @@ export function ArchivalFragments() {
                       <button
                         type="button"
                         onClick={() => setDachshundTrigger((t) => t + 1)}
-                        className="cursor-pointer text-left underline decoration-dotted underline-offset-2 hover:text-primary"
+                        className="cursor-pointer text-left underline decoration-dotted underline-offset-2"
                       >
-                        - {wish}
+                        -{" "}
+                        <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
                       </button>
                     </li>
                   ) : (
