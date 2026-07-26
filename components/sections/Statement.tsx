@@ -25,10 +25,8 @@ export function Statement() {
             style={{ opacity }}
             className="font-mono text-lg leading-loose font-normal text-foreground sm:text-xl"
           >
-            I&apos;m an incoming Grade 12 student with a curiosity that outweighs my storage capacity. I built
-            this whole site to learn how to vibe code, and it turned into a decent place to keep track of
-            everything else too: karate, the jobs I&apos;ve worked, speeches I&apos;ve given, and whatever
-            I&apos;m building next.
+            I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. You&apos;ll
+            find my different worlds here, so come get to know me!
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">— Emily</p>
         </div>
