@@ -1,0 +1,127 @@
+"use client";
+
+import { useRef } from "react";
+import { experience } from "@/data/experience";
+import { Reveal } from "@/public/animations/Reveal";
+import { cn } from "@/lib/utils";
+
+// Real chronology only — the two paid roles from data/experience.ts, in
+// their own words. The mockups' timeline cards had fabricated per-year
+// stats ("Hours Logged: 2,140," "Efficiency: 98.2%") to dress up a
+// "creative consultancy" narrative that isn't hers; her real jobs don't
+// need dressing up, so this just shows what's actually on file. The
+// volunteer karate-instructor role isn't included — that's already told on
+// the Karate page, not duplicated here.
+const PAID_ROLES = experience.filter((role) => role.id === "ancora" || role.id === "hollyburn");
+
+export function WorkTimeline() {
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <section className="border-t border-border-subtle bg-background-alt py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+        <Reveal>
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
+            <span className="font-caption text-[11px] text-primary">The Chronology</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">2022 — Present</span>
+          </div>
+        </Reveal>
+
+        <div
+          ref={scrollRef}
+          className="mt-12 flex gap-8 overflow-x-auto pb-8"
+          style={{ scrollSnapType: "x mandatory" }}
+        >
+          {PAID_ROLES.map((role, index) => {
+            const current = role.endDate.toLowerCase() === "current";
+            return (
+              <Reveal
+                key={role.id}
+                delay={index * 0.08}
+                className={cn(
+                  "min-w-[320px] shrink-0 [scroll-snap-align:start] sm:min-w-[420px]",
+                  index % 2 === 1 && "sm:mt-10"
+                )}
+              >
+                <div
+                  className={cn(
+                    "relative flex h-full flex-col border p-8",
+                    current ? "border-foreground bg-foreground text-background" : "border-border-strong bg-background"
+                  )}
+                >
+                  <div
+                    className={cn(
+                      "font-caption absolute -top-3 left-6 px-3 py-1 text-[9px] tracking-widest uppercase",
+                      current ? "bg-foreground text-background" : "bg-primary text-primary-foreground"
+                    )}
+                  >
+                    {role.startDate} — {role.endDate}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between">
+                    <span
+                      className={cn(
+                        "font-caption text-[10px] tracking-widest uppercase",
+                        current ? "text-background/60" : "text-primary"
+                      )}
+                    >
+                      {current ? "Current" : "Archived"}
+                    </span>
+                    {current && (
+                      <span className="flex items-center gap-1.5">
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                        <span className="font-caption text-[9px] text-background/60 uppercase">Active</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className={cn("font-serif mt-4 text-2xl italic", current ? "text-background" : "text-foreground")}>
+                    {role.role}
+                  </h3>
+                  <p className={cn("font-caption mt-1 text-[10px]", current ? "text-background/60" : "text-foreground-subtle")}>
+                    {role.organization} — {role.location}
+                  </p>
+
+                  <p className={cn("mt-6 text-sm leading-relaxed", current ? "text-background/80" : "text-foreground-muted")}>
+                    {role.description}
+                  </p>
+
+                  <ul className="mt-6 space-y-2">
+                    {role.achievements.map((achievement) => (
+                      <li
+                        key={achievement}
+                        className={cn(
+                          "flex items-start gap-2 text-sm leading-relaxed",
+                          current ? "text-background/70" : "text-foreground-muted"
+                        )}
+                      >
+                        <span aria-hidden className={current ? "text-background/40" : "text-primary"}>
+                          —
+                        </span>
+                        {achievement}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto flex flex-wrap gap-2 pt-6">
+                    {role.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={cn(
+                          "font-caption px-2 py-1 text-[9px] uppercase",
+                          current ? "bg-background/10 text-background/80" : "border border-border-strong text-foreground-subtle"
+                        )}
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

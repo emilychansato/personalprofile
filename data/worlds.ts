@@ -27,7 +27,8 @@ export const worlds: World[] = [
     number: "01",
     label: "Speaking & Leadership",
     kicker: "Resonance",
-    title: "The Stage",
+    title: "01 Speaking & Leadership:",
+    subtitle: "The Stage",
     status: "published",
     summary: "Public speaking, mentoring, and why communication is the throughline.",
     video: {
@@ -48,6 +49,9 @@ export const worlds: World[] = [
         "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
         "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
       ],
+      // Emily's own line — she asked to write this herself rather than
+      // have one drafted for her.
+      mantra: "[ PLACEHOLDER — your own mantra/line goes here ]",
     },
   },
   {
@@ -113,9 +117,9 @@ export const worlds: World[] = [
     label: "Work",
     kicker: "Stewardship",
     title: "The Workplace",
-    subtitle: "Coming soon",
-    status: "draft",
-    summary: "Why I started working at thirteen — and what six years of shifts taught me.",
+    subtitle: "The Shift",
+    status: "published",
+    summary: "First job at 13 (dishwasher lol), 1400+ hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
