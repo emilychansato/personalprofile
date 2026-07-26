@@ -111,7 +111,7 @@ export function Hero() {
                 className="link-underline flex items-center gap-1.5 text-sm font-medium text-foreground"
               >
                 <Mail className="h-3.5 w-3.5" />
-                Say hello
+                Come say hi
               </button>
               <a
                 href={profile.resumeUrl}

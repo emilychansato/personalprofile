@@ -79,7 +79,7 @@ export function Contact() {
             <span className="font-caption text-[11px] text-primary">Contact</span>
           </Reveal>
           <Reveal delay={0.05}>
-            <h2 className="font-serif mt-4 text-4xl text-foreground italic sm:text-5xl">Say hello.</h2>
+            <h2 className="font-serif mt-4 text-4xl text-foreground italic sm:text-5xl">Come say hi.</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-4 max-w-md text-foreground-muted">
