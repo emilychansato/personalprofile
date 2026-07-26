@@ -77,8 +77,13 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
 
       <div className="relative flex items-center justify-between border-t border-white/10 py-4">
         <span className="font-caption text-[11px] text-[#8f7579]">{photoCount} photos, off the record</span>
-        <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#f2d9dd] text-[#5c2a34] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
-          <ArrowRight size={18} />
+        <span className="flex items-center gap-2.5">
+          <span className="font-caption text-[11px] text-[#8f7579] transition-colors duration-300 ease-out group-hover:text-[#f2d9dd]">
+            View all
+          </span>
+          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#f2d9dd] text-[#5c2a34] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
+            <ArrowRight size={18} />
+          </span>
         </span>
       </div>
     </Link>

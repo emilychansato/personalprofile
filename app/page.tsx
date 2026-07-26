@@ -4,7 +4,7 @@ import { WorldsPreview } from "@/components/sections/WorldsPreview";
 import { ArchivalFragments } from "@/components/sections/ArchivalFragments";
 import { WeeklyDispatch } from "@/components/sections/WeeklyDispatch";
 import { Contact } from "@/components/sections/Contact";
-import { listPhotoFiles } from "@/lib/photos";
+import { listPhotoFiles, photoHref } from "@/lib/photos";
 
 // Evenly spaced indices across the archive rather than the first N, so the
 // hover trail isn't just whatever sorts first alphabetically.
@@ -17,7 +17,7 @@ function sampleEvenly<T>(items: T[], count: number): T[] {
 export default function Home() {
   const momentsPhotoFiles = listPhotoFiles();
   const momentsPhotoCount = momentsPhotoFiles.length;
-  const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map((file) => `/photos/${file}`);
+  const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map(photoHref);
 
   return (
     <>

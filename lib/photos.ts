@@ -59,6 +59,22 @@ export function absolutePhotoPath(relativePath: string): string {
   return path.join(PHOTOS_DIR, relativePath);
 }
 
+/**
+ * The `/photos/...` URL for a given relative path, with each segment
+ * percent-encoded. Several of Emily's real filenames contain characters
+ * that break an unencoded URL outright — a leading `#` (e.g. "#1 place to
+ * watch sunset - on a surfboard.jpg") gets read as a fragment identifier,
+ * not part of the path, so the browser requests the wrong URL and the image
+ * just never loads (this is why hovering the Moments trail on the homepage
+ * showed nothing for those specific photos). Spaces and parentheses are
+ * technically tolerated unencoded in some contexts but not reliably inside
+ * a CSS `url(...)`, so every segment gets encoded here rather than only the
+ * ones known to be unsafe today.
+ */
+export function photoHref(relativePath: string): string {
+  return "/photos/" + relativePath.split("/").map(encodeURIComponent).join("/");
+}
+
 // Camera-default filenames (IMG_1234, DSCN0963, DSC_5678, PHOTO123, ...) —
 // anything matching this is NOT a real caption Emily typed, just what her
 // camera/phone named the file.

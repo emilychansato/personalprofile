@@ -176,19 +176,20 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                         }
                       }}
                       tabIndex={activeIndex === index ? 0 : -1}
-                      className={cn("group/dive inline-flex w-fit items-center gap-1.5 text-sm font-medium", theme.link)}
+                      className={cn(
+                        "group/dive inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-current px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-current/30 hover:shadow-sm",
+                        theme.link
+                      )}
                     >
-                      <span className="relative">
-                        Dive deeper
-                        <span
-                          aria-hidden
-                          className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-out group-hover/dive:scale-x-100 motion-reduce:transition-none"
-                        />
-                      </span>
+                      {/* Ticket stub — a dashed-border pill in the world's own link
+                          color (using border-current/bg-current so it works for any
+                          per-world hex without needing new Tailwind literals per
+                          theme), the arrow steps forward on hover. */}
+                      Dive deeper
                       <svg
                         aria-hidden
                         viewBox="0 0 16 16"
-                        className="h-4 w-4 overflow-visible opacity-50 transition-opacity duration-300 ease-out group-hover/dive:opacity-100 motion-reduce:transition-none"
+                        className="h-3.5 w-3.5 overflow-visible transition-transform duration-300 ease-out group-hover/dive:translate-x-0.5"
                       >
                         <path
                           d="M4 12 L12 4 M6 4 H12 V10"
@@ -197,9 +198,6 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
                           strokeWidth={1.5}
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          pathLength={1}
-                          strokeDasharray={1}
-                          className="[stroke-dashoffset:1] transition-[stroke-dashoffset] duration-300 ease-out group-hover/dive:[stroke-dashoffset:0] motion-reduce:transition-none"
                         />
                       </svg>
                     </Link>

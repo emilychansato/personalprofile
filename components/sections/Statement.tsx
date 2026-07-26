@@ -10,7 +10,7 @@ export function Statement() {
 
   return (
     <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
-      <div className="mx-auto max-w-3xl px-6 sm:px-8">
+      <div className="mx-auto max-w-5xl px-6 sm:px-8">
         {/* "The Collector's Note" — archival-card treatment adapted from the
             Stitch homepage mockup's narrative section. Text is copied
             verbatim from the mockup (references/stitch-home-v1/layout.html)

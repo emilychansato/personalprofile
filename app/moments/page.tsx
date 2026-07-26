@@ -6,7 +6,7 @@ import { momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { MomentsGallery } from "@/components/sections/MomentsGallery";
 import type { DomeImage } from "@/components/ui/DomeGallery";
-import { listPhotoFiles, absolutePhotoPath, captionFromFilename } from "@/lib/photos";
+import { listPhotoFiles, absolutePhotoPath, captionFromFilename, photoHref } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: momentsPreview.label,
@@ -51,7 +51,7 @@ async function getPhotos(): Promise<DomeImage[]> {
           ? `A moment from ${caption}`
           : `A moment from Emily's archive, ${i + 1} of ${files.length}`;
       return {
-        src: `/photos/${file}`,
+        src: photoHref(file),
         alt,
         caption,
       };

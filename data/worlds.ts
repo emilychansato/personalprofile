@@ -29,7 +29,7 @@ export const worlds: World[] = [
     kicker: "Resonance",
     title: "The Stage",
     status: "published",
-    summary: "Public speaking, mentoring, and why communication is the throughline.",
+    summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
     video: {
       heading: "Watch",
       youtubeId: "ljICGYYbBBY",
@@ -59,7 +59,7 @@ export const worlds: World[] = [
     subtitle: "The Art of Showing Up",
     status: "published",
     summary:
-      "Five years on Team Canada, three national titles, and a mat that taught me discipline isn't a mood.",
+      "Five years on Team Canada, three national titles, and the privilege of traveling the world — competing internationally, making friends, and trying new food along the way.",
     record: {
       heading: "The Record",
       intro:
@@ -116,7 +116,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "Coming soon",
     status: "draft",
-    summary: "Why I started working at thirteen — and what six years of shifts taught me.",
+    summary: "First job at 13 (dishwasher lol), 1400+ hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
@@ -125,7 +125,7 @@ export const worlds: World[] = [
     kicker: "Ideas",
     title: "The Studio",
     status: "published",
-    summary: "Entrepreneurship, presentations, and the projects born out of Junior Achievement.",
+    summary: "Case competitions, projects born from Junior Achievement BC, event hosting, and more.",
     // Only real, confirmed data goes here — no invented projects, dates, or
     // results. Prosper Vancouver is the one award on file for this world;
     // Story and Deeper stay unwritten until there's real material for them.

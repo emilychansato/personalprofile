@@ -317,7 +317,7 @@ export function ImageTrail({ items, variant = 1, autoplay = false, className }: 
               innerRefs.current[i] = el;
             }}
             className={styles.contentImgInner}
-            style={{ backgroundImage: `url(${src})` }}
+            style={{ backgroundImage: `url("${src}")` }}
           />
         </div>
       ))}
