@@ -316,6 +316,110 @@ export const archivePhotos: ArchivePhoto[] = [
     category: "Beginnings",
     subcategory: "Beginnings",
   },
+  // Newly uploaded — IMG_1893 and IMG_2082 came in as HEIC (not universally
+  // browser-supported) and were converted to JPG on the way in via
+  // heic-convert; the original .HEIC files are left alongside on disk.
+  {
+    id: "beginnings-extra-2",
+    src: "/worlds/beginnings/IMG_1893.jpg",
+    alt: "Beginnings — photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+  },
+  {
+    id: "beginnings-extra-3",
+    src: "/worlds/beginnings/IMG_2082.jpg",
+    alt: "Beginnings — photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+  },
+  // Newly uploaded — IMG_0660 (1) also came in as HEIC, converted the same way.
+  {
+    id: "behind-the-mat-extra-3",
+    src: "/worlds/behind-the-mat/IMG_0660 (1).jpg",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  {
+    id: "competition-extra-3",
+    src: "/worlds/competition/IMG_3936 (1).JPG",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  // Newly uploaded — ten more International photos under their original
+  // camera-export UUID filenames.
+  {
+    id: "international-extra-5",
+    src: "/worlds/international/12458a96-ab48-435e-b47c-52f7ba938e01.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-6",
+    src: "/worlds/international/2b1a2d12-8370-49e4-92b0-3390b866d744.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-7",
+    src: "/worlds/international/2bb3b6c8-3e83-4512-bde3-de8aae5a7952.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-8",
+    src: "/worlds/international/3360882e-943c-4610-98f7-dc379bfbb2da.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-9",
+    src: "/worlds/international/3ce968ab-9c76-4e8c-8555-465accbde8b2.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-10",
+    src: "/worlds/international/41d93304-ae6d-4cd8-8464-300b4c4968bf.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-11",
+    src: "/worlds/international/9d64dcf5-ff71-4de4-b540-569cebf010a3.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-12",
+    src: "/worlds/international/b9fb8a2e-f2c5-4870-a233-5a704aad0217.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-13",
+    src: "/worlds/international/cbd2853e-f58d-4fee-8b0c-b2fd1b45a8fc.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-14",
+    src: "/worlds/international/cea9c019-33da-4d64-a615-3c37f46d4f10.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
 ];
 
 // Full-width editorial photo breaks inside "What Karate Gave Me".
