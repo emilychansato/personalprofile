@@ -12,11 +12,11 @@ export function Statement() {
   return (
     <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
-        {/* TRIAL — burgundy version of the "Hey!" card, per feedback wanting
-            to try this as the site's one big "editorial pause" moment right
-            after the Hero. Same copy/layout as the cream version, only the
-            background/text colors changed -- easy to revert if it doesn't
-            earn its place. */}
+        {/* Burgundy "Hey!" card — the site's one deliberate full-bleed
+            burgundy content moment (previously just UI chrome), functioning
+            as an editorial pause right after the Hero. Chosen over the
+            Karate discipline-band alternative since that quote is being
+            replaced soon. */}
         <div className="shadow-premium relative border border-primary bg-primary p-8 text-primary-foreground sm:p-14">
           <div aria-hidden className="absolute -top-8 right-10 h-16 w-16 rotate-6 opacity-90 sm:right-16">
             <Image src="/homepage/pin-pushpin.png" alt="" fill sizes="64px" className="float-element object-contain" />
