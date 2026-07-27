@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { archivePhotos } from "@/data/karate";
 import type { ArchiveCategoryName } from "@/types/karate";
 import { Reveal } from "@/public/animations/Reveal";
+import { BlurText } from "@/components/ui/BlurText";
 import { Lightbox } from "@/components/ui/Lightbox";
 import Masonry, { type MasonryItem } from "@/components/ui/Masonry";
 import { cn } from "@/lib/utils";
@@ -43,11 +44,10 @@ export function KarateArchive() {
         <Reveal>
           <span className="font-caption text-[11px] text-primary">Archive Reel 02 // Karate Files</span>
         </Reveal>
-        <Reveal delay={0.05}>
-          <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-            A contact sheet from five years on the mat — competition, travel, and everything behind it.
-          </p>
-        </Reveal>
+        <BlurText
+          text="A contact sheet from five years on the mat, competition, travel, and everything behind it."
+          className="mt-3 max-w-md text-lg text-foreground sm:text-xl"
+        />
 
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-b border-border-strong pb-6">

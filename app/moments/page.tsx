@@ -4,6 +4,7 @@ import exifr from "exifr";
 import { profile } from "@/data/profile";
 import { momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
+import { BlurText } from "@/components/ui/BlurText";
 import { MomentsGallery } from "@/components/sections/MomentsGallery";
 import type { DomeImage } from "@/components/ui/DomeGallery";
 import { listPhotoFiles, absolutePhotoPath, captionFromFilename, photoHref } from "@/lib/photos";
@@ -85,13 +86,10 @@ export default async function MomentsPage() {
           </h1>
         </Reveal>
 
-        <Reveal delay={0.2}>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground-muted">
-            Somewhere between school, karate, work, and projects are the things that don&apos;t really belong
-            anywhere else. A camera roll full of tiny moments, things I&apos;ve been enjoying lately, and little
-            reminders that life is made up of more than achievements.
-          </p>
-        </Reveal>
+        <BlurText
+          text="Somewhere between school, karate, work, and projects are the things that don't really belong anywhere else. A camera roll full of tiny moments, things I've been enjoying lately, and little reminders that life is made up of more than achievements."
+          className="mt-6 max-w-xl text-base leading-relaxed text-foreground-muted"
+        />
       </div>
 
       <Reveal delay={0.15}>
