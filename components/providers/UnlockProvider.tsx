@@ -150,12 +150,18 @@ export function UnlockProvider({
               role="dialog"
               aria-modal="true"
               aria-labelledby="unlock-title"
-              className="relative w-full max-w-sm bg-background-elevated p-9 text-center shadow-premium"
+              className="relative w-full max-w-sm border border-border-strong bg-[#fffdf6] p-8 text-[#2a2320] shadow-premium dark:bg-[#241c1d] dark:text-foreground"
               initial={{ opacity: 0, scale: 0.96, y: 8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
               transition={{ duration: 0.35, ease: EXPO_OUT }}
             >
+              {/* Library checkout card treatment — a physical archive object
+                  (call number, status row, a "stamp & enter" action) instead
+                  of a generic centered modal, matching the folder/manila
+                  language used everywhere else on the site. */}
+              <div className="pointer-events-none absolute inset-2 border border-dashed border-border-strong/60" />
+
               <button
                 onClick={closeModal}
                 aria-label="Close"
@@ -164,52 +170,72 @@ export function UnlockProvider({
                 <X className="h-4 w-4" />
               </button>
 
-              <h3 id="unlock-title" className="font-serif text-2xl italic text-foreground">
-                {status === "success" ? "Welcome." : "The code, please."}
-              </h3>
-              <p className="mt-2 text-sm text-foreground-muted">
-                {status === "success"
-                  ? "The archive is open on this device."
-                  : reason === "redirect"
-                    ? "That part of the site needs a code to open."
-                    : "This part of the site isn't public. If you have the code, it's yours."}
-              </p>
+              <div className="relative border-b-2 border-[#2a2320] pb-3 text-center dark:border-border-strong">
+                <span className="font-caption text-[9px] uppercase tracking-[0.3em] text-foreground-subtle">
+                  Emily Chan-Sato — Personal Archive
+                </span>
+                <h3 id="unlock-title" className="font-serif mt-1 text-2xl italic">
+                  {status === "success" ? "Checked Out" : "Restricted Volume"}
+                </h3>
+              </div>
 
-              {status !== "success" && (
-                <form onSubmit={handleSubmit} className="mt-7">
-                  <input
-                    ref={inputRef}
-                    type="text"
-                    value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    autoComplete="off"
-                    spellCheck={false}
-                    placeholder="• • • • • •"
-                    className={cn(
-                      "font-serif w-full border-b bg-transparent py-2 text-center text-lg uppercase tracking-[0.24em] text-foreground outline-none transition-colors placeholder:text-foreground-subtle/50",
-                      status === "error" ? "border-red-400" : "border-border-strong focus:border-primary"
-                    )}
-                  />
-                  <AnimatePresence>
-                    {error && (
-                      <motion.p
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="mt-2 text-xs text-red-500"
-                      >
-                        {error}
-                      </motion.p>
-                    )}
-                  </AnimatePresence>
-                  <button
-                    type="submit"
-                    disabled={status === "checking"}
-                    className="mt-6 w-full bg-primary py-3 text-xs font-semibold uppercase tracking-widest text-primary-foreground transition-opacity disabled:opacity-60"
-                  >
-                    {status === "checking" ? "Checking…" : "Unlock"}
-                  </button>
-                </form>
+              {status !== "success" ? (
+                <>
+                  <dl className="font-caption relative mt-4 space-y-1.5 text-[11px] text-foreground-subtle">
+                    <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
+                      <dt>Call No.</dt>
+                      <dd>EC-06-ARCHIVE</dd>
+                    </div>
+                    <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
+                      <dt>Status</dt>
+                      <dd>{reason === "redirect" ? "Sealed — code required" : "Awaiting code"}</dd>
+                    </div>
+                  </dl>
+
+                  <form onSubmit={handleSubmit} className="relative mt-6">
+                    <div
+                      className={cn(
+                        "flex items-baseline gap-2 border-b pb-1",
+                        status === "error" ? "border-red-400" : "border-[#2a2320] dark:border-border-strong"
+                      )}
+                    >
+                      <span className="font-caption text-[10px] whitespace-nowrap text-foreground-subtle">Code</span>
+                      <input
+                        ref={inputRef}
+                        type="text"
+                        value={code}
+                        onChange={(e) => setCode(e.target.value)}
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder="＿＿＿＿"
+                        className="font-mono w-full bg-transparent text-lg tracking-[0.3em] outline-none placeholder:text-foreground-subtle/50"
+                      />
+                    </div>
+                    <AnimatePresence>
+                      {error && (
+                        <motion.p
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="mt-2 text-xs text-red-500"
+                        >
+                          {error}
+                        </motion.p>
+                      )}
+                    </AnimatePresence>
+                    <button
+                      type="submit"
+                      disabled={status === "checking"}
+                      className="font-caption mt-6 w-full border border-primary py-2.5 text-[11px] tracking-[0.2em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-60"
+                    >
+                      {status === "checking" ? "Stamping…" : "Stamp & enter"}
+                    </button>
+                  </form>
+                </>
+              ) : (
+                <p className="relative mt-4 text-center text-sm text-foreground-muted">
+                  The archive is open on this device.
+                </p>
               )}
             </motion.div>
           </motion.div>
