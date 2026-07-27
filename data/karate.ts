@@ -128,7 +128,7 @@ export const karateStats: KarateStat[] = [
         competition: "PKF Junior Pan American Championships",
         location: "Asunción, Paraguay",
         result: "5th Place",
-        photo: placeholder("asuncion-2025"),
+        photo: "/worlds/international/2026 asuncion.JPG",
       },
     ],
   },
@@ -534,6 +534,13 @@ export const archivePhotos: ArchivePhoto[] = [
   {
     id: "international-extra-21",
     src: "/worlds/international/IMG_5956.jpg",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-22",
+    src: "/worlds/international/2026 asuncion.JPG",
     alt: "International — photo",
     category: "International",
     subcategory: "International",
