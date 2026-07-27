@@ -1,14 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { profile } from "@/data/profile";
-import { useTilt } from "@/hooks/useTilt";
 import { ShinyPill } from "@/components/ui/ShinyPill";
 import type { World } from "@/types";
 
 export function WorldHero({ world }: { world: World }) {
-  const { ref: tiltRef, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
-
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       {/* Oversized ghost watermark — restrained per the editorial calibration: one quiet accent, not a texture. */}
@@ -19,7 +15,12 @@ export function WorldHero({ world }: { world: World }) {
         {world.label}
       </span>
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-16 px-6 sm:px-8 lg:grid-cols-[1fr_320px] lg:items-center lg:gap-12">
+      {/* No photo slot here on purpose -- this generic template is only used
+          for worlds without a custom hero (currently just School), and none
+          of those have real photography yet. WorldsPreview's own rule is "no
+          photo yet means no photo slot," not a fake stand-in; this matches
+          that instead of the flat "EC"-initials block that used to sit here. */}
+      <div className="relative mx-auto max-w-3xl px-6 sm:px-8">
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <motion.div
@@ -67,31 +68,6 @@ export function WorldHero({ world }: { world: World }) {
             {world.summary}
           </motion.p>
         </div>
-
-        {world.status === "published" && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[260px] lg:mx-0"
-          >
-            <motion.div
-              ref={tiltRef}
-              onPointerMove={handlePointerMove}
-              onPointerLeave={handlePointerLeave}
-              style={{ rotateX, rotateY, transformPerspective: 900 }}
-              className="noise relative aspect-[4/5] w-full overflow-hidden border border-border-strong bg-primary"
-            >
-              <span className="font-serif absolute -top-3 left-4 text-[6rem] leading-none text-primary-foreground/90 italic">
-                {profile.avatarInitials}
-              </span>
-              <span className="absolute inset-3 border border-primary-foreground/25" aria-hidden />
-            </motion.div>
-            <p className="font-caption mt-3 text-[10px] text-foreground-subtle">
-              Ref: EC-{world.number}-{world.label.toUpperCase()}
-            </p>
-          </motion.div>
-        )}
       </div>
     </section>
   );
