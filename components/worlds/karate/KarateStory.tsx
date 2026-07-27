@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import type { WorldStory as WorldStoryData } from "@/types";
 import { storyPhotos } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
+import { TextGenerateEffect } from "@/components/ui/TextGenerateEffect";
 import { useParallax } from "@/hooks/useParallax";
 import { cn } from "@/lib/utils";
 
@@ -61,9 +62,7 @@ export function KarateStory({ story }: { story: WorldStoryData }) {
 
       {story.paragraphs[1] && (
         <div className="mx-auto mt-20 max-w-3xl px-6 sm:mt-28 sm:px-8">
-          <Reveal>
-            <p className="text-lg leading-relaxed text-foreground sm:text-xl">{story.paragraphs[1]}</p>
-          </Reveal>
+          <TextGenerateEffect text={story.paragraphs[1]} className="text-lg leading-relaxed sm:text-xl" />
         </div>
       )}
 
