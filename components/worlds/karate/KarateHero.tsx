@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ChevronDown, FolderOpen, Plus } from "lucide-react";
 import type { World } from "@/types";
 import type { KarateStat } from "@/types/karate";
@@ -70,6 +70,13 @@ function StatSquare({ stat, index, onSelect }: { stat: KarateStat; index: number
 
 export function KarateHero({ world }: { world: World }) {
   const [selected, setSelected] = useState<KarateStat | null>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  // Purely a visual "tallying" progress line -- deliberately not tied to the
+  // numbers themselves (those stay static/immediately readable, per explicit
+  // feedback against a scroll-driven count-up). The line just tracks how far
+  // you've scrolled through the stat row.
+  const { scrollYProgress: statsProgress } = useScroll({ target: statsRef, offset: ["start 0.9", "start 0.35"] });
+  const statsLineWidth = useSpring(statsProgress, { stiffness: 120, damping: 26 });
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -123,10 +130,15 @@ export function KarateHero({ world }: { world: World }) {
                 <ChevronDown className="h-3.5 w-3.5 text-foreground-subtle" />
               </motion.span>
             </div>
-            <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
-              {heroStats.map((stat, index) => (
-                <StatSquare key={stat.id} stat={stat} index={index} onSelect={setSelected} />
-              ))}
+            <div ref={statsRef} className="mt-3">
+              <div className="relative mb-3 h-px w-full bg-border-strong">
+                <motion.div className="absolute inset-y-0 left-0 w-full bg-primary" style={{ scaleX: statsLineWidth, transformOrigin: "left" }} />
+              </div>
+              <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                {heroStats.map((stat, index) => (
+                  <StatSquare key={stat.id} stat={stat} index={index} onSelect={setSelected} />
+                ))}
+              </div>
             </div>
           </div>
 
