@@ -94,6 +94,14 @@
   @keyframes vinyl-spin {
     to { transform: rotate(360deg); }
   }
+
+  /* CircularBadge's slow rotating ring -- duration is set per-instance via
+     inline style, this class only supplies the keyframe/timing-function. */
+  --animate-badge-spin: badge-spin linear infinite;
+
+  @keyframes badge-spin {
+    to { transform: rotate(360deg); }
+  }
 }
 
 * {
