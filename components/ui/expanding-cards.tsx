@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTilt } from "@/hooks/useTilt";
+import { MagneticLink } from "@/components/ui/MagneticLink";
 import { cn } from "@/lib/utils";
 
 export interface CardTheme {
@@ -143,8 +143,9 @@ function CardPanel({
           <div className="max-w-md space-y-4">
             <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
 
-            <Link
+            <MagneticLink
               href={item.linkHref}
+              pull={0.3}
               onClick={(e) => {
                 e.stopPropagation();
                 if (onItemLinkClick) {
@@ -177,7 +178,7 @@ function CardPanel({
                   strokeLinejoin="round"
                 />
               </svg>
-            </Link>
+            </MagneticLink>
 
             {/* The real photo that used to be the whole panel's
                 background now sits here instead — a small insert
