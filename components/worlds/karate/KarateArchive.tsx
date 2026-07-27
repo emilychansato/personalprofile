@@ -99,6 +99,7 @@ export function KarateArchive() {
             scaleOnHover
             hoverScale={0.96}
             blurToFocus
+            desaturateOnScroll
             onItemClick={(_item, index) => setOpenIndex(index)}
           />
         </div>

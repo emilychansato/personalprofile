@@ -34,6 +34,10 @@ export interface MasonryProps<T extends MasonryItem> {
   hoverScale?: number;
   blurToFocus?: boolean;
   colorShiftOnHover?: boolean;
+  /** Each item starts desaturated and fades to full color the first time it
+   * scrolls into view (one-shot per item, via IntersectionObserver) -- "the
+   * archive coming into focus" rather than a continuous scroll-scrub. */
+  desaturateOnScroll?: boolean;
   onItemClick?: (item: T, index: number) => void;
   className?: string;
 }
@@ -99,6 +103,7 @@ export default function Masonry<T extends MasonryItem>({
   hoverScale = 0.95,
   blurToFocus = true,
   colorShiftOnHover = false,
+  desaturateOnScroll = false,
   onItemClick,
   className,
 }: MasonryProps<T>) {
@@ -195,6 +200,33 @@ export default function Masonry<T extends MasonryItem>({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [grid, imagesReady, stagger, animateFrom, blurToFocus, duration, ease, reducedMotion]);
 
+  // Each photo starts desaturated (see .itemImgDesaturated) and gets its
+  // color back the first time it actually crosses into the viewport --
+  // unobserving immediately after so it's a one-shot reveal per photo, not a
+  // toggle that re-desaturates on scrolling back up.
+  useEffect(() => {
+    if (!desaturateOnScroll || !imagesReady || reducedMotion) return;
+
+    const elements = grid
+      .map((gridItem) => document.querySelector<HTMLElement>(`[data-key="${gridItem.item.id}"] .${styles.itemImg}`))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(styles.itemImgDesaturated);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3, rootMargin: "0px 0px -10% 0px" }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [desaturateOnScroll, imagesReady, reducedMotion, grid]);
+
   const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>, item: T) => {
     if (reducedMotion) return;
     const element = e.currentTarget;
@@ -239,7 +271,10 @@ export default function Masonry<T extends MasonryItem>({
             onMouseEnter={(e) => handleMouseEnter(e, item)}
             onMouseLeave={(e) => handleMouseLeave(e, item)}
           >
-            <div className={styles.itemImg} style={{ backgroundImage: `url(${item.img})` }}>
+            <div
+              className={cn(styles.itemImg, desaturateOnScroll && !reducedMotion && styles.itemImgDesaturated)}
+              style={{ backgroundImage: `url(${item.img})` }}
+            >
               {colorShiftOnHover && <div className={styles.colorOverlay} />}
             </div>
           </div>

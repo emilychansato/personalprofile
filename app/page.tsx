@@ -1,5 +1,6 @@
 import { Hero } from "@/components/sections/Hero";
 import { Statement } from "@/components/sections/Statement";
+import { WorldsMarquee } from "@/components/sections/WorldsMarquee";
 import { WorldsPreview } from "@/components/sections/WorldsPreview";
 import { ArchivalFragments } from "@/components/sections/ArchivalFragments";
 import { WeeklyDispatch } from "@/components/sections/WeeklyDispatch";
@@ -18,13 +19,17 @@ export default function Home() {
   const momentsPhotoFiles = listPhotoFiles();
   const momentsPhotoCount = momentsPhotoFiles.length;
   const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map(photoHref);
+  // A different offset/count than the Moments trail above -- same source
+  // photos, different sample, so the two trails don't show identical sets.
+  const corkboardTrailPhotos = sampleEvenly(momentsPhotoFiles.slice().reverse(), 8).map(photoHref);
 
   return (
     <>
       <Hero />
       <Statement />
+      <WorldsMarquee />
       <WorldsPreview momentsPhotoCount={momentsPhotoCount} momentsTrailPhotos={momentsTrailPhotos} />
-      <ArchivalFragments />
+      <ArchivalFragments trailPhotos={corkboardTrailPhotos} />
       <WeeklyDispatch />
       <Contact />
     </>
