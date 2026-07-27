@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { profile } from "@/data/profile";
 import { MagnetizeButton } from "@/components/ui/MagnetizeButton";
 import DecryptedText from "@/components/ui/DecryptedText";
+import { MetallicText } from "@/components/ui/MetallicText";
 import { IdentityCard } from "@/components/sections/HeroIdentityPanel";
 
 // The lanyard scene is WebGL + a physics engine — keep it out of the initial
@@ -16,6 +17,12 @@ const HeroIdentityPanel = dynamic(() => import("@/components/sections/HeroIdenti
   ssr: false,
   loading: () => <IdentityCard />,
 });
+
+// TRIAL — a slow ambient WebGL glow behind the lanyard, in the site's own
+// burgundy/blush tones. Same lazy-load pattern as the lanyard itself (no SSR,
+// loads after the initial paint). Easy to pull back out if it doesn't earn
+// its keep -- confined to this one import + the single JSX line below.
+const Aurora = dynamic(() => import("@/components/ui/Aurora"), { ssr: false });
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -61,14 +68,16 @@ export function Hero() {
           <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
             {/* Big cursive wordmark, replacing the mockup's "Creative" script
                 treatment with "Portfolio" instead — name stays below, same
-                as it already was. */}
+                as it already was. TRIAL: gold metallic sweep instead of a
+                flat fill — a one-time signature flourish, not reused
+                elsewhere on the page. */}
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-cursive text-6xl leading-none text-primary sm:text-7xl lg:text-8xl"
+              className="font-cursive text-6xl leading-none sm:text-7xl lg:text-8xl"
             >
-              Portfolio
+              <MetallicText text="Portfolio" />
             </motion.p>
 
             <motion.h1
@@ -138,6 +147,9 @@ export function Hero() {
             {/* The real, working 3D lanyard sits in the mockup's photo slot —
                 kept in full, not swapped for a flat placeholder image. */}
             <div className="relative aspect-[4/6] w-full">
+              <div aria-hidden className="pointer-events-none absolute -inset-16 opacity-40 mix-blend-multiply dark:mix-blend-screen">
+                <Aurora colorStops={["#6f0f28", "#e9bbc3", "#af2b3e"]} amplitude={0.5} blend={0.7} speed={0.4} />
+              </div>
               <HeroIdentityPanel />
             </div>
           </motion.div>

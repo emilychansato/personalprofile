@@ -187,6 +187,22 @@ body {
   to { transform: translateX(-50%); }
 }
 
+/* TRIAL — gold metallic light-sweep, a more dramatic sibling of ShinyText.
+   Gold rather than the typical silver, to sit with the site's warm cream/
+   burgundy palette instead of reading cold. */
+.metallic-sweep {
+  background-image: linear-gradient(100deg, #8a6a3a 20%, #f3e0a8 40%, #ffffff 50%, #f3e0a8 60%, #8a6a3a 80%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: metallic-sweep var(--metallic-speed, 3s) linear infinite;
+}
+@keyframes metallic-sweep {
+  from { background-position: 200% center; }
+  to { background-position: -200% center; }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
