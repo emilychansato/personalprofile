@@ -5,7 +5,6 @@ import type { WorldStory as WorldStoryData } from "@/types";
 import { storyPhotos } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
 import { useParallax } from "@/hooks/useParallax";
-import { SplitStaggerText } from "@/components/ui/SplitStaggerText";
 import { cn } from "@/lib/utils";
 
 function EditorialPhoto({
@@ -70,11 +69,11 @@ export function KarateStory({ story }: { story: WorldStoryData }) {
 
       {story.pullQuote && (
         <div className="mx-auto my-24 max-w-4xl px-6 sm:my-32 sm:px-8">
-          <blockquote className="font-serif text-center text-4xl leading-tight text-primary italic sm:text-6xl">
-            &ldquo;
-            <SplitStaggerText text={story.pullQuote} />
-            &rdquo;
-          </blockquote>
+          <Reveal>
+            <blockquote className="font-serif text-center text-4xl leading-tight text-primary italic sm:text-6xl">
+              &ldquo;{story.pullQuote}&rdquo;
+            </blockquote>
+          </Reveal>
         </div>
       )}
 

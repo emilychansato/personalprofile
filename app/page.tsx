@@ -19,9 +19,6 @@ export default function Home() {
   const momentsPhotoFiles = listPhotoFiles();
   const momentsPhotoCount = momentsPhotoFiles.length;
   const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map(photoHref);
-  // A different offset/count than the Moments trail above -- same source
-  // photos, different sample, so the two trails don't show identical sets.
-  const corkboardTrailPhotos = sampleEvenly(momentsPhotoFiles.slice().reverse(), 8).map(photoHref);
 
   return (
     <>
@@ -29,7 +26,7 @@ export default function Home() {
       <Statement />
       <WorldsMarquee />
       <WorldsPreview momentsPhotoCount={momentsPhotoCount} momentsTrailPhotos={momentsTrailPhotos} />
-      <ArchivalFragments trailPhotos={corkboardTrailPhotos} />
+      <ArchivalFragments />
       <WeeklyDispatch />
       <Contact />
     </>

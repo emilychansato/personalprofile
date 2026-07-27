@@ -5,7 +5,6 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { Reveal } from "@/public/animations/Reveal";
 import { ImageRain } from "@/components/ui/ImageRain";
-import { ImageTrail } from "@/components/ui/ImageTrail";
 import ShinyText from "@/components/ui/ShinyText";
 import { cn } from "@/lib/utils";
 
@@ -48,12 +47,7 @@ const QUICK_INTEL = [
 const DACHSHUND_WISH = "A long-haired dachshund bestfriend";
 const FUTURE_WISHES = [DACHSHUND_WISH, "Yogurt prices drop", "[ placeholder for etc ]"];
 
-// Experimental -- a cursor photo-trail drifting behind the corkboard cards,
-// same component already used on the homepage Moments card. Marked as an
-// easy-to-remove trial per explicit feedback ("try it, but I might delete
-// it") -- confined to this one `trailPhotos` prop + the two JSX lines below,
-// so cutting it back out is a small, contained diff if it doesn't land well.
-export function ArchivalFragments({ trailPhotos = [] }: { trailPhotos?: string[] }) {
+export function ArchivalFragments() {
   // Clicking the dachshund wish rains her three real dachshund photos down
   // the screen with actual physics (Matter.js) — bumping this counter is
   // what tells ImageRain to spawn a new batch; see components/ui/ImageRain
@@ -160,9 +154,8 @@ export function ArchivalFragments({ trailPhotos = [] }: { trailPhotos?: string[]
   };
 
   return (
-    <section className="relative border-t border-border-subtle py-24 sm:py-32">
-      {trailPhotos.length > 0 && <ImageTrail items={trailPhotos} variant={1} className="absolute inset-0 z-0" />}
-      <div className="relative mx-auto max-w-5xl px-6 sm:px-8">
+    <section className="border-t border-border-subtle py-24 sm:py-32">
+      <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <Reveal>
           <div className="flex items-center gap-6">
             <h2 className="font-caption text-xs tracking-[0.4em] text-foreground-muted uppercase">
