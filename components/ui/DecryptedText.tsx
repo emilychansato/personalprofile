@@ -3,10 +3,11 @@
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type HTMLAttributes } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { onAppLoaded } from "@/lib/appLoaded";
 import { cn } from "@/lib/utils";
 
 type RevealDirection = "start" | "end" | "center";
-type AnimateOn = "view" | "hover" | "inViewHover" | "click";
+type AnimateOn = "view" | "hover" | "inViewHover" | "click" | "mount";
 type ClickMode = "once" | "toggle";
 
 export interface DecryptedTextProps
@@ -345,6 +346,21 @@ export default function DecryptedText({
       if (currentRef) observer.unobserve(currentRef);
     };
   }, [animateOn, hasAnimated, triggerDecrypt, reducedMotion]);
+
+  // "mount" fires every time this component mounts, instead of waiting on an
+  // IntersectionObserver -- for content that's always above the fold (the
+  // Hero name), "scroll into view" isn't a meaningful signal, and gating on
+  // it made the reveal fire inconsistently across a hard reload vs. a soft
+  // client-side navigation. It waits for LoadingScreen to actually finish
+  // first (same lib/appLoaded.ts signal the Work page's money rain uses) --
+  // otherwise the whole scramble plays and finishes while still hidden
+  // behind the loading overlay on a hard reload, so by the time it fades
+  // out the name looks like it "just appeared" with no visible animation.
+  useEffect(() => {
+    if (reducedMotion || animateOn !== "mount") return;
+    return onAppLoaded(triggerDecrypt);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [animateOn, reducedMotion]);
 
   // Resets the whole decrypt state machine whenever `text`/`animateOn`/
   // reduced-motion changes — necessarily an effect since it coordinates

@@ -158,6 +158,13 @@ export default function Masonry<T extends MasonryItem>({
     });
   }, [columns, items, width]);
 
+  // Items are absolutely positioned, so this container needs an explicit
+  // height tall enough to contain the tallest column -- derived from the
+  // grid's own real layout rather than a hand-tuned estimate (which drifted
+  // out of sync every time a category's photo count changed, letting the
+  // tail of the grid overflow into whatever section came after it).
+  const contentHeight = useMemo(() => grid.reduce((max, g) => Math.max(max, g.y + g.h), 0), [grid]);
+
   const hasMounted = useRef(false);
 
   useLayoutEffect(() => {
@@ -256,7 +263,11 @@ export default function Masonry<T extends MasonryItem>({
   };
 
   return (
-    <div ref={containerRef} className={cn(styles.list, className)}>
+    <div
+      ref={containerRef}
+      className={cn(styles.list, className)}
+      style={contentHeight > 0 ? { height: contentHeight } : undefined}
+    >
       {grid.map((gridItem, index) => {
         const { item } = gridItem;
         return (
