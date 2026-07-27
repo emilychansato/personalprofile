@@ -4,9 +4,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { getWorld, momentsPreview } from "@/data/worlds";
 import { cn } from "@/lib/utils";
 
 type SubmitStatus = "idle" | "checking" | "error" | "success";
+
+// Length only, never the code itself -- safe to expose publicly, and keeps
+// the input's underscore count matching the real passcode length instead of
+// a fixed guess if SITE_UNLOCK_CODE (server-only) ever changes.
+const CODE_LENGTH = Number(process.env.NEXT_PUBLIC_UNLOCK_CODE_LENGTH) || 6;
+const CODE_PLACEHOLDER = "＿".repeat(CODE_LENGTH);
+
+// "File No." names whatever the visitor is actually trying to unlock -- the
+// specific world's own archive number when there is one, or a general label
+// when the lock icon itself was clicked with no specific destination.
+function fileLabelFor(target: string | null): string {
+  if (!target) return "All Volumes";
+  if (target === "/moments") return `EC-${momentsPreview.number}-MOMENTS`;
+  const slug = target.replace(/^\/worlds\//, "");
+  const world = getWorld(slug);
+  return world ? `EC-${world.number}-${world.label.toUpperCase()}` : "All Volumes";
+}
 
 interface UnlockContextValue {
   isUnlocked: boolean;
@@ -124,7 +142,7 @@ export function UnlockProvider({
         } else {
           router.refresh();
         }
-      }, 1100);
+      }, 1900);
     } else {
       const data = await response.json().catch(() => ({}));
       setStatus("error");
@@ -175,7 +193,7 @@ export function UnlockProvider({
                   Emily Chan-Sato — Personal Archive
                 </span>
                 <h3 id="unlock-title" className="font-serif mt-1 text-2xl italic">
-                  {status === "success" ? "Checked Out" : "Restricted Volume"}
+                  {status === "success" ? "Welcome." : "Restricted Volume"}
                 </h3>
               </div>
 
@@ -183,8 +201,8 @@ export function UnlockProvider({
                 <>
                   <dl className="font-caption relative mt-4 space-y-1.5 text-[11px] text-foreground-subtle">
                     <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
-                      <dt>Call No.</dt>
-                      <dd>EC-06-ARCHIVE</dd>
+                      <dt>File No.</dt>
+                      <dd>{fileLabelFor(pendingTarget)}</dd>
                     </div>
                     <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
                       <dt>Status</dt>
@@ -207,7 +225,7 @@ export function UnlockProvider({
                         onChange={(e) => setCode(e.target.value)}
                         autoComplete="off"
                         spellCheck={false}
-                        placeholder="＿＿＿＿"
+                        placeholder={CODE_PLACEHOLDER}
                         className="font-mono w-full bg-transparent text-lg tracking-[0.3em] outline-none placeholder:text-foreground-subtle/50"
                       />
                     </div>
