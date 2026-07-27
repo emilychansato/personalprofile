@@ -14,16 +14,6 @@ const CATEGORIES: ArchiveCategoryName[] = ["Competition", "International", "Behi
 // placeholder photos, not real aspect ratios worth deriving height from.
 const HEIGHTS = [420, 300, 500, 360, 460, 320, 540, 380];
 
-// Masonry absolutely-positions its items, so this section's wrapper needs an
-// explicit height tall enough to contain whichever category is active — a
-// single fixed height (tuned for Competition's photo count) meant Beginnings'
-// much larger set overflowed it and the next section rendered on top of the
-// tail end of the grid. Scaled per category by its actual photo count
-// (derived from archivePhotos, not hardcoded, so it can't drift out of sync
-// as photos are added) relative to Competition's.
-const BASE_HEIGHTS = { mobile: 1300, sm: 820, lg: 640 };
-const BASELINE_CATEGORY: ArchiveCategoryName = "Competition";
-
 interface ArchiveMasonryItem extends MasonryItem {
   alt: string;
   caption?: string;
@@ -34,10 +24,6 @@ export function KarateArchive() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const photos = useMemo(() => archivePhotos.filter((p) => p.category === active), [active]);
-  const baselineCount = useMemo(
-    () => archivePhotos.filter((p) => p.category === BASELINE_CATEGORY).length,
-    []
-  );
 
   const masonryItems: ArchiveMasonryItem[] = useMemo(
     () =>
@@ -80,16 +66,12 @@ export function KarateArchive() {
           </div>
         </Reveal>
 
-        <div
-          className="relative mt-10 h-[var(--archive-h-mobile)] sm:h-[var(--archive-h-sm)] lg:h-[var(--archive-h-lg)]"
-          style={
-            {
-              "--archive-h-mobile": `${Math.round((BASE_HEIGHTS.mobile * photos.length) / baselineCount)}px`,
-              "--archive-h-sm": `${Math.round((BASE_HEIGHTS.sm * photos.length) / baselineCount)}px`,
-              "--archive-h-lg": `${Math.round((BASE_HEIGHTS.lg * photos.length) / baselineCount)}px`,
-            } as React.CSSProperties
-          }
-        >
+        {/* Masonry now sizes its own container height directly from its real
+            computed layout (see components/ui/Masonry.tsx), instead of this
+            section hand-estimating a height from photo count -- that estimate
+            drifted out of sync every time a category's photo count changed,
+            letting the grid's tail overflow into KarateDisciplineNote below. */}
+        <div className="relative mt-10">
           <Masonry
             key={active}
             items={masonryItems}

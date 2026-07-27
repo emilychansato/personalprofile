@@ -112,14 +112,14 @@ export const karateStats: KarateStat[] = [
     label: "International Placements",
     value: 2,
     suffix: "×",
-    photo: placeholder("stat-international"),
+    photo: "/worlds/international/04e4a7e8-d153-4432-9636-5fc1b108a6b5.JPG",
     breakdown: [
       {
         year: 2022,
         competition: "PKF Junior Pan American Championships",
         location: "Mexico City, Mexico",
         result: "Bronze Medal",
-        photo: placeholder("mexico-city-2022"),
+        photo: "/worlds/international/IMG_2576.jpg",
         reflection:
           "Mexico City was the first time I competed against athletes who'd trained under a completely different system — winning there mattered less than realizing how much bigger the sport was.",
       },
