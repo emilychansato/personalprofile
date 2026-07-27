@@ -420,6 +420,124 @@ export const archivePhotos: ArchivePhoto[] = [
     category: "International",
     subcategory: "International",
   },
+  // Newly uploaded — second batch.
+  {
+    id: "beginnings-extra-4",
+    src: "/worlds/beginnings/IMG_8659.JPG",
+    alt: "Beginnings — photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+  },
+  {
+    id: "beginnings-extra-5",
+    src: "/worlds/beginnings/IMG_8661.JPG",
+    alt: "Beginnings — photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+  },
+  {
+    id: "behind-the-mat-extra-4",
+    src: "/worlds/behind-the-mat/IMG_5821.JPG",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  {
+    id: "behind-the-mat-extra-5",
+    src: "/worlds/behind-the-mat/bb8dbedd-5f00-49b1-a6bd-5c2244d547a4.JPG",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  // IMG_5051 came in as HEIC, converted to JPG via heic-convert -- original
+  // .heic kept alongside on disk, only the .jpg is referenced here.
+  {
+    id: "behind-the-mat-extra-6",
+    src: "/worlds/behind-the-mat/IMG_5051.jpg",
+    alt: "Behind the Mat — photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+  },
+  {
+    id: "competition-extra-4",
+    src: "/worlds/competition/IMG_5451.JPG",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  {
+    id: "competition-extra-5",
+    src: "/worlds/competition/451458dd-e5f6-4717-bb8b-ee538b276c98.JPG",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  // 02384423... and ae5ec0b9... each also sat in international/ under an
+  // identical name/hash -- same duplicate-avoidance convention as the
+  // IMG_5114 case above, kept under Competition only.
+  {
+    id: "competition-extra-6",
+    src: "/worlds/competition/02384423-fea0-422f-a9e0-3c0ed4b5a336.JPG",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  {
+    id: "competition-extra-7",
+    src: "/worlds/competition/ae5ec0b9-244e-490c-a2d1-2a4d52fcaaa4.JPG",
+    alt: "Competition — photo",
+    category: "Competition",
+    subcategory: "Competition",
+  },
+  {
+    id: "international-extra-15",
+    src: "/worlds/international/04e4a7e8-d153-4432-9636-5fc1b108a6b5.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-16",
+    src: "/worlds/international/1add6673-bdaf-426e-a711-7dfa712d5f82.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-17",
+    src: "/worlds/international/6a34b0e5-b357-4c78-b4d2-30df9e449731.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-18",
+    src: "/worlds/international/IMG_5220.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-19",
+    src: "/worlds/international/IMG_5828.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-20",
+    src: "/worlds/international/IMG_5831.JPG",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
+  {
+    id: "international-extra-21",
+    src: "/worlds/international/IMG_5956.jpg",
+    alt: "International — photo",
+    category: "International",
+    subcategory: "International",
+  },
 ];
 
 // Full-width editorial photo breaks inside "What Karate Gave Me".
