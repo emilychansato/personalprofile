@@ -1,8 +1,28 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
+import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/utils";
+
+// A separate outer layer for cursor tilt, kept apart from FolderCard's own
+// CSS-transition hover lift (translate/scale) below -- mixing framer's
+// inline rotateX/rotateY with that class-based transform on the same
+// element would fight over the single `transform` property.
+function FolderTilt({ children }: { children: React.ReactNode }) {
+  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 // Adapted from the Stitch "Creating World Archive" mockup's file-cabinet
 // concept — folder tabs, overlapping asymmetric grid, hover-lift-and-dim —
@@ -118,6 +138,7 @@ export function CreatingArchive() {
         <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
           {/* P-01 — Mind Over Media. The one real, confirmed project. */}
           <Reveal className="lg:col-span-2">
+            <FolderTilt>
             <FolderCard index={0} hovered={hovered} onHover={setHovered} tab="P-01: Mind Over Media" rotate="-rotate-1">
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
@@ -174,10 +195,12 @@ export function CreatingArchive() {
                 </span>
               </div>
             </FolderCard>
+            </FolderTilt>
           </Reveal>
 
           {/* P-02 / P-03 — honest stubs, not fabricated projects. */}
           <Reveal delay={0.08}>
+            <FolderTilt>
             <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Filing pending" rotate="rotate-1">
               <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
@@ -188,9 +211,11 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
               </div>
             </FolderCard>
+            </FolderTilt>
           </Reveal>
 
           <Reveal delay={0.14}>
+            <FolderTilt>
             <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Filing pending" rotate="-rotate-1">
               <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
@@ -200,6 +225,7 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
               </div>
             </FolderCard>
+            </FolderTilt>
           </Reveal>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { World } from "@/types";
 import { worlds } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
+import { MagneticLink } from "@/components/ui/MagneticLink";
 
 // Adapted from the closing "Discipline as Design" manila-folder block in
 // Emily's Stitch "02 Karate" mockup — a section this world didn't have yet.
@@ -69,13 +70,14 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 </div>
 
                 {index !== -1 && (
-                  <a
+                  <MagneticLink
                     href={`/worlds/${worlds[(index + 1) % worlds.length].slug}`}
+                    pull={0.15}
                     className="font-caption group mt-8 flex items-center justify-between bg-foreground px-8 py-4 text-[11px] tracking-widest text-background uppercase transition-[letter-spacing] duration-300 hover:tracking-[0.2em]"
                   >
                     Explore next world
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </a>
+                  </MagneticLink>
                 )}
               </div>
             </div>

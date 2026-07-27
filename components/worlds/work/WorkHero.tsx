@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
+import { useTilt } from "@/hooks/useTilt";
 import { ImageRain } from "@/components/ui/ImageRain";
 import { cn } from "@/lib/utils";
 
@@ -84,6 +85,8 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 }
 
 export function WorkHero({ world }: { world: World }) {
+  const { ref: tiltRef, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
+
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <ImageRain
@@ -149,9 +152,13 @@ export function WorkHero({ world }: { world: World }) {
           </div>
 
           <motion.div
+            ref={tiltRef}
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
             initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
             animate={{ opacity: 1, scale: 1, rotate: 2 }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            style={{ rotateX, rotateY, transformPerspective: 900 }}
             className="relative z-10 w-full max-w-sm shrink-0 border-l-8 border-primary bg-background-alt p-6 shadow-premium-lg lg:w-1/3"
           >
             <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
