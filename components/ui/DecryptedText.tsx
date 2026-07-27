@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useRef, useState, type HTMLAttributes } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { onAppLoaded } from "@/lib/appLoaded";
 import { cn } from "@/lib/utils";
 
 type RevealDirection = "start" | "end" | "center";
@@ -346,17 +347,18 @@ export default function DecryptedText({
     };
   }, [animateOn, hasAnimated, triggerDecrypt, reducedMotion]);
 
-  // "mount" fires unconditionally every time this component mounts, instead
-  // of waiting on an IntersectionObserver -- for content that's always above
-  // the fold (the Hero name), "scroll into view" isn't a meaningful signal,
-  // and gating on it made the reveal fire inconsistently across a hard
-  // reload vs. a soft client-side navigation vs. the unlock gate's full-page
-  // navigation back to "/". Mounting is the one moment guaranteed to happen
-  // every time, regardless of how the page was reached.
+  // "mount" fires every time this component mounts, instead of waiting on an
+  // IntersectionObserver -- for content that's always above the fold (the
+  // Hero name), "scroll into view" isn't a meaningful signal, and gating on
+  // it made the reveal fire inconsistently across a hard reload vs. a soft
+  // client-side navigation. It waits for LoadingScreen to actually finish
+  // first (same lib/appLoaded.ts signal the Work page's money rain uses) --
+  // otherwise the whole scramble plays and finishes while still hidden
+  // behind the loading overlay on a hard reload, so by the time it fades
+  // out the name looks like it "just appeared" with no visible animation.
   useEffect(() => {
     if (reducedMotion || animateOn !== "mount") return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberately kicks off the reveal exactly once per real mount, not synchronizing to external state.
-    triggerDecrypt();
+    return onAppLoaded(triggerDecrypt);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [animateOn, reducedMotion]);
 

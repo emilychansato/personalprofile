@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
+import { onAppLoaded } from "@/lib/appLoaded";
 
 export function useCountUp(target: number, duration = 1600) {
   const ref = useRef<HTMLDivElement>(null);
@@ -11,16 +12,16 @@ export function useCountUp(target: number, duration = 1600) {
   useEffect(() => {
     if (!inView) return;
 
-    // On a hard page load (reload, or a full navigation like the unlock
-    // gate's relock), the main thread is still busy with hydration/asset
-    // parsing right when this effect fires -- requestAnimationFrame still
-    // reports the correct elapsed time, but far fewer frames actually get
-    // to render during that busy stretch, so the count visibly jumps in a
-    // couple of big leaps instead of ticking up smoothly (it isn't actually
-    // faster, it's just choppier). A soft client-side navigation doesn't
-    // have that initial-load contention, so the same code looks smooth
-    // there. Waiting for an idle moment before starting sidesteps the
-    // difference entirely, regardless of how the page was reached.
+    // These stat tiles sit above the fold on both the Work and Karate pages,
+    // so `inView` (and this effect) fires the moment the page mounts -- on a
+    // hard reload, that's while LoadingScreen (mounted once in the root
+    // layout) is still covering the whole viewport. The count-up runs its
+    // full duration and finishes hidden behind it, so by the time the
+    // overlay fades out the number just looks like it "already happened"
+    // instead of visibly counting up. A soft client-side navigation never
+    // re-shows LoadingScreen, so the same code looks fine there. Waiting for
+    // the same lib/appLoaded.ts signal the money rain already uses fixes it
+    // regardless of how the page was reached.
     let frame: number;
 
     const start = () => {
@@ -39,20 +40,11 @@ export function useCountUp(target: number, duration = 1600) {
       frame = requestAnimationFrame(step);
     };
 
-    // requestIdleCallback isn't in Safari; a short timeout still gets past
-    // the initial paint's busiest stretch.
-    const idleHandle: number | ReturnType<typeof setTimeout> =
-      typeof window.requestIdleCallback === "function"
-        ? window.requestIdleCallback(start, { timeout: 200 })
-        : setTimeout(start, 50);
+    const unsubscribe = onAppLoaded(start);
 
     return () => {
       cancelAnimationFrame(frame);
-      if (typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleHandle as number);
-      } else {
-        clearTimeout(idleHandle as ReturnType<typeof setTimeout>);
-      }
+      unsubscribe();
     };
   }, [inView, target, duration]);
 
