@@ -6,7 +6,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
 type RevealDirection = "start" | "end" | "center";
-type AnimateOn = "view" | "hover" | "inViewHover" | "click";
+type AnimateOn = "view" | "hover" | "inViewHover" | "click" | "mount";
 type ClickMode = "once" | "toggle";
 
 export interface DecryptedTextProps
@@ -345,6 +345,20 @@ export default function DecryptedText({
       if (currentRef) observer.unobserve(currentRef);
     };
   }, [animateOn, hasAnimated, triggerDecrypt, reducedMotion]);
+
+  // "mount" fires unconditionally every time this component mounts, instead
+  // of waiting on an IntersectionObserver -- for content that's always above
+  // the fold (the Hero name), "scroll into view" isn't a meaningful signal,
+  // and gating on it made the reveal fire inconsistently across a hard
+  // reload vs. a soft client-side navigation vs. the unlock gate's full-page
+  // navigation back to "/". Mounting is the one moment guaranteed to happen
+  // every time, regardless of how the page was reached.
+  useEffect(() => {
+    if (reducedMotion || animateOn !== "mount") return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberately kicks off the reveal exactly once per real mount, not synchronizing to external state.
+    triggerDecrypt();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [animateOn, reducedMotion]);
 
   // Resets the whole decrypt state machine whenever `text`/`animateOn`/
   // reduced-motion changes — necessarily an effect since it coordinates

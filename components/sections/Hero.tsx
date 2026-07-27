@@ -79,7 +79,7 @@ export function Hero() {
             >
               <DecryptedText
                 text="Emily"
-                animateOn="view"
+                animateOn="mount"
                 sequential
                 revealDirection="start"
                 speed={180}
@@ -89,7 +89,7 @@ export function Hero() {
               <br />
               <DecryptedText
                 text="Chan-Sato"
-                animateOn="view"
+                animateOn="mount"
                 sequential
                 revealDirection="start"
                 speed={100}
