@@ -9,7 +9,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { UnlockProvider } from "@/components/providers/UnlockProvider";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
-import { PixelPageTransition } from "@/components/ui/PixelPageTransition";
+import { PageTransitionWipe } from "@/components/ui/PageTransitionWipe";
 import SplashCursor from "@/components/ui/SplashCursor";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
@@ -163,7 +163,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             <ToastProvider>
               <UnlockProvider initialUnlocked={isUnlocked}>
                 <LoadingScreen />
-                <PixelPageTransition />
+                <PageTransitionWipe />
                 <SplashCursor
                   VELOCITY_DISSIPATION={2.5}
                   PRESSURE={0.15}

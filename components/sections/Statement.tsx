@@ -28,7 +28,7 @@ export function Statement() {
           <h2 className="font-serif border-b border-primary-foreground/30 pb-4 text-3xl italic sm:text-4xl">
             Hey!
           </h2>
-          <motion.p style={{ opacity }} className="font-mono mt-6 text-lg leading-loose font-normal opacity-90 sm:text-xl">
+          <motion.p style={{ opacity }} className="mt-6 text-lg leading-relaxed font-normal sm:text-xl">
             I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. What
             you&apos;re looking at is a curation of &lsquo;Volumes,&rsquo; each one a world I inhabit,
             sometimes simultaneously. I believe in the tactile nature of digital spaces: that pixels should

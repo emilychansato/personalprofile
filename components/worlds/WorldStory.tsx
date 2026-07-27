@@ -1,6 +1,5 @@
 import type { WorldStory as WorldStoryData } from "@/types";
 import { Reveal } from "@/public/animations/Reveal";
-import { TextGenerateEffect } from "@/components/ui/TextGenerateEffect";
 
 export function WorldStory({ story }: { story: WorldStoryData }) {
   return (
@@ -11,15 +10,11 @@ export function WorldStory({ story }: { story: WorldStoryData }) {
         </Reveal>
 
         <div className="mt-8 space-y-6">
-          {story.paragraphs.map((paragraph, index) =>
-            index === 0 ? (
-              <TextGenerateEffect key={index} text={paragraph} className="text-lg leading-relaxed sm:text-xl" />
-            ) : (
-              <Reveal key={index} delay={index * 0.06}>
-                <p className="text-lg leading-relaxed text-foreground sm:text-xl">{paragraph}</p>
-              </Reveal>
-            )
-          )}
+          {story.paragraphs.map((paragraph, index) => (
+            <Reveal key={index} delay={index * 0.06}>
+              <p className="text-lg leading-relaxed text-foreground sm:text-xl">{paragraph}</p>
+            </Reveal>
+          ))}
         </div>
 
         {story.pullQuote && (

@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
-import { CircularBadge } from "@/components/ui/CircularBadge";
 
 type LockPhase = "closed" | "spinning" | "released";
 
@@ -101,17 +100,6 @@ export function UnlockGate() {
       onBlur={() => setShowCaption(false)}
       className="group fixed bottom-[142px] right-6 z-30 flex h-[83px] w-[73px] flex-col items-center justify-end opacity-80 transition-opacity hover:opacity-100 focus:opacity-100 focus:outline-none sm:bottom-[152px] sm:right-8"
     >
-      {/* Slow rotating "seal" ring behind the lock body -- a compact
-          circular take on React Bits' CurvedLoop (full-width marquee),
-          sized for this corner instead. Rendered first so it sits behind
-          the lock graphics in stacking order without needing z-index. */}
-      <CircularBadge
-        text="EMILY CHAN-SATO • PERSONAL ARCHIVE •"
-        size={104}
-        durationSeconds={22}
-        className="text-primary/25 pointer-events-none absolute bottom-1 left-1/2 -translate-x-1/2"
-      />
-
       {!isUnlocked && showCaption && (
         <span
           aria-hidden
