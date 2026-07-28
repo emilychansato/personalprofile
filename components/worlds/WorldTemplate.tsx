@@ -14,19 +14,26 @@ export function WorldTemplate({ world }: { world: World }) {
     return (
       <>
         <WorldHero world={world} />
+        {/* Ref.38 — a translucent/frosted "story in progress" panel instead
+            of a bare lock icon/wall. No real background photo exists yet for
+            a draft World, so this frosts over the same ghost-watermark
+            treatment WorldHero already renders above -- kept subtle, not
+            heavy glassmorphism. */}
         <section className="border-t border-border-subtle py-24 sm:py-32">
-          <div className="mx-auto max-w-md px-6 text-center sm:px-8">
-            <span className="font-caption text-[11px] text-primary">This chapter is being written</span>
-            <p className="mt-4 text-foreground-muted">
-              {world.label} is next on the archive — check back soon for the full story.
-            </p>
-            <Link
-              href="/"
-              className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to the archive
-            </Link>
+          <div className="mx-auto max-w-md px-6 sm:px-8">
+            <div className="glass relative overflow-hidden border border-border-subtle p-10 text-center shadow-premium">
+              <span className="font-caption text-[11px] text-primary">Story in progress</span>
+              <p className="mt-4 text-foreground-muted">
+                {world.label} is next on the archive — check back soon for the full story.
+              </p>
+              <Link
+                href="/"
+                className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to the archive
+              </Link>
+            </div>
           </div>
         </section>
         <WorldPagerNav currentSlug={world.slug} />
