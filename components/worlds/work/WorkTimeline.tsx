@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { experience } from "@/data/experience";
-import { Reveal } from "@/public/animations/Reveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
 
 // Real chronology only — the two paid roles from data/experience.ts, in
@@ -90,22 +90,25 @@ export function WorkTimeline() {
                     {role.description}
                   </p>
 
-                  <ul className="mt-6 space-y-2">
+                  {/* Ref.32 — pacing: each achievement lands as its own beat
+                      instead of the whole list appearing at once. */}
+                  <StaggerGroup className="mt-6 space-y-2" stagger={0.06}>
                     {role.achievements.map((achievement) => (
-                      <li
-                        key={achievement}
-                        className={cn(
-                          "flex items-start gap-2 text-sm leading-relaxed",
-                          current ? "text-background/70" : "text-foreground-muted"
-                        )}
-                      >
-                        <span aria-hidden className={current ? "text-background/40" : "text-primary"}>
-                          —
-                        </span>
-                        {achievement}
-                      </li>
+                      <StaggerItem key={achievement} y={10}>
+                        <div
+                          className={cn(
+                            "flex items-start gap-2 text-sm leading-relaxed",
+                            current ? "text-background/70" : "text-foreground-muted"
+                          )}
+                        >
+                          <span aria-hidden className={current ? "text-background/40" : "text-primary"}>
+                            —
+                          </span>
+                          {achievement}
+                        </div>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </StaggerGroup>
 
                   <div className="mt-auto flex flex-wrap gap-2 pt-6">
                     {role.tags.map((tag) => (

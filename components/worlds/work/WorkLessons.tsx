@@ -49,20 +49,30 @@ export function WorkLessons() {
           </p>
         </Reveal>
 
+        {/* Ref.32 — more scroll-driven reveal beats here specifically: each
+            directive's label, title, and body now land as three sequential
+            beats rather than one flat card fade, breaking the section's
+            pacing up so it reads less like a static résumé block. */}
         <div className="mt-16 space-y-10">
           {DIRECTIVES.map((directive, index) => (
-            <Reveal key={directive.id} delay={0.05 + index * 0.08}>
+            <Reveal key={directive.id} delay={0.05 + index * 0.1}>
               <div
                 className={cn(
                   "relative border border-border-strong bg-background-alt p-8 shadow-premium sm:p-10",
                   directive.rotate
                 )}
               >
-                <span className="font-caption absolute -top-3 left-8 bg-background-alt px-4 py-1 text-[9px] tracking-widest text-primary uppercase">
-                  {directive.label}
-                </span>
-                <h3 className="font-serif text-xl text-foreground italic sm:text-2xl">{directive.title}</h3>
-                <p className="mt-4 text-sm leading-relaxed text-foreground-muted sm:text-base">{directive.body}</p>
+                <Reveal delay={0.05} y={10}>
+                  <span className="font-caption absolute -top-3 left-8 bg-background-alt px-4 py-1 text-[9px] tracking-widest text-primary uppercase">
+                    {directive.label}
+                  </span>
+                </Reveal>
+                <Reveal delay={0.15} y={14}>
+                  <h3 className="font-serif text-xl text-foreground italic sm:text-2xl">{directive.title}</h3>
+                </Reveal>
+                <Reveal delay={0.25} y={14}>
+                  <p className="mt-4 text-sm leading-relaxed text-foreground-muted sm:text-base">{directive.body}</p>
+                </Reveal>
               </div>
             </Reveal>
           ))}
