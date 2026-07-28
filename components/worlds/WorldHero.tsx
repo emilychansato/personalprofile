@@ -47,10 +47,16 @@ export function WorldHero({ world }: { world: World }) {
             )}
           </div>
 
+          {/* Ref.20 — one subtle perspective/rotation header-reveal variant,
+              used deliberately on this one heading instead of the generic
+              fade/slide the rest of the site's headers still use. A few
+              degrees of rotateX from a bottom transform-origin, short travel
+              distance -- not rolled out broadly. */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            initial={{ opacity: 0, y: 14, rotateX: 8 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformOrigin: "bottom", transformPerspective: 800 }}
             className="font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:text-[5.5rem]"
           >
             {world.title}
