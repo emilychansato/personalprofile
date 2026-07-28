@@ -148,7 +148,7 @@ export function Navbar() {
   return (
     <>
       {/* Editorial rail — the primary navigation on desktop. */}
-      <aside className="fixed top-8 left-0 z-90 hidden h-[calc(100%-2rem)] w-64 flex-col border-r border-border-subtle bg-background py-10 lg:flex">
+      <aside className="fixed top-0 left-0 z-90 hidden h-full w-64 flex-col border-r border-border-subtle bg-background py-10 lg:flex">
         <Link href="/" className="px-8">
           <span className="font-serif block text-xl text-foreground italic">{profile.name}</span>
           <span className="font-caption mt-1 block text-[10px] text-foreground-subtle">Volume I</span>
@@ -195,7 +195,7 @@ export function Navbar() {
       {/* Compact top bar — mobile / tablet only. */}
       <header
         className={cn(
-          "fixed inset-x-0 top-8 z-90 border-b transition-colors duration-500 lg:hidden",
+          "fixed inset-x-0 top-0 z-90 border-b transition-colors duration-500 lg:hidden",
           scrolled ? "border-border-subtle bg-background/95" : "border-transparent bg-transparent"
         )}
       >

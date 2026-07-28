@@ -14,7 +14,6 @@ import SplashCursor from "@/components/ui/SplashCursor";
 import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { Ticker } from "@/components/layout/Ticker";
 import { UnlockGate } from "@/components/ui/UnlockGate";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 
@@ -184,7 +183,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   COLOR="#590d2a"
                 />
                 <ScrollProgress />
-                <Ticker />
                 <Navbar />
                 <main className="flex-1 lg:ml-64">{children}</main>
                 <Footer />
