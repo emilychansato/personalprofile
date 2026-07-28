@@ -48,7 +48,7 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-[#e8dcc8]/40 p-8 sm:p-12 lg:p-16"
+        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-[#e8dcc8]/40 p-8 sm:p-12 lg:p-16 dark:bg-[#e8dcc8]/60"
       >
         {/* Same beige as the Speaking folder in the Worlds Index (#e8dcc8)
             instead of the separate --manila token, which didn't match any

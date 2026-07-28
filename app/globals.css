@@ -45,8 +45,9 @@
   --primary-foreground: #2e131a;
   --accent: #af2b3e;
   /* Dark-mode manila — a muted, desaturated take on the same tan rather
-     than the bright light-mode value, matching how --accent also darkens. */
-  --manila: #4a4020;
+     than the bright light-mode value, matching how --accent also darkens.
+     Lightened slightly per feedback (was reading too dark/muddy). */
+  --manila: #5c5029;
 
   --surface: #211a1a;
   --surface-hover: #2c2224;
