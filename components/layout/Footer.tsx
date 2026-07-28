@@ -22,19 +22,6 @@ export function Footer() {
         <span className="font-caption text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
           Emily Chan-Sato Archives
         </span>
-        {/* Curtain-reveal on hover -- a burgundy wash rises from the bottom
-            behind the name, same "moment when you move through the
-            archive" idea as the page-transition wipe, just as a hover
-            micro-interaction instead of a route change. */}
-        <Link href="/" className="group relative mt-2 inline-block overflow-hidden">
-          <span
-            aria-hidden
-            className="absolute inset-0 origin-bottom scale-y-0 bg-primary transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100"
-          />
-          <span className="font-serif relative block px-1 text-4xl text-foreground italic transition-colors duration-300 group-hover:text-primary-foreground sm:text-5xl">
-            {profile.name}
-          </span>
-        </Link>
         <p className="mt-3 max-w-sm text-sm text-foreground-muted">{profile.currentFocus}</p>
 
         <nav aria-label="Footer" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-border-subtle pt-8">
