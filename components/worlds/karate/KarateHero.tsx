@@ -137,6 +137,15 @@ export function KarateHero({ world }: { world: World }) {
               transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="relative z-10 w-full max-w-sm shrink-0 border border-border-strong bg-background-alt p-6 shadow-premium-lg lg:w-1/3"
             >
+              {/* Ref.33 — one restrained vertical Japanese-editorial-style
+                  caption detail, on this one World only. */}
+              <span
+                aria-hidden
+                className="vertical-caption font-caption absolute top-6 -right-3 hidden text-[9px] text-foreground-subtle/70 sm:block"
+              >
+                Vol. II — 型
+              </span>
+
               <div className="flex items-center justify-between border-b border-border-subtle pb-4">
                 <span className="font-caption text-[10px] text-primary">FILE_NO: EC-{world.number}-KRT</span>
                 <FolderOpen className="h-4 w-4 text-primary" />

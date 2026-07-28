@@ -234,6 +234,30 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Ref.17 — a single, restrained paper-grain confined to the Hero's folder
+   tab only (see Hero.tsx). Lighter/finer than `.noise` above (used broadly
+   on cards) so this reads as one deliberate texture detail, not a repeat of
+   the same effect. Do not reuse this class anywhere else on the site. */
+.folder-tab-grain {
+  position: relative;
+}
+.folder-tab-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.09;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Ref.33 — one restrained vertical Japanese-editorial-style caption detail.
+   Used exactly once (Karate's hero) -- not a layout system. */
+.vertical-caption {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
 .shadow-premium {
   box-shadow:
     0 1px 2px hsl(var(--shadow-color) / 0.05),

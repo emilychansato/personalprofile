@@ -53,7 +53,10 @@ export function Hero() {
         {/* Same beige as the Speaking folder in the Worlds Index (#e8dcc8)
             instead of the separate --manila token, which didn't match any
             of the five world colors and read as an unrelated tan. */}
-        <div className="folder-tab font-caption absolute -top-7 left-8 flex h-11 w-52 items-end bg-[#e8dcc8] px-5 pb-2 text-[10px] tracking-widest text-[#4a3d28] sm:left-12">
+        {/* Ref.17 — one subtle paper-grain texture detail, confined to this
+            folder tab only (see `.folder-tab-grain` in globals.css). Not
+            applied anywhere else on the site. */}
+        <div className="folder-tab folder-tab-grain font-caption absolute -top-7 left-8 flex h-11 w-52 items-end bg-[#e8dcc8] px-5 pb-2 text-[10px] tracking-widest text-[#4a3d28] sm:left-12">
           Volume I // 2026
         </div>
 
