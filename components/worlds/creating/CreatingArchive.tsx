@@ -24,6 +24,20 @@ function FolderTilt({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Ref.36 replacement hover for the two non-anchor folder cards -- a soft
+// scale-up with a primary-color glow pulse, spring-eased, so it still reads
+// as genuinely animated rather than a flattened plain hover.
+function GlowPulseCard({ children }: { children: React.ReactNode }) {
+  return (
+    <motion.div
+      whileHover={{ scale: 1.015, boxShadow: "0 0 0 1px var(--primary), 0 12px 32px -12px rgba(111,15,40,0.35)" }}
+      transition={{ type: "spring", stiffness: 260, damping: 20 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 // Adapted from the Stitch "Creating World Archive" mockup's file-cabinet
 // concept — folder tabs, overlapping asymmetric grid, hover-lift-and-dim —
 // rebuilt in this site's own tokens/fonts rather than the mockup's palette.
@@ -198,9 +212,13 @@ export function CreatingArchive() {
             </FolderTilt>
           </Reveal>
 
-          {/* P-02 / P-03 — honest stubs, not fabricated projects. */}
+          {/* P-02 / P-03 — honest stubs, not fabricated projects.
+              Ref.36: cursor-tilt was over-applied here (all three cards had
+              it) -- only P-01 (the one real, confirmed project) keeps it as
+              this section's anchor. These two get a different, still-lively
+              hover instead: a soft scale + primary-color glow pulse. */}
           <Reveal delay={0.08}>
-            <FolderTilt>
+            <GlowPulseCard>
             <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Filing pending" rotate="rotate-1">
               <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
@@ -211,11 +229,11 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
               </div>
             </FolderCard>
-            </FolderTilt>
+            </GlowPulseCard>
           </Reveal>
 
           <Reveal delay={0.14}>
-            <FolderTilt>
+            <GlowPulseCard>
             <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Filing pending" rotate="-rotate-1">
               <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
@@ -225,7 +243,7 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
               </div>
             </FolderCard>
-            </FolderTilt>
+            </GlowPulseCard>
           </Reveal>
         </div>
       </div>
