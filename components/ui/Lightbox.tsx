@@ -96,11 +96,16 @@ export function Lightbox({ photos, startIndex, onClose }: LightboxProps) {
             alt={photo.alt}
             className="max-h-[76vh] w-auto max-w-full border border-background/10 object-contain"
           />
-          <div className="mt-4 flex items-center gap-3 text-background/70">
+          <div className="mt-4 flex w-full items-center justify-between gap-3 text-background/70">
             {photo.caption && <p className="text-sm">{photo.caption}</p>}
+            {/* Ref.01 (trial) — archive-number pagination, extending the same
+                "Archive No." mono-caption vocabulary used elsewhere on the
+                site instead of a generic "1 / 12" counter. Emily said she'll
+                likely remove this after seeing it in place -- keep it easy
+                to revert if so. */}
             {photos.length > 1 && (
-              <p className="font-caption text-[10px]">
-                {index + 1} / {photos.length}
+              <p className="font-caption ml-auto shrink-0 text-[10px] tracking-widest text-background/60">
+                {String(index + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
               </p>
             )}
           </div>
