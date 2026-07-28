@@ -23,6 +23,11 @@ export function Footer() {
           Emily Chan-Sato Archives
         </span>
         <p className="mt-3 max-w-sm text-sm text-foreground-muted">{profile.currentFocus}</p>
+        {/* Ref.39 — a short bio/status line, not legal boilerplate. Reuses
+            profile.location, already on file, rather than inventing a new one. */}
+        <p className="font-caption mt-2 text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
+          Currently based in {profile.location}
+        </p>
 
         <nav aria-label="Footer" className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-t border-border-subtle pt-8">
           {worlds.map((world) => (
@@ -65,7 +70,18 @@ export function Footer() {
           <BackToTopButton />
         </div>
 
-        <p className="font-caption mt-8 border-t border-border-subtle pt-6 text-[10px] text-foreground-subtle">
+        {/* Ref.42 — deliberate type-scale mismatch for tension, the same
+            contrast Hero.tsx already uses between its oversized name and the
+            tiny "Archive No." line beneath it. Plain text, no link, no
+            curtain-reveal hover -- just the scale contrast itself. */}
+        <div className="mt-12 border-t border-border-subtle pt-8">
+          <span className="font-serif block text-4xl text-foreground italic sm:text-5xl">{profile.name}</span>
+          <span className="font-caption mt-2 block text-[9px] tracking-[0.25em] text-foreground-subtle uppercase">
+            Archive Vol. I — {year}
+          </span>
+        </div>
+
+        <p className="font-caption mt-8 text-[10px] text-foreground-subtle">
           © {year} {profile.name}. All stories told with intention.
         </p>
       </div>
