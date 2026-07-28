@@ -151,6 +151,16 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
       suppressHydrationWarning
     >
       <head>
+        {/* Browsers restore the scroll position a page was at before a
+            reload by default -- turning that off and forcing scroll to top
+            has to happen this early (before the browser's own restoration
+            runs), same reason themeInitScript below is inlined instead of
+            living in a useEffect. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if('scrollRestoration' in history){history.scrollRestoration='manual';}window.scrollTo(0,0);`,
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
