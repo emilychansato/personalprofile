@@ -16,6 +16,13 @@ import { profile } from "@/data/profile";
 // client-side navigations.
 const WIPE_EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 const STEP_MS = 550;
+// Extra time held at full cover before the reveal slide starts -- gives
+// heavier pages (Karate's WebGL gallery + GSAP masonry + photo preloading)
+// a beat to actually mount/settle behind the panel first. Without this, the
+// reveal was sliding away while that heavy content was still assembling
+// itself underneath, showing as a visible glitch/jump specifically on that
+// page (lighter pages had nothing to hide, so it went unnoticed there).
+const HOLD_MS = 250;
 
 // Always mounted (never returns null) so the CSS transition has a real
 // previous value to animate from -- an element that mounts already at its
@@ -56,11 +63,11 @@ export function PageTransitionWipe() {
     // Swap the label right as the panel finishes covering the screen, so it
     // reads as "arriving at" the destination rather than the page you left.
     const labelTimeout = setTimeout(() => setLabel(nextLabel), STEP_MS * 0.85);
-    const revealTimeout = setTimeout(() => setPhase("revealed"), STEP_MS);
+    const revealTimeout = setTimeout(() => setPhase("revealed"), STEP_MS + HOLD_MS);
     const parkTimeout = setTimeout(() => {
       setAnimated(false);
       setPhase("parked");
-    }, STEP_MS * 2);
+    }, STEP_MS * 2 + HOLD_MS);
 
     return () => {
       clearTimeout(labelTimeout);
