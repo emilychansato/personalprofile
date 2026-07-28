@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useScroll, useMotionValueEvent } from "framer-
 import { Menu, Moon, Sun, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
 import { useTheme } from "@/components/theme/ThemeProvider";
@@ -79,10 +79,14 @@ function RailLink({
   item,
   isActive,
   itemRef,
+  isCurrentWorldPage,
+  pageProgress,
 }: {
   item: RailItemData;
   isActive: boolean;
   itemRef: (el: HTMLElement | null) => void;
+  isCurrentWorldPage?: boolean;
+  pageProgress?: import("framer-motion").MotionValue<number>;
 }) {
   const isDraft = item.status === "draft";
   const { isUnlocked, requestUnlock } = useUnlockGate();
@@ -119,11 +123,20 @@ function RailLink({
       }}
       style={railBaseVar}
       className={cn(
-        "group flex items-baseline gap-2 transition-all",
+        "group relative flex items-baseline gap-2 transition-all",
         isDraft ? "opacity-50 hover:opacity-80" : "hover:translate-x-1",
         styles.railItem
       )}
     >
+      {/* Ref.30 — thin chapter-progress marker next to the active World's
+          rail item, tracking scroll position within that World page (same
+          progress-line concept already used above Karate's stat tiles). Not
+          a redesign of the rest of the rail -- just this one marker. */}
+      {isActive && isCurrentWorldPage && pageProgress && (
+        <span className="absolute top-0 -left-4 h-full w-px bg-border-subtle" aria-hidden>
+          <motion.span className="absolute top-0 left-0 w-full origin-top bg-primary" style={{ scaleY: pageProgress, height: "100%" }} />
+        </span>
+      )}
       {content}
     </Link>
   );
@@ -131,9 +144,15 @@ function RailLink({
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  // Ref.06 — direction, not just position: hides the mobile header on
+  // scroll-down and reveals it again on scroll-up, instead of only toggling
+  // its background/border at the old 40px threshold.
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  const lastScrollY = useRef(0);
   const pathname = usePathname();
+  const isWorldPage = pathname.startsWith("/worlds/");
   const { isUnlocked, requestUnlock } = useUnlockGate();
   const { containerRef: railRef, itemRef: railItemRef, handlePointerMove, handlePointerLeave } = useProximityList({
     proximityRadius: 70,
@@ -143,6 +162,13 @@ export function Navbar() {
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 40);
+    const delta = latest - lastScrollY.current;
+    // Ignore tiny jitters (rubber-banding, mobile momentum scroll) so the
+    // header doesn't flicker; only react to a real scroll-direction change.
+    if (Math.abs(delta) > 6) {
+      setHidden(latest > 80 && delta > 0);
+      lastScrollY.current = latest;
+    }
   });
 
   return (
@@ -171,6 +197,8 @@ export function Navbar() {
                   item={item}
                   isActive={pathname === worldHref(item.slug)}
                   itemRef={railItemRef(index + 1)}
+                  isCurrentWorldPage={isWorldPage}
+                  pageProgress={scrollYProgress}
                 />
               ))}
             </div>
@@ -192,8 +220,11 @@ export function Navbar() {
         </div>
       </aside>
 
-      {/* Compact top bar — mobile / tablet only. */}
-      <header
+      {/* Compact top bar — mobile / tablet only. Hides on scroll-down, reveals
+          on scroll-up (Ref.06) -- desktop rail above is untouched. */}
+      <motion.header
+        animate={{ y: hidden && !mobileOpen ? "-100%" : "0%" }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         className={cn(
           "fixed inset-x-0 top-0 z-90 border-b transition-colors duration-500 lg:hidden",
           scrolled ? "border-border-subtle bg-background/95" : "border-transparent bg-transparent"
@@ -216,7 +247,7 @@ export function Navbar() {
             </button>
           </div>
         </nav>
-      </header>
+      </motion.header>
 
       <AnimatePresence>
         {mobileOpen && (
