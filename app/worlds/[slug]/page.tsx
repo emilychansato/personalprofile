@@ -7,6 +7,7 @@ import { KarateWorld } from "@/components/worlds/karate/KarateWorld";
 import { SpeakingWorld } from "@/components/worlds/speaking/SpeakingWorld";
 import { CreatingWorld } from "@/components/worlds/creating/CreatingWorld";
 import { WorkWorld } from "@/components/worlds/work/WorkWorld";
+import { DossierUnfold } from "@/components/worlds/DossierUnfold";
 
 const siteUrl = "https://emilychansato.com";
 
@@ -40,9 +41,35 @@ export default async function WorldPage({ params }: { params: Promise<{ slug: st
   const world = getWorld(slug);
   if (!world) notFound();
 
-  if (world.slug === "karate") return <KarateWorld world={world} />;
-  if (world.slug === "speaking") return <SpeakingWorld world={world} />;
-  if (world.slug === "creating") return <CreatingWorld world={world} />;
-  if (world.slug === "work") return <WorkWorld world={world} />;
-  return <WorldTemplate world={world} />;
+  // Ref.23 — dossier-unfold transition, once, at the top of every World
+  // page, regardless of which component below renders its actual content.
+  if (world.slug === "karate")
+    return (
+      <DossierUnfold>
+        <KarateWorld world={world} />
+      </DossierUnfold>
+    );
+  if (world.slug === "speaking")
+    return (
+      <DossierUnfold>
+        <SpeakingWorld world={world} />
+      </DossierUnfold>
+    );
+  if (world.slug === "creating")
+    return (
+      <DossierUnfold>
+        <CreatingWorld world={world} />
+      </DossierUnfold>
+    );
+  if (world.slug === "work")
+    return (
+      <DossierUnfold>
+        <WorkWorld world={world} />
+      </DossierUnfold>
+    );
+  return (
+    <DossierUnfold>
+      <WorldTemplate world={world} />
+    </DossierUnfold>
+  );
 }
