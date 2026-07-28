@@ -32,9 +32,11 @@
   /* Derived from the same design system's Material dark-surface role pairs
      (on-primary-fixed-variant / primary-fixed-dim / on-primary-fixed / inverse-on-surface)
      rather than invented from scratch. */
-  --background: #171112;
-  --background-alt: #211a1a;
-  --background-elevated: #241c1d;
+  /* Lightened per feedback -- the previous values (#171112 etc.) read as
+     an overall dark brown rather than a neutral dark background. */
+  --background: #221a1b;
+  --background-alt: #2c2323;
+  --background-elevated: #302626;
   --foreground: #f3f0ef;
   --foreground-muted: #c2a9ad;
   --foreground-subtle: #8f7579;
@@ -49,8 +51,8 @@
      Lightened slightly per feedback (was reading too dark/muddy). */
   --manila: #5c5029;
 
-  --surface: #211a1a;
-  --surface-hover: #2c2224;
+  --surface: #2c2323;
+  --surface-hover: #362b2b;
 
   --shadow-color: 350deg 40% 3%;
 }
