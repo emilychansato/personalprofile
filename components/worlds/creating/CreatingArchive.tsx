@@ -114,9 +114,15 @@ function FolderCard({ index, hovered, onHover, tab, rotate, className, children 
       onMouseEnter={() => onHover(index)}
       onMouseLeave={() => onHover(null)}
       className={cn(
-        "relative mt-10 transition-[transform,opacity,filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        // Dropped blur-[1px] from the dimmed state -- animating filter+
+        // transform+opacity together on the same element is exactly the
+        // kind of heavy, simultaneous compositing that can leave stale
+        // painted layers behind in some browsers on scroll (a real
+        // rendering-glitch risk, not just a screenshot-tool artifact).
+        // Opacity alone still reads as "dimmed" without that risk.
+        "relative mt-10 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
         hovered === index ? "z-20 -translate-y-3 scale-[1.02]" : "z-10",
-        dimmed && "opacity-60 blur-[1px]",
+        dimmed && "opacity-60",
         className
       )}
     >
