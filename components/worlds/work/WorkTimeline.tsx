@@ -36,11 +36,19 @@ export function WorkTimeline() {
             card mid-way through -- a silent guillotine edge read as broken
             layout ("bleeding off the section") rather than an intentional
             horizontal scroller. */}
+        {/* scrollSnapType eased from "mandatory" to "proximity" -- mandatory
+            forces a hard snap on every scroll gesture, which reads as
+            abrupt/jumpy on a trackpad or mouse wheel; proximity only snaps
+            once a card is already close, so wheel/trackpad scrolling glides
+            instead of jerking into place. scrollBehavior: smooth covers any
+            programmatic/keyboard scrolls the same way. */}
         <div
           ref={scrollRef}
           className="mt-6 flex gap-8 overflow-x-auto pt-6 pb-8"
           style={{
-            scrollSnapType: "x mandatory",
+            scrollSnapType: "x proximity",
+            scrollBehavior: "smooth",
+            WebkitOverflowScrolling: "touch",
             maskImage: "linear-gradient(to right, black calc(100% - 48px), transparent)",
             WebkitMaskImage: "linear-gradient(to right, black calc(100% - 48px), transparent)",
           }}

@@ -96,17 +96,14 @@ export function WorkHero({ world }: { world: World }) {
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
-      {/* Toned down from spawnCount=120 -- at that volume it competed
-          directly with the oversized "Work" watermark for attention in the
-          same fold, reading as a gimmick rather than a wink. */}
       <ImageRain
         images={MONEY_IMAGES}
         trigger={0}
         spawnOnMount
         waitForAppLoad
-        spawnCount={16}
-        minSize={22}
-        maxSize={34}
+        spawnCount={120}
+        minSize={24}
+        maxSize={38}
         gravityScale={0.75}
       />
       <span
