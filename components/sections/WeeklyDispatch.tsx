@@ -29,36 +29,19 @@ export function WeeklyDispatch() {
             desk — rather than stacked one above the other. */}
         <div className="mt-10 flex flex-col items-center justify-center gap-6 sm:flex-row sm:items-center sm:gap-2">
           <Reveal delay={0.05}>
-            {/* Real camera image (references/stitch-home-v1/layout/
-                "digi cam boroder.jpg") — the white rectangle is its actual
-                LCD screen. Sized to the photo's own aspect ratio so the
-                inset percentages below line up with the screen exactly. */}
-            <div className="relative mx-auto w-[340px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[460px]">
-              <div className="relative aspect-[360/640] w-full">
+            {/* Camera-border PNG is gone (deleted from public/) -- just the
+                photo itself now, framed simply rather than through the old
+                camera-screen cutout. */}
+            <div className="shadow-premium-lg relative mx-auto w-[340px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[460px]">
+              <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/homepage/digicam-border.png"
-                  alt="A digital camera, back-facing, with its LCD screen visible, decorated with stars and a flower"
+                  src="/homepage/weekly-archive.png"
+                  alt="This week's archive photo"
                   fill
                   sizes="460px"
-                  className="object-contain drop-shadow-lg"
+                  className="object-cover"
                   priority
                 />
-                {/* Shrunk in slightly from the screen's outer bounds (was
-                    flush to the edges) as a safety margin -- any tiny
-                    misalignment between this overlay and the PNG's actual
-                    screen boundary was showing as the photo spilling onto
-                    the camera's plastic body. object-position pushed hard
-                    toward bottom-left so the visible crop trims heavily off
-                    the top and right instead of centering. */}
-                <div className="absolute top-[40%] left-[8%] h-[26%] w-[58%] overflow-hidden border border-black/10">
-                  <Image
-                    src="/homepage/weekly-archive.png"
-                    alt="This week's archive photo"
-                    fill
-                    sizes="200px"
-                    className="object-cover object-center"
-                  />
-                </div>
               </div>
             </div>
           </Reveal>
