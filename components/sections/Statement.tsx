@@ -22,10 +22,10 @@ export function Statement() {
           <span className="font-caption absolute top-6 right-6 text-[9px] tracking-widest text-foreground-subtle opacity-60 sm:top-8 sm:right-10">
             Item ref: 008-collector
           </span>
-          <h2 className="font-serif border-b border-border-subtle pb-4 text-3xl text-foreground italic sm:text-4xl">
+          <h2 className="font-serif border-b border-border-subtle pb-4 text-xl text-foreground italic sm:text-4xl">
             Hey!
           </h2>
-          <motion.p style={{ opacity }} className="font-mono mt-6 text-lg leading-loose font-normal text-foreground sm:text-xl">
+          <motion.p style={{ opacity }} className="font-mono mt-6 text-sm leading-relaxed font-normal text-foreground sm:text-xl sm:leading-loose">
             I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. What
             you&apos;re looking at is a curation of &lsquo;Volumes,&rsquo; each one a world I inhabit,
             sometimes simultaneously. I believe in the tactile nature of digital spaces: that pixels should
