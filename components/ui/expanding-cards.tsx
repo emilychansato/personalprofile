@@ -143,42 +143,59 @@ function CardPanel({
           <div className="max-w-md space-y-4">
             <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
 
-            <MagneticLink
-              href={item.linkHref}
-              pull={0.3}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (onItemLinkClick) {
-                  e.preventDefault();
-                  onItemLinkClick(item, e);
-                }
-              }}
-              tabIndex={activeIndex === index ? 0 : -1}
-              className={cn(
-                "group/dive inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-current px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-current/30 hover:shadow-sm",
-                theme.link
-              )}
-            >
-              {/* Ticket stub — a dashed-border pill in the world's own link
-                  color (using border-current/bg-current so it works for any
-                  per-world hex without needing new Tailwind literals per
-                  theme), the arrow steps forward on hover. */}
-              Dive deeper
-              <svg
+            {/* Mobile has no hover, so the magnetic-pull effect the desktop
+                pill gets never fires there -- this comet-sweep (adapted from
+                ReactBits' "Star Border") is the mobile-only substitute
+                attention cue instead. sm:hidden on the glow layer only; the
+                pill itself and its desktop hover behavior are untouched. */}
+            <div className="relative inline-block w-fit overflow-hidden rounded-full">
+              <div
                 aria-hidden
-                viewBox="0 0 16 16"
-                className="h-3.5 w-3.5 overflow-visible transition-transform duration-300 ease-out group-hover/dive:translate-x-0.5"
+                className="animate-star-sweep-top absolute top-[-6px] left-[-150%] z-0 h-[50%] w-[300%] rounded-full opacity-70 sm:hidden"
+                style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
+              />
+              <div
+                aria-hidden
+                className="animate-star-sweep-bottom absolute right-[-150%] bottom-[-6px] z-0 h-[50%] w-[300%] rounded-full opacity-70 sm:hidden"
+                style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
+              />
+              <MagneticLink
+                href={item.linkHref}
+                pull={0.3}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (onItemLinkClick) {
+                    e.preventDefault();
+                    onItemLinkClick(item, e);
+                  }
+                }}
+                tabIndex={activeIndex === index ? 0 : -1}
+                className={cn(
+                  "group/dive relative z-10 inline-flex w-fit items-center gap-1.5 rounded-full border-2 border-dashed border-current bg-background px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 ease-out hover:-translate-y-0.5 hover:bg-current/30 hover:shadow-sm",
+                  theme.link
+                )}
               >
-                <path
-                  d="M4 12 L12 4 M6 4 H12 V10"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.5}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </MagneticLink>
+                {/* Ticket stub — a dashed-border pill in the world's own link
+                    color (using border-current/bg-current so it works for any
+                    per-world hex without needing new Tailwind literals per
+                    theme), the arrow steps forward on hover. */}
+                Dive deeper
+                <svg
+                  aria-hidden
+                  viewBox="0 0 16 16"
+                  className="h-3.5 w-3.5 overflow-visible transition-transform duration-300 ease-out group-hover/dive:translate-x-0.5"
+                >
+                  <path
+                    d="M4 12 L12 4 M6 4 H12 V10"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </MagneticLink>
+            </div>
 
             {/* The real photo that used to be the whole panel's
                 background now sits here instead — a small insert

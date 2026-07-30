@@ -97,6 +97,25 @@
   @keyframes vinyl-spin {
     to { transform: rotate(360deg); }
   }
+
+  /* Adapted from ReactBits' "Star Border" — a comet of light sweeping
+     around a pill's edge. Used only on the mobile "Dive deeper" CTA
+     (components/ui/expanding-cards.tsx), where there's no hover to carry
+     the magnetic-pull effect the desktop version gets, so this stands in
+     as the "notice me" cue instead. Faster than ReactBits' own 6s default
+     (2.2s) since it needs to read as attention-grabbing at a glance, not
+     as ambient background motion. */
+  --animate-star-sweep-top: star-sweep-top 2.2s linear infinite;
+  --animate-star-sweep-bottom: star-sweep-bottom 2.2s linear infinite;
+
+  @keyframes star-sweep-top {
+    0% { transform: translate(0%, 0%); opacity: 1; }
+    100% { transform: translate(100%, 0%); opacity: 0; }
+  }
+  @keyframes star-sweep-bottom {
+    0% { transform: translate(0%, 0%); opacity: 1; }
+    100% { transform: translate(-100%, 0%); opacity: 0; }
+  }
 }
 
 * {
