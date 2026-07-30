@@ -185,11 +185,17 @@ export function ArchivalFragments() {
           </div>
         </Reveal>
 
-        <div className="mt-20 flex flex-wrap items-start justify-center gap-x-10 gap-y-16 sm:gap-x-14">
+        {/* Card widths get a smaller mobile size below (was one fixed width
+            per card, wide enough that flex-wrap only ever fit one per row
+            on a phone) so two land side by side instead of one long
+            vertical column -- the existing uneven top-margin and rotation
+            per card already gives the "not a tidy grid" diagonal feel once
+            paired up. */}
+        <div className="mt-20 flex flex-wrap items-start justify-center gap-x-4 gap-y-10 sm:gap-x-14 sm:gap-y-16">
           <Reveal delay={0.05}>
             <CorkboardTilt>
               <div
-                className="noise shadow-premium hover-wiggle relative w-60 -rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+                className="noise shadow-premium hover-wiggle relative w-36 -rotate-2 cursor-pointer border border-border-subtle bg-surface p-4 sm:w-60 sm:p-6"
                 style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
               >
                 {/* Wooden pushpin (references/stitch-home-v1/layout/pin3.png) */}
@@ -212,7 +218,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.1}>
             <CorkboardTilt>
               <div
-                className="shadow-premium-lg hover-wiggle relative mt-16 w-44 rotate-3 cursor-pointer bg-white p-2 pb-4"
+                className="shadow-premium-lg hover-wiggle relative mt-10 w-32 rotate-3 cursor-pointer bg-white p-2 pb-3 sm:mt-16 sm:w-44 sm:pb-4"
                 style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
               >
                 <div className="float-element absolute -top-7 left-1/2 h-14 w-14 -translate-x-1/2 -rotate-3">
@@ -234,7 +240,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.15}>
             <CorkboardTilt>
               <div
-                className="noise shadow-premium hover-wiggle relative mt-6 w-48 rotate-3 cursor-pointer bg-manila p-5"
+                className="noise shadow-premium hover-wiggle relative mt-6 w-36 rotate-3 cursor-pointer bg-manila p-3 sm:w-48 sm:p-5"
                 style={{ "--orig-rotation": "3deg" } as React.CSSProperties}
               >
                 {/* Paperclip (references/stitch-home-v1/layout/pin2.png),
@@ -268,7 +274,7 @@ export function ArchivalFragments() {
                 split instead of one combined note. */}
             <CorkboardTilt>
             <div
-              className="hover-wiggle mt-8 w-56 -rotate-1 cursor-pointer"
+              className="hover-wiggle mt-8 w-40 -rotate-1 cursor-pointer sm:w-56"
               style={{ "--orig-rotation": "-1deg" } as React.CSSProperties}
             >
               <span className="font-caption mb-2 block text-center text-[10px] font-bold tracking-widest text-primary uppercase">
@@ -365,7 +371,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.25}>
             <CorkboardTilt>
               <div
-                className="shadow-premium-lg hover-wiggle relative mt-2 w-56 -rotate-2 cursor-pointer bg-white p-2 pb-3"
+                className="shadow-premium-lg hover-wiggle relative mt-2 w-40 -rotate-2 cursor-pointer bg-white p-2 pb-3 sm:w-56"
                 style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
               >
                 <div className="float-element absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
@@ -387,7 +393,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.3}>
             <CorkboardTilt>
             <div
-              className="noise shadow-premium hover-wiggle relative mt-14 w-56 rotate-2 cursor-pointer border border-border-subtle bg-surface p-6"
+              className="noise shadow-premium hover-wiggle relative mt-14 w-40 rotate-2 cursor-pointer border border-border-subtle bg-surface p-4 sm:w-56 sm:p-6"
               style={{ "--orig-rotation": "2deg" } as React.CSSProperties}
             >
               {/* Safety pin (references/stitch-home-v1/layout/pin4.png) */}
