@@ -92,28 +92,6 @@ export default async function MomentsPage() {
         />
       </div>
 
-      {/* Ref.19 (trial) — one full-bleed, uncropped vertical image inside a
-          thick manila-folder frame, tried here as an alternative to the
-          cropped grid tiles below. Emily may remove this after seeing it in
-          place -- easy to lift back out if so. */}
-      {photos[0] && (
-        <Reveal delay={0.12}>
-          <div className="relative mx-auto mt-16 max-w-md px-6 sm:mt-20 sm:px-8">
-            <div className="bg-manila p-3 pb-8 shadow-premium-lg sm:p-4 sm:pb-10">
-              <span className="font-caption block px-1 pb-2 text-[9px] tracking-widest text-[#4a3d28] uppercase">
-                Featured frame — uncropped
-              </span>
-              {/* eslint-disable-next-line @next/next/no-img-element -- uncropped trial frame, object-contain (not object-cover like the grid below) */}
-              <img
-                src={photos[0].src}
-                alt={photos[0].alt}
-                className="max-h-[70vh] w-full bg-background object-contain"
-              />
-            </div>
-          </div>
-        </Reveal>
-      )}
-
       <Reveal delay={0.15}>
         <div className="relative mt-20 w-full px-2 sm:mt-24 sm:px-4">
           <p className="font-caption mb-4 text-center text-[10px] tracking-widest text-foreground-subtle uppercase">
