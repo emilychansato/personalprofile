@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { worlds, momentsPreview } from "@/data/worlds";
@@ -50,7 +50,15 @@ export function PageTransitionWipe() {
 
   const nextLabel = useMemo(() => labelForPath(pathname), [pathname]);
 
-  useEffect(() => {
+  // useLayoutEffect (not useEffect) -- App Router already commits the new
+  // page's DOM before this effect can run, since this component is a layout
+  // sibling of {children}, not a wrapper around it. useEffect fires after
+  // the browser paints, so the destination page flashed on screen for a
+  // frame before the cover panel caught up (worse on the sidebar rail links,
+  // which are prefetched and therefore render near-instantly). useLayoutEffect
+  // fires synchronously before paint, so the cover is already in place by
+  // the time the browser draws the new page underneath it.
+  useLayoutEffect(() => {
     if (reducedMotion) {
       prevPathname.current = pathname;
       return;
