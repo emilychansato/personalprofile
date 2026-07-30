@@ -76,7 +76,9 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
         // around it all got scaled down for mobile, so it ended up reading
         // noticeably bigger than everything else on the folder, including
         // the name itself.
-        "group relative inline-flex touch-none items-center justify-center gap-1 rounded-sm bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm",
+        // 3rd shrink pass -- still read as too big next to the rest of the
+        // folder's mobile text after the 2nd pass.
+        "group relative inline-flex touch-none items-center justify-center gap-1 rounded-sm bg-primary px-2.5 py-1 text-[10px] font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm",
         className
       )}
       onMouseEnter={handleInteractionStart}
@@ -86,6 +88,11 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
       whileTap={reducedMotion ? undefined : { scale: 0.96 }}
       {...props}
     >
+      {/* Desktop-only -- the magnetic-pull particle effect needs a hover/mouse
+          gesture to attract toward, which mobile touch never fires, so these
+          just sat there as a single static stray dot between "Explore" and
+          "the archive" on phones. hidden sm:block removes them from the DOM
+          entirely below the sm breakpoint instead of just hiding via opacity. */}
       {!reducedMotion &&
         particles.map((_, index) => (
           <motion.span
@@ -94,13 +101,13 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
             initial={{ x: particles[index].x, y: particles[index].y }}
             animate={particlesControl}
             className={cn(
-              "absolute h-1 w-1 rounded-full bg-primary-foreground transition-opacity duration-300",
+              "absolute hidden h-1 w-1 rounded-full bg-primary-foreground transition-opacity duration-300 sm:block",
               isAttracting ? "opacity-70" : "opacity-25"
             )}
           />
         ))}
       <span className="relative flex items-center gap-1 sm:gap-2">
-        <Magnet className={cn("h-3 w-3 transition-transform duration-300 sm:h-4 sm:w-4", isAttracting && "scale-110")} />
+        <Magnet className={cn("h-2.5 w-2.5 transition-transform duration-300 sm:h-4 sm:w-4", isAttracting && "scale-110")} />
         {children}
       </span>
     </motion.button>

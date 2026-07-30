@@ -274,7 +274,13 @@ export function ArchivalFragments() {
                 split instead of one combined note. */}
             <CorkboardTilt>
             <div
-              className="hover-wiggle mt-8 w-40 -rotate-1 cursor-pointer sm:w-56"
+              // Was mt-8 at every width -- nearly level with Quick Intel's
+              // mt-6 in the two-per-row mobile layout, so this card's Miffy
+              // image (which extends above via an absolute -top-6 offset)
+              // was overlapping into Quick Intel next to it. Staggered
+              // further down on mobile only; sm:mt-8 keeps the original
+              // desktop offset.
+              className="hover-wiggle mt-20 w-40 -rotate-1 cursor-pointer sm:mt-8 sm:w-56"
               style={{ "--orig-rotation": "-1deg" } as React.CSSProperties}
             >
               <span className="font-caption mb-2 block text-center text-[10px] font-bold tracking-widest text-primary uppercase">
