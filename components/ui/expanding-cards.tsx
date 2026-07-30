@@ -154,17 +154,29 @@ function CardPanel({
                 footprint with overflow-hidden clipping, so the glow (sitting
                 behind the pill's opaque fill) had nowhere to actually become
                 visible; it was fully painted over before it could peek past
-                the edge. The padding gives it a halo to sweep through. */}
+                the edge. The padding gives it a halo to sweep through.
+
+                Colored per-World: theme.link is the same text-[#hex] class
+                the pill itself already uses for its border/text/icon, so
+                putting it on the glow divs too makes `currentColor` resolve
+                to that World's own color instead of a hardcoded burgundy --
+                one glow implementation, six different colors for free. */}
             <div className="relative inline-block w-fit rounded-full p-1.5">
               <div
                 aria-hidden
-                className="animate-star-sweep-top absolute top-[-6px] left-[-150%] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden"
-                style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
+                className={cn(
+                  "animate-star-sweep-top absolute top-[-6px] left-[-150%] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden",
+                  theme.link
+                )}
+                style={{ background: "radial-gradient(circle, currentColor, transparent 10%)" }}
               />
               <div
                 aria-hidden
-                className="animate-star-sweep-bottom absolute right-[-150%] bottom-[-6px] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden"
-                style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
+                className={cn(
+                  "animate-star-sweep-bottom absolute right-[-150%] bottom-[-6px] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden",
+                  theme.link
+                )}
+                style={{ background: "radial-gradient(circle, currentColor, transparent 10%)" }}
               />
               <MagneticLink
                 href={item.linkHref}
