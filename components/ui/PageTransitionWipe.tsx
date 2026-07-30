@@ -96,8 +96,19 @@ export function PageTransitionWipe() {
       }, STEP_MS);
     }
 
-    document.addEventListener("click", onClick, true);
-    return () => document.removeEventListener("click", onClick, true);
+    // Bubble phase (no `capture`), not the capture phase -- this used to run
+    // BEFORE a link's own onClick could react (e.g. RailLink's locked-World
+    // links call e.preventDefault() + requestUnlock() to show the unlock
+    // prompt instead of navigating). Running in capture meant this handler
+    // always won the race: it called preventDefault() and scheduled its own
+    // router.push() regardless, so a locked "Dive deeper" link opened the
+    // unlock modal AND got covered+redirected by this wipe at the same time,
+    // landing on "/" (hence the frozen "Emily Chan-Sato" label -- that's
+    // home's label) instead of showing the unlock prompt. Bubble phase lets
+    // the link's own handler run first; the defaultPrevented check above
+    // then correctly skips anything that already chose to intercept itself.
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
   }, [reducedMotion, router]);
 
   useLayoutEffect(() => {
