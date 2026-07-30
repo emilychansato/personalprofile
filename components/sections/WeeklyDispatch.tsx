@@ -51,12 +51,17 @@ export function WeeklyDispatch() {
                     toward bottom-left so the visible crop trims heavily off
                     the top and right instead of centering. */}
                 <div className="absolute top-[40%] left-[8%] h-[26%] w-[58%] overflow-hidden border border-black/10">
+                  {/* object-position alone was already maxed toward the
+                      bottom/left (as far as it can crop without zooming) --
+                      anchored top-left and scaled up instead, so the extra
+                      size extends past the box's bottom-right edge, which
+                      overflow-hidden then clips off. */}
                   <Image
                     src="/homepage/weekly-archive.jpeg"
                     alt="This week's archive photo"
                     fill
                     sizes="200px"
-                    className="object-cover object-[0%_100%]"
+                    className="origin-top-left scale-150 object-cover object-left-top"
                   />
                 </div>
               </div>
