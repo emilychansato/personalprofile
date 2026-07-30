@@ -79,7 +79,7 @@ function TextBubbleComposer() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="who's this? (optional)"
+                placeholder="who's this? (leave ur number)"
                 className="font-caption min-w-0 flex-1 border-none bg-transparent text-[10px] tracking-wide text-foreground-subtle normal-case outline-none placeholder:text-foreground-subtle/70"
               />
               <button

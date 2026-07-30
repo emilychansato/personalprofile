@@ -60,9 +60,18 @@ async function sendTelegram(data: z.infer<typeof contactSchema>) {
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return { attempted: false };
 
+  // Was only ever including the name (if present) and the message --
+  // the formal fallback's email and subject fields never made it into the
+  // Telegram ping at all, so a message sent through that form looked
+  // identical to one sent through the casual composer.
   const tag = data.source === "text" ? "💬 Text composer" : "✉️ Email form";
-  const senderLine = data.name ? ` from ${data.name}` : "";
-  const text = `${tag}${senderLine}:\n\n${data.message}`;
+  const detailLines = [
+    data.name ? `From: ${data.name}` : null,
+    data.email ? `Email: ${data.email}` : null,
+    data.subject ? `Subject: ${data.subject}` : null,
+  ].filter(Boolean);
+  const details = detailLines.length ? `${detailLines.join("\n")}\n\n` : "";
+  const text = `${tag}\n\n${details}${data.message}`;
 
   const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST",
