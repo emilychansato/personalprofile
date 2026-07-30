@@ -108,7 +108,13 @@ export default function Masonry<T extends MasonryItem>({
   className,
 }: MasonryProps<T>) {
   const reducedMotion = usePrefersReducedMotion();
-  const columns = useMedia(["(min-width:1500px)", "(min-width:1000px)", "(min-width:600px)", "(min-width:400px)"], [5, 4, 3, 2], 1);
+  // Fallback (sub-400px, e.g. a 375px iPhone SE) was 1 -- a single
+  // undifferentiated column of same-treatment photos, the exact "desktop
+  // grid just collapsed" feeling small phones shouldn't have. Bumped to 2 so
+  // the gallery keeps a real rhythm (staggered column heights) even at the
+  // smallest common phone width, matching how Archival Fragments already
+  // pairs cards two-up rather than one-per-row on mobile.
+  const columns = useMedia(["(min-width:1500px)", "(min-width:1000px)", "(min-width:600px)", "(min-width:400px)"], [5, 4, 3, 2], 2);
 
   const [containerRef, { width }] = useMeasure<HTMLDivElement>();
   const [imagesReady, setImagesReady] = useState(false);
