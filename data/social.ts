@@ -2,6 +2,7 @@ import type { NavItem, SocialLink } from "@/types";
 
 export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/emilychansato/", icon: "Linkedin" },
+  { label: "Instagram", href: "https://www.instagram.com/em.kchan/", icon: "Instagram" },
   { label: "Email", href: "mailto:emilychansato@gmail.com", icon: "Mail" },
 ];
 

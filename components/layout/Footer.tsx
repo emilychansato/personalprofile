@@ -6,11 +6,13 @@ import { socialLinks } from "@/data/social";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
+import { InstagramIcon } from "@/components/ui/icons/InstagramIcon";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Mail,
   Linkedin: LinkedinIcon,
+  Instagram: InstagramIcon,
 };
 
 export function Footer() {
