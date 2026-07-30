@@ -33,13 +33,13 @@ export function WeeklyDispatch() {
                 "digi cam boroder.jpg") — the white rectangle is its actual
                 LCD screen. Sized to the photo's own aspect ratio so the
                 inset percentages below line up with the screen exactly. */}
-            <div className="relative mx-auto w-[260px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[340px]">
+            <div className="relative mx-auto w-[340px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[460px]">
               <div className="relative aspect-[360/640] w-full">
                 <Image
                   src="/homepage/digicam-border.png"
                   alt="A digital camera, back-facing, with its LCD screen visible, decorated with stars and a flower"
                   fill
-                  sizes="340px"
+                  sizes="460px"
                   className="object-contain drop-shadow-lg"
                   priority
                 />
@@ -69,7 +69,7 @@ export function WeeklyDispatch() {
                 Specimen label: 042
               </h3>
               <p className="font-mono mt-3 text-sm text-foreground italic">
-                &ldquo;Item 042 // Weekly Highlight: Finding the right light in the archives.&rdquo;
+                &ldquo;Buying four watermelon for $6.99!&rdquo;
               </p>
               <div className="font-caption mt-3 flex items-center gap-3 border-t border-primary/10 pt-3 text-[9px] text-foreground-subtle uppercase">
                 <span>2026.07.25</span>
