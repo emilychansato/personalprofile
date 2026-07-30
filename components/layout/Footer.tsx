@@ -76,14 +76,19 @@ export function Footer() {
             contrast Hero.tsx already uses between its oversized name and the
             tiny "Archive No." line beneath it. Plain text, no link, no
             curtain-reveal hover -- just the scale contrast itself. */}
+        {/* Wordmark stepped down one size on mobile (was text-4xl at every
+            width below sm) -- against the otherwise-compact mobile footer
+            content above it, that size read as a leftover desktop element
+            rather than a considered closing flourish. Extra top margin on
+            the copyright line below gives it room to actually breathe. */}
         <div className="mt-12 border-t border-border-subtle pt-8">
-          <span className="font-serif block text-4xl text-foreground italic sm:text-5xl">{profile.name}</span>
+          <span className="font-serif block text-3xl text-foreground italic sm:text-5xl">{profile.name}</span>
           <span className="font-caption mt-2 block text-[9px] tracking-[0.25em] text-foreground-subtle uppercase">
             Archive Vol. I — {year}
           </span>
         </div>
 
-        <p className="font-caption mt-8 text-[10px] text-foreground-subtle">
+        <p className="font-caption mt-10 text-[10px] text-foreground-subtle sm:mt-8">
           © {year} {profile.name}. All stories told with intention.
         </p>
       </div>
