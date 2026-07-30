@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { motion } from "framer-motion";
 import { experience } from "@/data/experience";
 import { Reveal, StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
@@ -23,7 +24,19 @@ export function WorkTimeline() {
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">The Chronology</span>
-            <span className="font-caption text-[10px] text-foreground-subtle">2022 — Present · scroll for more →</span>
+            <span className="font-caption flex items-center gap-1.5 text-[10px] text-foreground-subtle">
+              2022 — Present · scroll for more
+              {/* A plain static hint was easy to miss entirely -- this is
+                  the one place on the site an ongoing nudge earns its keep,
+                  since there's no other visual cue the row even scrolls. */}
+              <motion.span
+                aria-hidden
+                animate={{ x: [0, 5, 0] }}
+                transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut" }}
+              >
+                →
+              </motion.span>
+            </span>
           </div>
         </Reveal>
 
