@@ -147,16 +147,23 @@ function CardPanel({
                 pill gets never fires there -- this comet-sweep (adapted from
                 ReactBits' "Star Border") is the mobile-only substitute
                 attention cue instead. sm:hidden on the glow layer only; the
-                pill itself and its desktop hover behavior are untouched. */}
-            <div className="relative inline-block w-fit overflow-hidden rounded-full">
+                pill itself and its desktop hover behavior are untouched.
+
+                The wrapper needs real padding (p-1.5) and NO overflow-hidden
+                -- it was previously sized exactly to the pill's own
+                footprint with overflow-hidden clipping, so the glow (sitting
+                behind the pill's opaque fill) had nowhere to actually become
+                visible; it was fully painted over before it could peek past
+                the edge. The padding gives it a halo to sweep through. */}
+            <div className="relative inline-block w-fit rounded-full p-1.5">
               <div
                 aria-hidden
-                className="animate-star-sweep-top absolute top-[-6px] left-[-150%] z-0 h-[50%] w-[300%] rounded-full opacity-70 sm:hidden"
+                className="animate-star-sweep-top absolute top-[-6px] left-[-150%] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden"
                 style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
               />
               <div
                 aria-hidden
-                className="animate-star-sweep-bottom absolute right-[-150%] bottom-[-6px] z-0 h-[50%] w-[300%] rounded-full opacity-70 sm:hidden"
+                className="animate-star-sweep-bottom absolute right-[-150%] bottom-[-6px] z-0 h-[50%] w-[300%] rounded-full opacity-70 blur-[2px] sm:hidden"
                 style={{ background: "radial-gradient(circle, var(--primary), transparent 10%)" }}
               />
               <MagneticLink
