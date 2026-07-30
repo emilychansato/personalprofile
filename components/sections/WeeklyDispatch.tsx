@@ -49,7 +49,7 @@ export function WeeklyDispatch() {
                     alt="This week's archive photo"
                     fill
                     sizes="200px"
-                    className="object-cover"
+                    className="object-cover object-[15%_75%]"
                   />
                 </div>
               </div>
