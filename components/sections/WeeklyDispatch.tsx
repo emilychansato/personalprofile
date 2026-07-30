@@ -32,9 +32,7 @@ export function WeeklyDispatch() {
             {/* Real camera image (references/stitch-home-v1/layout/
                 "digi cam boroder.jpg") — the white rectangle is its actual
                 LCD screen. Sized to the photo's own aspect ratio so the
-                inset percentages below line up with the screen exactly.
-                Swap the placeholder div for a real <Image> once there's a
-                photo to drop in. */}
+                inset percentages below line up with the screen exactly. */}
             <div className="relative mx-auto w-[260px] shrink-0 -rotate-12 sm:mr-[-1rem] sm:w-[340px]">
               <div className="relative aspect-[360/640] w-full">
                 <Image
@@ -45,10 +43,14 @@ export function WeeklyDispatch() {
                   className="object-contain drop-shadow-lg"
                   priority
                 />
-                <div className="absolute top-[35%] left-[6%] flex h-[27%] w-[58%] items-center justify-center border border-black/10 bg-foreground-subtle/10">
-                  <span className="font-caption px-1 text-center text-[8px] leading-tight text-foreground-subtle/70 uppercase">
-                    Photo pending
-                  </span>
+                <div className="absolute top-[35%] left-[6%] h-[27%] w-[58%] overflow-hidden border border-black/10">
+                  <Image
+                    src="/homepage/weekly-archive.jpeg"
+                    alt="This week's archive photo"
+                    fill
+                    sizes="200px"
+                    className="object-cover"
+                  />
                 </div>
               </div>
             </div>
