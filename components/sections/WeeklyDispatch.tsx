@@ -50,7 +50,7 @@ export function WeeklyDispatch() {
                     the camera's plastic body. object-position pushed hard
                     toward bottom-left so the visible crop trims heavily off
                     the top and right instead of centering. */}
-                <div className="absolute top-[37%] left-[8%] h-[23%] w-[54%] overflow-hidden border border-black/10">
+                <div className="absolute top-[40%] left-[8%] h-[26%] w-[58%] overflow-hidden border border-black/10">
                   <Image
                     src="/homepage/weekly-archive.jpeg"
                     alt="This week's archive photo"
