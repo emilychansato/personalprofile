@@ -43,13 +43,20 @@ export function WeeklyDispatch() {
                   className="object-contain drop-shadow-lg"
                   priority
                 />
-                <div className="absolute top-[35%] left-[6%] h-[27%] w-[58%] overflow-hidden border border-black/10">
+                {/* Shrunk in slightly from the screen's outer bounds (was
+                    flush to the edges) as a safety margin -- any tiny
+                    misalignment between this overlay and the PNG's actual
+                    screen boundary was showing as the photo spilling onto
+                    the camera's plastic body. object-position pushed hard
+                    toward bottom-left so the visible crop trims heavily off
+                    the top and right instead of centering. */}
+                <div className="absolute top-[37%] left-[8%] h-[23%] w-[54%] overflow-hidden border border-black/10">
                   <Image
                     src="/homepage/weekly-archive.jpeg"
                     alt="This week's archive photo"
                     fill
                     sizes="200px"
-                    className="object-cover object-[15%_75%]"
+                    className="object-cover object-[0%_100%]"
                   />
                 </div>
               </div>
