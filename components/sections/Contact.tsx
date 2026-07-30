@@ -207,7 +207,7 @@ export function Contact() {
       <div className="mx-auto max-w-2xl px-6 text-center sm:px-8">
         <Reveal>
           <p className="font-serif text-4xl leading-tight text-foreground italic sm:text-5xl">
-            Let&apos;s start a conversation.
+            Say hey.
           </p>
         </Reveal>
 
