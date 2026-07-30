@@ -1,27 +1,206 @@
 "use client";
 
 import { useState } from "react";
-import { profile } from "@/data/profile";
+import { AnimatePresence, motion } from "framer-motion";
 import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
 import { useToast } from "@/components/ui/Toast";
 
-// Ref.41 — simplified per Emily's own note: no card/container, no form
-// scaffolding, no icons doing the talking. Just one set italic-serif
-// sentence, one mono email link, and the social links, with generous
-// whitespace around all of it. The old contact form (react-hook-form + zod +
-// /api/contact) is gone from this section -- if she wants a real form back
-// later, /api/contact is still there to wire back up.
-export function Contact() {
-  const [copied, setCopied] = useState(false);
+// The "Combo" from the contact brainstorm: a casual chat-bubble composer
+// as the primary path ("shoot me a text" -> type -> send, no name/email
+// required), with a quiet "prefer email?" link underneath that reveals a
+// plain Name/Email/Message form for anyone who wants that register instead.
+// Both post to /api/contact -- see that route for the (currently
+// unconfigured) email-provider note.
+type BubblePhase = "idle" | "open" | "sending" | "sent";
+
+function TextBubbleComposer() {
+  const [phase, setPhase] = useState<BubblePhase>("idle");
+  const [message, setMessage] = useState("");
   const { showToast } = useToast();
 
-  const copyEmail = async () => {
-    await navigator.clipboard.writeText(profile.email);
-    setCopied(true);
-    showToast("Email copied to clipboard");
-    setTimeout(() => setCopied(false), 2000);
+  const send = async () => {
+    if (!message.trim()) return;
+    setPhase("sending");
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+      if (!res.ok) throw new Error("Failed to send");
+      setTimeout(() => setPhase("sent"), 450);
+    } catch {
+      showToast("Couldn't send that — try again?");
+      setPhase("open");
+    }
   };
+
+  return (
+    <div className="flex flex-col items-center">
+      <AnimatePresence mode="wait">
+        {phase === "idle" && (
+          <motion.button
+            key="trigger"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPhase("open")}
+            className="border-2 border-primary bg-surface px-7 py-3.5 text-lg font-medium text-foreground italic shadow-[3px_3px_0_0_var(--primary)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--primary)]"
+          >
+            shoot me a text
+          </motion.button>
+        )}
+
+        {(phase === "open" || phase === "sending") && (
+          <motion.div
+            key="bubble"
+            initial={{ opacity: 0, scale: 0.85, y: 8 }}
+            animate={
+              phase === "sending"
+                ? { opacity: 0, y: -40, transition: { duration: 0.5, ease: "easeIn" } }
+                : { opacity: 1, scale: 1, y: 0 }
+            }
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
+            className="w-full max-w-sm rounded-[20px] rounded-bl-[4px] bg-background-alt p-4 shadow-premium"
+          >
+            <textarea
+              autoFocus
+              rows={2}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              placeholder="hey emily..."
+              className="w-full resize-none border-none bg-transparent text-base text-foreground outline-none placeholder:text-foreground-subtle placeholder:italic"
+            />
+            <div className="mt-2 flex justify-end">
+              <button
+                type="button"
+                aria-label="Send"
+                onClick={send}
+                disabled={phase === "sending"}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 active:scale-90"
+              >
+                ↑
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {phase === "sent" && (
+          <motion.p
+            key="sent"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="font-caption text-xs text-primary"
+          >
+            sent →
+          </motion.p>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function FormalFallback({ open }: { open: boolean }) {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [subject, setSubject] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const { showToast } = useToast();
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSending(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      if (!res.ok) throw new Error("Failed to send");
+      setSent(true);
+    } catch {
+      showToast("Couldn't send that — try again?");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          initial={{ opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: 0.3 }}
+          className="w-full max-w-sm overflow-hidden"
+        >
+          <form onSubmit={submit} className="mt-5 border-t border-border-subtle pt-5 text-left">
+            {sent ? (
+              <p className="font-caption text-xs text-primary">Sent — thank you.</p>
+            ) : (
+              <>
+                <label className="font-caption mb-3 block text-[9px] tracking-widest text-foreground-subtle uppercase">
+                  Your name
+                  <input
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="mt-1 block w-full border-b border-border-strong bg-transparent py-1 font-serif text-sm text-foreground normal-case focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <label className="font-caption mb-3 block text-[9px] tracking-widest text-foreground-subtle uppercase">
+                  Your email
+                  <input
+                    required
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="mt-1 block w-full border-b border-border-strong bg-transparent py-1 font-serif text-sm text-foreground normal-case focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <label className="font-caption mb-3 block text-[9px] tracking-widest text-foreground-subtle uppercase">
+                  Subject
+                  <input
+                    required
+                    value={subject}
+                    onChange={(e) => setSubject(e.target.value)}
+                    className="mt-1 block w-full border-b border-border-strong bg-transparent py-1 font-serif text-sm text-foreground normal-case focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <label className="font-caption mb-4 block text-[9px] tracking-widest text-foreground-subtle uppercase">
+                  Message
+                  <textarea
+                    required
+                    rows={2}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    className="mt-1 block w-full resize-none border-b border-border-strong bg-transparent py-1 font-serif text-sm text-foreground normal-case focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  disabled={sending}
+                  className="font-caption bg-foreground px-4 py-2 text-[10px] tracking-widest text-background uppercase transition-opacity hover:opacity-80 disabled:opacity-50"
+                >
+                  {sending ? "Sending…" : "Send message"}
+                </button>
+              </>
+            )}
+          </form>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export function Contact() {
+  const [showFormal, setShowFormal] = useState(false);
 
   return (
     <section id="contact" className="py-32 sm:py-48">
@@ -33,13 +212,17 @@ export function Contact() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <button
-            onClick={copyEmail}
-            className="font-caption mt-10 inline-block text-sm tracking-widest text-primary uppercase transition-colors hover:text-foreground"
-          >
-            {copied ? "Copied — " : ""}
-            {profile.email}
-          </button>
+          <div className="mt-10 flex flex-col items-center">
+            <TextBubbleComposer />
+            <button
+              type="button"
+              onClick={() => setShowFormal((v) => !v)}
+              className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
+            >
+              prefer email? →
+            </button>
+            <FormalFallback open={showFormal} />
+          </div>
         </Reveal>
 
         <Reveal delay={0.18}>

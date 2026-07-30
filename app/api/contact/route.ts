@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 
+// name/email/subject are optional -- the Contact section's casual "shoot me
+// a text" composer only collects a message (Ref: Combo brainstorm), while
+// its "prefer email?" fallback still sends all four. message is the only
+// thing either path always has.
 const contactSchema = z.object({
-  name: z.string().min(2).max(100),
-  email: z.string().email(),
-  subject: z.string().min(2).max(150),
-  message: z.string().min(10).max(2000),
+  name: z.string().min(1).max(100).optional(),
+  email: z.string().email().optional(),
+  subject: z.string().min(1).max(150).optional(),
+  message: z.string().min(1).max(2000),
 });
 
 export async function POST(request: Request) {
