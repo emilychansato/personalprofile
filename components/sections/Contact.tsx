@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
@@ -201,6 +201,24 @@ function FormalFallback({ open }: { open: boolean }) {
 
 export function Contact() {
   const [showFormal, setShowFormal] = useState(false);
+  // Bumped on a bfcache restore (see the pageshow effect below) so
+  // TextBubbleComposer remounts fresh -- a plain reload already resets React
+  // state on its own, but the browser's back/forward cache can restore the
+  // whole page, DOM and JS state included, exactly as it looked when the
+  // user navigated away (mid-conversation, bubble still open). This forces
+  // the composer back to its "shoot me a text" resting state either way.
+  const [resetKey, setResetKey] = useState(0);
+
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) {
+        setShowFormal(false);
+        setResetKey((k) => k + 1);
+      }
+    };
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
 
   return (
     <section id="contact" className="py-32 sm:py-48">
@@ -213,7 +231,7 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-col items-center">
-            <TextBubbleComposer />
+            <TextBubbleComposer key={resetKey} />
             <button
               type="button"
               onClick={() => setShowFormal((v) => !v)}
