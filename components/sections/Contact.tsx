@@ -17,6 +17,7 @@ type BubblePhase = "idle" | "open" | "sending" | "sent";
 function TextBubbleComposer() {
   const [phase, setPhase] = useState<BubblePhase>("idle");
   const [message, setMessage] = useState("");
+  const [name, setName] = useState("");
   const { showToast } = useToast();
 
   const send = async () => {
@@ -26,7 +27,7 @@ function TextBubbleComposer() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, source: "text" }),
+        body: JSON.stringify({ message, name: name.trim() || undefined, source: "text" }),
       });
       if (!res.ok) throw new Error("Failed to send");
       setTimeout(() => setPhase("sent"), 450);
@@ -73,13 +74,20 @@ function TextBubbleComposer() {
               placeholder="hey emily..."
               className="w-full resize-none border-none bg-transparent font-serif text-xl text-foreground outline-none placeholder:text-foreground-subtle placeholder:italic"
             />
-            <div className="mt-2 flex justify-end">
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-border-subtle pt-2">
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="who's this? (optional)"
+                className="font-caption min-w-0 flex-1 border-none bg-transparent text-[10px] tracking-wide text-foreground-subtle normal-case outline-none placeholder:text-foreground-subtle/70"
+              />
               <button
                 type="button"
                 aria-label="Send"
                 onClick={send}
                 disabled={phase === "sending"}
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 active:scale-90"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 active:scale-90"
               >
                 ↑
               </button>

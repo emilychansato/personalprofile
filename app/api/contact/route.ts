@@ -32,7 +32,15 @@ async function sendEmail(data: z.infer<typeof contactSchema>) {
   const resend = new Resend(apiKey);
   const tag = data.source === "text" ? "[Text composer]" : "[Email form]";
   const subjectLine = `${tag} ${data.subject || "New message from your site"}`;
-  const senderLine = data.name && data.email ? `${data.name} <${data.email}>` : "Anonymous (via text composer)";
+  // The casual composer can supply a name with no email (its optional
+  // "who's this?" field); the formal fallback always has both. Handle all
+  // three shapes instead of only the name+email pair.
+  const senderLine =
+    data.name && data.email
+      ? `${data.name} <${data.email}>`
+      : data.name
+        ? `${data.name} (via text composer, no email given)`
+        : "Anonymous (via text composer)";
 
   await resend.emails.send({
     from,
