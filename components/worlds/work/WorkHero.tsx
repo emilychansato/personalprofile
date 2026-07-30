@@ -5,6 +5,7 @@ import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useTilt } from "@/hooks/useTilt";
 import { ImageRain } from "@/components/ui/ImageRain";
+import { ShinyPill } from "@/components/ui/ShinyPill";
 import { cn } from "@/lib/utils";
 
 // Swapped from real CAD bills to a single USD $1 bill — the CAD palette
@@ -129,6 +130,13 @@ export function WorkHero({ world }: { world: World }) {
                 {world.kicker}
               </span>
               <span className="font-caption text-[11px] text-foreground-subtle">FILE_REF: 03_WORK_ARCHIVE</span>
+              {/* WorkLessons below always renders id="takeaways" regardless
+                  of data/worlds.ts (Work has no `takeaways` field the way
+                  Karate/Speaking do) -- so this pill is unconditional. */}
+              <ShinyPill href="#takeaways">
+                <span aria-hidden className="h-1 w-1 rounded-full bg-primary" />
+                skip to takeaways
+              </ShinyPill>
             </motion.div>
 
             <motion.h1

@@ -8,6 +8,7 @@ import type { KarateStat } from "@/types/karate";
 import { karateStats, archivePhotos } from "@/data/karate";
 import { useCountUp } from "@/hooks/useCountUp";
 import { KarateStatModal } from "@/components/worlds/karate/KarateStatModal";
+import { ShinyPill } from "@/components/ui/ShinyPill";
 import { cn } from "@/lib/utils";
 
 // Adapted from Emily's Stitch "02 Karate" mockup — the mockup's flat 4-square
@@ -94,6 +95,12 @@ export function KarateHero({ world }: { world: World }) {
                 {world.kicker}
               </span>
               <span className="font-caption text-[11px] text-foreground-subtle">{"//"} The Dojo Record</span>
+              {world.takeaways && (
+                <ShinyPill href="#takeaways">
+                  <span aria-hidden className="h-1 w-1 rounded-full bg-primary" />
+                  skip to takeaways
+                </ShinyPill>
+              )}
             </motion.div>
 
             <motion.h1
