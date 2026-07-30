@@ -54,11 +54,18 @@ export function SpeakingStory() {
           before zooming into the stage in the beats that follow. */}
       <section className="relative pt-4 pb-24 sm:pt-8 sm:pb-32">
         <Reveal y={0} className="w-full">
-          <div className="noise relative aspect-[4/5] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
+          {/* Was aspect-[4/5] on mobile -- a portrait box forcing object-cover
+              to crop the sides off a wide room shot, same issue fixed on
+              Karate's photos. Shortened to aspect-[4/3] and switched to
+              object-contain on mobile only so the whole room is visible
+              horizontally (smaller, but complete); sm+/lg: keep the
+              original widescreen cover crop untouched. */}
+          <div className="noise relative aspect-[4/3] w-full sm:aspect-[16/9] lg:aspect-[21/9]">
             <ParallaxImage
               src={IMG.hallOfFame}
               alt="A wide view of the ballroom, hanging lantern lights, before the speech"
               range={22}
+              className="scale-100 object-contain sm:scale-110 sm:object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
           </div>
