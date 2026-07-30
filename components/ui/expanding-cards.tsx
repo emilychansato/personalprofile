@@ -128,9 +128,14 @@ function CardPanel({
       </div>
 
       <div className="min-w-0 flex-1 overflow-hidden">
+        {/* Tightened for mobile (gap-2/p-4, smaller title) -- combined with
+            the 8fr row share above and the shrunk preview photo below, this
+            is what actually stopped the photo (last in the stack) from
+            getting clipped by this wrapper's own overflow-hidden. sm:
+            values are the original desktop spacing, untouched. */}
         <article
           className={cn(
-            "flex h-full flex-col justify-start gap-4 p-6 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:p-10",
+            "flex h-full flex-col justify-start gap-2 p-4 opacity-0 transition-opacity duration-300 ease-out delay-100 sm:gap-4 sm:p-10",
             "group-data-[active=true]:opacity-100"
           )}
         >
@@ -138,10 +143,12 @@ function CardPanel({
             {item.number} {"//"} {item.kicker}
           </span>
 
-          <h3 className={cn("font-serif text-3xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
+          <h3 className={cn("font-serif text-xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
 
-          <div className="max-w-md space-y-4">
-            <p className={cn("text-sm leading-relaxed sm:text-base", theme.paragraph)}>{item.description}</p>
+          <div className="max-w-md space-y-2 sm:space-y-4">
+            <p className={cn("line-clamp-2 text-sm leading-relaxed sm:line-clamp-none sm:text-base", theme.paragraph)}>
+              {item.description}
+            </p>
 
             {/* Mobile has no hover, so the magnetic-pull effect the desktop
                 pill gets never fires there -- this comet-sweep (adapted from
@@ -218,13 +225,18 @@ function CardPanel({
 
             {/* The real photo that used to be the whole panel's
                 background now sits here instead — a small insert
-                under the text, like a photo tucked into a case file. */}
+                under the text, like a photo tucked into a case file.
+                Shrunk hard on mobile (was h-28 w-40, same as desktop's
+                h-32 w-48 minus a hair) -- combined with the tighter
+                spacing above, this is what actually lets it fit inside
+                the row instead of being clipped off entirely. Still
+                visible rather than hidden, per the "even if small" ask. */}
             {item.imgSrc && (
               // eslint-disable-next-line @next/next/no-img-element -- external photo URL
               <img
                 src={item.imgSrc}
                 alt={item.title}
-                className="mt-6 h-28 w-40 border border-black/10 object-cover sm:h-32 sm:w-48"
+                className="mt-2 h-14 w-20 border border-black/10 object-cover sm:mt-6 sm:h-32 sm:w-48"
               />
             )}
           </div>
@@ -256,7 +268,13 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         const columns = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
         return { gridTemplateColumns: columns };
       } else {
-        const rows = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
+        // Bumped from 5fr to 8fr on mobile -- the active card's content
+        // (eyebrow, title, description, pill, and the preview photo) was
+        // taller than the 5fr share left it, so the photo (last in the
+        // stack) was getting clipped by the panel's own overflow-hidden.
+        // Collapsed rows only need to show a spine label sideways, so they
+        // can afford to give up a bit more room to the active one.
+        const rows = items.map((_, index) => (index === activeIndex ? "8fr" : "1fr")).join(" ");
         return { gridTemplateRows: rows };
       }
     }, [activeIndex, items, isDesktop]);
