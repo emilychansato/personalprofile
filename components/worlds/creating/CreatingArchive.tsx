@@ -172,13 +172,18 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-primary">In production</span>
               </div>
 
-              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[1fr_1fr]">
-                {/* min-w-0 matters here -- a grid item's default min-width
-                    is "auto" (its content's min-content size), and without
-                    an override the aspect-square PlaceholderFrame next to it
-                    could claim more than its 1fr share, squeezing this
-                    column down toward single-word line-wrapping and pushing
-                    its content to visually overlap the sections below. */}
+              {/* sm:grid-cols-[1fr_1fr] used to leave each column's implicit
+                  minimum at "auto" (its own content's min-content size). The
+                  aspect-square PlaceholderFrame's min-content claimed however
+                  much width it wanted first, squeezing the text column down
+                  toward single-word line-wrapping -- it then overflowed
+                  (everything here is overflow-visible) straight out the
+                  bottom of the card, painting over the sections below.
+                  minmax(0,1fr) on both tracks removes that implicit minimum
+                  for both children, present and future, instead of relying
+                  on remembering min-w-0 on whichever child happens to be
+                  narrow this week. */}
+              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   <p className="text-base leading-relaxed text-foreground-muted">
                     A deck of open-ended philosophy questions — no right answers, no app deciding what you think
