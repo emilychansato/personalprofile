@@ -76,7 +76,14 @@ export function KarateHero({ world }: { world: World }) {
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <span
         aria-hidden
-        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+        // Was text-[9rem] at base -- on a 375px phone that's wider than the
+        // whole viewport, so the word just got guillotined by the section's
+        // overflow-hidden with no visual resolution, reading as a rendering
+        // error rather than the deliberate archival-poster bleed it is on
+        // desktop (which has room for the oversized type to breathe past
+        // the frame). Scaled down so it composes fully in view on mobile;
+        // sm:/lg: (the actual bleed effect) are untouched.
+        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[4rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
       >
         {world.label}
       </span>
