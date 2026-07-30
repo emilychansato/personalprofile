@@ -271,6 +271,15 @@ export function ImageTrail({ items, variant = 1, autoplay = false, className }: 
     let observer: IntersectionObserver | undefined;
     if (autoplay) {
       const rect = container.getBoundingClientRect();
+      // threshold=80 (the hover-driven default) is tuned for a real cursor
+      // moving across a large desktop viewport. On a small mobile card the
+      // whole figure-8 path only spans a fraction of that distance, so a
+      // fixed 80px threshold barely ever triggers near the curve's slow
+      // turning points, then fires in a rapid burst through its fast
+      // midsection -- reading as choppy/uneven rather than a smooth drift.
+      // Scaling it to the container's own size keeps triggering paced
+      // evenly regardless of how small the card is.
+      engine.threshold = Math.min(rect.width, rect.height) * 0.18;
       engine.startAuto(figureEightDriver(rect.width, rect.height));
       // Loops continuously while the card is on screen, pauses off-screen
       // so it isn't animating (and burning battery) somewhere unseen.
@@ -287,7 +296,16 @@ export function ImageTrail({ items, variant = 1, autoplay = false, className }: 
       observer.observe(container);
     }
 
+    // Mobile browsers fire a "resize" event when the address bar
+    // shows/hides on scroll -- only the viewport HEIGHT changes, never the
+    // width. Resetting every trail image (opacity/scale/position) on each
+    // of those was the actual cause of the choppy/glitchy look on mobile:
+    // the figure-8 autoplay loop was getting reset mid-animation every time
+    // the toolbar toggled. Only react to an actual width change.
+    let lastWidth = window.innerWidth;
     const handleResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
       images.forEach((img) => {
         gsap.set(img.el, { opacity: 0, scale: 1, x: 0, y: 0 });
         img.rect = img.el.getBoundingClientRect();
