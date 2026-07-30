@@ -31,9 +31,6 @@ export interface CardItem {
   /** One-word theme, e.g. world.kicker ("Discipline") — expanded eyebrow. */
   kicker: string;
   description: string;
-  /** Omit for worlds without real photography yet — the panel simply has no
-   * photo inset rather than a fake one standing in. */
-  imgSrc?: string;
   linkHref: string;
   /** Exact per-item color overrides (literal hex from the Stitch mockup)
    * — falls back to the site's own tokens if omitted. */
@@ -222,23 +219,6 @@ function CardPanel({
                 </svg>
               </MagneticLink>
             </div>
-
-            {/* The real photo that used to be the whole panel's
-                background now sits here instead — a small insert
-                under the text, like a photo tucked into a case file.
-                Shrunk hard on mobile (was h-28 w-40, same as desktop's
-                h-32 w-48 minus a hair) -- combined with the tighter
-                spacing above, this is what actually lets it fit inside
-                the row instead of being clipped off entirely. Still
-                visible rather than hidden, per the "even if small" ask. */}
-            {item.imgSrc && (
-              // eslint-disable-next-line @next/next/no-img-element -- external photo URL
-              <img
-                src={item.imgSrc}
-                alt={item.title}
-                className="mt-2 h-14 w-20 border border-black/10 object-cover sm:mt-6 sm:h-32 sm:w-48"
-              />
-            )}
           </div>
         </article>
       </div>
