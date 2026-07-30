@@ -11,6 +11,12 @@ const contactSchema = z.object({
   email: z.string().email().optional(),
   subject: z.string().min(1).max(150).optional(),
   message: z.string().min(1).max(2000),
+  // Which composer sent this -- the casual bubble or the formal fallback.
+  // Every submission still goes out on both delivery channels (email +
+  // Telegram) regardless of source; this is purely a label so an incoming
+  // notification says which one was used, since otherwise there's no way
+  // to tell them apart on the receiving end.
+  source: z.enum(["text", "email"]).optional(),
 });
 
 // Each channel is optional and independent -- if its env vars aren't set,
@@ -24,7 +30,8 @@ async function sendEmail(data: z.infer<typeof contactSchema>) {
   if (!apiKey || !from || !to) return { attempted: false };
 
   const resend = new Resend(apiKey);
-  const subjectLine = data.subject || "New message from your site";
+  const tag = data.source === "text" ? "[Text composer]" : "[Email form]";
+  const subjectLine = `${tag} ${data.subject || "New message from your site"}`;
   const senderLine = data.name && data.email ? `${data.name} <${data.email}>` : "Anonymous (via text composer)";
 
   await resend.emails.send({
@@ -45,8 +52,9 @@ async function sendTelegram(data: z.infer<typeof contactSchema>) {
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return { attempted: false };
 
+  const tag = data.source === "text" ? "💬 Text composer" : "✉️ Email form";
   const senderLine = data.name ? ` from ${data.name}` : "";
-  const text = `New site message${senderLine}:\n\n${data.message}`;
+  const text = `${tag}${senderLine}:\n\n${data.message}`;
 
   const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST",

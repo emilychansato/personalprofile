@@ -26,7 +26,7 @@ function TextBubbleComposer() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ message, source: "text" }),
       });
       if (!res.ok) throw new Error("Failed to send");
       setTimeout(() => setPhase("sent"), 450);
@@ -119,7 +119,7 @@ function FormalFallback({ open }: { open: boolean }) {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({ name, email, subject, message, source: "email" }),
       });
       if (!res.ok) throw new Error("Failed to send");
       setSent(true);
