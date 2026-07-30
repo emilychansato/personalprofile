@@ -71,7 +71,7 @@ function TextBubbleComposer() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="hey emily..."
-              className="w-full resize-none border-none bg-transparent text-base text-foreground outline-none placeholder:text-foreground-subtle placeholder:italic"
+              className="w-full resize-none border-none bg-transparent font-serif text-xl text-foreground outline-none placeholder:text-foreground-subtle placeholder:italic"
             />
             <div className="mt-2 flex justify-end">
               <button
