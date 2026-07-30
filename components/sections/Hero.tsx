@@ -48,7 +48,7 @@ export function Hero() {
         initial={{ opacity: 0, scale: 0.97 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-[#e8dcc8]/40 p-8 sm:p-12 lg:p-16 dark:bg-[#e8dcc8]/60"
+        className="noise shadow-premium-lg relative z-10 mx-auto w-full max-w-6xl border border-border-subtle bg-[#e8dcc8]/40 p-4 sm:p-12 lg:p-16 dark:bg-[#e8dcc8]/60"
       >
         {/* Same beige as the Speaking folder in the Worlds Index (#e8dcc8)
             instead of the separate --manila token, which didn't match any
@@ -60,8 +60,12 @@ export function Hero() {
           Volume I // 2026
         </div>
 
-        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <motion.div style={{ y: textY, opacity: textOpacity }} className="lg:col-span-7">
+        {/* grid-cols-7/5 runs horizontally at every width now (was
+            grid-cols-1 -> lg:grid-cols-12, fully stacked below lg) -- per
+            request, the folder stays side-by-side (text | lanyard) even on
+            phones instead of the photo dropping underneath. */}
+        <div className="grid grid-cols-12 items-center gap-3 sm:gap-8 lg:items-end lg:gap-8">
+          <motion.div style={{ y: textY, opacity: textOpacity }} className="col-span-7">
             {/* Small cursive kicker instead of the earlier oversized/gold
                 "Portfolio" treatment — that competed with the name below it
                 for visual weight (a filler word shouldn't outrank the actual
@@ -70,7 +74,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-cursive text-2xl leading-none text-primary sm:text-3xl"
+              className="font-cursive text-lg leading-none text-primary sm:text-3xl"
             >
               Portfolio
             </motion.p>
@@ -79,7 +83,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="font-serif -ml-1 mt-1 text-3xl leading-[0.9] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl"
+              className="font-serif -ml-1 mt-1 text-xl leading-[0.95] font-bold tracking-tight text-foreground uppercase sm:text-5xl lg:text-6xl"
             >
               <DecryptedText
                 text="Emily"
@@ -107,27 +111,27 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.7 }}
-              className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4"
+              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-12 sm:gap-x-8 sm:gap-y-4"
             >
               <MagnetizeButton onClick={() => scrollTo("#worlds")}>Explore the archive</MagnetizeButton>
               <button
                 onClick={() => scrollTo("#contact")}
-                className="link-underline flex items-center gap-1.5 text-sm font-medium text-foreground"
+                className="link-underline flex items-center gap-1.5 text-xs font-medium text-foreground sm:text-sm"
               >
-                <Mail className="h-3.5 w-3.5" />
+                <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Come say hi
               </button>
               <a
                 href={profile.resumeUrl}
                 download
-                className="link-underline flex items-center gap-1.5 text-sm font-medium text-foreground-muted"
+                className="link-underline flex items-center gap-1.5 text-xs font-medium text-foreground-muted sm:text-sm"
               >
-                <Download className="h-3.5 w-3.5" />
+                <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 Résumé
               </a>
             </motion.div>
 
-            <div className="mt-12 flex items-center gap-4 border-t border-border-subtle pt-6">
+            <div className="mt-4 hidden items-center gap-4 border-t border-border-subtle pt-6 sm:mt-12 sm:flex">
               <span className="font-caption text-[10px] text-foreground-subtle">Archive No. 2026-01</span>
             </div>
           </motion.div>
@@ -137,7 +141,7 @@ export function Hero() {
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-[300px] lg:col-span-5 lg:mx-0 lg:ml-auto lg:max-w-[380px] lg:self-start"
+            className="relative col-span-5 mx-auto w-full max-w-[150px] self-center sm:max-w-[300px] lg:mx-0 lg:ml-auto lg:max-w-[380px] lg:self-start"
           >
             {/* The real, working 3D lanyard sits in the mockup's photo slot —
                 kept in full, not swapped for a flat placeholder image. */}
