@@ -371,7 +371,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.25}>
             <CorkboardTilt>
               <div
-                className="shadow-premium-lg hover-wiggle relative mt-2 w-40 -rotate-2 cursor-pointer bg-white p-2 pb-3 sm:w-56"
+                className="shadow-premium-lg hover-wiggle relative mt-2 w-36 -rotate-2 cursor-pointer bg-white p-2 pb-3 sm:w-56"
                 style={{ "--orig-rotation": "-2deg" } as React.CSSProperties}
               >
                 <div className="float-element absolute -top-6 -left-5 h-12 w-12 rotate-[-20deg]">
@@ -393,7 +393,7 @@ export function ArchivalFragments() {
           <Reveal delay={0.3}>
             <CorkboardTilt>
             <div
-              className="noise shadow-premium hover-wiggle relative mt-14 w-40 rotate-2 cursor-pointer border border-border-subtle bg-surface p-4 sm:w-56 sm:p-6"
+              className="noise shadow-premium hover-wiggle relative mt-14 w-36 rotate-2 cursor-pointer border border-border-subtle bg-surface p-4 sm:w-56 sm:p-6"
               style={{ "--orig-rotation": "2deg" } as React.CSSProperties}
             >
               {/* Safety pin (references/stitch-home-v1/layout/pin4.png) */}
