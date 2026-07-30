@@ -49,6 +49,10 @@ function GlowPulseCard({ children }: { children: React.ReactNode }) {
 // A labeled empty frame for assets that don't exist yet — same pattern as
 // the old CreatingStory.tsx's PlaceholderFrame, kept because there's still
 // no real product photography confirmed to drop in (public/worlds/creating/).
+// Was a dashed wireframe box -- reads as an unfinished UI prototype rather
+// than a deliberately-empty archive slot. A solid manila card with a
+// rotated stamp-style label matches the folder-tab/archive-object language
+// used everywhere else on the site instead of a Figma-style placeholder.
 function PlaceholderFrame({
   label,
   className,
@@ -59,14 +63,10 @@ function PlaceholderFrame({
   aspect?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-center justify-center border border-dashed border-border-strong bg-background p-6 text-center",
-        aspect,
-        className
-      )}
-    >
-      <span className="font-caption text-[10px] text-foreground-subtle">{label}</span>
+    <div className={cn("relative flex items-center justify-center bg-manila p-6 text-center", aspect, className)}>
+      <span className="font-caption rotate-[-6deg] border-2 border-[#4a3d28]/30 px-3 py-1.5 text-[9px] tracking-widest text-[#4a3d28]/70 uppercase">
+        {label}
+      </span>
     </div>
   );
 }
@@ -82,14 +82,16 @@ function FolderTab({
   rotate?: string;
 }) {
   return (
+    // w-40 + truncate was cutting "Filing pending" to "Filing pendin…" --
+    // widened and let it wrap to a second line instead of losing words.
     <div
       className={cn(
-        "folder-tab absolute -top-7 left-4 flex h-10 w-40 items-end bg-accent px-4 pb-1.5",
+        "folder-tab absolute -top-7 left-4 flex h-10 w-52 items-end bg-accent px-4 pb-1.5",
         rotate,
         className
       )}
     >
-      <span className="font-caption truncate text-[9px] text-primary">{label}</span>
+      <span className="font-caption line-clamp-1 text-[9px] leading-tight text-primary">{label}</span>
     </div>
   );
 }
@@ -190,7 +192,7 @@ export function CreatingArchive() {
                   </div>
                 </div>
 
-                <PlaceholderFrame label="Product photo — pending" aspect="aspect-square" />
+                <PlaceholderFrame label="Photo pending" aspect="aspect-square" />
               </div>
 
               <div className="mt-6 space-y-2 border-t border-border-subtle pt-6">
@@ -220,10 +222,9 @@ export function CreatingArchive() {
           <Reveal delay={0.08}>
             <GlowPulseCard>
             <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Filing pending" rotate="rotate-1">
-              <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
+              <PlaceholderFrame label="Reserved" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
-                Nothing filed here yet — this drawer has room for more than one project once there&apos;s real
-                material to put in it.
+                Room in the drawer for whatever gets built next.
               </p>
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
@@ -235,9 +236,9 @@ export function CreatingArchive() {
           <Reveal delay={0.14}>
             <GlowPulseCard>
             <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Filing pending" rotate="-rotate-1">
-              <PlaceholderFrame label="[ PLACEHOLDER — replace with a real project ]" aspect="aspect-[4/3]" />
+              <PlaceholderFrame label="Reserved" aspect="aspect-[4/3]" />
               <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
-                Same as the last one — a slot reserved for whatever gets built next, not a project that exists yet.
+                Same drawer, next slot.
               </p>
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
                 <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>

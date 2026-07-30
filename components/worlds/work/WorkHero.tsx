@@ -29,15 +29,16 @@ const MONEY_IMAGES = ["/animations/money/new money.jpg"];
 // (public/worlds/work/ doesn't exist), so it's an honest PlaceholderFrame
 // rather than a fabricated stock photo standing in for her actual job.
 
+// Was a dashed wireframe box -- reads as an unfinished UI prototype rather
+// than a deliberately-empty archive slot. A solid manila card with a
+// rotated stamp-style label matches the folder-tab/archive-object language
+// used everywhere else on the site instead of a Figma-style placeholder.
 function PlaceholderFrame({ label, className }: { label: string; className?: string }) {
   return (
-    <div
-      className={cn(
-        "flex aspect-square items-center justify-center border border-dashed border-border-strong bg-background p-6 text-center",
-        className
-      )}
-    >
-      <span className="font-caption text-[10px] text-foreground-subtle">{label}</span>
+    <div className={cn("relative flex aspect-square items-center justify-center bg-manila p-6 text-center", className)}>
+      <span className="font-caption rotate-[-6deg] border-2 border-[#4a3d28]/30 px-3 py-1.5 text-[9px] tracking-widest text-[#4a3d28]/70 uppercase">
+        {label}
+      </span>
     </div>
   );
 }
@@ -63,10 +64,15 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
         ref={ref}
         className={cn(
           "relative p-6",
-          dark ? "bg-foreground text-background" : "border-l-4 border-primary bg-background-alt"
+          // Was a flat bg-foreground/bg-background-alt alternation -- next to
+          // Karate's photo-backed stat tiles this read as plain grey/black
+          // with nothing to modulate it. Swapping the "dark" tile to the
+          // brand burgundy instead of charcoal injects color instead of
+          // more neutral tone, without needing a photo behind it.
+          dark ? "bg-primary text-primary-foreground" : "border-l-4 border-primary bg-background-alt"
         )}
       >
-        <span className={cn("font-serif block text-4xl italic", dark ? "text-background" : "text-primary")}>
+        <span className={cn("font-serif block text-4xl italic", dark ? "text-primary-foreground" : "text-primary")}>
           {stat.prefix}
           {value.toLocaleString()}
           {stat.suffix}
@@ -74,7 +80,7 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
         <span
           className={cn(
             "font-caption mt-2 block text-[10px] tracking-widest uppercase",
-            dark ? "text-background/70" : "text-foreground-subtle"
+            dark ? "text-primary-foreground/70" : "text-foreground-subtle"
           )}
         >
           {stat.label}
@@ -89,14 +95,17 @@ export function WorkHero({ world }: { world: World }) {
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      {/* Toned down from spawnCount=120 -- at that volume it competed
+          directly with the oversized "Work" watermark for attention in the
+          same fold, reading as a gimmick rather than a wink. */}
       <ImageRain
         images={MONEY_IMAGES}
         trigger={0}
         spawnOnMount
         waitForAppLoad
-        spawnCount={120}
-        minSize={24}
-        maxSize={38}
+        spawnCount={16}
+        minSize={22}
+        maxSize={34}
         gravityScale={0.75}
       />
       <span

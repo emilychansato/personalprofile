@@ -23,18 +23,27 @@ export function WorkTimeline() {
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">The Chronology</span>
-            <span className="font-caption text-[10px] text-foreground-subtle">2022 — Present</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">2022 — Present · scroll for more →</span>
           </div>
         </Reveal>
 
         {/* pt-6 matters here, not just cosmetic — setting overflow-x without
             an explicit overflow-y makes browsers treat overflow-y as "auto"
             too (a CSS spec quirk), which was clipping the date badge's
-            -top-3 protrusion above each card. */}
+            -top-3 protrusion above each card.
+
+            mask-image fades the right edge instead of hard-clipping the next
+            card mid-way through -- a silent guillotine edge read as broken
+            layout ("bleeding off the section") rather than an intentional
+            horizontal scroller. */}
         <div
           ref={scrollRef}
           className="mt-6 flex gap-8 overflow-x-auto pt-6 pb-8"
-          style={{ scrollSnapType: "x mandatory" }}
+          style={{
+            scrollSnapType: "x mandatory",
+            maskImage: "linear-gradient(to right, black calc(100% - 48px), transparent)",
+            WebkitMaskImage: "linear-gradient(to right, black calc(100% - 48px), transparent)",
+          }}
         >
           {PAID_ROLES.map((role, index) => {
             const current = role.endDate.toLowerCase() === "current";
