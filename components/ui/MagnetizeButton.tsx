@@ -71,7 +71,12 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
   return (
     <motion.button
       className={cn(
-        "group relative inline-flex touch-none items-center justify-center gap-2 rounded-sm bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium",
+        // Had no mobile-specific sizing at all -- it stayed full desktop
+        // size (px-7 py-3.5 text-sm) while the Hero's name/kicker/other CTAs
+        // around it all got scaled down for mobile, so it ended up reading
+        // noticeably bigger than everything else on the folder, including
+        // the name itself.
+        "group relative inline-flex touch-none items-center justify-center gap-1.5 rounded-sm bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground transition-shadow duration-300 hover:shadow-premium sm:gap-2 sm:px-7 sm:py-3.5 sm:text-sm",
         className
       )}
       onMouseEnter={handleInteractionStart}
@@ -94,8 +99,8 @@ export function MagnetizeButton({ className, particleCount = 10, children, ...pr
             )}
           />
         ))}
-      <span className="relative flex items-center gap-2">
-        <Magnet className={cn("h-4 w-4 transition-transform duration-300", isAttracting && "scale-110")} />
+      <span className="relative flex items-center gap-1.5 sm:gap-2">
+        <Magnet className={cn("h-3.5 w-3.5 transition-transform duration-300 sm:h-4 sm:w-4", isAttracting && "scale-110")} />
         {children}
       </span>
     </motion.button>
