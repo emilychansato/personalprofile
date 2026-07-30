@@ -173,7 +173,13 @@ export function CreatingArchive() {
               </div>
 
               <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[1fr_1fr]">
-                <div>
+                {/* min-w-0 matters here -- a grid item's default min-width
+                    is "auto" (its content's min-content size), and without
+                    an override the aspect-square PlaceholderFrame next to it
+                    could claim more than its 1fr share, squeezing this
+                    column down toward single-word line-wrapping and pushing
+                    its content to visually overlap the sections below. */}
+                <div className="min-w-0">
                   <p className="text-base leading-relaxed text-foreground-muted">
                     A deck of open-ended philosophy questions — no right answers, no app deciding what you think
                     about next. I priced it at $15 against competitors at $27 and $40, built the cost structure
