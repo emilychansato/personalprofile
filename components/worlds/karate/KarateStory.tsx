@@ -19,7 +19,14 @@ function EditorialPhoto({
   const { ref, y } = useParallax(50);
 
   return (
-    <div ref={ref} className="noise relative h-[60vh] w-full overflow-hidden sm:h-[70vh]">
+    // Was h-[60vh]/object-cover at every width -- a tall, narrow box forces
+    // object-cover to crop a wide photo's sides to fill it, which reads as
+    // "zoomed in" and loses most of the frame on a narrow phone. Mobile now
+    // gets a shorter, closer-to-the-photo's-own-proportions box
+    // (aspect-[4/3]) with object-contain, so the whole photo is visible
+    // horizontally (smaller, but complete) instead of cropped. sm+ keeps the
+    // original tall cinematic crop untouched.
+    <div ref={ref} className="noise relative aspect-[4/3] w-full overflow-hidden sm:aspect-auto sm:h-[70vh]">
       <motion.img
         src={src}
         alt=""
@@ -29,7 +36,11 @@ function EditorialPhoto({
         whileInView={{ scale: 1.05, opacity: 1 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className={cn("h-[calc(100%+6rem)] w-full object-cover", objectPosition, grayscale && "grayscale")}
+        className={cn(
+          "h-full w-full object-contain sm:h-[calc(100%+6rem)] sm:object-cover",
+          objectPosition,
+          grayscale && "grayscale"
+        )}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent" />
     </div>
