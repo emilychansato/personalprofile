@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
-import twilio from "twilio";
 
 // name/email/subject are optional -- the Contact section's casual "shoot me
 // a text" composer only collects a message (Ref: Combo brainstorm), while
@@ -38,20 +37,23 @@ async function sendEmail(data: z.infer<typeof contactSchema>) {
   return { attempted: true };
 }
 
-async function sendText(data: z.infer<typeof contactSchema>) {
-  const sid = process.env.TWILIO_ACCOUNT_SID;
-  const authToken = process.env.TWILIO_AUTH_TOKEN;
-  const fromNumber = process.env.TWILIO_FROM_NUMBER;
-  const toNumber = process.env.TWILIO_TO_NUMBER;
-  if (!sid || !authToken || !fromNumber || !toNumber) return { attempted: false };
+// Telegram instead of a paid SMS provider -- a bot message to her own chat
+// pings her phone the same way a text would, at zero cost. Just a plain
+// fetch to Telegram's Bot API, no SDK needed.
+async function sendTelegram(data: z.infer<typeof contactSchema>) {
+  const botToken = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  if (!botToken || !chatId) return { attempted: false };
 
-  const client = twilio(sid, authToken);
   const senderLine = data.name ? ` from ${data.name}` : "";
-  // SMS bodies are short by convention -- truncate rather than let a long
-  // message split into several billed segments unexpectedly.
-  const body = `New site message${senderLine}: ${data.message}`.slice(0, 300);
+  const text = `New site message${senderLine}:\n\n${data.message}`;
 
-  await client.messages.create({ body, from: fromNumber, to: toNumber });
+  const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text }),
+  });
+  if (!res.ok) throw new Error(`Telegram API responded ${res.status}`);
   return { attempted: true };
 }
 
@@ -64,14 +66,14 @@ export async function POST(request: Request) {
   }
 
   // Run both channels in parallel and don't let one failing block the other
-  // -- if Resend is down but Twilio works (or vice versa), the message
+  // -- if Resend is down but Telegram works (or vice versa), the message
   // still gets through on whichever channel succeeded.
-  const [emailResult, textResult] = await Promise.allSettled([sendEmail(result.data), sendText(result.data)]);
+  const [emailResult, telegramResult] = await Promise.allSettled([sendEmail(result.data), sendTelegram(result.data)]);
 
   const emailOk = emailResult.status === "fulfilled";
-  const textOk = textResult.status === "fulfilled";
+  const telegramOk = telegramResult.status === "fulfilled";
   if (emailResult.status === "rejected") console.error("Contact email send failed:", emailResult.reason);
-  if (textResult.status === "rejected") console.error("Contact text send failed:", textResult.reason);
+  if (telegramResult.status === "rejected") console.error("Contact Telegram send failed:", telegramResult.reason);
 
-  return NextResponse.json({ success: true, delivered: { email: emailOk, text: textOk } });
+  return NextResponse.json({ success: true, delivered: { email: emailOk, telegram: telegramOk } });
 }
