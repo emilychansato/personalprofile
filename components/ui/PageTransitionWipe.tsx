@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
@@ -42,22 +42,64 @@ function labelForPath(pathname: string): string {
 
 export function PageTransitionWipe() {
   const pathname = usePathname();
+  const router = useRouter();
   const prevPathname = useRef(pathname);
   const reducedMotion = usePrefersReducedMotion();
   const [phase, setPhase] = useState<Phase>("parked");
   const [animated, setAnimated] = useState(false);
   const [label, setLabel] = useState(() => labelForPath(pathname));
+  // True once a click has already started the cover, so the pathname-change
+  // effect below knows not to restart it from scratch.
+  const coveredByClick = useRef(false);
 
   const nextLabel = useMemo(() => labelForPath(pathname), [pathname]);
 
-  // useLayoutEffect (not useEffect) -- App Router already commits the new
-  // page's DOM before this effect can run, since this component is a layout
-  // sibling of {children}, not a wrapper around it. useEffect fires after
-  // the browser paints, so the destination page flashed on screen for a
-  // frame before the cover panel caught up (worse on the sidebar rail links,
-  // which are prefetched and therefore render near-instantly). useLayoutEffect
-  // fires synchronously before paint, so the cover is already in place by
-  // the time the browser draws the new page underneath it.
+  // Intercept internal link clicks and start covering the screen BEFORE
+  // Next.js actually swaps the route, instead of reacting to the pathname
+  // change after the new page has already committed. Reacting after the
+  // fact (even with useLayoutEffect) wasn't enough -- App Router's Suspense
+  // boundary for {children} can resolve and paint in its own commit before
+  // this always-mounted sibling component's effect catches up, especially
+  // on prefetched sidebar-rail links, which showed the destination page for
+  // a frame before the cover slid over it. Covering first and only then
+  // navigating guarantees the swap always happens hidden behind the panel.
+  useLayoutEffect(() => {
+    if (reducedMotion) return;
+
+    function onClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      const anchor = (event.target as HTMLElement | null)?.closest("a");
+      if (!anchor) return;
+      const href = anchor.getAttribute("href");
+      if (!href || href.startsWith("#")) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      if (anchor.hasAttribute("download")) return;
+
+      let url: URL;
+      try {
+        url = new URL(href, window.location.href);
+      } catch {
+        return;
+      }
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+
+      event.preventDefault();
+      coveredByClick.current = true;
+      setAnimated(true);
+      setPhase("covering");
+
+      window.setTimeout(() => {
+        router.push(url.pathname + url.search + url.hash);
+      }, STEP_MS);
+    }
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [reducedMotion, router]);
+
   useLayoutEffect(() => {
     if (reducedMotion) {
       prevPathname.current = pathname;
@@ -66,10 +108,29 @@ export function PageTransitionWipe() {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
 
+    const wasCoveredByClick = coveredByClick.current;
+    coveredByClick.current = false;
+
+    if (wasCoveredByClick) {
+      // The panel is already fully covering the screen (the click handler
+      // above finished that slide before calling router.push) -- just swap
+      // the label immediately and hold briefly before revealing.
+      setLabel(nextLabel);
+      const revealTimeout = setTimeout(() => setPhase("revealed"), HOLD_MS);
+      const parkTimeout = setTimeout(() => {
+        setAnimated(false);
+        setPhase("parked");
+      }, HOLD_MS + STEP_MS);
+      return () => {
+        clearTimeout(revealTimeout);
+        clearTimeout(parkTimeout);
+      };
+    }
+
+    // Fallback for navigations we didn't intercept (browser back/forward,
+    // programmatic router.push elsewhere) -- original reactive sequence.
     setAnimated(true);
     setPhase("covering");
-    // Swap the label right as the panel finishes covering the screen, so it
-    // reads as "arriving at" the destination rather than the page you left.
     const labelTimeout = setTimeout(() => setLabel(nextLabel), STEP_MS * 0.85);
     const revealTimeout = setTimeout(() => setPhase("revealed"), STEP_MS + HOLD_MS);
     const parkTimeout = setTimeout(() => {
