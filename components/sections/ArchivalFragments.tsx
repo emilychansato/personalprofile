@@ -430,9 +430,16 @@ export function ArchivalFragments() {
                       >
                         <span className="shrink-0">-</span>
                         <ShinyText text={wish} color="#4f4446" shineColor="#f7c8d0" speed={2.5} spread={80} />
+                        {/* Was -top-2 -translate-y-full -- floating a whole
+                            line-height above the actual wish text, close
+                            enough that people were aiming for the hint
+                            label itself instead of the text underneath it.
+                            bottom-full mb-1 sits it directly against the
+                            text's own top edge with a small 4px gap instead
+                            of a full line's worth of empty space to misjudge. */}
                         <span
                           className={cn(
-                            "font-caption pointer-events-none absolute -top-2 left-6 -translate-y-full rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background shadow-lg transition-opacity duration-200 group-hover:opacity-100",
+                            "font-caption pointer-events-none absolute bottom-full left-6 mb-1 rounded-sm bg-foreground px-2 py-1 text-[9px] whitespace-nowrap text-background shadow-lg transition-opacity duration-200 group-hover:opacity-100",
                             showDachshundHint ? "opacity-100" : "opacity-0"
                           )}
                         >

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 type Theme = "light" | "dark";
 
@@ -17,14 +17,19 @@ const STORAGE_KEY = "emily-portfolio-theme";
 export const themeInitScript = `(function(){try{var stored=localStorage.getItem('${STORAGE_KEY}');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored||(prefersDark?'dark':'light');if(theme==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("light");
-
-  useEffect(() => {
-    // Reads browser-only state (localStorage/matchMedia) to sync React state
-    // with the theme the inline head script already applied to <html> pre-hydration.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setThemeState(document.documentElement.classList.contains("dark") ? "dark" : "light");
-  }, []);
+  // Was hardcoded to "light" and only corrected a render later via an
+  // effect -- on an actual dark-mode visit, that meant the navbar's
+  // Sun/Moon icon rendered as the WRONG icon for one frame, then visibly
+  // swapped (with its rotate/opacity AnimatePresence transition) the
+  // instant the effect ran, reading as a flash on first visit. The inline
+  // head script (themeInitScript) already applies the "dark" class to
+  // <html> before hydration runs, so reading that class directly in this
+  // lazy initializer gets it right on the very first client render --
+  // document is only unavailable during SSR, where "light" is an
+  // acceptable guess since the server can't know the visitor's preference.
+  const [theme, setThemeState] = useState<Theme>(() =>
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light"
+  );
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);

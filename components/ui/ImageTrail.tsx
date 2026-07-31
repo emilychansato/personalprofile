@@ -269,18 +269,41 @@ export function ImageTrail({ items, variant = 1, autoplay = false, className }: 
     const engine = new EngineClass(container, images, !autoplay);
 
     let observer: IntersectionObserver | undefined;
+    let resizeObserver: ResizeObserver | undefined;
     if (autoplay) {
-      const rect = container.getBoundingClientRect();
-      // threshold=80 (the hover-driven default) is tuned for a real cursor
-      // moving across a large desktop viewport. On a small mobile card the
-      // whole figure-8 path only spans a fraction of that distance, so a
-      // fixed 80px threshold barely ever triggers near the curve's slow
-      // turning points, then fires in a rapid burst through its fast
-      // midsection -- reading as choppy/uneven rather than a smooth drift.
-      // Scaling it to the container's own size keeps triggering paced
-      // evenly regardless of how small the card is.
-      engine.threshold = Math.min(rect.width, rect.height) * 0.18;
-      engine.startAuto(figureEightDriver(rect.width, rect.height));
+      const applyRect = (rect: DOMRectReadOnly | DOMRect) => {
+        // threshold=80 (the hover-driven default) is tuned for a real cursor
+        // moving across a large desktop viewport. On a small mobile card the
+        // whole figure-8 path only spans a fraction of that distance, so a
+        // fixed 80px threshold barely ever triggers near the curve's slow
+        // turning points, then fires in a rapid burst through its fast
+        // midsection -- reading as choppy/uneven rather than a smooth drift.
+        // Scaling it to the container's own size keeps triggering paced
+        // evenly regardless of how small the card is.
+        engine.threshold = Math.min(rect.width, rect.height) * 0.18;
+        engine.startAuto(figureEightDriver(rect.width, rect.height));
+      };
+
+      applyRect(container.getBoundingClientRect());
+
+      // A plain one-time getBoundingClientRect() at mount can catch the
+      // container mid-reflow -- e.g. before a webfont swap finishes resizing
+      // its text, or while a parent Reveal/motion wrapper is still settling
+      // its layout -- and the old window-resize listener below only reacts
+      // to viewport WIDTH changes, never to the container's own size
+      // changing for some other reason. That combination is what let the
+      // drift silently end up using a stale/zero-ish size that only got
+      // corrected once an actual window resize happened to fire, reading as
+      // "sometimes it just doesn't show up, then starts working." A
+      // ResizeObserver catches every real size change of the container
+      // itself, whatever the cause.
+      resizeObserver = new ResizeObserver(([entry]) => {
+        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+          applyRect(entry.contentRect);
+        }
+      });
+      resizeObserver.observe(container);
+
       // Loops continuously while the card is on screen, pauses off-screen
       // so it isn't animating (and burning battery) somewhere unseen.
       observer = new IntersectionObserver(
@@ -316,6 +339,7 @@ export function ImageTrail({ items, variant = 1, autoplay = false, className }: 
     return () => {
       window.removeEventListener("resize", handleResize);
       observer?.disconnect();
+      resizeObserver?.disconnect();
       engine.destroy();
     };
   }, [items, variant, autoplay]);
