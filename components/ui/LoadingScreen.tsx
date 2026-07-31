@@ -38,9 +38,23 @@ export function LoadingScreen() {
       window.addEventListener("load", markLoaded, { once: true });
     }
 
+    // window's "load" event waits for EVERY resource on the page -- every
+    // image, every font, the WebGL chunks for the lanyard/galleries -- to
+    // finish. On a slow or flaky mobile connection, one slow request can
+    // hold this up well past what anyone would wait for a loading spinner,
+    // and everything gated behind it (this screen's own progress reaching
+    // 100%, and downstream effects like the Work page's money-rain
+    // entrance, which explicitly waits for "app loaded" before firing)
+    // just never happens -- reading as the page silently hanging, or an
+    // entrance animation that "didn't even fire." A hard ceiling means the
+    // spinner always resolves within a few seconds no matter what's still
+    // loading in the background.
+    const fallback = setTimeout(markLoaded, 5000);
+
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("load", markLoaded);
+      clearTimeout(fallback);
     };
   }, []);
 
