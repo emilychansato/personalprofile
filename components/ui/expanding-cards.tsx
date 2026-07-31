@@ -265,12 +265,16 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         const columns = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
         return { gridTemplateColumns: columns };
       } else {
-        // Back down to 5fr -- the 8fr bump was sized to fit the preview
-        // photo that used to sit at the bottom of the active card's content.
-        // Now that the photo's gone, 8fr left a block of empty space below
-        // the pill where the photo used to be. Content is back to eyebrow +
-        // title + description + pill, so the original 5fr share fits it.
-        const rows = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
+        // fr-based row sizing (5fr/1fr, and 8fr before that) always divides
+        // up the ul's own fixed h-[600px] -- so no matter how short the
+        // active card's actual content is, the row itself still claims that
+        // fixed share of 600px, leaving dead space below the pill. Switched
+        // to "auto" so the active row hugs its real content height instead;
+        // collapsed rows get a fixed 64px, just enough for the sideways
+        // spine label. The ul's own height is now auto on mobile too (see
+        // className below) so the whole panel shrinks to fit instead of
+        // padding out to a fixed total.
+        const rows = items.map((_, index) => (index === activeIndex ? "auto" : "64px")).join(" ");
         return { gridTemplateRows: rows };
       }
     }, [activeIndex, items, isDesktop]);
@@ -284,7 +288,7 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         className={cn(
           "w-full max-w-6xl gap-3",
           "grid",
-          "h-[600px] md:h-[500px]",
+          "h-auto md:h-[500px]",
           "transition-[grid-template-columns,grid-template-rows] duration-500 ease-out",
           className
         )}
