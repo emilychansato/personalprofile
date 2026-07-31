@@ -68,7 +68,11 @@ const pinyonScript = Pinyon_Script({
   display: "swap",
 });
 
-const siteUrl = "https://emilychansato.com";
+// emilychansato.com doesn't resolve yet (no DNS set up) -- every og:image /
+// og:url meta tag was pointing at a domain that doesn't exist, so link
+// previews (iMessage, etc.) silently failed to fetch the image. Using the
+// real live Vercel URL until the custom domain is actually connected.
+const siteUrl = "https://personalprofile-lovat.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
