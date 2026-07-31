@@ -98,6 +98,12 @@ export function ArchivalFragments() {
   const [showDachshundHint, setShowDachshundHint] = useState(false);
   const dachshundButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Was a one-shot reveal -- flash once, 2s after scrolling into view, then
+  // observer.disconnect() so it could never fire again. Scroll past it
+  // faster than that 2s window (easy to do on a phone) and it was gone for
+  // good, with nothing left to indicate the button was tappable at all. Now
+  // repeats on an interval the whole time it's on screen, and pauses (rather
+  // than permanently stopping) once it scrolls out of view.
   useEffect(() => {
     const hoverCapable = window.matchMedia("(hover: hover)").matches;
     if (hoverCapable) return;
@@ -105,17 +111,27 @@ export function ArchivalFragments() {
     const button = miffyButtonRef.current;
     if (!button) return;
 
-    let revealTimeout: ReturnType<typeof setTimeout>;
-    let hideTimeout: ReturnType<typeof setTimeout>;
+    let revealTimeout: ReturnType<typeof setTimeout> | undefined;
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+    let flashInterval: ReturnType<typeof setInterval> | undefined;
+
+    const flashOnce = () => {
+      setShowMobileHint(true);
+      hideTimeout = setTimeout(() => setShowMobileHint(false), 1800);
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           revealTimeout = setTimeout(() => {
-            setShowMobileHint(true);
-            hideTimeout = setTimeout(() => setShowMobileHint(false), 4000);
+            flashOnce();
+            flashInterval = setInterval(flashOnce, 4000);
           }, 2000);
-          observer.disconnect();
+        } else {
+          clearTimeout(revealTimeout);
+          clearTimeout(hideTimeout);
+          clearInterval(flashInterval);
+          setShowMobileHint(false);
         }
       },
       { threshold: 0.6 }
@@ -126,6 +142,7 @@ export function ArchivalFragments() {
       observer.disconnect();
       clearTimeout(revealTimeout);
       clearTimeout(hideTimeout);
+      clearInterval(flashInterval);
     };
   }, []);
 
@@ -136,17 +153,27 @@ export function ArchivalFragments() {
     const button = dachshundButtonRef.current;
     if (!button) return;
 
-    let revealTimeout: ReturnType<typeof setTimeout>;
-    let hideTimeout: ReturnType<typeof setTimeout>;
+    let revealTimeout: ReturnType<typeof setTimeout> | undefined;
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+    let flashInterval: ReturnType<typeof setInterval> | undefined;
+
+    const flashOnce = () => {
+      setShowDachshundHint(true);
+      hideTimeout = setTimeout(() => setShowDachshundHint(false), 1800);
+    };
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           revealTimeout = setTimeout(() => {
-            setShowDachshundHint(true);
-            hideTimeout = setTimeout(() => setShowDachshundHint(false), 4000);
+            flashOnce();
+            flashInterval = setInterval(flashOnce, 4000);
           }, 2000);
-          observer.disconnect();
+        } else {
+          clearTimeout(revealTimeout);
+          clearTimeout(hideTimeout);
+          clearInterval(flashInterval);
+          setShowDachshundHint(false);
         }
       },
       { threshold: 0.6 }
@@ -157,6 +184,7 @@ export function ArchivalFragments() {
       observer.disconnect();
       clearTimeout(revealTimeout);
       clearTimeout(hideTimeout);
+      clearInterval(flashInterval);
     };
   }, []);
 

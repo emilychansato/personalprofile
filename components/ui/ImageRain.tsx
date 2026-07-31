@@ -122,13 +122,6 @@ export function ImageRain({
     engine.gravity.y = gravityScale;
     engineRef.current = engine;
 
-    const resize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    };
-    resize();
-    window.addEventListener("resize", resize);
-
     const ground = Matter.Bodies.rectangle(window.innerWidth / 2, window.innerHeight + 40, window.innerWidth * 2, 80, {
       isStatic: true,
     });
@@ -137,6 +130,27 @@ export function ImageRain({
       isStatic: true,
     });
     Matter.Composite.add(engine.world, [ground, leftWall, rightWall]);
+
+    // The ground/wall bodies above are positioned once, from whatever
+    // window.innerWidth/innerHeight happen to be at mount. Mobile browsers
+    // fire a "resize" event just from the address bar showing/hiding as the
+    // page scrolls -- the old version of this function only resized the
+    // canvas's own pixel buffer on that event, never moved the ground/walls
+    // to match. If the viewport height then changed (address bar toggling
+    // shortly after the money rain had already started falling), the floor
+    // stayed wherever it was originally, no longer lined up with the
+    // canvas's new visible bottom -- bills would land floating mid-canvas
+    // with dead empty space below them, reading as the animation randomly
+    // stopping partway instead of a normal landing.
+    const resize = () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      Matter.Body.setPosition(ground, { x: window.innerWidth / 2, y: window.innerHeight + 40 });
+      Matter.Body.setPosition(leftWall, { x: -40, y: window.innerHeight / 2 });
+      Matter.Body.setPosition(rightWall, { x: window.innerWidth + 40, y: window.innerHeight / 2 });
+    };
+    resize();
+    window.addEventListener("resize", resize);
 
     imagesRef.current = images.map((source) => {
       const isObject = typeof source === "object";
