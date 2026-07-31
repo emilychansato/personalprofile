@@ -6,6 +6,16 @@ import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
 import { MomentsPreviewCard } from "@/components/sections/MomentsPreviewCard";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
 
+// Real photography only — worlds without a real photo yet simply have no
+// photo inset, matching the mockup's folders (none of which use a fake
+// stand-in image). Desktop-only now: the mobile card layout doesn't have
+// room for it without reintroducing the clipping/awkward-space issues that
+// got this pulled once already.
+const WORLD_PHOTO: Partial<Record<string, string>> = {
+  karate: "/worlds/karate-podium.jpg",
+  speaking: "/worlds/speaking/team-stage.jpg",
+};
+
 // Soft neutral-warm palette — light pink, beige, light brown, taupe, and a
 // warm off-white — chosen after several rounds of side-by-side comparison
 // (see the palette-comparison artifacts from that session). Deliberately
@@ -92,6 +102,7 @@ const cardItems: CardItem[] = worlds.map((world) => {
     title: world.title,
     kicker: world.kicker,
     description: isDraft ? `Coming soon — ${world.summary}` : world.summary,
+    imgSrc: WORLD_PHOTO[world.slug],
     linkHref: `/worlds/${world.slug}`,
     theme: {
       panel: theme.panel,

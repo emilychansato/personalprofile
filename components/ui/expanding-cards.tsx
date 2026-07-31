@@ -31,6 +31,10 @@ export interface CardItem {
   /** One-word theme, e.g. world.kicker ("Discipline") — expanded eyebrow. */
   kicker: string;
   description: string;
+  /** Omit for worlds without real photography yet. Desktop-only insert --
+   * mobile has no room for it without the clipping/dead-space issues that
+   * got it pulled there before. */
+  imgSrc?: string;
   linkHref: string;
   /** Exact per-item color overrides (literal hex from the Stitch mockup)
    * — falls back to the site's own tokens if omitted. */
@@ -219,6 +223,19 @@ function CardPanel({
                 </svg>
               </MagneticLink>
             </div>
+
+            {/* Desktop-only -- the mobile version of this card doesn't have
+                the vertical room for a photo without either clipping it or
+                leaving dead space where it used to sit (both tried and
+                reverted already), so hidden below sm entirely. */}
+            {item.imgSrc && (
+              // eslint-disable-next-line @next/next/no-img-element -- external photo URL
+              <img
+                src={item.imgSrc}
+                alt={item.title}
+                className="hidden border border-black/10 object-cover sm:mt-6 sm:block sm:h-32 sm:w-48"
+              />
+            )}
           </div>
         </article>
       </div>
@@ -248,13 +265,12 @@ export const ExpandingCards = React.forwardRef<HTMLUListElement, ExpandingCardsP
         const columns = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
         return { gridTemplateColumns: columns };
       } else {
-        // Bumped from 5fr to 8fr on mobile -- the active card's content
-        // (eyebrow, title, description, pill, and the preview photo) was
-        // taller than the 5fr share left it, so the photo (last in the
-        // stack) was getting clipped by the panel's own overflow-hidden.
-        // Collapsed rows only need to show a spine label sideways, so they
-        // can afford to give up a bit more room to the active one.
-        const rows = items.map((_, index) => (index === activeIndex ? "8fr" : "1fr")).join(" ");
+        // Back down to 5fr -- the 8fr bump was sized to fit the preview
+        // photo that used to sit at the bottom of the active card's content.
+        // Now that the photo's gone, 8fr left a block of empty space below
+        // the pill where the photo used to be. Content is back to eyebrow +
+        // title + description + pill, so the original 5fr share fits it.
+        const rows = items.map((_, index) => (index === activeIndex ? "5fr" : "1fr")).join(" ");
         return { gridTemplateRows: rows };
       }
     }, [activeIndex, items, isDesktop]);
