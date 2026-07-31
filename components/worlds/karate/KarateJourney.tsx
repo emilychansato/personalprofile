@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Special_Elite } from "next/font/google";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { journeyEntries } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
@@ -64,6 +65,18 @@ export function KarateJourney() {
   useEffect(() => setMounted(true), []);
   const showFallback = mounted && reducedMotion;
 
+  // The caption below the gallery ("Scroll, drag, or use arrow keys...") was
+  // easy to miss entirely -- people looked at the gallery, didn't realize it
+  // was interactive, and moved on without ever finding the timeline. This is
+  // a much harder-to-miss swipe cue laid directly over the gallery itself;
+  // dismissed the instant someone actually touches/clicks/scrolls it, with a
+  // timed fallback in case they never do.
+  const [showSwipeHint, setShowSwipeHint] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => setShowSwipeHint(false), 4500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <section className="py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
@@ -94,7 +107,11 @@ export function KarateJourney() {
               <JourneyFallback />
             </div>
           ) : (
-            <div className={cn(styles.frame, "noise")}>
+            <div
+              className={cn(styles.frame, "noise")}
+              onPointerDown={() => setShowSwipeHint(false)}
+              onWheel={() => setShowSwipeHint(false)}
+            >
               <div style={{ height: "560px" }}>
                 <CircularGallery
                   items={journeyEntries.map((entry) => ({ image: entry.photo, text: entry.galleryText }))}
@@ -107,6 +124,24 @@ export function KarateJourney() {
                 />
               </div>
               <div className={styles.vignette} aria-hidden />
+              {showSwipeHint && (
+                <motion.div
+                  aria-hidden
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ delay: 0.4, duration: 0.5 }}
+                  className="font-caption pointer-events-none absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-3 text-[13px] tracking-widest text-[#f2e9d8] uppercase"
+                >
+                  <motion.span animate={{ x: [0, -8, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
+                    ‹
+                  </motion.span>
+                  This is a timeline — swipe
+                  <motion.span animate={{ x: [0, 8, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
+                    ›
+                  </motion.span>
+                </motion.div>
+              )}
             </div>
           )}
         </div>

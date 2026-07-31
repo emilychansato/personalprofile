@@ -381,6 +381,11 @@ class App {
   viewport!: Viewport;
   isDown = false;
   start = 0;
+  startY = 0;
+  // null until a touch gesture has moved enough to tell whether it's meant
+  // as a horizontal drag through the gallery or a normal vertical page
+  // scroll that just happens to start on top of it.
+  lockedAxis: "x" | "y" | null = null;
   raf = 0;
 
   boundOnResize!: () => void;
@@ -464,19 +469,49 @@ class App {
 
   onTouchDown = (e: MouseEvent | TouchEvent) => {
     this.isDown = true;
+    this.lockedAxis = "touches" in e ? null : "x";
     this.scroll.position = this.scroll.current;
     this.start = "touches" in e ? e.touches[0].clientX : e.clientX;
+    this.startY = "touches" in e ? e.touches[0].clientY : 0;
   };
 
   onTouchMove = (e: MouseEvent | TouchEvent) => {
     if (!this.isDown) return;
     const x = "touches" in e ? e.touches[0].clientX : e.clientX;
+
+    // A touch gesture doesn't declare its direction until it's actually
+    // moved a few pixels -- this used to assume every touch over the
+    // gallery was meant to drag it horizontally, which fought the
+    // browser's own vertical page scroll on any touch that started on top
+    // of the gallery (the "glitches out" behavior on mobile). Wait for a
+    // real direction to emerge before doing anything.
+    if ("touches" in e && this.lockedAxis === null) {
+      const y = e.touches[0].clientY;
+      const dx = Math.abs(this.start - x);
+      const dy = Math.abs(this.startY - y);
+      if (dx < 6 && dy < 6) return;
+      this.lockedAxis = dx > dy ? "x" : "y";
+      if (this.lockedAxis === "y") {
+        // Vertical intent -- hand this gesture back to the page's own
+        // scroll entirely and stop tracking it as a drag.
+        this.isDown = false;
+        return;
+      }
+    }
+
+    if ("touches" in e && this.lockedAxis === "x") {
+      // Only suppress the page's native scroll once we're sure this touch
+      // is meant for the gallery, not a moment before.
+      e.preventDefault();
+    }
+
     const distance = (this.start - x) * (this.scrollSpeed * 0.025);
     this.scroll.target = (this.scroll.position ?? this.scroll.current) + distance;
   };
 
   onTouchUp = () => {
     this.isDown = false;
+    this.lockedAxis = null;
     this.onCheck();
   };
 
@@ -546,8 +581,15 @@ class App {
     window.addEventListener("mousedown", this.onTouchDown);
     window.addEventListener("mousemove", this.onTouchMove);
     window.addEventListener("mouseup", this.onTouchUp);
-    window.addEventListener("touchstart", this.onTouchDown);
-    window.addEventListener("touchmove", this.onTouchMove);
+    // touchstart is scoped to the container only (not window) -- bound to
+    // window, ANY touch anywhere on the page (scrolling past this section,
+    // tapping something else entirely) started dragging this gallery.
+    // touchmove/touchend stay on window so a drag that started on the
+    // gallery keeps tracking even if the finger moves past its edges.
+    // { passive: false } on touchmove is required for onTouchMove's
+    // conditional e.preventDefault() (see the axis-lock there) to work.
+    this.container.addEventListener("touchstart", this.onTouchDown, { passive: true });
+    window.addEventListener("touchmove", this.onTouchMove, { passive: false });
     window.addEventListener("touchend", this.onTouchUp);
     this.container.addEventListener("keydown", this.onKeyDown);
   }
@@ -559,7 +601,7 @@ class App {
     window.removeEventListener("mousedown", this.onTouchDown);
     window.removeEventListener("mousemove", this.onTouchMove);
     window.removeEventListener("mouseup", this.onTouchUp);
-    window.removeEventListener("touchstart", this.onTouchDown);
+    this.container.removeEventListener("touchstart", this.onTouchDown);
     window.removeEventListener("touchmove", this.onTouchMove);
     window.removeEventListener("touchend", this.onTouchUp);
     this.container.removeEventListener("keydown", this.onKeyDown);

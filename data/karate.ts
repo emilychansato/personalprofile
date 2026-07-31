@@ -136,21 +136,21 @@ export const karateStats: KarateStat[] = [
 
 export const journeyEntries: JourneyEntry[] = [
   {
+    year: 2018,
+    title: "First Canada Open Title",
+    era: "beginnings",
+    // Photo placement is provisional — Emily's photos aren't matched to their
+    // real moments yet and titles/years will be corrected once she does.
+    photo: "/worlds/karate/timeline-2.jpg",
+    galleryText: "2018 — First Canada Open",
+  },
+  {
     year: 2015,
     title: "Started Karate",
     location: "White belt",
     era: "beginnings",
-    // Photo placement is provisional — Emily's photos aren't matched to their
-    // real moments yet and titles/years will be corrected once she does.
     photo: "/worlds/karate/timeline-1.jpg",
     galleryText: "2015 — White Belt",
-  },
-  {
-    year: 2018,
-    title: "First Canada Open Title",
-    era: "beginnings",
-    photo: "/worlds/karate/timeline-2.jpg",
-    galleryText: "2018 — First Canada Open",
   },
   {
     year: 2022,

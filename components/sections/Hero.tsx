@@ -152,22 +152,37 @@ export function Hero() {
         </div>
       </motion.div>
 
+      {/* Was hidden entirely below sm -- mobile landed straight on the
+          folder card with nothing below it hinting there was more to see,
+          reading as an awkward dead-end. Now shown at every width; mobile
+          gets a shorter line and tighter top margin since there's less
+          vertical room to spare than on desktop. */}
       <motion.button
         onClick={() => scrollTo("#worlds")}
         aria-label="Scroll to the archive"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}
-        className="relative z-10 mt-16 hidden items-center gap-3 self-center text-foreground-subtle sm:flex"
+        className="relative z-10 mt-8 flex items-center gap-3 self-center text-foreground-subtle sm:mt-16"
       >
         <motion.span
-          className="h-10 w-px bg-border-strong"
+          className="h-6 w-px bg-border-strong sm:h-10"
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ delay: 1.3, duration: 0.6 }}
           style={{ transformOrigin: "top" }}
         />
-        <span className="font-caption text-[11px]">Scroll</span>
+        {/* Gentle continuous nudge once the entrance settles -- same idle
+            "this is alive, scroll it" cue as the Work Chronology's own arrow
+            nudge, just vertical here since this points down instead of
+            sideways. */}
+        <motion.span
+          className="font-caption text-[11px]"
+          animate={{ y: [0, 4, 0] }}
+          transition={{ delay: 1.9, duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        >
+          Scroll
+        </motion.span>
       </motion.button>
     </section>
   );
