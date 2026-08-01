@@ -125,6 +125,9 @@ function FormalFallback({ open }: { open: boolean }) {
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const { showToast } = useToast();
+  // Was firing on the "prefer email? →" reveal click -- moved to actually
+  // sending the form, same moment TextBubbleComposer plays its own sound.
+  const sendAudioRef = useRef<HTMLAudioElement>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -136,6 +139,7 @@ function FormalFallback({ open }: { open: boolean }) {
         body: JSON.stringify({ name, email, subject, message, source: "email" }),
       });
       if (!res.ok) throw new Error("Failed to send");
+      sendAudioRef.current?.play().catch(() => {});
       setSent(true);
     } catch {
       showToast("Couldn't send that — try again?");
@@ -145,6 +149,7 @@ function FormalFallback({ open }: { open: boolean }) {
   };
 
   return (
+    <>
     <AnimatePresence>
       {open && (
         <motion.div
@@ -210,6 +215,8 @@ function FormalFallback({ open }: { open: boolean }) {
         </motion.div>
       )}
     </AnimatePresence>
+    <audio ref={sendAudioRef} src="/audio/prefer%20email.mp3" preload="auto" className="hidden" />
+    </>
   );
 }
 
@@ -222,7 +229,6 @@ export function Contact() {
   // user navigated away (mid-conversation, bubble still open). This forces
   // the composer back to its "shoot me a text" resting state either way.
   const [resetKey, setResetKey] = useState(0);
-  const emailAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const onPageShow = (e: PageTransitionEvent) => {
@@ -249,21 +255,12 @@ export function Contact() {
             <TextBubbleComposer key={resetKey} />
             <button
               type="button"
-              onClick={() =>
-                setShowFormal((v) => {
-                  const next = !v;
-                  // Only on reveal, not on collapse -- a sound on every
-                  // toggle (open AND close) would get old fast.
-                  if (next) emailAudioRef.current?.play().catch(() => {});
-                  return next;
-                })
-              }
+              onClick={() => setShowFormal((v) => !v)}
               className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
             >
               prefer email? →
             </button>
             <FormalFallback open={showFormal} />
-            <audio ref={emailAudioRef} src="/audio/prefer%20email.mp3" preload="auto" className="hidden" />
           </div>
         </Reveal>
 
