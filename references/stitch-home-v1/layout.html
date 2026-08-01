@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emily Chan-Sato | Digital Archive</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=IBM+Plex+Mono:wght@300;400;500;600&amp;family=Libre+Franklin:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#d4c78f",
+                        "on-primary-container": "#706637",
+                        "secondary": "#9a4150",
+                        "outline": "#7b776a",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed": "#f1e3a9",
+                        "tertiary-fixed": "#f2e0c8",
+                        "inverse-primary": "#d4c78f",
+                        "tertiary-fixed-dim": "#d5c4ad",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#fe90a0",
+                        "surface-container-low": "#f6f3f2",
+                        "surface": "#fcf9f8",
+                        "on-error": "#ffffff",
+                        "on-secondary-container": "#782636",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-high": "#eae7e7",
+                        "on-primary-fixed-variant": "#4f471b",
+                        "secondary-fixed-dim": "#ffb2bb",
+                        "background": "#fcf9f8",
+                        "secondary-fixed": "#ffd9dc",
+                        "error-container": "#ffdad6",
+                        "on-primary-fixed": "#211b00",
+                        "inverse-on-surface": "#f3f0f0",
+                        "tertiary": "#695d4a",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#303030",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#400011",
+                        "on-surface-variant": "#4a473b",
+                        "tertiary-container": "#f4e2ca",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-tertiary-fixed-variant": "#504534",
+                        "outline-variant": "#ccc6b7",
+                        "primary-container": "#f3e5ab",
+                        "on-secondary-fixed-variant": "#7c2a3a",
+                        "surface-container-highest": "#e4e2e1",
+                        "on-background": "#1b1c1c",
+                        "on-tertiary-container": "#716451",
+                        "surface-container": "#f0eded",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#685e31",
+                        "on-tertiary-fixed": "#231a0c",
+                        "primary": "#685e31",
+                        "surface-variant": "#e4e2e1",
+                        "brand-burgundy": "#5e1224",
+                        "brand-manila": "#f3e5ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-overlap": "-12px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Playfair Display"],
+                        "label-sm": ["IBM Plex Mono"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "metadata": ["IBM Plex Mono"],
+                        "body-md": ["Libre Franklin"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "metadata": ["10px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @media (prefers-reduced-motion: no-preference) {
+            body {
+                background-color: #fcf9f8;
+                background-image: url("https://www.transparenttextures.com/patterns/felt.png");
+                color: #1b1c1c;
+            }
+
+            .manila-grain {
+                background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+            }
+
+            .cardstock-texture {
+                background-image: url("https://www.transparenttextures.com/patterns/cardboard-flat.png");
+            }
+
+            .tape-accent {
+                background: rgba(243, 229, 171, 0.4);
+                backdrop-filter: blur(1px);
+                transform: rotate(-3deg);
+                box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            }
+
+            .paper-stack {
+                box-shadow: 2px 2px 0px 0px #ccc6b7, 4px 4px 0px 0px #e4e2e1;
+            }
+
+            .folder-tab {
+                clip-path: polygon(0% 100%, 15% 0%, 85% 0%, 100% 100%);
+                transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s ease, box-shadow 0.4s ease;
+            }
+
+            .typewriter {
+                font-family: 'IBM Plex Mono', monospace;
+                line-height: 1.8;
+            }
+
+            /* Entrance Animations */
+            @keyframes fadeUp {
+                from { transform: translateY(30px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            @keyframes scatterIn {
+                from { transform: translateY(100px) rotate(15deg); opacity: 0; }
+                to { transform: translateY(0) rotate(var(--orig-rotation)); opacity: 1; }
+            }
+
+            @keyframes tabSlideUp {
+                from { transform: translateY(20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+
+            @keyframes scanline {
+                0% { top: 0%; opacity: 0; }
+                5% { opacity: 0.1; }
+                50% { opacity: 0.2; }
+                95% { opacity: 0.1; }
+                100% { top: 100%; opacity: 0; }
+            }
+
+            @keyframes subtleFloat {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-5px); }
+            }
+
+            @keyframes wiggle {
+                0%, 100% { transform: rotate(var(--orig-rotation)); }
+                25% { transform: rotate(calc(var(--orig-rotation) + 2deg)); }
+                75% { transform: rotate(calc(var(--orig-rotation) - 2deg)); }
+            }
+
+            .animate-fade-up {
+                animation: fadeUp 1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            }
+
+            .animate-scatter {
+                animation: scatterIn 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+            }
+
+            .animate-tab-reveal {
+                animation: tabSlideUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) both;
+            }
+
+            .scanline-effect::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                width: 100%;
+                height: 2px;
+                background: rgba(255, 255, 255, 0.3);
+                box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+                animation: scanline 4s linear infinite;
+                pointer-events: none;
+            }
+
+            .float-element {
+                animation: subtleFloat 4s ease-in-out infinite;
+            }
+
+            .hover-wiggle:hover {
+                animation: wiggle 0.5s ease-in-out infinite;
+            }
+
+            .btn-click:active {
+                transform: scale(0.96);
+            }
+
+            .folder-container:hover .folder-tab-active {
+                transform: translateY(-8px);
+                filter: brightness(1.1);
+                box-shadow: 0 -10px 15px -3px rgba(0, 0, 0, 0.1);
+            }
+
+            .custom-cursor {
+                width: 20px;
+                height: 20px;
+                border: 1px solid #5e1224;
+                border-radius: 50%;
+                position: fixed;
+                pointer-events: none;
+                z-index: 9999;
+                transition: transform 0.1s ease;
+            }
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="font-body-md selection:bg-brand-burgundy selection:text-white overflow-x-hidden">
+<div class="custom-cursor hidden md:block" id="cursor"></div>
+<!-- Navigation -->
+<header class="bg-surface dark:bg-surface-dim text-on-surface flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 border-b border-outline-variant fixed top-0 z-50 transition-all duration-300">
+<div class="font-headline-lg text-headline-lg font-bold text-on-surface">Emily Chan-Sato</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-primary dark:text-primary-fixed-dim font-bold transition-colors hover:text-secondary" href="#">Archive</a>
+<a class="text-on-surface-variant font-label-sm hover:text-secondary transition-colors" href="#dossier">Indices</a>
+<a class="text-on-surface-variant font-label-sm hover:text-secondary transition-colors" href="#contact">Contact</a>
+</nav>
+<button class="md:hidden p-2">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</header>
+<main class="pt-24">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-margin-mobile md:px-margin-desktop py-20">
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] select-none">
+<h1 class="text-[40vw] font-headline-lg font-extrabold tracking-tighter leading-none">SATO</h1>
+</div>
+<div class="relative z-10 w-full max-w-5xl">
+<div class="bg-brand-manila p-8 md:p-16 rounded-lg relative manila-grain shadow-xl rotate-[-1deg] border border-black/5 animate-fade-up">
+<div class="absolute -top-10 left-12 h-10 w-48 bg-brand-manila folder-tab flex items-center justify-center border-t border-x border-black/5">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Volume I // 2026</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 items-end">
+<div class="md:col-span-7 animate-fade-up" style="animation-delay: 0.2s;">
+<h2 class="font-headline-lg text-[4rem] md:text-[6rem] leading-[0.9] tracking-tighter italic mb-8">
+                            Creative<br/>
+<span class="not-italic font-bold uppercase block -mt-4">Portfolio</span>
+</h2>
+<div class="flex items-center gap-4 border-t border-black/20 pt-6">
+<span class="font-label-sm text-label-sm">ARCHIVE NO. 94-24</span>
+<span class="font-label-sm text-label-sm text-brand-burgundy font-bold uppercase">Restricted Access</span>
+</div>
+</div>
+<div class="md:col-span-5 relative animate-fade-up" style="animation-delay: 0.4s;">
+<div class="relative bg-white p-3 pb-12 shadow-lg rotate-3 transform hover:rotate-0 transition-all duration-500 cursor-zoom-in group">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 w-20 h-6 tape-accent"></div>
+<img class="w-full aspect-square object-cover grayscale brightness-95 contrast-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZNx9DeneBRi8BL0eSD4OkveHBhU_81omxzKIqCwVIWw7jhuzOBLQU5c4xARtk0X3u5L7Q8eC7zUMvFxTpiG2n73PlDGNbF_sd-9LHqe9SDkcPvty3O28buZ2-qL0P3RbJwRQzCIWxYOLJvGoZ5xmDsA70Qn7cSFgx-C-v_XFTUITTf3hqugc1EehDHPhkUPF7VgYa5V9iCAy8wbBNyRHhD--w4B3B9EIQSezW-2AiDZ6DzCo3oC0ekqYMhDSG7qBqP5JrkcEV71c"/>
+<div class="mt-4 font-label-sm text-center italic text-on-surface-variant">Subj: ECS_PRIMARY_01</div>
+</div>
+<div class="mt-8 bg-[#fdfcf0] p-6 paper-stack rotate-[-2deg] max-w-[280px] ml-auto animate-fade-up" style="animation-delay: 0.6s;">
+<div class="material-symbols-outlined absolute -top-3 -right-3 text-slate-400 rotate-45 float-element" style="font-variation-settings: 'FILL' 0;">attach_file</div>
+<p class="typewriter text-sm text-on-surface-variant">
+                                "Discipline isn't a mood; it's a structural necessity for the soul."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Narrative Section -->
+<section class="py-24 bg-surface-container-low/50 relative">
+<div class="max-w-3xl mx-auto px-margin-mobile">
+<div class="bg-white p-12 md:p-20 shadow-sm border border-outline-variant relative">
+<div class="absolute top-8 right-12 font-metadata text-metadata opacity-40">ITEM REF: 008-COLLECTOR</div>
+<h3 class="font-headline-lg text-headline-lg mb-12 italic border-b border-outline-variant pb-4">The Collector's Note</h3>
+<div class="space-y-6 typewriter text-body-md text-on-surface-variant">
+<p>I'm an incoming Grade 12 student with a curiosity that outweighs my storage capacity. This archive isn't just a record of achievements; it's a mapping of movements, from the precision of a karate kata to the cadence of public speech.</p>
+<p>What you see here is a curation of 'Volumes'. Each section represents a world I inhabit—sometimes simultaneously. I believe in the tactile nature of digital spaces—that pixels should feel like paper and interfaces should invite discovery rather than just consumption.</p>
+<p class="pt-8 border-t border-outline-variant italic">Emily Chan-Sato</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Dossier Index -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop overflow-hidden bg-surface-container-low" id="dossier">
+<div class="max-w-6xl mx-auto">
+<div class="flex items-center gap-6 mb-16">
+<span class="h-[1px] flex-grow bg-outline-variant"></span>
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.4em] text-on-surface-variant">MY WORLDS INDEX</h2>
+<span class="h-[1px] flex-grow bg-outline-variant"></span>
+</div>
+<div class="relative flex h-[700px] w-full rounded-sm shadow-2xl border border-black/10">
+<!-- Folder 1: Karate -->
+<div class="folder-container group relative flex-1 min-w-[64px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:flex-[6] bg-[#f2e7c3] cardstock-texture z-10 -ml-4 first:ml-0 shadow-[-5px_0_15px_rgba(0,0,0,0.1)] animate-tab-reveal" style="animation-delay: 0.1s;">
+<div class="folder-tab-active absolute -top-8 left-0 w-48 h-8 bg-[#f2e7c3] folder-tab border-t border-x border-black/10 flex items-center px-6 shadow-[-2px_-2px_5px_rgba(0,0,0,0.05)]">
+<span class="font-metadata text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/80">01 // KARATE</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-[#e8dbb0] border-r border-black/5 shadow-[inset_-2px_0_10px_rgba(0,0,0,0.05)] flex items-center justify-center">
+<div class="rotate-[-90deg] whitespace-nowrap font-metadata text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant/70">ARCHIVE LOG</div>
+</div>
+<div class="ml-16 p-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<span class="font-metadata text-xs text-brand-burgundy font-bold block mb-4">CODE_001 // DRIFT</span>
+<h4 class="font-headline-lg text-5xl mb-8 italic text-on-surface">The Way of the Hand</h4>
+<div class="max-w-md space-y-6">
+<p class="text-on-surface-variant text-body-md leading-relaxed">A decade of discipline captured in sharp movements and mental fortitude.</p>
+<a class="font-label-sm text-brand-burgundy border-b-2 border-brand-burgundy/40 hover:border-brand-burgundy pb-1 inline-flex items-center transition-all group/link" href="#">DIVE DEEPER <span class="material-symbols-outlined text-sm ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Folder 2: Speaking -->
+<div class="folder-container group relative flex-1 min-w-[64px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:flex-[6] bg-[#e4e2e1] cardstock-texture z-20 -ml-4 shadow-[-5px_0_15px_rgba(0,0,0,0.1)] animate-tab-reveal" style="animation-delay: 0.2s;">
+<div class="folder-tab-active absolute -top-8 left-0 w-48 h-8 folder-tab border-t border-x border-black/10 flex items-center px-6 shadow-[-2px_-2px_5px_rgba(0,0,0,0.05)] bg-brand-burgundy">
+<span class="font-metadata text-[10px] font-bold tracking-widest uppercase text-white">02 // SPEAKING</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-[#dcd9d9] border-r border-black/5 shadow-[inset_-2px_0_10px_rgba(0,0,0,0.05)] flex items-center justify-center">
+<div class="rotate-[-90deg] whitespace-nowrap font-metadata text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant/70">SIGNAL</div>
+</div>
+<div class="ml-16 p-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<span class="font-metadata text-xs text-secondary font-bold block mb-4">CODE_002 // RESONANCE</span>
+<h4 class="font-headline-lg text-5xl mb-8 italic text-on-surface">Vocal Resonance</h4>
+<div class="max-w-md space-y-6">
+<p class="text-on-surface-variant text-body-md leading-relaxed">Commanding stages and shaping narratives through the power of articulation.</p>
+<a class="font-label-sm text-brand-burgundy border-b-2 border-brand-burgundy/40 hover:border-brand-burgundy pb-1 inline-flex items-center transition-all group/link" href="#">DIVE DEEPER <span class="material-symbols-outlined text-sm ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Folder 3: Work -->
+<div class="folder-container group relative flex-1 min-w-[64px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:flex-[6] bg-[#d5c4ad] cardstock-texture z-30 -ml-4 shadow-[-5px_0_15px_rgba(0,0,0,0.1)] animate-tab-reveal" style="animation-delay: 0.3s;">
+<div class="folder-tab-active absolute -top-8 left-0 w-48 h-8 bg-[#d5c4ad] folder-tab border-t border-x border-black/10 flex items-center px-6 shadow-[-2px_-2px_5px_rgba(0,0,0,0.05)]">
+<span class="font-metadata text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/80">03 // WORK</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-[#c8b7a0] border-r border-black/5 shadow-[inset_-2px_0_10px_rgba(0,0,0,0.05)] flex items-center justify-center">
+<div class="rotate-[-90deg] whitespace-nowrap font-metadata text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant/80">FIELD NOTES</div>
+</div>
+<div class="ml-16 p-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<span class="font-metadata text-xs text-on-tertiary-fixed-variant font-bold block mb-4">CODE_003 // CONDUCT</span>
+<h4 class="font-headline-lg text-5xl mb-8 italic text-on-surface">Professional Conduct</h4>
+<div class="max-w-md space-y-6">
+<p class="text-on-surface-variant text-body-md leading-relaxed">Strategic projects and collaborative efforts at the intersection of technology.</p>
+<a class="font-label-sm text-brand-burgundy border-b-2 border-brand-burgundy/40 hover:border-brand-burgundy pb-1 inline-flex items-center transition-all group/link" href="#">DIVE DEEPER <span class="material-symbols-outlined text-sm ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Folder 4: Creating -->
+<div class="folder-container group relative flex-1 min-w-[64px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:flex-[6] bg-[#1e1e1e] cardstock-texture z-40 -ml-4 shadow-[-5px_0_15px_rgba(0,0,0,0.3)] animate-tab-reveal" style="animation-delay: 0.4s;">
+<div class="folder-tab-active absolute -top-8 left-0 w-48 h-8 bg-[#1e1e1e] folder-tab border-t border-x border-white/10 flex items-center px-6 shadow-[-2px_-2px_5px_rgba(0,0,0,0.2)]">
+<span class="font-metadata text-[10px] font-bold tracking-widest uppercase text-white/60">04 // CREATING</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-black border-r border-white/10 shadow-[inset_-2px_0_10px_rgba(255,255,255,0.02)] flex items-center justify-center">
+<div class="rotate-[-90deg] whitespace-nowrap font-metadata text-[11px] font-bold tracking-[0.2em] uppercase text-white/40">VOID REPLIES</div>
+</div>
+<div class="ml-16 p-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<span class="font-metadata text-xs text-primary-fixed-dim font-bold block mb-4">CODE_004 // FALLING</span>
+<h4 class="font-headline-lg text-5xl mb-8 italic text-surface">Digital Alchemy</h4>
+<div class="max-w-md space-y-6">
+<p class="text-surface/70 text-body-md leading-relaxed">Exploring the tactile nature of pixels and the intersection of code and aesthetics.</p>
+<a class="font-label-sm text-primary-fixed-dim border-b-2 border-primary-fixed-dim/40 hover:border-primary-fixed-dim pb-1 inline-flex items-center transition-all group/link" href="#">DIVE DEEPER <span class="material-symbols-outlined text-sm ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+<!-- Folder 5: School -->
+<div class="folder-container group relative flex-1 min-w-[64px] transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:flex-[6] bg-[#fcf9f2] cardstock-texture z-50 -ml-4 shadow-[-10px_0_30px_rgba(0,0,0,0.15)] animate-tab-reveal" style="animation-delay: 0.5s;">
+<div class="folder-tab-active absolute -top-8 left-0 w-48 h-8 bg-[#fcf9f2] folder-tab border-t border-x border-black/10 flex items-center px-6 shadow-[-2px_-2px_5px_rgba(0,0,0,0.05)]">
+<span class="font-metadata text-[10px] font-bold tracking-widest uppercase text-on-surface-variant/80">05 // SCHOOL</span>
+</div>
+<div class="absolute inset-y-0 left-0 w-16 bg-[#f5f1e6] border-r border-black/5 shadow-[inset_-2px_0_10px_rgba(0,0,0,0.05)] flex items-center justify-center">
+<div class="rotate-[-90deg] whitespace-nowrap font-metadata text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant/70">AFTER WORK</div>
+</div>
+<div class="ml-16 p-16 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+<span class="font-metadata text-xs text-brand-burgundy font-bold block mb-4">CODE_005 // ACADEMIA</span>
+<h4 class="font-headline-lg text-5xl mb-8 italic text-on-surface">Scholastic Pursuit</h4>
+<div class="max-w-md space-y-6">
+<p class="text-on-surface-variant text-body-md leading-relaxed">Navigating the final year of secondary education with a focus on research.</p>
+<a class="font-label-sm text-brand-burgundy border-b-2 border-brand-burgundy/40 hover:border-brand-burgundy pb-1 inline-flex items-center transition-all group/link" href="#">DIVE DEEPER <span class="material-symbols-outlined text-sm ml-2 group-hover/link:translate-x-1 transition-transform">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Off the Record -->
+<section class="py-24 bg-on-surface text-surface overflow-hidden">
+<div class="px-margin-desktop mb-12 flex justify-between items-end">
+<div>
+<span class="font-label-sm text-primary-fixed-dim uppercase tracking-[0.2em]">Off the Record</span>
+<h2 class="font-headline-lg text-4xl mt-2 italic">Moments in Transit</h2>
+</div>
+<div class="hidden md:flex gap-4">
+<button class="p-2 border border-surface/20 rounded-full hover:bg-surface/10 transition-all btn-click">
+<span class="material-symbols-outlined">west</span>
+</button>
+<button class="p-2 border border-surface/20 rounded-full hover:bg-surface/10 transition-all btn-click">
+<span class="material-symbols-outlined">east</span>
+</button>
+</div>
+</div>
+<div class="flex gap-4 px-margin-mobile md:px-margin-desktop overflow-x-auto no-scrollbar py-8">
+<div class="flex-none w-72 md:w-96 relative group">
+<div class="absolute inset-x-0 -top-4 flex justify-around opacity-40">
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+</div>
+<div class="bg-zinc-900 p-2 aspect-[3/4] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAji_x3sLGEphgTTOhuKEH9-a2GE71Yo_fZR9FEDzKZd0bI5Uttp49pcozlcFQUCQH_GAupMMbTCs8LdwtEkj41Hu_LUVK1FhpcPDVmg-2c4RqdWbCS6ElnLjwvcfoYMt3xKvjnPjExxmV2PV7j6A0gdgoOpnzyW30MJshcgcX_Q1qfSr_Mb255--6AHx51PCrtS-rmGRzLnMXZgGyoU2cfFL9Hm1lbIzIPgsNGrfIl3cMG24a0F3xkHKA1srF_xuWmplmDcbksRSc"/>
+</div>
+<div class="absolute inset-x-0 -bottom-4 flex justify-around opacity-40">
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+<div class="w-4 h-6 bg-black border-x border-white/20"></div>
+</div>
+</div>
+<div class="flex-none w-72 md:w-96 relative group">
+<div class="bg-zinc-900 p-2 aspect-[3/4] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9u176TNh3RFZSYoWZVNTVV5AnJz6BKtcu1Rdgtbnzo8PUBk3MYQ7Ppjpea1MZ7tY88J0HHnkOuHIPykEtdkbk7pLlJwXN9Mi1xYIlIQh3wJ-HaoI33cbK2uRDJieR_snKDtB5FrNqOwE72qjVSc9nklf2SIdaBzORdUIu2NtrPr6WXJVLKBnHO7A03opPhfsV-6hhRLVqrcGa5BA1SpE_XzjUlR-aL6qTnucInN7KAkrtUYxDiYGnF2dNNrMELtgrYIbrpWdFuZU"/>
+</div>
+</div>
+<div class="flex-none w-72 md:w-96 relative group">
+<div class="bg-zinc-900 p-2 aspect-[3/4] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+<img class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcqD-1j0MlFKJHiVxeQan-IpyKBmmJ4GiwO-XipMhgr4m2GN1L48Ovfl2Mw2SDFNVU1JmCakQm_lEFZUjxp7p3DcPEM-7jp747qNVWUpK5aYj-gbHRDlp77G3lZmuMxrrS1s7EuoFyzwwjYOiM7MzTU55h8JsfTt0NzqJQo2kGGfj3ndJwYQXgelSmuvUXmgTkPX3QanmQwpIQDfK1VNefvDZUtQQMU9y5FQKO3Jx0rtupXdWD30DWRqNym5MHuxp1KkrTlHUoiO4"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact: Archival Fragments -->
+<section class="py-24 bg-surface-container-low/30 overflow-hidden">
+<div class="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-6 mb-16">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.4em] text-on-surface-variant">Archival Fragments</h2>
+<span class="h-[1px] flex-grow bg-outline-variant"></span>
+<span class="font-metadata text-metadata opacity-40">BOX_REF: MISC_04</span>
+</div>
+<div class="relative h-[500px] md:h-[400px] flex flex-wrap items-center justify-center gap-12 md:gap-24">
+<div class="absolute -top-8 left-[10%] w-16 h-16 z-20 pointer-events-none opacity-80 float-element" style="animation-delay: 0.5s;">
+<div class="w-full h-full" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIPSIlajz1y5s2M1djRDAI-ebV9xKevwOQ7UsHT_7V7teaXxedZTR3kKbUJ4IAv6247T0yJxHOg3omSExMktz4kotQmKxZRS3W_WjcIr3arKAeysrTEJGShwsj-krK7NCv0SXSr2JwXsA6dDBFs24IXE_KOgqHvNI3m9RgZ7hUKnYD1SzJGuUau4e-2fxZ12_4L6QxJ66ssCfbEyQI380zUCuB4aCjYZBpVI6FZC4aaAjiapQj1BvwXyydxLy_kvVmFbwGmVOu_uA'); background-size: 300%; background-position: 85% 15%;"></div>
+</div>
+<!-- Little Joys Card -->
+<div class="relative bg-[#fdfcf0] p-8 w-64 shadow-lg border border-black/5 paper-stack animate-scatter hover-wiggle cursor-pointer group" style="--orig-rotation: -2deg; animation-delay: 0.1s;">
+<div class="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;"></div>
+<h3 class="font-metadata text-[10px] uppercase tracking-widest mb-4 text-brand-burgundy border-b border-brand-burgundy/20 pb-2">Little Joys // Log</h3>
+<ul class="typewriter text-sm space-y-2 text-on-surface-variant">
+<li>• Fresh Matcha</li>
+<li>• Rainy Days in Vancouver</li>
+<li>• The perfect kata</li>
+<li>• Ink on heavy paper</li>
+</ul>
+</div>
+<!-- Fun Facts Sticky Note -->
+<div class="relative bg-brand-manila p-6 w-48 shadow-md manila-grain animate-scatter hover-wiggle cursor-pointer group" style="--orig-rotation: 3deg; animation-delay: 0.2s;">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 w-16 h-6 tape-accent opacity-40 transition-transform group-hover:scale-110"></div>
+<h3 class="font-metadata text-[10px] uppercase font-bold mb-3">Quick Intel</h3>
+<div class="space-y-3 font-body-md text-xs italic leading-relaxed text-on-surface">
+<p>— Fluent in 3 languages</p>
+<p>— Started working at 13</p>
+<p>— Night owl by design</p>
+</div>
+</div>
+<!-- Polaroid -->
+<div class="relative bg-white p-3 pb-10 shadow-xl w-56 animate-scatter hover-wiggle cursor-zoom-in group" style="--orig-rotation: -1deg; animation-delay: 0.3s;">
+<div class="bg-zinc-900 aspect-square overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img alt="Analog Camera" class="w-full h-full object-cover opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqSnyWMFTd9kGWKeOFfw2yDxa5_zlrEnID2JcUzfB-LBV7rxcjG9oDWf3uiuuqydMLsA0kewoGSPBtZHz8y7ZQti-rteWn4eSUjARb6pU3P46lQDhES63ShS5TY1HquzLVzxuel-a2ToA7krHvjUNrNMkSFqmQFhpZsABgQJ5iZ6PF2ibrsWElPMYISG3z1nA3ZbYD9g__Wg0TIS_257tih0x9ExdsxtAKoaOFHsqLgQm1a6DTKZxD69Ky_wh_tPZXoqXFip3ejWU"/>
+</div>
+<div class="mt-4 font-metadata text-[9px] text-center uppercase tracking-tighter text-on-surface-variant/60">OBSESSION_REF: ANALOG_01</div>
+<div class="absolute -top-2 -right-2 float-element">
+<span class="material-symbols-outlined text-slate-400 rotate-45 group-hover:text-secondary group-hover:scale-125 transition-all">push_pin</span>
+</div>
+</div>
+<!-- Rotation Card -->
+<div class="relative bg-white p-2 pb-8 shadow-xl w-48 animate-scatter hover-wiggle cursor-zoom-in group" style="--orig-rotation: 4deg; animation-delay: 0.4s;">
+<div class="absolute -top-4 left-4 w-12 h-12 z-10 pointer-events-none float-element" style="animation-delay: 1s;">
+<div class="w-full h-full opacity-90" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIPSIlajz1y5s2M1djRDAI-ebV9xKevwOQ7UsHT_7V7teaXxedZTR3kKbUJ4IAv6247T0yJxHOg3omSExMktz4kotQmKxZRS3W_WjcIr3arKAeysrTEJGShwsj-krK7NCv0SXSr2JwXsA6dDBFs24IXE_KOgqHvNI3m9RgZ7hUKnYD1SzJGuUau4e-2fxZ12_4L6QxJ66ssCfbEyQI380zUCuB4aCjYZBpVI6FZC4aaAjiapQj1BvwXyydxLy_kvVmFbwGmVOu_uA'); background-size: 400%; background-position: 10% 10%;"></div>
+</div>
+<div class="bg-surface-container-highest aspect-square overflow-hidden">
+<img alt="Current Rotation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhi-E7VKeh9zSjxFt30j1gbtOqBEldh1E-7MIheCXHuJ1ZOv0AC47yxX8QexU760RTzbu9YHGcrwvSlPiY1oHANLT-xjN2gggx72MQOHmpOYnD0mBmkMB80MWO3Y3u47qDKHM3cXgpFkBSqOONiAkDmvXVB9kfW9CQZlWL24GtALWjfUYUYDA2CBrHxGxndasvt0BhVZkArgtGVbdvUtxwwSActWsguf5WwQe3yhCbr56akwvLdLpGfcFuIkH4RTLMBwNE9CBMG90"/>
+</div>
+<div class="mt-3 font-metadata text-[10px] text-center uppercase tracking-widest text-on-surface-variant/70">Now Playing // Rotation</div>
+<div class="absolute -bottom-8 -right-3 bg-brand-manila p-2 shadow-md rotate-[-3deg] manila-grain border border-black/5 z-30 group-hover:scale-105 transition-transform">
+<p class="typewriter text-[10px] italic text-on-surface">current fav song</p>
+</div>
+</div>
+<!-- Future Wishes Card -->
+<div class="relative bg-[#fdfcf0] p-6 w-56 shadow-lg border border-black/5 paper-stack animate-scatter hover-wiggle cursor-pointer group" style="--orig-rotation: 2deg; animation-delay: 0.5s;">
+<div class="absolute top-0 left-0 w-full h-full opacity-[0.05] pointer-events-none" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 15px 15px;"></div>
+<h3 class="font-metadata text-[10px] uppercase tracking-widest mb-3 text-brand-burgundy border-b border-brand-burgundy/20 pb-2">FUTURE WISHES // LOG</h3>
+<ul class="typewriter text-[11px] space-y-1 text-on-surface-variant">
+<li>- somehow find a golden retriever x dachshund</li>
+<li>- yogurt prices drop</li>
+<li>- [placeholder for etc]</li>
+</ul>
+<div class="absolute -top-2 -left-2 float-element" style="animation-delay: 1.5s;">
+<span class="material-symbols-outlined text-slate-400 rotate-[-45deg] text-sm group-hover:text-secondary group-hover:scale-125 transition-all">push_pin</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Weekly Dispatch -->
+<section class="py-12 bg-surface-container-low/50 overflow-hidden border-t border-outline-variant">
+<div class="max-w-6xl mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-6 mb-12">
+<h2 class="font-label-sm text-label-sm uppercase tracking-[0.4em] text-on-surface-variant">Weekly Dispatch</h2>
+<span class="h-[1px] flex-grow bg-outline-variant"></span>
+<span class="font-metadata text-metadata opacity-40">VOL_01 // ISSUE_42</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-6">
+<div class="md:col-span-7 relative">
+<div class="relative mx-auto rotate-[-3deg] max-w-4xl hover-wiggle cursor-crosshair transition-transform duration-700" style="--orig-rotation: -3deg;">
+<div class="relative z-10">
+<img alt="Vintage Camera Frame" class="w-full h-auto drop-shadow-2xl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ShTBt_vBXuWN02MhFuKVnrU90Ru659J6-WEGWzGjx5dAbwbAFCHWsaCRpTw3bK1DSEs_y2y5jdTh3rCZY6RYgM9jKGJSgnq9e5ppblH5LnLtukk_OTs7ZNgI6zhTnIlxz3hQ5UEsi_0v08gQ3CnG2kkUvixlk-5AdjzgS-feLVIcyHRni-ohsCQ6MZIXFOTqMonFxbmFaUSJJ0hdsrn3WjSwdzYgSpimu66L_f-1ZETbmR8VhXy7FFdSYbtWl3SvCLeJLptYpBw"/>
+</div>
+<div class="absolute top-[13%] left-[6%] w-[33%] h-[24%] z-0 overflow-hidden bg-black scanline-effect">
+<img alt="Weekly Highlight" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfXBpw9yTXByGzBiDTFa68nB6c6T9Jmneb6J4ORlf7oVsvd0YNJPrwp6_vml7xmZWxGdWr6dqZ2CWvf6ocxkjFnOmo7UZJg8nKVYRN49MbZbk6SMhvuJECgHSYYTpK8L1Efi-wyLhYCyiORuPCEzkLlx2Y1kAa1yVRPBTs4wRc53YG8N1Zu6iUhLzdL3KzbtIMYuTAbZy0OYkYQyW2dBbOIhp0VX9NaEmv6ecGe3EgkuY6ZchTnTBqbIIbUUO8myzHqtIhuGkkfJ8"/>
+<div class="absolute inset-0 pointer-events-none border border-white/20 flex items-center justify-center">
+<div class="w-4 h-4 border-t border-l border-white/40 absolute top-2 left-2"></div>
+<div class="w-4 h-4 border-t border-r border-white/40 absolute top-2 right-2"></div>
+<div class="w-4 h-4 border-b border-l border-white/40 absolute bottom-2 left-2"></div>
+<div class="w-4 h-4 border-b border-r border-white/40 absolute bottom-2 right-2"></div>
+</div>
+</div>
+<div class="absolute -bottom-8 left-0 w-full px-4 flex justify-between items-center z-20">
+<span class="font-metadata text-[10px] uppercase tracking-widest text-on-surface-variant/60">REF_IMG: ARCHIVE_2026_07_25</span>
+<span class="font-metadata text-[10px] uppercase tracking-widest text-brand-burgundy font-bold">[ LIVE VIEW ]</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 space-y-8 animate-fade-up">
+<div class="bg-brand-manila p-8 shadow-lg rotate-2 manila-grain border border-black/5 relative">
+<div class="absolute -top-3 left-8 w-24 h-6 tape-accent opacity-50"></div>
+<h3 class="font-metadata text-xs font-bold uppercase mb-4 border-b border-black/10 pb-2">Specimen Label: 042</h3>
+<p class="typewriter text-body-md text-on-surface-variant italic mb-6">
+                            "Item 042 // Weekly Highlight: Finding the right light in the archives."
+                        </p>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-black/10 gap-6">
+<div>
+<span class="block font-metadata text-[9px] uppercase text-on-surface-variant/60">Date</span>
+<span class="font-label-sm text-xs">2026.07.25</span>
+</div>
+<div>
+<span class="block font-metadata text-[9px] uppercase text-on-surface-variant/60">Status</span>
+<span class="font-label-sm text-xs text-brand-burgundy font-bold">Curated</span>
+</div>
+</div>
+</div>
+<div class="pl-4 border-l-2 border-outline-variant">
+<p class="text-on-surface-variant text-sm leading-relaxed italic">
+                            A recurring log of visual discoveries and structural observations from the ongoing digitization of the Sato family archives.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Inquiry Section -->
+<section class="py-32 px-margin-mobile md:px-margin-desktop" id="contact">
+<div class="max-w-4xl mx-auto bg-brand-manila/30 p-12 md:p-20 border border-outline-variant rounded-sm relative manila-grain">
+<div class="absolute -top-6 left-12 bg-brand-burgundy text-white px-6 py-2 font-label-sm text-sm uppercase tracking-widest animate-fade-up">Form: 042-INQUIRY</div>
+<h2 class="font-headline-lg text-headline-lg mb-4 bg-brand-burgundy text-white p-4 rounded-sm animate-fade-up" style="animation-delay: 0.1s;">Archive Inquiry</h2>
+<p class="font-label-sm text-on-surface-variant mb-12 animate-fade-up" style="animation-delay: 0.2s;">Submit a request for record access or collaboration proposals.</p>
+<form class="space-y-10 animate-fade-up" style="animation-delay: 0.3s;">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="space-y-2">
+<label class="font-label-sm text-xs uppercase text-on-surface-variant block">Full Legal Name</label>
+<input class="w-full bg-transparent border-b-2 border-black/10 focus:border-brand-burgundy focus:ring-0 px-0 py-2 transition-colors font-body-md" placeholder="John Doe" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-xs uppercase text-on-surface-variant block">Affiliation/Agency</label>
+<input class="w-full bg-transparent border-b-2 border-black/10 focus:border-brand-burgundy focus:ring-0 px-0 py-2 transition-colors font-body-md" placeholder="Archives Dept." type="text"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-xs uppercase text-on-surface-variant block">Nature of Inquiry</label>
+<select class="w-full bg-transparent border-b-2 border-black/10 focus:border-brand-burgundy focus:ring-0 px-0 py-2 transition-colors font-body-md appearance-none">
+<option>Collaboration Request</option>
+<option>Speaking Engagement</option>
+<option>Record Access Permit</option>
+<option>General Correspondence</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-sm text-xs uppercase text-on-surface-variant block">Detailed Request Description</label>
+<textarea class="w-full bg-transparent border-b-2 border-black/10 focus:border-brand-burgundy focus:ring-0 px-0 py-2 transition-colors font-body-md resize-none" placeholder="Type your message here..." rows="4"></textarea>
+</div>
+<div class="flex justify-end pt-8">
+<button class="bg-brand-burgundy text-white px-12 py-4 font-headline-lg italic text-xl hover:scale-[1.02] transition-all shadow-lg active:scale-95 hover:bg-secondary btn-click overflow-hidden relative group" type="submit">
+<span class="relative z-10">Submit Inquiry</span>
+<div class="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-dim text-on-tertiary-container dark:text-tertiary-fixed-dim w-full py-12 px-margin-mobile md:px-margin-desktop border-t-2 border-outline-variant shadow-inner">
+<div class="flex flex-col md:flex-row justify-between items-end w-full gap-8">
+<div class="space-y-4">
+<div class="font-label-sm text-label-sm uppercase tracking-widest font-bold">EMILY CHAN-SATO ARCHIVES</div>
+<p class="font-metadata text-metadata max-w-md opacity-60">© 1994-2024 EMILY CHAN-SATO ARCHIVES. ALL RIGHTS RESERVED. [RESTRICTED ACCESS]</p>
+</div>
+<nav class="flex gap-8">
+<a class="text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-opacity font-label-sm text-xs uppercase" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-opacity font-label-sm text-xs uppercase" href="#">Dossier Index</a>
+<a class="text-on-surface-variant opacity-80 hover:text-secondary hover:opacity-100 transition-opacity font-label-sm text-xs uppercase" href="#">Site Map</a>
+</nav>
+</div>
+</footer>
+<script>
+    const cursor = document.getElementById('cursor');
+    if (cursor) {
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+    }
+
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('py-2', 'bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+            header.classList.remove('py-4', 'bg-surface');
+        } else {
+            header.classList.remove('py-2', 'bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+            header.classList.add('py-4', 'bg-surface');
+        }
+    });
+
+    const dossierItems = document.querySelectorAll('#dossier .folder-container');
+    dossierItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            dossierItems.forEach(other => {
+                if(other !== item) other.style.opacity = '0.7';
+            });
+        });
+        item.addEventListener('mouseleave', () => {
+            dossierItems.forEach(other => {
+                other.style.opacity = '1';
+            });
+        });
+    });
+
+    // Intersection Observer for animations on scroll
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animate-active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-fade-up, .animate-scatter, .animate-tab-reveal').forEach(el => {
+        observer.observe(el);
+    });
+</script>
+</body></html>
