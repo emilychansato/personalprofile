@@ -24,6 +24,11 @@ function TextBubbleComposer() {
   const send = async () => {
     if (!message.trim()) return;
     setPhase("sending");
+    // Playing this right on tap instead of after the fetch resolves --
+    // waiting on the network round-trip first made the sound noticeably lag
+    // behind the tap itself. A real text app's send sound isn't gated on
+    // server confirmation either; it's an immediate response to the action.
+    sendAudioRef.current?.play().catch(() => {});
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -31,7 +36,6 @@ function TextBubbleComposer() {
         body: JSON.stringify({ message, name: name.trim() || undefined, source: "text" }),
       });
       if (!res.ok) throw new Error("Failed to send");
-      sendAudioRef.current?.play().catch(() => {});
       setTimeout(() => setPhase("sent"), 450);
     } catch {
       showToast("Couldn't send that — try again?");
