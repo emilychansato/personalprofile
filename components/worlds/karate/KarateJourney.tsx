@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { Special_Elite } from "next/font/google";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { journeyEntries } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -65,16 +65,49 @@ export function KarateJourney() {
   useEffect(() => setMounted(true), []);
   const showFallback = mounted && reducedMotion;
 
-  // The caption below the gallery ("Scroll, drag, or use arrow keys...") was
-  // easy to miss entirely -- people looked at the gallery, didn't realize it
-  // was interactive, and moved on without ever finding the timeline. This is
-  // a much harder-to-miss swipe cue laid directly over the gallery itself;
-  // dismissed the instant someone actually touches/clicks/scrolls it, with a
-  // timed fallback in case they never do.
-  const [showSwipeHint, setShowSwipeHint] = useState(true);
+  // Was a one-shot reveal that dismissed permanently on the first touch/
+  // scroll/click anywhere on the gallery -- on mobile, a finger just
+  // passing over the gallery on its way to scrolling the PAGE past this
+  // section counted as a dismiss, so this often vanished before anyone
+  // consciously registered it, with no way back short of a reload. Same
+  // repeating-flash fix as the Miffy/dachshund mobile hints in
+  // ArchivalFragments: flashes on an interval the whole time the gallery is
+  // in view, pausing (not permanently stopping) once it scrolls out.
+  const [showSwipeHint, setShowSwipeHint] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const timer = setTimeout(() => setShowSwipeHint(false), 4500);
-    return () => clearTimeout(timer);
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    let flashInterval: ReturnType<typeof setInterval> | undefined;
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+
+    const flashOnce = () => {
+      setShowSwipeHint(true);
+      hideTimeout = setTimeout(() => setShowSwipeHint(false), 2200);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          flashOnce();
+          flashInterval = setInterval(flashOnce, 5000);
+        } else {
+          clearTimeout(hideTimeout);
+          clearInterval(flashInterval);
+          setShowSwipeHint(false);
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(frame);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(hideTimeout);
+      clearInterval(flashInterval);
+    };
   }, []);
 
   return (
@@ -84,8 +117,12 @@ export function KarateJourney() {
           <span className="font-caption text-[11px] text-primary">The Journey</span>
         </Reveal>
         <Reveal delay={0.05}>
+          {/* Baking "swipe through" into this permanent, normal-sized intro
+              line instead of relying on the tiny caption below the gallery
+              or a hint overlay that can fade before it's ever seen -- this
+              text is always there at a size that already reads fine. */}
           <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-            2015 to 2026 — from a first white belt to a third national title.
+            2015 to 2026 — swipe through the years, from a first white belt to a third national title.
           </p>
         </Reveal>
 
@@ -107,11 +144,7 @@ export function KarateJourney() {
               <JourneyFallback />
             </div>
           ) : (
-            <div
-              className={cn(styles.frame, "noise")}
-              onPointerDown={() => setShowSwipeHint(false)}
-              onWheel={() => setShowSwipeHint(false)}
-            >
+            <div ref={frameRef} className={cn(styles.frame, "noise")}>
               <div style={{ height: "560px" }}>
                 <CircularGallery
                   items={journeyEntries.map((entry) => ({ image: entry.photo, text: entry.galleryText }))}
