@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
@@ -19,6 +19,7 @@ function TextBubbleComposer() {
   const [message, setMessage] = useState("");
   const [name, setName] = useState("");
   const { showToast } = useToast();
+  const sendAudioRef = useRef<HTMLAudioElement>(null);
 
   const send = async () => {
     if (!message.trim()) return;
@@ -30,6 +31,7 @@ function TextBubbleComposer() {
         body: JSON.stringify({ message, name: name.trim() || undefined, source: "text" }),
       });
       if (!res.ok) throw new Error("Failed to send");
+      sendAudioRef.current?.play().catch(() => {});
       setTimeout(() => setPhase("sent"), 450);
     } catch {
       showToast("Couldn't send that — try again?");
@@ -107,6 +109,10 @@ function TextBubbleComposer() {
           </motion.p>
         )}
       </AnimatePresence>
+      {/* Hidden, no visible player -- same click-to-play-a-real-<audio>
+          pattern already used for Miffy's song in ArchivalFragments.
+          Filename has spaces, so the src needs them percent-encoded. */}
+      <audio ref={sendAudioRef} src="/audio/shoot%20me%20a%20text.mp3" preload="auto" className="hidden" />
     </div>
   );
 }
@@ -216,6 +222,7 @@ export function Contact() {
   // user navigated away (mid-conversation, bubble still open). This forces
   // the composer back to its "shoot me a text" resting state either way.
   const [resetKey, setResetKey] = useState(0);
+  const emailAudioRef = useRef<HTMLAudioElement>(null);
 
   useEffect(() => {
     const onPageShow = (e: PageTransitionEvent) => {
@@ -242,12 +249,21 @@ export function Contact() {
             <TextBubbleComposer key={resetKey} />
             <button
               type="button"
-              onClick={() => setShowFormal((v) => !v)}
+              onClick={() =>
+                setShowFormal((v) => {
+                  const next = !v;
+                  // Only on reveal, not on collapse -- a sound on every
+                  // toggle (open AND close) would get old fast.
+                  if (next) emailAudioRef.current?.play().catch(() => {});
+                  return next;
+                })
+              }
               className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase underline decoration-1 underline-offset-4 transition-colors hover:text-primary"
             >
               prefer email? →
             </button>
             <FormalFallback open={showFormal} />
+            <audio ref={emailAudioRef} src="/audio/prefer%20email.mp3" preload="auto" className="hidden" />
           </div>
         </Reveal>
 
