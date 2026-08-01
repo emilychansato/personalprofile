@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { momentsPreview } from "@/data/worlds";
 import { ImageTrail } from "@/components/ui/ImageTrail";
@@ -84,9 +85,21 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
           <span className="font-caption text-[11px] text-[#8f7579] transition-colors duration-300 ease-out group-hover:text-[#f2d9dd]">
             View all
           </span>
-          <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#f2d9dd] text-[#5c2a34] transition-transform duration-300 ease-out group-hover:scale-[1.08]">
+          {/* The hover-driven scale/color feedback below never fires on
+              touch (no such thing as a resting hover state), so on mobile
+              this arrow sat completely still -- nothing hinted it was a
+              link to another whole page. trailMode is already this
+              component's own touch-vs-hover signal (reused from the photo
+              trail above); when it's "auto" there's no hover to rely on,
+              so this pulses continuously as the at-rest attention cue
+              instead. Desktop keeps the original hover-only behavior. */}
+          <motion.span
+            animate={trailMode === "auto" ? { scale: [1, 1.12, 1] } : undefined}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#f2d9dd] text-[#5c2a34] transition-transform duration-300 ease-out group-hover:scale-[1.08]"
+          >
             <ArrowRight size={18} />
-          </span>
+          </motion.span>
         </span>
       </div>
     </Link>
