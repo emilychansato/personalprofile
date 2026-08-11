@@ -24,6 +24,37 @@ function FolderTilt({ children }: { children: React.ReactNode }) {
   );
 }
 
+// A CTA meant to actually get clicked, not just acknowledged -- a filled
+// primary-color button with a continuous outward ping (an infinite
+// box-shadow ring, like a notification pulse) plus a bouncing arrow, so it
+// stays visually "alive" even before a visitor hovers it. Scale-up on
+// hover/tap on top of that for the direct-interaction moment.
+function VisitSiteButton({ href, label }: { href: string; label: string }) {
+  return (
+    <motion.a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative inline-flex items-center gap-2 bg-primary px-6 py-3 font-caption text-[11px] font-bold tracking-widest text-primary-foreground uppercase"
+      animate={{
+        boxShadow: [
+          "0 0 0 0 rgba(89,13,42,0.45)",
+          "0 0 0 10px rgba(89,13,42,0)",
+          "0 0 0 0 rgba(89,13,42,0)",
+        ],
+      }}
+      transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+      whileHover={{ scale: 1.06 }}
+      whileTap={{ scale: 0.97 }}
+    >
+      <span>{label}</span>
+      <motion.span aria-hidden animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity }}>
+        ↗
+      </motion.span>
+    </motion.a>
+  );
+}
+
 // Ref.36 replacement hover for the two non-anchor folder cards -- a soft
 // scale-up with a primary-color glow pulse, spring-eased, so it still reads
 // as genuinely animated rather than a flattened plain hover.
@@ -153,7 +184,7 @@ export function CreatingArchive() {
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">Loc: /Creating/Drawer_04</span>
-            <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 02 confirmed</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 03 confirmed</span>
           </div>
         </Reveal>
 
@@ -215,16 +246,9 @@ export function CreatingArchive() {
                 </p>
               </div>
 
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <span className="font-caption text-[10px] text-foreground-subtle">5-day team capstone</span>
-                <a
-                  href="https://www.firstday.space/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-caption text-[10px] text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                >
-                  firstday.space ↗
-                </a>
+                <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
               </div>
             </FolderCard>
             </FolderTilt>
@@ -340,15 +364,50 @@ export function CreatingArchive() {
             </GlowPulseCard>
           </Reveal>
 
+          {/* P-03 — the karate training log, third confirmed, real project.
+              No screenshot or video asset yet (noted in-card), so it keeps
+              PlaceholderFrame for now instead of the video treatment P-01
+              got once one exists. */}
           <Reveal delay={0.14}>
             <GlowPulseCard>
-            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Filing pending" rotate="-rotate-1">
-              <PlaceholderFrame label="Reserved" aspect="aspect-[4/3]" />
-              <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
-                Same drawer, next slot.
+            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Karate Log" rotate="-rotate-1">
+              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+                <div>
+                  <h3 className="font-serif text-2xl text-foreground">Karate Training Log</h3>
+                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">Personal project (name TBD)</p>
+                </div>
+                <span className="font-caption text-[10px] text-primary">In beta</span>
+              </div>
+
+              <PlaceholderFrame label="Screenshot pending" aspect="aspect-[4/3]" className="mt-6" />
+
+              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+                Building this website is what got me teaching myself to code, and karate is what I pointed
+                it at first. I&rsquo;ve trained and competed for over eleven years, and there was no real
+                training log built for a sport this size, especially not around here, so I built one for
+                myself, my club, and my teammates to actually use.
               </p>
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
+
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                Eleven years of competing does not come with constant motivation. I went through real
+                stretches without it: stress, expectations, a full year where I stepped away entirely. Coming
+                back changed what I wanted this app to be. One tab, Unfiltered, is just open space to log how
+                you&rsquo;re actually feeling that day, a journal entry with no structure and no filter. A lot
+                of the athletes I know go through the same thing with nowhere to put it.
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                Another section, Why I Do It, is a journal entry you write once and keep coming back to: the
+                reason you train, saved somewhere you&rsquo;ll actually see it again. The app also links out
+                to research on athlete burnout and motivation, an average-mood display, and resources like
+                therapist directories, things I think would have helped me back then too.
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+                <span className="font-caption text-[10px] text-foreground-subtle">
+                  Deployed, still actively edited
+                </span>
+                <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
               </div>
             </FolderCard>
             </GlowPulseCard>
