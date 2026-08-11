@@ -265,7 +265,9 @@ export function CreatingArchive() {
               />
 
               <p className="mt-6 text-lg leading-relaxed text-foreground">
-                A platform that gathers trial days and drop-in sessions across the GTA into one searchable
+                Given five days and one prompt, how can we reduce the barriers keeping youth from
+                participating in local activities, organizations, and support systems? We built FirstDay: a
+                platform that gathers trial days and drop-in sessions across the GTA into one searchable
                 place, so trying something new doesn&rsquo;t depend on already knowing someone on the inside.
               </p>
 
@@ -333,8 +335,8 @@ export function CreatingArchive() {
                   <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
                 </div>
                 <div>
-                  <span className="font-serif block text-2xl text-primary italic">44→68%</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">margin at scale</span>
+                  <span className="font-serif block text-2xl text-primary italic">$700+</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">revenue, week 1</span>
                 </div>
                 <div>
                   <span className="font-serif block text-2xl text-primary italic">$2,500</span>
