@@ -222,14 +222,6 @@ function FolderCard({ index, hovered, onHover, tab, rotate, className, children 
   );
 }
 
-const SAMPLE_QUESTIONS = [
-  "Would people still act morally if no one was watching?",
-  "Are we born with a purpose, or is it up to ourselves to find it?",
-  "Is it worse to do harm or to allow harm?",
-  "If aliens visited Earth, what would they think is the strangest human behavior?",
-  "To what extent does admiring or idolizing someone become harmful to ourselves?",
-];
-
 export function CreatingArchive() {
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -254,7 +246,8 @@ export function CreatingArchive() {
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
-                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
+                  <div className="mt-2 h-1 w-14 bg-primary" />
+                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
                     Western Ivey Summer Business Program, Team Capstone
                   </p>
                 </div>
@@ -271,23 +264,27 @@ export function CreatingArchive() {
                 className="mt-6 aspect-[1920/932] w-full border border-border-subtle object-cover"
               />
 
-              <p className="mt-6 text-base leading-relaxed text-foreground-muted">
-                From August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long
-                immersion at Ivey Business School where MBA mentors and faculty walk high schoolers through real
-                venture-building: market research, financial modeling, pitching. We were placed in randomized
-                teams of five and given a capstone brief: find the barriers keeping youth from participating in
-                local activities, organizations, and support systems, then design a solution.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-foreground-muted">
-                My team built <span className="text-foreground">FirstDay</span>, a platform that gathers trial
-                days and drop-in sessions from sports teams, arts studios, tutoring programs, and community clubs
-                across the GTA into one searchable place, so trying something new doesn&rsquo;t depend on already
-                knowing someone on the inside. Users build an interest profile, get matched to nearby trial days
-                ranked by relevance and transit distance, then RSVP solo or with friends, with parental consent
-                built in for anyone under 16.
+              <p className="mt-6 text-lg leading-relaxed text-foreground">
+                A platform that gathers trial days and drop-in sessions across the GTA into one searchable
+                place, so trying something new doesn&rsquo;t depend on already knowing someone on the inside.
               </p>
 
-              <div className="mt-6 border-t border-border-subtle pt-4">
+              <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">5 days</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">team capstone</span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">5</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to a team</span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">GTA</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">wide reach</span>
+                </div>
+              </div>
+
+              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
                 <p className="font-signature text-lg text-foreground sm:text-xl">
                   &ldquo;Nobody shows up alone on Firstday.&rdquo;
                 </p>
@@ -314,7 +311,8 @@ export function CreatingArchive() {
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
-                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
+                  <div className="mt-2 h-1 w-14 bg-primary" />
+                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
                     Junior Achievement, VP of Finance
                   </p>
                 </div>
@@ -323,44 +321,10 @@ export function CreatingArchive() {
 
               <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" className="mt-6" />
 
-              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
-                In January 2026, I joined Junior Achievement&rsquo;s Company Program, a 16-week program where a
-                small team of high school students starts a real company from scratch: electing officers,
-                raising money from shareholders, building a product, and running the business through to a
-                final sale before winding it down at the end of the season. My team&rsquo;s starting point was a
-                problem we all recognized: social media, the internet, and other outside influences were
-                leaving younger people, especially elementary and high school students, with less room to build
-                their own independent, critical thinking skills.
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                So we built Mind Over Media, a deck of 50 open-ended philosophy prompts with no right answers
-                and no outside influence steering the conversation. The questions ranged from{" "}
-                <span className="text-foreground-subtle italic">
-                  [ PLACEHOLDER &mdash; fill in later ]
-                </span>
-                . I served as Vice President of Finance, building the budget and cost structure, including
-                margins that scaled from roughly 44% to 68% with volume. We priced the deck at $15 against
-                competitors charging $27 and $40, and set aside 10% of every sale for Foundry BC, a nonprofit
-                providing free youth mental health support. The whole project was built around two UN
-                Sustainable Development Goals: Good Health &amp; Well-Being, and Quality Education.
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                Within the first week of finishing production, we&rsquo;d sold over half our stock and brought
-                in more than $700 in revenue. We did turn a profit, but{" "}
-                <span className="text-foreground-subtle italic">
-                  [ PLACEHOLDER &mdash; fill in later ]
-                </span>
-                . The bigger lesson was learning to collaborate with a large team to bring a real, visible
-                product into the world, and learning what it means to take risks and work hard for it: we each
-                put in over $100 of our own money just to get the product made.
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                The project later let me apply for Junior Achievement&rsquo;s Auditory and Presentation Skills
-                Award, where I won a $2,500 scholarship award for sharing my experience in the Company Program.
-                (More of that side of things lives in the Speaking &amp; Leadership world.)
+              <p className="mt-6 text-lg leading-relaxed text-foreground">
+                A deck of 50 open-ended philosophy questions, no right answers, no outside influence steering
+                the conversation, built through Junior Achievement&rsquo;s Company Program and priced to
+                actually turn a profit.
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
@@ -373,37 +337,15 @@ export function CreatingArchive() {
                   <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">margin at scale</span>
                 </div>
                 <div>
-                  <span className="font-serif block text-2xl text-primary italic">10%</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to Foundry BC</span>
-                </div>
-              </div>
-
-              <div className="mt-4 grid grid-cols-3 gap-4">
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">50%+</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">
-                    stock sold in week 1
-                  </span>
-                </div>
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">$700+</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">in revenue</span>
-                </div>
-                <div>
                   <span className="font-serif block text-2xl text-primary italic">$2,500</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">
-                    Presentation Skills Award
-                  </span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">award won</span>
                 </div>
               </div>
 
-              <div className="mt-6 space-y-2 border-t border-border-subtle pt-6">
-                <span className="font-caption text-[9px] text-foreground-subtle">A couple cards from the deck</span>
-                {SAMPLE_QUESTIONS.map((question) => (
-                  <p key={question} className="font-signature text-lg text-foreground sm:text-xl">
-                    &ldquo;{question}&rdquo;
-                  </p>
-                ))}
+              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
+                <p className="font-signature text-lg text-foreground sm:text-xl">
+                  &ldquo;We each put in over $100 of our own money just to get the product made.&rdquo;
+                </p>
               </div>
 
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
@@ -429,7 +371,8 @@ export function CreatingArchive() {
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
-                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">Personal project, a web app</p>
+                  <div className="mt-2 h-1 w-14 bg-primary" />
+                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">In beta</span>
               </div>
@@ -439,34 +382,17 @@ export function CreatingArchive() {
                 className="mt-6 aspect-[496/886] max-h-[520px] w-full border border-border-subtle object-cover"
               />
 
-              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
-                Building this website is what got me teaching myself to code, and karate is where I decided to
-                point that new skill first, not two passions forced together, just two things I actually care
-                about landing on the same page. I&rsquo;ve trained and competed for over eleven years, and
-                there was no real training log built for a sport this size, especially not around here, so I
-                built one myself, for my club and my teammates to actually use.
+              <p className="mt-6 text-lg leading-relaxed text-foreground">
+                There was no real training log built for a sport this size, so I built one myself, for my club
+                and my teammates to actually use, five tabs deep, one of them built around the mental side of
+                the sport most training logs skip entirely.
               </p>
 
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                The app has five tabs. Dashboard gives an overview at a glance, Logs is where training
-                sessions get recorded, Comps tracks competition results, and Profile holds personal settings.
-                The fifth, Unfiltered, is the one built around the mental side of the sport specifically.
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                Eleven years of competing does not come with constant motivation. I went through real
-                stretches without it: stress, expectations, a full year where I stepped away entirely. Coming
-                back changed what I wanted that tab to be. It&rsquo;s just open space to log how you&rsquo;re
-                actually feeling that day, a journal entry with no structure and no filter. A lot of the
-                athletes I know go through the same thing with nowhere to put it.
-              </p>
-
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                Unfiltered also has a Why I Do It entry you write once and keep coming back to: the reason you
-                train, saved somewhere you&rsquo;ll actually see it again. It links out to research on
-                athlete burnout and motivation, shows an average-mood display, and lists resources like
-                therapist directories, things I think would have helped me back then too.
-              </p>
+              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
+                <p className="font-signature text-lg text-foreground sm:text-xl">
+                  &ldquo;A lot of the athletes I know go through the same thing, with nowhere to put it.&rdquo;
+                </p>
+              </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <Link
