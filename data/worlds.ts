@@ -138,18 +138,9 @@ export const worlds: World[] = [
       stats: [{ label: "Competition Finals", value: "1×" }],
       rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
     },
-    // Deliberately short and self-aware rather than invented — there isn't
-    // enough confirmed material yet for real reflective narrative the way
-    // Karate's Story section has. Says only what's true, flags the rest as
-    // unwritten instead of guessing at how it felt.
-    story: {
-      heading: "The Short Version, For Now",
-      paragraphs: [
-        "Here's what's actually true: there's a Junior Achievement program in here, a handful of presentations, a few projects I built, and a Prosper Vancouver final that still catches me off guard when I think about it.",
-        "The part where I explain what any of that actually felt like isn't written yet. Didn't want to fake it just to fill the space.",
-      ],
-      pullQuote: "Still figuring out how to tell this one.",
-    },
+    // The old "Short Version, For Now" story stub is gone — the archive
+    // cards (CreatingArchive) now carry real, confirmed narrative for all
+    // three projects, so the self-aware placeholder is redundant.
     // PLACEHOLDER — same rule as above: design scaffolding only.
     takeaways: {
       heading: "Takeaways",

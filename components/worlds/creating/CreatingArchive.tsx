@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { useTilt } from "@/hooks/useTilt";
@@ -29,7 +30,7 @@ function FolderTilt({ children }: { children: React.ReactNode }) {
 // box-shadow ring, like a notification pulse) plus a bouncing arrow, so it
 // stays visually "alive" even before a visitor hovers it. Scale-up on
 // hover/tap on top of that for the direct-interaction moment.
-function VisitSiteButton({ href, label }: { href: string; label: string }) {
+export function VisitSiteButton({ href, label }: { href: string; label: string }) {
   return (
     <motion.a
       href={href}
@@ -84,7 +85,7 @@ function GlowPulseCard({ children }: { children: React.ReactNode }) {
 // than a deliberately-empty archive slot. A solid manila card with a
 // rotated stamp-style label matches the folder-tab/archive-object language
 // used everywhere else on the site instead of a Figma-style placeholder.
-function PlaceholderFrame({
+export function PlaceholderFrame({
   label,
   className,
   aspect = "aspect-[4/3]",
@@ -173,6 +174,9 @@ function FolderCard({ index, hovered, onHover, tab, rotate, className, children 
 const SAMPLE_QUESTIONS = [
   "Would people still act morally if no one was watching?",
   "Are we born with a purpose, or is it up to ourselves to find it?",
+  "Is it worse to do harm or to allow harm?",
+  "If aliens visited Earth, what would they think is the strangest human behavior?",
+  "To what extent does admiring or idolizing someone become harmful to ourselves?",
 ];
 
 export function CreatingArchive() {
@@ -247,7 +251,12 @@ export function CreatingArchive() {
               </div>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">5-day team capstone</span>
+                <Link
+                  href="/worlds/creating/firstday"
+                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                >
+                  Read the full case →
+                </Link>
                 <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
               </div>
             </FolderCard>
@@ -356,9 +365,12 @@ export function CreatingArchive() {
 
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
                 <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
-                <span aria-hidden className="text-primary">
-                  —
-                </span>
+                <Link
+                  href="/worlds/creating/mind-over-media"
+                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                >
+                  Read the full case →
+                </Link>
               </div>
             </FolderCard>
             </GlowPulseCard>
@@ -404,11 +416,17 @@ export function CreatingArchive() {
               </p>
 
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">
-                  Deployed, still actively edited
-                </span>
+                <Link
+                  href="/worlds/creating/karate-log"
+                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                >
+                  Read the full case →
+                </Link>
                 <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
               </div>
+              <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
+                Deployed, still actively edited
+              </p>
             </FolderCard>
             </GlowPulseCard>
           </Reveal>
