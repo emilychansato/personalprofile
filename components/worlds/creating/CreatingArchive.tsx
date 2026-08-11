@@ -158,92 +158,16 @@ export function CreatingArchive() {
         </Reveal>
 
         <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
-          {/* P-01 — Mind Over Media. The one real, confirmed project. */}
+          {/* P-01 — FirstDay, built during Western Ivey's Summer Business
+              Program (Aug 3-7). Takes the anchor's large col-span-2 slot
+              and cursor-tilt hover, same treatment Mind Over Media used to
+              have here — the video preview needed the room. */}
           <Reveal className="lg:col-span-2">
             <FolderTilt>
-            <FolderCard index={0} hovered={hovered} onHover={setHovered} tab="P-01: Mind Over Media" rotate="-rotate-1">
+            <FolderCard index={0} hovered={hovered} onHover={setHovered} tab="P-01: FirstDay" rotate="rotate-1">
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
-                  <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Mind Over Media</h3>
-                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
-                    Junior Achievement, VP of Finance
-                  </p>
-                </div>
-                <span className="font-caption text-[10px] text-primary">In production</span>
-              </div>
-
-              {/* sm:grid-cols-[1fr_1fr] used to leave each column's implicit
-                  minimum at "auto" (its own content's min-content size). The
-                  aspect-square PlaceholderFrame's min-content claimed however
-                  much width it wanted first, squeezing the text column down
-                  toward single-word line-wrapping -- it then overflowed
-                  (everything here is overflow-visible) straight out the
-                  bottom of the card, painting over the sections below.
-                  minmax(0,1fr) on both tracks removes that implicit minimum
-                  for both children, present and future, instead of relying
-                  on remembering min-w-0 on whichever child happens to be
-                  narrow this week. */}
-              <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-                <div className="min-w-0">
-                  <p className="text-base leading-relaxed text-foreground-muted">
-                    A deck of open-ended philosophy questions with no right answers and no app deciding what you
-                    think about next. I priced it at $15 against competitors at $27 and $40, built the cost
-                    structure (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every
-                    sale for Foundry BC, a nonprofit providing free youth mental health support. It's built
-                    around two UN Sustainable Development Goals: Good Health &amp; Well-Being, and Quality
-                    Education.
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
-                    <div>
-                      <span className="font-serif block text-2xl text-primary italic">$15</span>
-                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
-                    </div>
-                    <div>
-                      <span className="font-serif block text-2xl text-primary italic">44→68%</span>
-                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">margin at scale</span>
-                    </div>
-                    <div>
-                      <span className="font-serif block text-2xl text-primary italic">10%</span>
-                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to Foundry BC</span>
-                    </div>
-                  </div>
-                </div>
-
-                <PlaceholderFrame label="Photo pending" aspect="aspect-square" />
-              </div>
-
-              <div className="mt-6 space-y-2 border-t border-border-subtle pt-6">
-                <span className="font-caption text-[9px] text-foreground-subtle">A couple cards from the deck</span>
-                {SAMPLE_QUESTIONS.map((question) => (
-                  <p key={question} className="font-signature text-lg text-foreground sm:text-xl">
-                    &ldquo;{question}&rdquo;
-                  </p>
-                ))}
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
-                <span aria-hidden className="text-primary">
-                  —
-                </span>
-              </div>
-            </FolderCard>
-            </FolderTilt>
-          </Reveal>
-
-          {/* P-02 — FirstDay, built during Western Ivey's Summer Business
-              Program (Aug 3-7). Second confirmed, real project.
-              Ref.36: cursor-tilt was over-applied here (all three cards had
-              it) -- only P-01 (the one real, confirmed project) keeps it as
-              this section's anchor. This one gets the different, still-lively
-              hover instead: a soft scale + primary-color glow pulse. */}
-          <Reveal delay={0.08}>
-            <GlowPulseCard>
-            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: FirstDay" rotate="rotate-1">
-              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
-                <div>
-                  <h3 className="font-serif text-2xl text-foreground">FirstDay</h3>
+                  <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
                   <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
                     Western Ivey Summer Business Program, Team Capstone
                   </p>
@@ -251,6 +175,11 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-primary">Live</span>
               </div>
 
+              {/* aspect-[1920/932] matches the source recording's actual
+                  crop exactly (browser chrome already trimmed off before
+                  encoding), so object-cover has nothing left to crop —
+                  the full frame shows uncropped instead of the zoomed-in
+                  look aspect-video's 16:9 box forced on a 2.06:1 clip. */}
               <video
                 src="/worlds/creating/FirstDay.mp4"
                 autoPlay
@@ -261,17 +190,17 @@ export function CreatingArchive() {
                 disablePictureInPicture
                 disableRemotePlayback
                 controls={false}
-                className="mt-6 aspect-video w-full border border-border-subtle object-cover"
+                className="mt-6 aspect-[1920/932] w-full border border-border-subtle object-cover"
               />
 
-              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+              <p className="mt-6 text-base leading-relaxed text-foreground-muted">
                 From August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long
                 immersion at Ivey Business School where MBA mentors and faculty walk high schoolers through real
                 venture-building: market research, financial modeling, pitching. We were placed in randomized
                 teams of five and given a capstone brief: find the barriers keeping youth from participating in
                 local activities, organizations, and support systems, then design a solution.
               </p>
-              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+              <p className="mt-4 text-base leading-relaxed text-foreground-muted">
                 My team built <span className="text-foreground">FirstDay</span>, a platform that gathers trial
                 days and drop-in sessions from sports teams, arts studios, tutoring programs, and community clubs
                 across the GTA into one searchable place, so trying something new doesn&rsquo;t depend on already
@@ -296,6 +225,66 @@ export function CreatingArchive() {
                 >
                   firstday.space ↗
                 </a>
+              </div>
+            </FolderCard>
+            </FolderTilt>
+          </Reveal>
+
+          {/* P-02 — Mind Over Media. Still real and confirmed, now in the
+              smaller slot with the glow-pulse hover instead of tilt. */}
+          <Reveal delay={0.08}>
+            <GlowPulseCard>
+            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Mind Over Media" rotate="-rotate-1">
+              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+                <div>
+                  <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
+                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
+                    Junior Achievement, VP of Finance
+                  </p>
+                </div>
+                <span className="font-caption text-[10px] text-primary">In production</span>
+              </div>
+
+              <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" className="mt-6" />
+
+              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+                A deck of open-ended philosophy questions with no right answers and no app deciding what you
+                think about next. I priced it at $15 against competitors at $27 and $40, built the cost
+                structure (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every
+                sale for Foundry BC, a nonprofit providing free youth mental health support. It's built
+                around two UN Sustainable Development Goals: Good Health &amp; Well-Being, and Quality
+                Education.
+              </p>
+
+              <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">$15</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">44→68%</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">margin at scale</span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">10%</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to Foundry BC</span>
+                </div>
+              </div>
+
+              <div className="mt-6 space-y-2 border-t border-border-subtle pt-6">
+                <span className="font-caption text-[9px] text-foreground-subtle">A couple cards from the deck</span>
+                {SAMPLE_QUESTIONS.map((question) => (
+                  <p key={question} className="font-signature text-lg text-foreground sm:text-xl">
+                    &ldquo;{question}&rdquo;
+                  </p>
+                ))}
+              </div>
+
+              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+                <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
+                <span aria-hidden className="text-primary">
+                  —
+                </span>
               </div>
             </FolderCard>
             </GlowPulseCard>
