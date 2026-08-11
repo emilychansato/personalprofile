@@ -153,7 +153,7 @@ export function CreatingArchive() {
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">Loc: /Creating/Drawer_04</span>
-            <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 01 confirmed</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 02 confirmed</span>
           </div>
         </Reveal>
 
@@ -231,20 +231,57 @@ export function CreatingArchive() {
             </FolderTilt>
           </Reveal>
 
-          {/* P-02 / P-03 — honest stubs, not fabricated projects.
+          {/* P-02 — FirstDay, built during Western Ivey's Summer Business
+              Program (Aug 3-7). Second confirmed, real project.
               Ref.36: cursor-tilt was over-applied here (all three cards had
               it) -- only P-01 (the one real, confirmed project) keeps it as
-              this section's anchor. These two get a different, still-lively
+              this section's anchor. This one gets the different, still-lively
               hover instead: a soft scale + primary-color glow pulse. */}
           <Reveal delay={0.08}>
             <GlowPulseCard>
-            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Filing pending" rotate="rotate-1">
-              <PlaceholderFrame label="Reserved" aspect="aspect-[4/3]" />
-              <p className="mt-6 text-sm leading-relaxed text-foreground-subtle">
-                Room in the drawer for whatever gets built next.
+            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: FirstDay" rotate="rotate-1">
+              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+                <div>
+                  <h3 className="font-serif text-2xl text-foreground">FirstDay</h3>
+                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
+                    Western Ivey Summer Business Program — Team Capstone
+                  </p>
+                </div>
+                <span className="font-caption text-[10px] text-primary">Live</span>
+              </div>
+
+              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
+                From August 3–7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long immersion at
+                Ivey Business School where MBA mentors and faculty walk high schoolers through real
+                venture-building — market research, financial modeling, pitching. We were placed in randomized
+                teams of five and given a capstone brief: find the barriers keeping youth from participating in
+                local activities, organizations, and support systems, then design a solution.
               </p>
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                My team built <span className="text-foreground">FirstDay</span> — a platform that gathers trial
+                days and drop-in sessions from sports teams, arts studios, tutoring programs, and community clubs
+                across the GTA into one searchable place, so trying something new doesn&rsquo;t depend on already
+                knowing someone on the inside. Users build an interest profile, get matched to nearby trial days
+                ranked by relevance and transit distance, then RSVP solo or with friends, with parental consent
+                built in for anyone under 16.
+              </p>
+
+              <div className="mt-6 border-t border-border-subtle pt-4">
+                <p className="font-signature text-lg text-foreground sm:text-xl">
+                  &ldquo;Nobody shows up alone on Firstday.&rdquo;
+                </p>
+              </div>
+
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">Status: unfiled</span>
+                <span className="font-caption text-[10px] text-foreground-subtle">5-day team capstone</span>
+                <a
+                  href="https://www.firstday.space/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-caption text-[10px] text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
+                >
+                  firstday.space ↗
+                </a>
               </div>
             </FolderCard>
             </GlowPulseCard>
