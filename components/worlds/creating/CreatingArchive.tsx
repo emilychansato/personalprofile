@@ -251,6 +251,19 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-primary">Live</span>
               </div>
 
+              <video
+                src="/worlds/creating/FirstDay.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                disablePictureInPicture
+                disableRemotePlayback
+                controls={false}
+                className="mt-6 aspect-video w-full border border-border-subtle object-cover"
+              />
+
               <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
                 From August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long
                 immersion at Ivey Business School where MBA mentors and faculty walk high schoolers through real
