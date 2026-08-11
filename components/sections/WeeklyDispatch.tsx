@@ -52,7 +52,7 @@ export function WeeklyDispatch() {
                 Specimen label: 042
               </h3>
               <p className="font-mono mt-3 text-sm text-foreground italic">
-                &ldquo;Buying four watermelon for $6.99!&rdquo;
+                &ldquo;Buying four watermelon, $6.99 each!&rdquo;
               </p>
               <div className="font-caption mt-3 flex items-center gap-3 border-t border-primary/10 pt-3 text-[9px] text-foreground-subtle uppercase">
                 <span>2026.07.25</span>
