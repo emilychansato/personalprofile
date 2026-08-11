@@ -425,16 +425,19 @@ export function CreatingArchive() {
               got once one exists. */}
           <Reveal delay={0.14}>
             <GlowPulseCard>
-            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Karate Log" rotate="-rotate-1">
+            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Karate OS" rotate="-rotate-1">
               <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
-                  <h3 className="font-serif text-2xl text-foreground">Karate Training Log</h3>
-                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">Personal project (name TBD)</p>
+                  <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
+                  <p className="font-caption mt-1 text-[10px] text-foreground-subtle">Personal project, a web app</p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">In beta</span>
               </div>
 
-              <PlaceholderFrame label="Screenshot pending" aspect="aspect-[4/3]" className="mt-6" />
+              <InViewVideo
+                src="/worlds/creating/karatetraininglog.mp4"
+                className="mt-6 aspect-[496/886] max-h-[520px] w-full border border-border-subtle object-cover"
+              />
 
               <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
                 Building this website is what got me teaching myself to code, and karate is where I decided to

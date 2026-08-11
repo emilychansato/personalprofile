@@ -1,10 +1,13 @@
-import { PlaceholderFrame, VisitSiteButton } from "@/components/worlds/creating/CreatingArchive";
+import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingArchive";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
 
 export function KarateLogCase() {
   return (
-    <CaseShell fileId="P-03" title="Karate Training Log" subtitle="Personal project (name TBD)" status="In beta">
-      <PlaceholderFrame label="Screenshot pending" aspect="aspect-[4/3]" />
+    <CaseShell fileId="P-03" title="Karate OS" subtitle="Personal project, a web app" status="In beta">
+      <InViewVideo
+        src="/worlds/creating/karatetraininglog.mp4"
+        className="mx-auto aspect-[496/886] max-h-[640px] w-full max-w-sm border border-border-subtle object-cover"
+      />
 
       <p className="text-base leading-relaxed text-foreground-muted">
         Building this website is what got me teaching myself to code, and karate is where I decided to point
