@@ -166,7 +166,7 @@ export function CreatingArchive() {
                 <div>
                   <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Mind Over Media</h3>
                   <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
-                    Junior Achievement — VP of Finance
+                    Junior Achievement, VP of Finance
                   </p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">In production</span>
@@ -186,17 +186,18 @@ export function CreatingArchive() {
               <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   <p className="text-base leading-relaxed text-foreground-muted">
-                    A deck of open-ended philosophy questions — no right answers, no app deciding what you think
-                    about next. I priced it at $15 against competitors at $27 and $40, built the cost structure
-                    (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every sale for
-                    Foundry BC, a nonprofit providing free youth mental health support. Built around two UN
-                    Sustainable Development Goals — Good Health &amp; Well-Being, and Quality Education.
+                    A deck of open-ended philosophy questions with no right answers and no app deciding what you
+                    think about next. I priced it at $15 against competitors at $27 and $40, built the cost
+                    structure (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every
+                    sale for Foundry BC, a nonprofit providing free youth mental health support. It's built
+                    around two UN Sustainable Development Goals: Good Health &amp; Well-Being, and Quality
+                    Education.
                   </p>
 
                   <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
                     <div>
                       <span className="font-serif block text-2xl text-primary italic">$15</span>
-                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27–$40</span>
+                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
                     </div>
                     <div>
                       <span className="font-serif block text-2xl text-primary italic">44→68%</span>
@@ -244,21 +245,21 @@ export function CreatingArchive() {
                 <div>
                   <h3 className="font-serif text-2xl text-foreground">FirstDay</h3>
                   <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
-                    Western Ivey Summer Business Program — Team Capstone
+                    Western Ivey Summer Business Program, Team Capstone
                   </p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">Live</span>
               </div>
 
               <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
-                From August 3–7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long immersion at
-                Ivey Business School where MBA mentors and faculty walk high schoolers through real
-                venture-building — market research, financial modeling, pitching. We were placed in randomized
+                From August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long
+                immersion at Ivey Business School where MBA mentors and faculty walk high schoolers through real
+                venture-building: market research, financial modeling, pitching. We were placed in randomized
                 teams of five and given a capstone brief: find the barriers keeping youth from participating in
                 local activities, organizations, and support systems, then design a solution.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
-                My team built <span className="text-foreground">FirstDay</span> — a platform that gathers trial
+                My team built <span className="text-foreground">FirstDay</span>, a platform that gathers trial
                 days and drop-in sessions from sports teams, arts studios, tutoring programs, and community clubs
                 across the GTA into one searchable place, so trying something new doesn&rsquo;t depend on already
                 knowing someone on the inside. Users build an interest profile, get matched to nearby trial days
