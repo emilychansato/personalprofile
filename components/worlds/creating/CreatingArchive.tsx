@@ -248,12 +248,43 @@ export function CreatingArchive() {
               <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" className="mt-6" />
 
               <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
-                A deck of open-ended philosophy questions with no right answers and no app deciding what you
-                think about next. I priced it at $15 against competitors at $27 and $40, built the cost
-                structure (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every
-                sale for Foundry BC, a nonprofit providing free youth mental health support. It's built
-                around two UN Sustainable Development Goals: Good Health &amp; Well-Being, and Quality
-                Education.
+                In January 2026, I joined Junior Achievement&rsquo;s Company Program, a 16-week program where a
+                small team of high school students starts a real company from scratch: electing officers,
+                raising money from shareholders, building a product, and running the business through to a
+                final sale before winding it down at the end of the season. My team&rsquo;s starting point was a
+                problem we all recognized: social media, the internet, and other outside influences were
+                leaving younger people, especially elementary and high school students, with less room to build
+                their own independent, critical thinking skills.
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                So we built Mind Over Media, a deck of 50 open-ended philosophy prompts with no right answers
+                and no outside influence steering the conversation. The questions ranged from{" "}
+                <span className="text-foreground-subtle italic">
+                  [ PLACEHOLDER &mdash; fill in later ]
+                </span>
+                . I served as Vice President of Finance, building the budget and cost structure, including
+                margins that scaled from roughly 44% to 68% with volume. We priced the deck at $15 against
+                competitors charging $27 and $40, and set aside 10% of every sale for Foundry BC, a nonprofit
+                providing free youth mental health support. The whole project was built around two UN
+                Sustainable Development Goals: Good Health &amp; Well-Being, and Quality Education.
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                Within the first week of finishing production, we&rsquo;d sold over half our stock and brought
+                in more than $700 in revenue. We did turn a profit, but{" "}
+                <span className="text-foreground-subtle italic">
+                  [ PLACEHOLDER &mdash; fill in later ]
+                </span>
+                . The bigger lesson was learning to collaborate with a large team to bring a real, visible
+                product into the world, and learning what it means to take risks and work hard for it: we each
+                put in over $100 of our own money just to get the product made.
+              </p>
+
+              <p className="mt-4 text-sm leading-relaxed text-foreground-muted">
+                The project later let me apply for Junior Achievement&rsquo;s Auditory and Presentation Skills
+                Award, where I won a $2,500 scholarship award for sharing my experience in the Company Program.
+                (More of that side of things lives in the Speaking &amp; Leadership world.)
               </p>
 
               <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
@@ -268,6 +299,25 @@ export function CreatingArchive() {
                 <div>
                   <span className="font-serif block text-2xl text-primary italic">10%</span>
                   <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to Foundry BC</span>
+                </div>
+              </div>
+
+              <div className="mt-4 grid grid-cols-3 gap-4">
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">50%+</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">
+                    stock sold in week 1
+                  </span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">$700+</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">in revenue</span>
+                </div>
+                <div>
+                  <span className="font-serif block text-2xl text-primary italic">$2,500</span>
+                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">
+                    Presentation Skills Award
+                  </span>
                 </div>
               </div>
 
