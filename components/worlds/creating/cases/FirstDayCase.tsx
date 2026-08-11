@@ -1,4 +1,4 @@
-import { VisitSiteButton } from "@/components/worlds/creating/CreatingArchive";
+import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingArchive";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
 
 export function FirstDayCase() {
@@ -9,16 +9,8 @@ export function FirstDayCase() {
       subtitle="Western Ivey Summer Business Program, Team Capstone"
       status="Live"
     >
-      <video
+      <InViewVideo
         src="/worlds/creating/FirstDay.mp4"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
-        disablePictureInPicture
-        disableRemotePlayback
-        controls={false}
         className="aspect-[1920/932] w-full border border-border-subtle object-cover"
       />
 

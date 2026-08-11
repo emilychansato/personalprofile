@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
@@ -85,6 +85,57 @@ function GlowPulseCard({ children }: { children: React.ReactNode }) {
 // than a deliberately-empty archive slot. A solid manila card with a
 // rotated stamp-style label matches the folder-tab/archive-object language
 // used everywhere else on the site instead of a Figma-style placeholder.
+// Plain autoplay meant the clip was always mid-loop by the time a visitor
+// actually scrolled down to see it -- there was no "beginning" left to show.
+// This waits until the video is actually in view, rewinds to 0, and only
+// then plays after a short beat, so the loop always starts from scratch
+// for whoever's looking at it.
+export function InViewVideo({ src, className }: { src: string; className: string }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (timerRef.current) clearTimeout(timerRef.current);
+        if (entry.isIntersecting) {
+          el.currentTime = 0;
+          timerRef.current = setTimeout(() => {
+            el.play().catch(() => {});
+          }, 600);
+        } else {
+          el.pause();
+        }
+      },
+      { threshold: 0.5 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      loop
+      playsInline
+      preload="none"
+      disablePictureInPicture
+      disableRemotePlayback
+      controls={false}
+      className={className}
+    />
+  );
+}
+
 export function PlaceholderFrame({
   label,
   className,
@@ -215,16 +266,8 @@ export function CreatingArchive() {
                   encoding), so object-cover has nothing left to crop —
                   the full frame shows uncropped instead of the zoomed-in
                   look aspect-video's 16:9 box forced on a 2.06:1 clip. */}
-              <video
+              <InViewVideo
                 src="/worlds/creating/FirstDay.mp4"
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="none"
-                disablePictureInPicture
-                disableRemotePlayback
-                controls={false}
                 className="mt-6 aspect-[1920/932] w-full border border-border-subtle object-cover"
               />
 
