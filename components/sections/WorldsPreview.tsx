@@ -90,10 +90,11 @@ const WORLD_THEME: Record<
 };
 
 // Same names/summaries as before — only the card shell and interaction
-// changed. Draft worlds keep their "coming soon" signal, just folded into
-// the description since this card layout has no separate status tab.
+// changed. Draft worlds write their own "coming soon" signal directly into
+// their summary (see School's in data/worlds.ts) instead of having one
+// prefixed on here -- prefixing used to double it up into "Coming soon:
+// Coming soon." once School's summary started saying that itself.
 const cardItems: CardItem[] = worlds.map((world) => {
-  const isDraft = world.status === "draft";
   const theme = WORLD_THEME[world.slug];
   return {
     id: world.slug,
@@ -101,7 +102,7 @@ const cardItems: CardItem[] = worlds.map((world) => {
     label: world.label,
     title: world.title,
     kicker: world.kicker,
-    description: isDraft ? `Coming soon: ${world.summary}` : world.summary,
+    description: world.summary,
     imgSrc: WORLD_PHOTO[world.slug],
     linkHref: `/worlds/${world.slug}`,
     theme: {
