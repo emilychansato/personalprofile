@@ -187,6 +187,28 @@ export const journeyEntries: JourneyEntry[] = [
     galleryText: "2022: BC Team",
   },
   {
+    year: 2022,
+    title: "First National Championship Title",
+    location: "St. John's, NL",
+    era: "national-team",
+    photo: placeholder("journey-2022-nationals"),
+    galleryText: "2022: National Champion",
+  },
+  {
+    year: 2023,
+    title: "Bronze Medalist",
+    era: "national-team",
+    photo: placeholder("journey-2023-bronze"),
+    galleryText: "2023: Bronze Medalist",
+  },
+  {
+    year: 2024,
+    title: "Bronze Medalist",
+    era: "national-team",
+    photo: placeholder("journey-2024-bronze"),
+    galleryText: "2024: Bronze Medalist",
+  },
+  {
     year: 2024,
     title: "Four-Time BC Provincial Champion",
     location: "2020, 2022-2024",
@@ -196,11 +218,11 @@ export const journeyEntries: JourneyEntry[] = [
   },
   {
     year: 2025,
-    title: "National Championship Title",
+    title: "Second National Championship Title",
     location: "Richmond, BC",
     era: "national-team",
     photo: placeholder("journey-2025-nationals", 800, 600),
-    galleryText: "2025: National Champion",
+    galleryText: "2025: 2× National Champion",
   },
   {
     year: 2025,
