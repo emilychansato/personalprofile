@@ -5,6 +5,13 @@
 let loaded = false;
 const listeners = new Set<() => void>();
 
+/** True once the very first page load has finished — lets callers tell a true
+ * first load apart from a later client-side navigation, where this is
+ * already true well before the new page has finished revealing. */
+export function isAppLoaded() {
+  return loaded;
+}
+
 export function markAppLoaded() {
   if (loaded) return;
   loaded = true;

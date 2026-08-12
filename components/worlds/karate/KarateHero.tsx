@@ -116,7 +116,7 @@ export function KarateHero({ world }: { world: World }) {
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-serif mt-8 text-4xl leading-[1.05] font-semibold text-primary italic sm:text-6xl lg:text-7xl"
             >
-              {world.number} {world.label}: {world.subtitle}
+              {world.number} {world.label}
             </motion.h1>
 
             <motion.p

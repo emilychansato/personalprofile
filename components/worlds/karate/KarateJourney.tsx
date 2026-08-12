@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { Special_Elite } from "next/font/google";
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { journeyEntries } from "@/data/karate";
 import { Reveal } from "@/public/animations/Reveal";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -64,6 +64,19 @@ export function KarateJourney() {
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
   const showFallback = mounted && reducedMotion;
+
+  // journeyEntries is a static module-level array, but `.map()` on every
+  // render still produced a brand-new array/objects each time -- CircularGallery's
+  // effect depends on `items` by reference, so any unrelated re-render here
+  // (the showSwipeHint flash interval below fires every 5s while this
+  // section is in view) tore the whole WebGL gallery down and rebuilt it
+  // from scratch, snapping the scroll position back to 0 mid-swipe. Memoizing
+  // keeps the same array reference across re-renders so the gallery only
+  // actually rebuilds if the underlying data changes.
+  const galleryItems = useMemo(
+    () => journeyEntries.map((entry) => ({ image: entry.photo, text: entry.galleryText })),
+    []
+  );
 
   // Was a one-shot reveal that dismissed permanently on the first touch/
   // scroll/click anywhere on the gallery -- on mobile, a finger just
@@ -147,7 +160,7 @@ export function KarateJourney() {
             <div ref={frameRef} className={cn(styles.frame, "noise")}>
               <div style={{ height: "560px" }}>
                 <CircularGallery
-                  items={journeyEntries.map((entry) => ({ image: entry.photo, text: entry.galleryText }))}
+                  items={galleryItems}
                   bend={0}
                   borderRadius={0}
                   textColor="#f2e9d8"

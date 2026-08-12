@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
+import { notifyPageRevealed } from "@/lib/pageTransition";
 
 // A single manila panel slides across to cover the outgoing page, then
 // slides onward to reveal the new one -- like a folder sliding shut and
@@ -113,6 +114,10 @@ export function PageTransitionWipe() {
 
   useLayoutEffect(() => {
     if (reducedMotion) {
+      // No wipe ever plays here, so nothing else will signal "revealed" for
+      // this navigation -- fire it directly, skipping the very first mount
+      // (prevPathname already equals pathname then, same guard as below).
+      if (prevPathname.current !== pathname) notifyPageRevealed();
       prevPathname.current = pathname;
       return;
     }
@@ -127,7 +132,10 @@ export function PageTransitionWipe() {
       // above finished that slide before calling router.push) -- just swap
       // the label immediately and hold briefly before revealing.
       setLabel(nextLabel);
-      const revealTimeout = setTimeout(() => setPhase("revealed"), HOLD_MS);
+      const revealTimeout = setTimeout(() => {
+        setPhase("revealed");
+        notifyPageRevealed();
+      }, HOLD_MS);
       const parkTimeout = setTimeout(() => {
         setAnimated(false);
         setPhase("parked");
@@ -143,7 +151,10 @@ export function PageTransitionWipe() {
     setAnimated(true);
     setPhase("covering");
     const labelTimeout = setTimeout(() => setLabel(nextLabel), STEP_MS * 0.85);
-    const revealTimeout = setTimeout(() => setPhase("revealed"), STEP_MS + HOLD_MS);
+    const revealTimeout = setTimeout(() => {
+      setPhase("revealed");
+      notifyPageRevealed();
+    }, STEP_MS + HOLD_MS);
     const parkTimeout = setTimeout(() => {
       setAnimated(false);
       setPhase("parked");

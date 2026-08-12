@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Matter from "matter-js";
-import { onAppLoaded } from "@/lib/appLoaded";
+import { onAppLoaded, isAppLoaded } from "@/lib/appLoaded";
+import { onNextPageRevealed } from "@/lib/pageTransition";
 
 // Generalized from Emily's Matter.js "ball pool" reference + her original
 // DachshundRainPhysics.jsx draft — a real npm dependency + client component
@@ -197,10 +198,16 @@ export function ImageRain({
     };
     render();
 
-    let unsubscribeAppLoaded: (() => void) | undefined;
+    let unsubscribeWait: (() => void) | undefined;
     if (spawnOnMount) {
       if (waitForAppLoad) {
-        unsubscribeAppLoaded = onAppLoaded(spawnBatch);
+        // The very first page load: wait for LoadingScreen to actually
+        // finish. A later client-side navigation: the app already finished
+        // loading long ago, so that signal would fire immediately, before
+        // this page has even finished its own entrance -- wait for the
+        // wipe's reveal instead, so the money always rains after landing,
+        // not while the panel is still sliding away.
+        unsubscribeWait = isAppLoaded() ? onNextPageRevealed(spawnBatch) : onAppLoaded(spawnBatch);
       } else {
         spawnBatch();
       }
@@ -209,7 +216,7 @@ export function ImageRain({
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
-      unsubscribeAppLoaded?.();
+      unsubscribeWait?.();
       Matter.Runner.stop(runner);
       Matter.Engine.clear(engine);
       bodiesRef.current = [];

@@ -60,7 +60,6 @@ export const worlds: World[] = [
     label: "Karate",
     kicker: "Discipline",
     title: "The Dojo",
-    subtitle: "The Art of Showing Up",
     status: "published",
     summary: "Five years on Team Canada, three national titles, and a lifetime of memories.",
     record: {
@@ -129,7 +128,7 @@ export const worlds: World[] = [
     title: "The Studio",
     status: "published",
     summary:
-      "Random side quests: a youth trial-day platform (capstone project), a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code.",
+      "Random side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come.",
     // Only real, confirmed data goes here — no invented projects, dates, or
     // results. Prosper Vancouver is the one award on file for this world;
     // Story and Deeper stay unwritten until there's real material for them.
