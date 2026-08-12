@@ -390,12 +390,6 @@ export function CreatingArchive() {
                 the sport most training logs skip entirely.
               </p>
 
-              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
-                <p className="font-signature text-lg text-foreground sm:text-xl">
-                  &ldquo;A lot of the athletes I know go through the same thing, with nowhere to put it.&rdquo;
-                </p>
-              </div>
-
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <Link
                   href="/worlds/creating/karate-log"

@@ -80,19 +80,6 @@ function useMeasure<T extends HTMLElement>() {
   return [ref, size] as const;
 }
 
-async function preloadImages(urls: string[]) {
-  await Promise.all(
-    urls.map(
-      (src) =>
-        new Promise<void>((resolve) => {
-          const img = new Image();
-          img.src = src;
-          img.onload = img.onerror = () => resolve();
-        })
-    )
-  );
-}
-
 export default function Masonry<T extends MasonryItem>({
   items,
   ease = "power3.out",
@@ -145,8 +132,17 @@ export default function Masonry<T extends MasonryItem>({
     }
   };
 
+  // Item heights are cycled from a fixed lookup table, not derived from real
+  // image dimensions (see KarateArchive's HEIGHTS comment) -- there's no
+  // layout reason to wait on every photo in a category to finish
+  // downloading before revealing the grid. That used to gate the whole
+  // reveal behind a Promise.all over every <img>, which was fine for small
+  // placeholder images but meant a category with dozens of full-resolution
+  // real photos sat blank until the very last one finished loading.
+  // Each tile's own background-image now just paints whenever the browser
+  // gets to it, independent of the GSAP reveal below.
   useEffect(() => {
-    preloadImages(items.map((i) => i.img)).then(() => setImagesReady(true));
+    setImagesReady(true);
   }, [items]);
 
   const grid = useMemo<GridItem<T>[]>(() => {
