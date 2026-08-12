@@ -7,7 +7,6 @@ export interface Profile {
   taglines: string[];
   summary: string;
   longBio: string[];
-  currentFocus: string;
   resumeUrl: string;
   avatarInitials: string;
 }

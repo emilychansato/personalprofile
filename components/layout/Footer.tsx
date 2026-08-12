@@ -24,10 +24,9 @@ export function Footer() {
         <span className="font-caption text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
           Emily Chan-Sato Archives
         </span>
-        <p className="mt-3 max-w-sm text-sm text-foreground-muted">{profile.currentFocus}</p>
         {/* Ref.39 — a short bio/status line, not legal boilerplate. Reuses
             profile.location, already on file, rather than inventing a new one. */}
-        <p className="font-caption mt-2 text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
+        <p className="font-caption mt-3 text-[10px] tracking-widest text-foreground-subtle uppercase opacity-60">
           Currently based in {profile.location}
         </p>
 

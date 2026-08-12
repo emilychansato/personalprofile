@@ -19,7 +19,6 @@ export const profile: Profile = {
     "Emily is an incoming Grade 12 student at Sentinel Secondary School in West Vancouver. She's been on the Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside that, she's put in over 1,300 hours of paid work: currently as a Youth Leader at Hollyburn Country Club, and before that in a restaurant kitchen at Ancora Ambleside.",
     "She's fluent in Japanese, types 80+ words per minute, and is learning Mandarin in her spare time. In 2026 she was a finalist at Prosper Vancouver and won the $2,500 JABC Oratory and Presentation Skills Award for public speaking.",
   ],
-  currentFocus: "Grade 12 coursework, national karate training, and leading at Hollyburn Country Club.",
   resumeUrl: "/resume/emily-chan-sato-resume.pdf",
   avatarInitials: "EC",
 };
