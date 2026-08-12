@@ -118,25 +118,33 @@ export function SpeakingStory() {
         </Reveal>
       </div>
 
-      {/* Beat 3 — in the moment: asymmetric pair, one image overlapping the
-          other. The zoom continues: from the whole stage down to her
-          specifically, mid-gesture, with the team. */}
-      <div className="mx-auto mt-24 max-w-3xl px-6 sm:mt-32 sm:px-8">
-        <div className="relative">
+      {/* Beat 3 — in the moment: two small, equal-weight photos side by
+          side, neither one dominating. Emily didn't like either version of
+          the big-plus-overlapping-polaroid pairing, so this drops the
+          asymmetry entirely instead of picking one of the two options. */}
+      <div className="mx-auto mt-24 max-w-2xl px-6 sm:mt-32 sm:px-8">
+        <div className="grid grid-cols-2 gap-6 sm:gap-8">
           <Reveal delay={0.05} y={0}>
-            <div className="aspect-[4/5] w-full overflow-hidden">
-              <ParallaxImage src={IMG.teamStage} alt="On stage with the team, the Hall of Fame title card behind" />
+            <div className="polaroid-frame -rotate-2">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img
+                src={IMG.teamStage}
+                alt="On stage with the team, the Hall of Fame title card behind"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover"
+              />
             </div>
           </Reveal>
-          <Reveal delay={0.25} y={0} className="absolute -right-6 -bottom-10 z-10 hidden w-40 rotate-3 sm:-right-10 sm:-bottom-14 sm:block sm:w-56">
-            <div className="polaroid-frame">
+          <Reveal delay={0.15} y={0}>
+            <div className="polaroid-frame rotate-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
               <img
                 src={IMG.candidProfile}
                 alt="Mid-sentence, profile, teammates soft-focus behind"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[4/3] w-full object-cover object-left"
+                className="aspect-[4/5] w-full object-cover object-left"
               />
             </div>
           </Reveal>
