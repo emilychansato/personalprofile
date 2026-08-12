@@ -252,10 +252,16 @@ function realPhotoSet(
   folder: string,
   slug: string,
   count: number,
-  pngIndices: Set<number> = new Set()
+  pngIndices: Set<number> = new Set(),
+  // Indices renamed or removed from disk since this set was generated --
+  // skipped so the grid doesn't render a broken <img> for a file that no
+  // longer exists under its sequential name. Renamed-to-descriptive files
+  // get their own hand-added entry below instead, with a real caption.
+  excludeIndices: Set<number> = new Set()
 ): ArchivePhoto[] {
-  return Array.from({ length: count }, (_, i) => {
+  return Array.from({ length: count }, (_, i): ArchivePhoto | null => {
     const n = i + 1;
+    if (excludeIndices.has(n)) return null;
     const ext = pngIndices.has(n) ? "png" : "jpg";
     return {
       id: `${slug}-${n}`,
@@ -264,14 +270,21 @@ function realPhotoSet(
       category,
       subcategory: category,
     };
-  });
+  }).filter((entry): entry is ArchivePhoto => entry !== null);
 }
 
 export const archivePhotos: ArchivePhoto[] = [
-  ...realPhotoSet("Competition", "competition", "competition", 11),
-  ...realPhotoSet("International", "international", "international", 8),
-  ...realPhotoSet("Behind the Mat", "behind-the-mat", "behind-the-mat", 25),
-  ...realPhotoSet("Beginnings", "beginnings", "beginnings", 39, new Set([14, 39])),
+  ...realPhotoSet("Competition", "competition", "competition", 11, new Set(), new Set([5, 6, 8, 10, 11])),
+  ...realPhotoSet("International", "international", "international", 8, new Set(), new Set([2, 6])),
+  ...realPhotoSet(
+    "Behind the Mat",
+    "behind-the-mat",
+    "behind-the-mat",
+    25,
+    new Set(),
+    new Set([2, 3, 8, 9, 11, 13, 15, 19, 20])
+  ),
+  ...realPhotoSet("Beginnings", "beginnings", "beginnings", 39, new Set([14, 39]), new Set([22, 26])),
   // Extra photos found sitting in the same folders under their original
   // camera filenames, not yet part of the sequential -N sets above.
   {
@@ -357,14 +370,6 @@ export const archivePhotos: ArchivePhoto[] = [
     category: "Beginnings",
     subcategory: "Beginnings",
   },
-  // Newly uploaded — IMG_0660 (1) also came in as HEIC, converted the same way.
-  {
-    id: "behind-the-mat-extra-3",
-    src: "/worlds/behind-the-mat/IMG_0660 (1).jpg",
-    alt: "Behind the Mat photo",
-    category: "Behind the Mat",
-    subcategory: "Behind the Mat",
-  },
   {
     id: "competition-extra-3",
     src: "/worlds/competition/IMG_3936 (1).JPG",
@@ -377,13 +382,6 @@ export const archivePhotos: ArchivePhoto[] = [
   {
     id: "international-extra-5",
     src: "/worlds/international/12458a96-ab48-435e-b47c-52f7ba938e01.JPG",
-    alt: "International photo",
-    category: "International",
-    subcategory: "International",
-  },
-  {
-    id: "international-extra-6",
-    src: "/worlds/international/2b1a2d12-8370-49e4-92b0-3390b866d744.JPG",
     alt: "International photo",
     category: "International",
     subcategory: "International",
@@ -419,13 +417,6 @@ export const archivePhotos: ArchivePhoto[] = [
   {
     id: "international-extra-11",
     src: "/worlds/international/9d64dcf5-ff71-4de4-b540-569cebf010a3.JPG",
-    alt: "International photo",
-    category: "International",
-    subcategory: "International",
-  },
-  {
-    id: "international-extra-12",
-    src: "/worlds/international/b9fb8a2e-f2c5-4870-a233-5a704aad0217.JPG",
     alt: "International photo",
     category: "International",
     subcategory: "International",
@@ -467,22 +458,6 @@ export const archivePhotos: ArchivePhoto[] = [
     subcategory: "Behind the Mat",
   },
   {
-    id: "behind-the-mat-extra-5",
-    src: "/worlds/behind-the-mat/bb8dbedd-5f00-49b1-a6bd-5c2244d547a4.JPG",
-    alt: "Behind the Mat photo",
-    category: "Behind the Mat",
-    subcategory: "Behind the Mat",
-  },
-  // IMG_5051 came in as HEIC, converted to JPG via heic-convert -- original
-  // .heic kept alongside on disk, only the .jpg is referenced here.
-  {
-    id: "behind-the-mat-extra-6",
-    src: "/worlds/behind-the-mat/IMG_5051.jpg",
-    alt: "Behind the Mat photo",
-    category: "Behind the Mat",
-    subcategory: "Behind the Mat",
-  },
-  {
     id: "competition-extra-4",
     src: "/worlds/competition/IMG_5451.JPG",
     alt: "Competition photo",
@@ -514,22 +489,8 @@ export const archivePhotos: ArchivePhoto[] = [
     subcategory: "Competition",
   },
   {
-    id: "international-extra-15",
-    src: "/worlds/international/04e4a7e8-d153-4432-9636-5fc1b108a6b5.JPG",
-    alt: "International photo",
-    category: "International",
-    subcategory: "International",
-  },
-  {
     id: "international-extra-16",
     src: "/worlds/international/1add6673-bdaf-426e-a711-7dfa712d5f82.JPG",
-    alt: "International photo",
-    category: "International",
-    subcategory: "International",
-  },
-  {
-    id: "international-extra-17",
-    src: "/worlds/international/6a34b0e5-b357-4c78-b4d2-30df9e449731.JPG",
     alt: "International photo",
     category: "International",
     subcategory: "International",
@@ -568,6 +529,105 @@ export const archivePhotos: ArchivePhoto[] = [
     alt: "International photo",
     category: "International",
     subcategory: "International",
+  },
+  // Renamed by Emily from their original sequential/camera filenames to
+  // descriptive ones (2026-08-12) -- captions below are pulled directly
+  // from those filenames.
+  {
+    id: "beginnings-22-renamed",
+    src: "/worlds/beginnings/beginnings-22 broke my arm lol.jpg",
+    alt: "Beginnings photo",
+    category: "Beginnings",
+    subcategory: "Beginnings",
+    caption: "Broke my arm lol",
+  },
+  {
+    id: "behind-the-mat-extra-7",
+    src: "/worlds/behind-the-mat/dinner in Asuncion.JPG",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Dinner in Asunción",
+  },
+  {
+    id: "behind-the-mat-extra-8",
+    src: "/worlds/behind-the-mat/escaped for lunch.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Escaped for lunch",
+  },
+  {
+    id: "behind-the-mat-extra-9",
+    src: "/worlds/behind-the-mat/favs.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Favs",
+  },
+  {
+    id: "behind-the-mat-extra-10",
+    src: "/worlds/behind-the-mat/gorjus.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Gorjus",
+  },
+  {
+    id: "behind-the-mat-extra-11",
+    src: "/worlds/behind-the-mat/most amazing mango mochi.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Most amazing mango mochi",
+  },
+  {
+    id: "behind-the-mat-extra-12",
+    src: "/worlds/behind-the-mat/scrumptious.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "Scrumptious",
+  },
+  {
+    id: "behind-the-mat-extra-13",
+    src: "/worlds/behind-the-mat/with my girls.jpg",
+    alt: "Behind the Mat photo",
+    category: "Behind the Mat",
+    subcategory: "Behind the Mat",
+    caption: "With my girls",
+  },
+  {
+    id: "competition-extra-8",
+    src: "/worlds/competition/bc team 2022.jpg",
+    alt: "Competition photo",
+    category: "Competition",
+    subcategory: "Competition",
+    caption: "BC Team, 2022",
+  },
+  {
+    id: "international-extra-23",
+    src: "/worlds/international/2022.jpg",
+    alt: "International photo",
+    category: "International",
+    subcategory: "International",
+    caption: "2022",
+  },
+  {
+    id: "international-extra-24",
+    src: "/worlds/international/Mexico City 2022.JPG",
+    alt: "International photo",
+    category: "International",
+    subcategory: "International",
+    caption: "Mexico City, 2022",
+  },
+  {
+    id: "international-extra-25",
+    src: "/worlds/international/Pan Ams 2022 (Mexico City) .jpg",
+    alt: "International photo",
+    category: "International",
+    subcategory: "International",
+    caption: "Pan Ams 2022 (Mexico City)",
   },
 ];
 
