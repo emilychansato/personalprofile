@@ -48,7 +48,7 @@ export function VisitSiteButton({ href, label }: { href: string; label: string }
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.97 }}
     >
-      <span>{label}</span>
+      <span className="underline decoration-primary-foreground/50 underline-offset-4">{label}</span>
       <motion.span aria-hidden animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity }}>
         ↗
       </motion.span>
@@ -295,7 +295,7 @@ export function CreatingArchive() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <Link
                   href="/worlds/creating/firstday"
-                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
                 >
                   Read the full case →
                 </Link>
@@ -354,7 +354,7 @@ export function CreatingArchive() {
                 <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
                 <Link
                   href="/worlds/creating/mind-over-media"
-                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
                 >
                   Read the full case →
                 </Link>
@@ -399,7 +399,7 @@ export function CreatingArchive() {
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
                 <Link
                   href="/worlds/creating/karate-log"
-                  className="font-caption text-[10px] text-foreground-subtle underline decoration-foreground-subtle/40 underline-offset-4 hover:text-primary hover:decoration-primary/40"
+                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
                 >
                   Read the full case →
                 </Link>
