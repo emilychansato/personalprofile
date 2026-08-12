@@ -6,14 +6,16 @@ import { experience } from "@/data/experience";
 import { Reveal, StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
 
-// Real chronology only — the two paid roles from data/experience.ts, in
+// Real chronology only: the three paid roles from data/experience.ts, in
 // their own words. The mockups' timeline cards had fabricated per-year
 // stats ("Hours Logged: 2,140," "Efficiency: 98.2%") to dress up a
 // "creative consultancy" narrative that isn't hers; her real jobs don't
 // need dressing up, so this just shows what's actually on file. The
-// volunteer karate-instructor role isn't included — that's already told on
+// volunteer karate-instructor role isn't included, that's already told on
 // the Karate page, not duplicated here.
-const PAID_ROLES = experience.filter((role) => role.id === "ancora" || role.id === "hollyburn");
+const PAID_ROLES = experience.filter(
+  (role) => role.id === "ancora" || role.id === "hollyburn" || role.id === "joeys-shipyards"
+);
 
 export function WorkTimeline() {
   const scrollRef = useRef<HTMLDivElement>(null);

@@ -29,15 +29,7 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 <div className="mt-3 h-1 w-20 bg-primary" />
 
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
-                  <p>
-                    Training taught me that mastery is the result of repeated, focused effort over long periods.
-                    There are no shortcuts to it. Only the willingness to show up for the same drill, the same
-                    correction, one more time.
-                  </p>
-                  <p>
-                    &ldquo;The art of showing up&rdquo; is a commitment to the process itself, regardless of the
-                    immediate outcome. Every match, like every kata, is another chance to refine something.
-                  </p>
+                  <p>[ PLACEHOLDER: still figuring out what to write here ]</p>
                   <ul className="font-caption space-y-2 pt-2 text-[10px] tracking-widest uppercase">
                     {DISCIPLINE_STATS.map((stat) => (
                       <li key={stat} className="flex items-start gap-3 text-foreground-subtle">

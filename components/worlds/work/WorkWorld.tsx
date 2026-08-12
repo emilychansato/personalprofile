@@ -1,6 +1,7 @@
 import type { World } from "@/types";
 import { WorkHero } from "@/components/worlds/work/WorkHero";
 import { WorkTimeline } from "@/components/worlds/work/WorkTimeline";
+import { WorkStory } from "@/components/worlds/work/WorkStory";
 import { WorkLessons } from "@/components/worlds/work/WorkLessons";
 import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 
@@ -9,6 +10,7 @@ export function WorkWorld({ world }: { world: World }) {
     <>
       <WorkHero world={world} />
       <WorkTimeline />
+      <WorkStory />
       <WorkLessons />
       <WorldPagerNav currentSlug={world.slug} />
     </>

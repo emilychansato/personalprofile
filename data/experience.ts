@@ -21,7 +21,7 @@ export const experience: ExperienceEntry[] = [
     role: "Dishwasher & Food Prep",
     organization: "Ancora Ambleside",
     location: "West Vancouver, BC",
-    startDate: "Aug 2022",
+    startDate: "Sep 2022",
     endDate: "Aug 2023",
     description: "Worked up to 20 hours a week across 8-hour shifts in a high-volume restaurant kitchen, keeping pace with constant ticket flow.",
     achievements: [
@@ -29,6 +29,22 @@ export const experience: ExperienceEntry[] = [
       "Supported full kitchen operations, including food prep, dishwashing, and real-time restocking, to keep service running without delay",
     ],
     tags: ["Teamwork", "Time Management", "Food Safety"],
+  },
+  {
+    // Added 2026-08-12 from Emily's own account -- her actual job title here
+    // wasn't specified, "Restaurant Staff" is a generic placeholder, not a
+    // confirmed title. Replace once she gives the real one.
+    id: "joeys-shipyards",
+    role: "Restaurant Staff",
+    organization: "Joey's Shipyards",
+    location: "[ PLACEHOLDER: confirm location ]",
+    startDate: "Aug 2022",
+    endDate: "Aug 2022",
+    description: "Her first paid job, a few weeks at 13 years old before Ancora Ambleside offered her a role closer to home.",
+    achievements: [
+      "Worked a seven-day stretch across two scheduled weeks, all in 8-hour shifts, without missing a shift",
+    ],
+    tags: ["First Job", "Endurance"],
   },
   {
     id: "karate-academy",
