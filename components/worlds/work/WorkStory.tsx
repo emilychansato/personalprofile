@@ -83,7 +83,7 @@ export function WorkStory() {
             <p>
               Having worked all through high school, and even before it, I&apos;ve missed hangouts and given up
               plenty of other activities along the way. But between scraping dried pasta sauce off of hundreds
-              of plates during your rush, trying to scale fish while it flew back in my face, hauling boxes
+              of plates during a rush, trying to scale fish while it flew back in my face, hauling boxes
               of empty beer bottles, cardboard, and organics to the downstairs alley every shift, and being
               the &ldquo;monster&rdquo; chasing screaming, laughing kids, I&apos;ve learned and developed
               things only these experiences could have given me.

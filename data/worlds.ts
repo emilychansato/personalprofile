@@ -129,7 +129,7 @@ export const worlds: World[] = [
     title: "The Studio",
     status: "published",
     summary:
-      "Side quests, mostly born from Junior Achievement BC: a philosophy deck, a youth trial-day platform, and a training log nobody asked for.",
+      "Random side quests: a youth trial-day platform (capstone project), a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code.",
     // Only real, confirmed data goes here — no invented projects, dates, or
     // results. Prosper Vancouver is the one award on file for this world;
     // Story and Deeper stay unwritten until there's real material for them.
