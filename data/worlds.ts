@@ -159,7 +159,7 @@ export const worlds: World[] = [
     title: "The Classroom",
     subtitle: "Coming soon",
     status: "draft",
-    summary: "Balancing national-level sport with a full course load, languages, and curiosity.",
+    summary: "Coming soon.",
   },
 ];
 
