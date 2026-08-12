@@ -190,7 +190,7 @@ export function UnlockProvider({
 
               <div className="relative border-b-2 border-[#2a2320] pb-3 text-center dark:border-border-strong">
                 <span className="font-caption text-[9px] uppercase tracking-[0.3em] text-foreground-subtle">
-                  Emily Chan-Sato — Personal Archive
+                  Emily Chan-Sato · Personal Archive
                 </span>
                 <h3 id="unlock-title" className="font-serif mt-1 text-2xl italic">
                   {status === "success" ? "Welcome." : "Restricted Volume"}
@@ -206,7 +206,7 @@ export function UnlockProvider({
                     </div>
                     <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
                       <dt>Status</dt>
-                      <dd>{reason === "redirect" ? "Sealed — code required" : "Awaiting code"}</dd>
+                      <dd>{reason === "redirect" ? "Sealed: code required" : "Awaiting code"}</dd>
                     </div>
                   </dl>
 

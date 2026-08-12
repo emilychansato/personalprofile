@@ -18,7 +18,7 @@ export function WorldTemplate({ world }: { world: World }) {
           <div className="mx-auto max-w-md px-6 text-center sm:px-8">
             <span className="font-caption text-[11px] text-primary">This chapter is being written</span>
             <p className="mt-4 text-foreground-muted">
-              {world.label} is next on the archive — check back soon for the full story.
+              {world.label} is next on the archive. Check back soon for the full story.
             </p>
             <Link
               href="/"

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { BookOpen, Command, Download, Home, Mail, Moon, Search, Sun } from "lucide-react";
+import { BookOpen, Command, ExternalLink, Home, Mail, Moon, Search, Sun } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { profile } from "@/data/profile";
@@ -63,9 +63,9 @@ export function CommandPalette() {
       },
       {
         id: "resume",
-        label: "Download Resume",
+        label: "View Resume",
         hint: "Action",
-        icon: Download,
+        icon: ExternalLink,
         action: () => {
           window.open(profile.resumeUrl, "_blank");
           setOpen(false);

@@ -38,7 +38,7 @@ function TextBubbleComposer() {
       if (!res.ok) throw new Error("Failed to send");
       setTimeout(() => setPhase("sent"), 450);
     } catch {
-      showToast("Couldn't send that — try again?");
+      showToast("Couldn't send that, try again?");
       setPhase("open");
     }
   };
@@ -146,7 +146,7 @@ function FormalFallback({ open }: { open: boolean }) {
       sendAudioRef.current?.play().catch(() => {});
       setSent(true);
     } catch {
-      showToast("Couldn't send that — try again?");
+      showToast("Couldn't send that, try again?");
     } finally {
       setSending(false);
     }
@@ -165,7 +165,7 @@ function FormalFallback({ open }: { open: boolean }) {
         >
           <form onSubmit={submit} className="mt-5 border-t border-border-subtle pt-5 text-left">
             {sent ? (
-              <p className="font-caption text-xs text-primary">Sent — thank you.</p>
+              <p className="font-caption text-xs text-primary">Sent, thank you.</p>
             ) : (
               <>
                 <label className="font-caption mb-3 block text-[9px] tracking-widest text-foreground-subtle uppercase">

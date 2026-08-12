@@ -82,15 +82,15 @@ export function SpeakingStory() {
         <div className="relative z-10 mx-auto mt-4 max-w-4xl px-6 sm:-mt-32 sm:px-8">
           <Reveal delay={0.22}>
             <p className="font-caption mt-6 text-xs tracking-widest text-foreground-subtle uppercase">
-              JABC Oratory &amp; Presentation Skills Award — BLBC Hall of Fame Gala
+              JABC Oratory &amp; Presentation Skills Award, BLBC Hall of Fame Gala
             </p>
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
               Junior Achievement BC gives that award to a graduate of one of their programs, and the way you
-              actually collect it is by getting up and giving a one-minute speech — on their stage, at their Hall
+              actually collect it is by getting up and giving a one-minute speech: on their stage, at their Hall
               of Fame gala, in a room that runs past a thousand seats. Mine wasn&apos;t born knowing how to do
-              that. It was built the same way anything else is — one shaking-hands introduction, one competition
+              that. It was built the same way anything else is: one shaking-hands introduction, one competition
               speech, one classroom presentation at a time, until the shaking stopped meaning I wasn&apos;t ready
               for it.
             </p>
@@ -150,7 +150,7 @@ export function SpeakingStory() {
             <Reveal delay={0.15}>
               <span className="font-caption text-[11px] text-primary">Preparation</span>
               <p className="mt-4 text-lg leading-relaxed text-foreground sm:text-xl">
-                Every speech starts long before the stage — reciting lines to no one in a kitchen, running through
+                Every speech starts long before the stage: reciting lines to no one in a kitchen, running through
                 an opening line one more time in a hallway, standing in a green room with people who are just as
                 nervous as you are.
               </p>
@@ -202,8 +202,8 @@ export function SpeakingStory() {
 
         <Reveal delay={0.3}>
           <p className="mt-14 max-w-md text-lg leading-relaxed text-foreground sm:mt-20 sm:text-xl">
-            Speaking, it turns out, was never really about the stage. It was about learning that my voice —
-            trained, rehearsed, occasionally shaking — was worth using in the first place.
+            Speaking, it turns out, was never really about the stage. It was about learning that my voice
+            (trained, rehearsed, occasionally shaking) was worth using in the first place.
           </p>
         </Reveal>
       </div>

@@ -9,7 +9,7 @@ export const education: EducationEntry[] = [
     startDate: "2021",
     endDate: "Present",
     description: "Balancing a full course load with national-level athletic training and part-time work.",
-    achievements: ["Honour Roll Student (2022 – 2026)"],
+    achievements: ["Honour Roll Student (2022-2026)"],
   },
 ];
 

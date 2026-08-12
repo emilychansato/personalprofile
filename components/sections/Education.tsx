@@ -18,7 +18,7 @@ export function Education() {
                 <h3 className="font-serif text-2xl italic text-foreground">{entry.school}</h3>
                 <p className="mt-2 text-sm font-medium text-primary">{entry.credential}</p>
                 <p className="mt-0.5 text-xs text-foreground-subtle">
-                  {entry.location} · {entry.startDate} – {entry.endDate}
+                  {entry.location} · {entry.startDate}-{entry.endDate}
                 </p>
                 <p className="mt-5 text-sm leading-relaxed text-foreground-muted">{entry.description}</p>
                 <ul className="mt-5 space-y-1.5 border-t border-border-subtle pt-5">

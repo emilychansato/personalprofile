@@ -99,7 +99,7 @@ export default async function MomentsPage() {
           </p>
           <MomentsGallery images={photos} />
           <p className="font-caption mt-6 text-center text-[10px] tracking-widest text-foreground-subtle uppercase">
-            {photos.length} moments, and counting — {profile.firstName}&apos;s archive, volume I
+            {photos.length} moments, and counting: {profile.firstName}&apos;s archive, volume I
           </p>
         </div>
       </Reveal>

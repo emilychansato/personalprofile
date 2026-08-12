@@ -22,5 +22,5 @@ export const spotlightVideo = {
   subtitle: "Incoming Grade 12, Sentinel Secondary School",
   youtubeId: "ljICGYYbBBY",
   description:
-    "This speech won Emily the $2,500 JABC Oratory and Presentation Skills Award in 2026 — a good sense of who she is beyond a resume.",
+    "This speech won Emily the $2,500 JABC Oratory and Presentation Skills Award in 2026, a good sense of who she is beyond a resume.",
 };

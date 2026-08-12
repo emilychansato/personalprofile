@@ -69,7 +69,7 @@ export const awards: AwardEntry[] = [
     id: "honour-roll",
     title: "Honour Roll Student",
     event: "Sentinel Secondary School",
-    year: "2022 – 2026",
+    year: "2022-2026",
     description: "Named to the Honour Roll every year since Grade 9.",
     tier: "honor",
   },

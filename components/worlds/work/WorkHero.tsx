@@ -176,7 +176,7 @@ export function WorkHero({ world }: { world: World }) {
             className="relative z-10 w-full max-w-sm shrink-0 border-l-8 border-primary bg-background-alt p-6 shadow-premium-lg lg:w-1/3"
           >
             <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
-            <PlaceholderFrame label="Product photo — pending" className="mt-3" />
+            <PlaceholderFrame label="Product photo (pending)" className="mt-3" />
             <p className="font-caption mt-4 text-[9px] leading-relaxed text-foreground-subtle">
               SUBJECT: TRANSITION
               <br />
