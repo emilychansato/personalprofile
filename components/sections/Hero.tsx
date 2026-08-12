@@ -123,7 +123,8 @@ export function Hero() {
               </button>
               <a
                 href={profile.resumeUrl}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="link-underline flex items-center gap-1.5 text-xs font-medium text-foreground-muted sm:text-sm"
               >
                 <Download className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
