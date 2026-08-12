@@ -39,7 +39,7 @@ export function Highlights() {
             </Reveal>
             <Reveal delay={0.05}>
               <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-                Karate titles, school recognition, and leadership — {filtered.length} of {highlights.length}.
+                Karate titles, school recognition, and leadership: {filtered.length} of {highlights.length}.
               </p>
             </Reveal>
           </div>

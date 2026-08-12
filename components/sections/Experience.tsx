@@ -50,7 +50,7 @@ export function Experience() {
                     </div>
                     <div className="flex shrink-0 items-center gap-4">
                       <span className="hidden text-xs font-medium tracking-wide text-foreground-subtle sm:block">
-                        {item.startDate} — {item.endDate}
+                        {item.startDate}-{item.endDate}
                       </span>
                       <motion.span
                         animate={{ rotate: isOpen ? 45 : 0 }}
@@ -73,7 +73,7 @@ export function Experience() {
                       >
                         <div className="pb-7">
                           <p className="text-sm text-foreground-subtle sm:hidden">
-                            {item.startDate} — {item.endDate}
+                            {item.startDate}-{item.endDate}
                           </p>
                           <p className="mt-2 max-w-xl text-sm leading-relaxed text-foreground-muted sm:mt-0">
                             {item.description}

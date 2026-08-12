@@ -166,7 +166,7 @@ export function CreatingArchive() {
                 <div>
                   <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Mind Over Media</h3>
                   <p className="font-caption mt-1 text-[10px] text-foreground-subtle">
-                    Junior Achievement — VP of Finance
+                    Junior Achievement · VP of Finance
                   </p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">In production</span>
@@ -186,17 +186,17 @@ export function CreatingArchive() {
               <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
                 <div className="min-w-0">
                   <p className="text-base leading-relaxed text-foreground-muted">
-                    A deck of open-ended philosophy questions — no right answers, no app deciding what you think
+                    A deck of open-ended philosophy questions, no right answers, no app deciding what you think
                     about next. I priced it at $15 against competitors at $27 and $40, built the cost structure
                     (margin scaling from roughly 44% to 68% with volume), and set aside 10% of every sale for
                     Foundry BC, a nonprofit providing free youth mental health support. Built around two UN
-                    Sustainable Development Goals — Good Health &amp; Well-Being, and Quality Education.
+                    Sustainable Development Goals: Good Health &amp; Well-Being, and Quality Education.
                   </p>
 
                   <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
                     <div>
                       <span className="font-serif block text-2xl text-primary italic">$15</span>
-                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27–$40</span>
+                      <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
                     </div>
                     <div>
                       <span className="font-serif block text-2xl text-primary italic">44→68%</span>
@@ -224,7 +224,7 @@ export function CreatingArchive() {
               <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
                 <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
                 <span aria-hidden className="text-primary">
-                  —
+                  ·
                 </span>
               </div>
             </FolderCard>

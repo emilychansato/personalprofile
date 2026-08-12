@@ -157,7 +157,7 @@ export function KarateHero({ world }: { world: World }) {
                 aria-hidden
                 className="vertical-caption font-caption absolute top-6 -right-3 hidden text-[9px] text-foreground-subtle/70 sm:block"
               >
-                Vol. II — 型
+                Vol. II · 型
               </span>
 
               <div className="flex items-center justify-between border-b border-border-subtle pb-4">
@@ -169,7 +169,7 @@ export function KarateHero({ world }: { world: World }) {
                 <img src={folderPhoto.src} alt={folderPhoto.alt} className="h-full w-full object-cover" />
               </div>
               <p className="font-caption mt-4 text-[9px] leading-relaxed text-foreground-subtle">
-                SUB-ARCHIVE: NATIONALS — EDMONTON, ALBERTA
+                SUB-ARCHIVE: NATIONALS, EDMONTON, ALBERTA
                 <br />
                 DATE: APRIL 2026
                 <br />

@@ -84,7 +84,7 @@ export function Footer() {
         <div className="mt-12 border-t border-border-subtle pt-8">
           <span className="font-serif block text-3xl text-foreground italic sm:text-5xl">{profile.name}</span>
           <span className="font-caption mt-2 block text-[9px] tracking-[0.25em] text-foreground-subtle uppercase">
-            Archive Vol. I — {year}
+            Archive Vol. I · {year}
           </span>
         </div>
 

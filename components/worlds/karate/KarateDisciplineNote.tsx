@@ -10,9 +10,9 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // aren't in any of her confirmed records, so they stay bracketed placeholders
 // here rather than being invented, per her explicit choice.
 const DISCIPLINE_STATS = [
-  "[ PLACEHOLDER — total competition matches ]",
-  "[ PLACEHOLDER — total training hours ]",
-  "[ PLACEHOLDER — number of international tours ]",
+  "[ PLACEHOLDER: total competition matches ]",
+  "[ PLACEHOLDER: total training hours ]",
+  "[ PLACEHOLDER: number of international tours ]",
 ];
 
 export function KarateDisciplineNote({ world }: { world: World }) {
@@ -31,7 +31,7 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
                   <p>
                     Training taught me that mastery is the result of repeated, focused effort over long periods.
-                    There are no shortcuts to it — only the willingness to show up for the same drill, the same
+                    There are no shortcuts to it. Only the willingness to show up for the same drill, the same
                     correction, one more time.
                   </p>
                   <p>
@@ -42,7 +42,7 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                     {DISCIPLINE_STATS.map((stat) => (
                       <li key={stat} className="flex items-start gap-3 text-foreground-subtle">
                         <span aria-hidden className="mt-1 text-primary">
-                          —
+                          ·
                         </span>
                         {stat}
                       </li>

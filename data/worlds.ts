@@ -34,7 +34,7 @@ export const worlds: World[] = [
     video: {
       heading: "Watch",
       youtubeId: "ljICGYYbBBY",
-      title: "Oratory Student Speech — Emily Chan-Sato",
+      title: "Oratory Student Speech: Emily Chan-Sato",
       caption:
         "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
     },
@@ -45,13 +45,13 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
       ],
       // Emily's own line — she asked to write this herself rather than
       // have one drafted for her.
-      mantra: "[ PLACEHOLDER — your own mantra/line goes here ]",
+      mantra: "[ PLACEHOLDER: your own mantra/line goes here ]",
     },
   },
   {
@@ -83,11 +83,11 @@ export const worlds: World[] = [
       // 3 years as a volunteer assistant instructor). Written for Emily to edit, revise,
       // or replace with her own specific memories — not asserted as her voice yet.
       paragraphs: [
-        "Karate is the first thing that taught me discipline isn't a mood — it's something you show up for on the mornings you don't feel like it. Long before any of the titles, it was just repetition: the same stances, the same drills, the same small corrections, over and over, until they stopped feeling like corrections and started feeling like mine.",
-        "Competing for Canada took me further than I expected — not just to Richmond and St. John's and Edmonton, but to Mexico City and Asunción, standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
-        "Somewhere in the last few years, I started showing up on the other side of the room too — three years as a volunteer assistant instructor at the academy that trained me, helping run the classes I used to sit through as a beginner. Teaching it back to someone younger taught me more about what I'd actually learned than winning ever did.",
+        "Karate is the first thing that taught me discipline isn't a mood. It's something you show up for on the mornings you don't feel like it. Long before any of the titles, it was just repetition: the same stances, the same drills, the same small corrections, over and over, until they stopped feeling like corrections and started feeling like mine.",
+        "Competing for Canada took me further than I expected, not just to Richmond and St. John's and Edmonton, but to Mexico City and Asunción, standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
+        "Somewhere in the last few years, I started showing up on the other side of the room too: three years as a volunteer assistant instructor at the academy that trained me, helping run the classes I used to sit through as a beginner. Teaching it back to someone younger taught me more about what I'd actually learned than winning ever did.",
       ],
-      pullQuote: "Discipline isn't a mood — it's something you show up for.",
+      pullQuote: "Discipline isn't a mood. It's something you show up for.",
     },
     // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
     // content. Replace before this ships (Emily gave a real answer for one
@@ -97,9 +97,9 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
       ],
     },
     deeper: {
@@ -134,7 +134,7 @@ export const worlds: World[] = [
     // Story and Deeper stay unwritten until there's real material for them.
     record: {
       heading: "The Record",
-      intro: "Not much on the record yet — one finals finish, and the rest of this chapter is still being written.",
+      intro: "Not much on the record yet: one finals finish, and the rest of this chapter is still being written.",
       stats: [{ label: "Competition Finals", value: "1×" }],
       rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
     },
@@ -154,9 +154,9 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
-        "[ PLACEHOLDER — replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
+        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
       ],
     },
   },

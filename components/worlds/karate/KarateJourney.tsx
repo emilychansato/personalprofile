@@ -122,7 +122,7 @@ export function KarateJourney() {
               or a hint overlay that can fade before it's ever seen -- this
               text is always there at a size that already reads fine. */}
           <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-            2015 to 2026 — swipe through the years, from a first white belt to a third national title.
+            2015 to 2026: swipe through the years, from a first white belt to a third national title.
           </p>
         </Reveal>
 
@@ -169,7 +169,7 @@ export function KarateJourney() {
                   <motion.span animate={{ x: [0, -8, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
                     ‹
                   </motion.span>
-                  This is a timeline — swipe
+                  This is a timeline, swipe
                   <motion.span animate={{ x: [0, 8, 0] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}>
                     ›
                   </motion.span>
