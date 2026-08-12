@@ -34,7 +34,7 @@ export const experience: ExperienceEntry[] = [
     id: "joeys-shipyards",
     role: "Dishwasher",
     organization: "Joey's Shipyards",
-    location: "[ PLACEHOLDER: confirm location ]",
+    location: "North Vancouver, BC",
     startDate: "Aug 2022",
     endDate: "Aug 2022",
     description: "My first paid job, a few weeks at 13 years old before Ancora Ambleside offered me a role closer to home.",

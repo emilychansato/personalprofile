@@ -82,7 +82,11 @@ export function WorkStory() {
           <Reveal delay={0.55}>
             <p>
               Having worked all through high school, and even before it, I&apos;ve missed hangouts and given up
-              plenty of other activities along the way. But my work experience has taught me a lot.
+              plenty of other activities along the way. But between scraping dried pasta sauce off of over two
+              hundred plates during a rush, trying to scale fish while it flew back in my face, hauling boxes
+              of empty beer bottles, cardboard, and organics to the downstairs alley every shift, and being
+              the &ldquo;monster&rdquo; chasing screaming, laughing kids, I&apos;ve learned and developed
+              things only these experiences could have given me.
             </p>
           </Reveal>
         </div>
