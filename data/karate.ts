@@ -298,13 +298,6 @@ export const archivePhotos: ArchivePhoto[] = [
     subcategory: "Competition",
   },
   {
-    id: "competition-extra-2",
-    src: "/worlds/competition/IMG_5311.jpg",
-    alt: "Competition photo",
-    category: "Competition",
-    subcategory: "Competition",
-  },
-  {
     id: "international-extra-1",
     src: "/worlds/international/IMG_2576.jpg",
     alt: "International photo",
@@ -632,4 +625,4 @@ export const archivePhotos: ArchivePhoto[] = [
 ];
 
 // Full-width editorial photo breaks inside "What Karate Gave Me".
-export const storyPhotos = ["/worlds/competition/IMG_5311.jpg", "/worlds/international/IMG_2900.jpg"];
+export const storyPhotos = ["/worlds/competition/IMG_5114.jpg", "/worlds/international/IMG_2900.jpg"];
