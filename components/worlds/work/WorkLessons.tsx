@@ -45,7 +45,7 @@ export function WorkLessons() {
         </Reveal>
         <Reveal delay={0.1}>
           <p className="mt-4 max-w-lg text-foreground-muted">
-            A few things that came out of the actual hours worked, not just the resume line.
+            THE BELOW IS PLACEHOLDER TEXT, CURRENTLY BEING WRITTEN
           </p>
         </Reveal>
 
