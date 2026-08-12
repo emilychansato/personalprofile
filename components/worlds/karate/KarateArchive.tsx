@@ -33,7 +33,7 @@ export function KarateArchive() {
         img: photo.src,
         height: HEIGHTS[i % HEIGHTS.length],
         alt: photo.alt,
-        caption: photo.subcategory,
+        caption: photo.caption ?? photo.subcategory,
       })),
     [photos]
   );
@@ -90,7 +90,7 @@ export function KarateArchive() {
       {openIndex !== null && (
         <Lightbox
           key={`${active}-${openIndex}`}
-          photos={photos.map((p) => ({ src: p.src, alt: p.alt, caption: p.subcategory }))}
+          photos={photos.map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? p.subcategory }))}
           startIndex={openIndex}
           onClose={() => setOpenIndex(null)}
         />
