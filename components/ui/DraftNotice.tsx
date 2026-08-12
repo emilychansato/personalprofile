@@ -18,7 +18,7 @@ export function DraftNotice() {
       <div className="shadow-premium-lg fixed right-8 bottom-8 z-100 hidden max-w-[230px] border border-border-strong bg-surface px-4 py-3 sm:block">
         <p className="font-caption text-[9px] tracking-widest text-primary uppercase">Draft archive</p>
         <p className="mt-1.5 text-xs leading-snug text-foreground-muted">
-          Most of the written copy on this site is placeholder text — not my real voice yet.
+          Most of the written copy on this site is placeholder text, not my real voice yet.
         </p>
       </div>
 
@@ -42,7 +42,7 @@ export function DraftNotice() {
                 Draft archive ✕
               </button>
               <p className="mt-1 text-[11px] leading-snug text-foreground-muted">
-                Most of the written copy on this site is placeholder text — not my real voice yet.
+                Most of the written copy on this site is placeholder text, not my real voice yet.
               </p>
             </motion.div>
           ) : (

@@ -31,7 +31,7 @@ export function WorkTimeline() {
               scrolls. */}
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">The Chronology</span>
-            <span className="font-caption text-[10px] text-foreground-subtle">2022 — Present</span>
+            <span className="font-caption text-[10px] text-foreground-subtle">2022-Present</span>
           </div>
         </Reveal>
 
@@ -100,7 +100,7 @@ export function WorkTimeline() {
                       current ? "bg-foreground text-background" : "bg-primary text-primary-foreground"
                     )}
                   >
-                    {role.startDate} — {role.endDate}
+                    {role.startDate}-{role.endDate}
                   </div>
 
                   <div className="mt-4 flex items-center justify-between">
@@ -124,7 +124,7 @@ export function WorkTimeline() {
                     {role.role}
                   </h3>
                   <p className={cn("font-caption mt-1 text-[10px]", current ? "text-background/60" : "text-foreground-subtle")}>
-                    {role.organization} — {role.location}
+                    {role.organization} · {role.location}
                   </p>
 
                   <p className={cn("mt-6 text-sm leading-relaxed", current ? "text-background/80" : "text-foreground-muted")}>
@@ -143,7 +143,7 @@ export function WorkTimeline() {
                           )}
                         >
                           <span aria-hidden className={current ? "text-background/40" : "text-primary"}>
-                            —
+                            ·
                           </span>
                           {achievement}
                         </div>

@@ -32,7 +32,7 @@ export function Statement() {
             feel like paper, and interfaces should invite discovery rather than just consumption. Come get
             to know me!
           </motion.p>
-          <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">— Emily</p>
+          <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">Emily</p>
         </div>
       </div>
     </section>

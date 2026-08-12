@@ -12,14 +12,14 @@ const DIRECTIVES = [
     id: "directive-01",
     label: "Directive_01",
     title: "Efficiency isn't optional when the ticket line doesn't stop.",
-    body: "An 8-hour kitchen shift doesn't wait for you to catch up. Every plate, every re-stock, every dish had a window to get done in — and the restaurant didn't care whether that was your first shift or your fiftieth. That's a different kind of pressure than a competition mat, but it's still pressure, and it still taught something.",
+    body: "An 8-hour kitchen shift doesn't wait for you to catch up. Every plate, every re-stock, every dish had a window to get done in, and the restaurant didn't care whether that was your first shift or your fiftieth. That's a different kind of pressure than a competition mat, but it's still pressure, and it still taught something.",
     rotate: "-rotate-1",
   },
   {
     id: "directive-02",
     label: "Directive_02",
     title: "Being trusted with someone else's kid is a different kind of responsibility.",
-    body: "At Hollyburn, the job isn't just keeping kids entertained — it's keeping them safe, and being someone their parents can actually rely on for a few hours. That's not a responsibility you get handed lightly, and it's not one you get to phone in.",
+    body: "At Hollyburn, the job isn't just keeping kids entertained. It's keeping them safe, and being someone their parents can actually rely on for a few hours. That's not a responsibility you get handed lightly, and it's not one you get to phone in.",
     rotate: "rotate-1",
   },
   {

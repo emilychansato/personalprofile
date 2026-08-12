@@ -255,7 +255,7 @@ export function ArchivalFragments() {
                 <div className="relative aspect-[736/910] w-full overflow-hidden">
                   <Image
                     src="/homepage/quote-card-1.jpg"
-                    alt="&ldquo;If not now, when?&rdquo; — a printed quote card"
+                    alt="&ldquo;If not now, when?&rdquo; (a printed quote card)"
                     fill
                     sizes="176px"
                     className="object-cover"
@@ -286,7 +286,7 @@ export function ArchivalFragments() {
                 <h3 className="font-caption text-[10px] font-bold uppercase">Quick intel</h3>
                 <div className="font-mono mt-3 space-y-2 text-xs text-foreground italic">
                   {QUICK_INTEL.map((fact) => (
-                    <p key={fact}>— {fact}</p>
+                    <p key={fact}>· {fact}</p>
                   ))}
                 </div>
               </div>
@@ -354,7 +354,7 @@ export function ArchivalFragments() {
                 <div className="shadow-premium-lg relative aspect-square w-full overflow-hidden">
                   <Image
                     src="/homepage/transform-album-art.jpg"
-                    alt="Transform — Daniel Caesar (album art)"
+                    alt="Transform: Daniel Caesar (album art)"
                     fill
                     sizes="224px"
                     className="object-cover"
@@ -382,7 +382,7 @@ export function ArchivalFragments() {
               </div>
 
               <p className="font-mono mt-3 text-center text-[11px] text-foreground italic">
-                Transform — Daniel Caesar
+                Transform: Daniel Caesar
               </p>
 
               {/* Hidden — no visible player, just the click-to-play/pause

@@ -54,7 +54,7 @@ export function HighlightModal({ highlight, onClose }: HighlightModalProps) {
             </button>
 
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-primary">
-              {highlight.category} — {highlight.year}
+              {highlight.category} · {highlight.year}
             </span>
             <h3 id="highlight-modal-title" className="font-serif mt-3 pr-10 text-2xl italic text-foreground sm:text-3xl">
               {highlight.title}

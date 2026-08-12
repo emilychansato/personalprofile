@@ -14,7 +14,7 @@ export function WorldTakeaways({ takeaways }: { takeaways: WorldTakeawaysData })
             <StaggerItem key={index}>
               <div className="flex items-baseline gap-3">
                 <span aria-hidden className="text-primary">
-                  —
+                  ·
                 </span>
                 <p className="text-lg leading-relaxed text-foreground sm:text-xl">{point}</p>
               </div>

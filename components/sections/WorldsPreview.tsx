@@ -101,7 +101,7 @@ const cardItems: CardItem[] = worlds.map((world) => {
     label: world.label,
     title: world.title,
     kicker: world.kicker,
-    description: isDraft ? `Coming soon — ${world.summary}` : world.summary,
+    description: isDraft ? `Coming soon: ${world.summary}` : world.summary,
     imgSrc: WORLD_PHOTO[world.slug],
     linkHref: `/worlds/${world.slug}`,
     theme: {

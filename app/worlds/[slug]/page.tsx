@@ -23,7 +23,7 @@ export async function generateMetadata({
   const world = getWorld(slug);
   if (!world) return {};
 
-  const title = `${world.label} — ${profile.name}`;
+  const title = `${world.label} · ${profile.name}`;
   return {
     title,
     description: world.summary,
