@@ -315,7 +315,7 @@ export function CreatingArchive() {
                   <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
                   <div className="mt-2 h-1 w-14 bg-primary" />
                   <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
-                    Junior Achievement, VP of Finance
+                    Junior Achievement Company Program, VP of Finance
                   </p>
                 </div>
                 <span className="font-caption text-[10px] text-primary">In production</span>

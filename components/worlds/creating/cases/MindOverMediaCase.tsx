@@ -15,7 +15,7 @@ export function MindOverMediaCase() {
     <CaseShell
       fileId="P-02"
       title="Mind Over Media"
-      subtitle="Junior Achievement, VP of Finance"
+      subtitle="Junior Achievement Company Program, VP of Finance"
       status="In production"
     >
       <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" />
