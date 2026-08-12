@@ -119,7 +119,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
-    summary: "First job at 13 (dishwasher lol), 1400+ hours and nearly $30k earned since.",
+    summary: "First job at 13 (dishwasher lol), 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
