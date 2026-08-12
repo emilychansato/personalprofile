@@ -87,12 +87,9 @@ export function SpeakingStory() {
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
-              Junior Achievement BC gives that award to a graduate of one of their programs, and the way you
-              actually collect it is by getting up and giving a one-minute speech: on their stage, at their Hall
-              of Fame gala, in a room that runs past a thousand seats. Mine wasn&apos;t born knowing how to do
-              that. It was built the same way anything else is: one shaking-hands introduction, one competition
-              speech, one classroom presentation at a time, until the shaking stopped meaning I wasn&apos;t ready
-              for it.
+              Junior Achievement BC gives this award to graduates of one of their programs. Receiving it means
+              the opportunity to give a one-minute speech at their Hall of Fame Gala, in a room that runs past
+              a thousand seats.
             </p>
           </Reveal>
         </div>
@@ -124,41 +121,25 @@ export function SpeakingStory() {
       {/* Beat 3 — in the moment: asymmetric pair, one image overlapping the
           other. The zoom continues: from the whole stage down to her
           specifically, mid-gesture, with the team. */}
-      <div className="mx-auto mt-24 max-w-5xl px-6 sm:mt-32 sm:px-8">
-        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-12 lg:gap-8">
-          <div className="relative lg:col-span-7">
-            <Reveal delay={0.05} y={0}>
-              <div className="aspect-[4/5] w-full overflow-hidden">
-                <ParallaxImage src={IMG.teamStage} alt="On stage with the team, the Hall of Fame title card behind" />
-              </div>
-            </Reveal>
-            <Reveal delay={0.25} y={0} className="absolute -right-6 -bottom-10 z-10 hidden w-40 rotate-3 sm:-right-10 sm:-bottom-14 sm:block sm:w-56">
-              <div className="polaroid-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-                <img
-                  src={IMG.candidProfile}
-                  alt="Mid-sentence, profile, teammates soft-focus behind"
-                  loading="lazy"
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-cover object-left"
-                />
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="lg:col-span-5 lg:pl-6">
-            <Reveal delay={0.15}>
-              <span className="font-caption text-[11px] text-primary">Preparation</span>
-              <p className="mt-4 text-lg leading-relaxed text-foreground sm:text-xl">
-                Every speech starts long before the stage: reciting lines to no one in a kitchen, running through
-                an opening line one more time in a hallway, standing in a green room with people who are just as
-                nervous as you are.
-              </p>
-              <p className="mt-6 text-sm leading-relaxed text-foreground-muted">
-                What people see on stage is maybe two minutes of the actual work.
-              </p>
-            </Reveal>
-          </div>
+      <div className="mx-auto mt-24 max-w-3xl px-6 sm:mt-32 sm:px-8">
+        <div className="relative">
+          <Reveal delay={0.05} y={0}>
+            <div className="aspect-[4/5] w-full overflow-hidden">
+              <ParallaxImage src={IMG.teamStage} alt="On stage with the team, the Hall of Fame title card behind" />
+            </div>
+          </Reveal>
+          <Reveal delay={0.25} y={0} className="absolute -right-6 -bottom-10 z-10 hidden w-40 rotate-3 sm:-right-10 sm:-bottom-14 sm:block sm:w-56">
+            <div className="polaroid-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img
+                src={IMG.candidProfile}
+                alt="Mid-sentence, profile, teammates soft-focus behind"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover object-left"
+              />
+            </div>
+          </Reveal>
         </div>
       </div>
 
@@ -172,8 +153,9 @@ export function SpeakingStory() {
         </Reveal>
         <Reveal delay={0.12} y={16}>
           <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground-muted">
-            I don&apos;t think I&apos;ll ever stop feeling some version of nervous before I step up to a microphone.
-            I&apos;ve just stopped mistaking that feeling for a sign I shouldn&apos;t be there.
+            I&apos;ll probably still get nervous speaking in front of a large audience. But I have this moment to
+            look back on now: if I can stand up in front of a thousand people, most rooms after that feel
+            smaller by comparison.
           </p>
         </Reveal>
       </div>

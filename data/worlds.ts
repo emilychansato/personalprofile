@@ -78,16 +78,16 @@ export const worlds: World[] = [
     },
     story: {
       heading: "What Karate Gave Me",
-      // DRAFT — first pass, grounded only in confirmed facts (Team Canada since 2022,
-      // 3x national champion, Canada Open since 2018, Pan-Am in Mexico City & Asunción,
-      // 3 years as a volunteer assistant instructor). Written for Emily to edit, revise,
-      // or replace with her own specific memories — not asserted as her voice yet.
+      // Opening paragraph is a deliberate placeholder, Emily's own choice
+      // rather than an invented reflection (2026-08-12). The Canada/Mexico
+      // City/Asunción paragraph is grounded in confirmed facts (Team Canada
+      // since 2022, Pan-Am appearances, an upcoming Costa Rica competition
+      // Aug 2026). The old volunteering paragraph was cut entirely, not
+      // something she wants to talk about right now.
       paragraphs: [
-        "Karate is the first thing that taught me discipline isn't a mood. It's something you show up for on the mornings you don't feel like it. Long before any of the titles, it was just repetition: the same stances, the same drills, the same small corrections, over and over, until they stopped feeling like corrections and started feeling like mine.",
-        "Competing for Canada took me further than I expected, not just to Richmond and St. John's and Edmonton, but to Mexico City and Asunción, standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
-        "Somewhere in the last few years, I started showing up on the other side of the room too: three years as a volunteer assistant instructor at the academy that trained me, helping run the classes I used to sit through as a beginner. Teaching it back to someone younger taught me more about what I'd actually learned than winning ever did.",
+        "[ Still haven't figured out what to write here, lol. ]",
+        "Competing for Canada took me further than I expected, not just to Richmond, St. John's, Edmonton, Quebec, or Montreal, but to Mexico City and Asunción (and soon, Costa Rica, August 2026), standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
       ],
-      pullQuote: "Discipline isn't a mood. It's something you show up for.",
     },
     // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
     // content. Replace before this ships (Emily gave a real answer for one

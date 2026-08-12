@@ -25,18 +25,20 @@ export function SpeakingWatch({ video }: { video: WorldVideo }) {
             <div className="aspect-video w-full overflow-hidden bg-black">
               <iframe
                 // modestbranding/rel trim as much of YouTube's own chrome as
-                // their embed API allows — rel=0 keeps end-of-video suggestions
+                // their embed API allows: rel=0 keeps end-of-video suggestions
                 // limited to this same channel (YouTube no longer lets embeds
                 // suppress suggested videos entirely), and iv_load_policy hides
                 // annotation overlays. A bare link back to YouTube itself can't
-                // be fully removed — that's a YouTube ToS requirement, not
-                // something this markup controls — but this minimizes it.
-                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?modestbranding=1&rel=0&iv_load_policy=3`}
+                // be fully removed, that's a YouTube ToS requirement, not
+                // something this markup controls, but this minimizes it.
+                // fs=0 plus dropping allowFullScreen removes YouTube's fullscreen
+                // button entirely -- this plays inline in its own frame only,
+                // same "just showcase it" treatment as the Creating page's videos.
+                src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?modestbranding=1&rel=0&iv_load_policy=3&fs=0`}
                 title={video.title}
                 className="h-full w-full"
                 loading="lazy"
                 allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
               />
             </div>
             <div className="mt-5 flex items-center justify-between px-1">
