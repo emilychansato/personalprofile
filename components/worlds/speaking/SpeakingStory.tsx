@@ -181,13 +181,6 @@ export function SpeakingStory() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.3}>
-          <p className="mt-14 max-w-md text-lg leading-relaxed text-foreground sm:mt-20 sm:text-xl">
-            Speaking, it turns out, was never really about the stage. It was about learning that my voice
-            (trained, rehearsed, occasionally shaking) was worth using in the first place.
-          </p>
-        </Reveal>
       </div>
     </div>
   );

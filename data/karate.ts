@@ -136,28 +136,55 @@ export const karateStats: KarateStat[] = [
 
 export const journeyEntries: JourneyEntry[] = [
   {
-    year: 2018,
-    title: "First Canada Open Title",
+    year: 2015,
+    title: "First Stripe",
     era: "beginnings",
     // Photo placement is provisional — Emily's photos aren't matched to their
     // real moments yet and titles/years will be corrected once she does.
     photo: "/worlds/karate/timeline-2.jpg",
-    galleryText: "2018: First Canada Open",
+    galleryText: "2015: First Stripe",
   },
   {
     year: 2015,
-    title: "Started Karate",
-    location: "White belt",
+    title: "Still a White Belt",
     era: "beginnings",
     photo: "/worlds/karate/timeline-1.jpg",
-    galleryText: "2015: White Belt",
+    galleryText: "2015: Still a White Belt",
+  },
+  {
+    year: 2016,
+    title: "First Competition",
+    era: "beginnings",
+    photo: placeholder("journey-2016-first-competition"),
+    galleryText: "2016: First Competition",
+  },
+  {
+    year: 2017,
+    title: "Trained in Japan for the Summer",
+    era: "beginnings",
+    photo: placeholder("journey-2017-japan"),
+    galleryText: "2017: Trained in Japan",
+  },
+  {
+    year: 2018,
+    title: "Orange Belt",
+    era: "beginnings",
+    photo: placeholder("journey-2018-orange-belt"),
+    galleryText: "2018: Orange Belt",
+  },
+  {
+    year: 2019,
+    title: "First Win at the Canada Open",
+    era: "beginnings",
+    photo: placeholder("journey-2019-canada-open"),
+    galleryText: "2019: First Canada Open Win",
   },
   {
     year: 2022,
-    title: "Joined the Canadian National Karate Team",
+    title: "First Year on the BC Team",
     era: "national-team",
     photo: "/worlds/karate/timeline-3.jpg",
-    galleryText: "2022: Team Canada",
+    galleryText: "2022: BC Team",
   },
   {
     year: 2022,
