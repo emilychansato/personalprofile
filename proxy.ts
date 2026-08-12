@@ -2,15 +2,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 
 export const config = {
-  matcher: ["/worlds/:path*", "/moments/:path*"],
+  matcher: ["/worlds/:path*"],
 };
 
 export async function proxy(request: NextRequest) {
-  // The matcher below covers /worlds/:path* and /moments/:path*, but public/
-  // assets are served at those same paths too (e.g. /worlds/karate-podium.jpg,
-  // a homepage preview photo meant to stay visible without unlocking). Only
-  // gate actual page requests — anything with a file extension is a static
-  // asset and must pass through untouched.
+  // /moments was dropped from the matcher entirely -- Emily wants it (and
+  // its "View all" link) accessible without the passcode. The matcher below
+  // covers /worlds/:path*, but public/ assets are served at that same path
+  // too (e.g. /worlds/karate-podium.jpg, a homepage preview photo meant to
+  // stay visible without unlocking). Only gate actual page requests --
+  // anything with a file extension is a static asset and must pass through
+  // untouched.
   if (/\.[^/]+$/.test(request.nextUrl.pathname)) {
     return NextResponse.next();
   }

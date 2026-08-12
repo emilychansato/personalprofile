@@ -91,7 +91,8 @@ function RailLink({
   const isDraft = item.status === "draft";
   const { isUnlocked, requestUnlock } = useUnlockGate();
   const href = worldHref(item.slug);
-  const locked = item.slug !== "prologue" && !isUnlocked;
+  // Moments never needs the passcode -- exempt it the same way "prologue" is.
+  const locked = item.slug !== "prologue" && item.slug !== "moments" && !isUnlocked;
 
   const railBaseVar = { "--rail-base": isActive ? "var(--primary)" : "var(--foreground)" } as React.CSSProperties;
 
@@ -347,15 +348,10 @@ export function Navbar() {
                     }}
                     className="border-b border-border-subtle py-3"
                   >
+                    {/* No unlock gate on Moments -- always navigates directly. */}
                     <Link
                       href={href}
-                      onClick={(e) => {
-                        setMobileOpen(false);
-                        if (!isUnlocked) {
-                          e.preventDefault();
-                          requestUnlock(href);
-                        }
-                      }}
+                      onClick={() => setMobileOpen(false)}
                       className={cn(
                         "font-serif block text-3xl italic transition-colors",
                         isActive ? "text-primary" : "text-foreground"

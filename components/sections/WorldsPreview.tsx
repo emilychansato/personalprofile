@@ -165,11 +165,9 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
 
       <div className="mx-auto mt-12 max-w-6xl px-6 sm:mt-16 sm:px-8">
         <Reveal delay={0.15}>
-          <MomentsPreviewCard
-            photoCount={momentsPhotoCount}
-            trailPhotos={momentsTrailPhotos}
-            onNavigate={isUnlocked ? undefined : () => requestUnlock("/moments")}
-          />
+          {/* No unlock gate on Moments -- it's accessible without the
+              passcode, so onNavigate is never needed here. */}
+          <MomentsPreviewCard photoCount={momentsPhotoCount} trailPhotos={momentsTrailPhotos} />
         </Reveal>
       </div>
     </section>
