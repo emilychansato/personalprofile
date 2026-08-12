@@ -19,9 +19,8 @@ export function WorkStory() {
           <Reveal delay={0.1}>
             <p>
               It started in the summer after grade seven, when I began going out with my friends more. I&apos;d
-              ask my parents for five to ten dollars for snacks or lunch, and after one too many asks in a
-              single week, the answer was nothing. So I figured I should start thinking about how to earn my
-              own money.
+              ask my parents for $5-$10 for snacks or lunch, and after one too many asks in a single week, the
+              answer was nothing. So I figured I should start thinking about how to earn my own money.
             </p>
           </Reveal>
           <Reveal delay={0.15}>
@@ -49,23 +48,22 @@ export function WorkStory() {
             <p>
               I worked there for a few weeks, and at one point ended up working seven days straight: Thursday
               through Sunday to close out one week, then Monday through Wednesday to open the next, all in
-              eight-hour shifts. That one stretch alone earned me almost a thousand dollars. Definitely enough
-              for a lot of five-to-ten-dollar lunches with friends.
+              eight-hour shifts. That one stretch alone earned me almost $1,000. Definitely enough for a lot
+              of $5-$10 lunches with friends.
             </p>
           </Reveal>
           <Reveal delay={0.35}>
             <p>
               But that wasn&apos;t the end of it. Ancora Ambleside found out I&apos;d started working at
               Joey&apos;s Shipyards and reached out to ask if I wanted to come work there instead: it was
-              closer to home and paid three dollars an hour more. I said yes, and started at Ancora Ambleside
-              in September 2022.
+              closer to home and paid $3/hour more. I said yes, and started at Ancora Ambleside in September
+              2022.
             </p>
           </Reveal>
           <Reveal delay={0.4}>
             <p>
-              I stayed there for over a year, made more than ten thousand dollars while working all through
-              grade eight, and met some genuinely hilarious, wonderful people I&apos;m still grateful to call
-              friends.
+              I stayed there for over a year, made more than $10,000 while working all through grade eight,
+              and met some genuinely hilarious, wonderful people I&apos;m still grateful to call friends.
             </p>
           </Reveal>
           <Reveal delay={0.45}>

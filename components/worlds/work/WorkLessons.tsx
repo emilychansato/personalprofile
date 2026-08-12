@@ -11,8 +11,8 @@ const DIRECTIVES = [
   {
     id: "directive-01",
     label: "Directive_01",
-    title: "Efficiency isn't optional when the ticket line doesn't stop.",
-    body: "An 8-hour kitchen shift doesn't wait for you to catch up. Every plate, every re-stock, every dish had a window to get done in, and the restaurant didn't care whether that was your first shift or your fiftieth. That's a different kind of pressure than a competition mat, but it's still pressure, and it still taught something.",
+    title: "Gaslighting yourself is the way to survive long shifts.",
+    body: "Having worked many eight-hour shifts, I've learned a strategy to make time pass quicker. Midway through your shift, walk out of the building, the restaurant, or even the room. Wait a few seconds, then walk back in, gaslighting yourself that you just arrived and only have four hours left to go. Gaslighting yourself, and trying to get your energy back.",
     rotate: "-rotate-1",
   },
   {
