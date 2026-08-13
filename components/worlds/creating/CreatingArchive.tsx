@@ -98,14 +98,51 @@ export function InViewVideo({ src, className }: { src: string; className: string
     const el = videoRef.current;
     if (!el) return;
 
+    // iOS Safari is much stricter than desktop browsers about playing a
+    // video that hasn't actually buffered anything yet -- with
+    // preload="none" (the old setting here), readyState stays 0 until
+    // something explicitly asks for data, and both setting currentTime and
+    // calling play() on a still-empty element can silently fail there,
+    // where desktop just tolerates it. el.load() forces the browser to
+    // actually fetch metadata first, and only proceeds once that's
+    // confirmed via the loadedmetadata event, rather than assuming it's
+    // ready the instant the section scrolls into view.
+    let cancelled = false;
+
+    const attemptPlay = () => {
+      if (cancelled) return;
+      try {
+        el.currentTime = 0;
+      } catch {
+        // Some browsers throw if the seekable range isn't known yet --
+        // harmless here, play() below still works from wherever it is.
+      }
+      el.play().catch((err) => {
+        // A rejected play() on iOS is usually just "not ready yet," not a
+        // permanent failure -- one retry after a short beat covers the
+        // common case instead of leaving the video permanently blank.
+        if (cancelled) return;
+        setTimeout(() => {
+          if (!cancelled) el.play().catch(() => {});
+        }, 400);
+        console.warn(`InViewVideo: play() rejected for ${src}`, err);
+      });
+    };
+
+    const startPlayback = () => {
+      if (el.readyState >= 1) {
+        attemptPlay();
+      } else {
+        el.addEventListener("loadedmetadata", attemptPlay, { once: true });
+        el.load();
+      }
+    };
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (timerRef.current) clearTimeout(timerRef.current);
         if (entry.isIntersecting) {
-          el.currentTime = 0;
-          timerRef.current = setTimeout(() => {
-            el.play().catch(() => {});
-          }, 600);
+          timerRef.current = setTimeout(startPlayback, 600);
         } else {
           el.pause();
         }
@@ -115,10 +152,12 @@ export function InViewVideo({ src, className }: { src: string; className: string
     observer.observe(el);
 
     return () => {
+      cancelled = true;
+      el.removeEventListener("loadedmetadata", attemptPlay);
       observer.disconnect();
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, []);
+  }, [src]);
 
   return (
     <video
@@ -127,7 +166,7 @@ export function InViewVideo({ src, className }: { src: string; className: string
       muted
       loop
       playsInline
-      preload="none"
+      preload="metadata"
       disablePictureInPicture
       disableRemotePlayback
       controls={false}
