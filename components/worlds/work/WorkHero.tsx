@@ -26,24 +26,6 @@ const MONEY_IMAGES = ["/animations/money/new money.jpg"];
 // "Years of shifts" was dropped from this trio — it's the least striking
 // of the four real numbers on file, so the panel leads with the three
 // that actually land.
-// There's no real photo for the manila "physical copy" card yet
-// (public/worlds/work/ doesn't exist), so it's an honest PlaceholderFrame
-// rather than a fabricated stock photo standing in for her actual job.
-
-// Was a dashed wireframe box -- reads as an unfinished UI prototype rather
-// than a deliberately-empty archive slot. A solid manila card with a
-// rotated stamp-style label matches the folder-tab/archive-object language
-// used everywhere else on the site instead of a Figma-style placeholder.
-function PlaceholderFrame({ label, className }: { label: string; className?: string }) {
-  return (
-    <div className={cn("relative flex aspect-square items-center justify-center bg-manila p-6 text-center", className)}>
-      <span className="font-caption rotate-[-6deg] border-2 border-[#4a3d28]/30 px-3 py-1.5 text-[9px] tracking-widest text-[#4a3d28]/70 uppercase">
-        {label}
-      </span>
-    </div>
-  );
-}
-
 const HERO_STATS = [
   { id: "hours", label: "Paid Hours Logged", value: 1400, prefix: "", suffix: "+" },
   { id: "earned", label: "Earned Since", value: 30, prefix: "$", suffix: "K+" },
@@ -176,12 +158,18 @@ export function WorkHero({ world }: { world: World }) {
             className="relative z-10 w-full max-w-sm shrink-0 border-l-8 border-primary bg-background-alt p-6 shadow-premium-lg lg:w-1/3"
           >
             <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
-            <PlaceholderFrame label="Product photo (pending)" className="mt-3" />
-            <p className="font-caption mt-4 text-[9px] leading-relaxed text-foreground-subtle">
-              SUBJECT: TRANSITION
-              <br />
-              STATUS: ARCHIVED / ACTIVE
-            </p>
+            <div className="relative mt-3 aspect-square w-full overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img
+                src="/worlds/work/IMG_3180.jpg"
+                alt="In chef whites at Ancora Ambleside, August 2022"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="font-signature mt-4 text-lg text-foreground">We all gotta start somewhere.</p>
+            <p className="font-caption mt-1 text-[9px] text-foreground-subtle uppercase">August 2022</p>
           </motion.div>
         </div>
       </div>
