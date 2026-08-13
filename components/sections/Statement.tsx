@@ -28,9 +28,8 @@ export function Statement() {
           <motion.p style={{ opacity }} className="font-mono mt-6 text-sm leading-relaxed font-normal text-foreground sm:text-xl sm:leading-loose">
             I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. What
             you&apos;re looking at is a curation of &lsquo;Volumes,&rsquo; each one a world I inhabit,
-            sometimes simultaneously. I believe in the tactile nature of digital spaces: that pixels should
-            feel like paper, and interfaces should invite discovery rather than just consumption. Come get
-            to know me! [This is AI placeholder, still figuring out what to write.]
+            sometimes simultaneously. Come get to know me! [This is AI placeholder, still figuring out what
+            to write.]
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">Emily</p>
         </div>
