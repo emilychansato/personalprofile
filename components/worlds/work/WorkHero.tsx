@@ -158,7 +158,7 @@ export function WorkHero({ world }: { world: World }) {
             className="relative z-10 w-full max-w-sm shrink-0 border-l-8 border-primary bg-background-alt p-6 shadow-premium-lg lg:w-1/3"
           >
             <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
-            <div className="relative mt-3 aspect-square w-full overflow-hidden">
+            <div className="relative mt-3 aspect-square w-2/3 mx-auto overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
               <img
                 src="/worlds/work/IMG_3180.jpg"
