@@ -1,29 +1,11 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
-import { useTilt } from "@/hooks/useTilt";
+import { ScrollStack, ScrollStackItem } from "@/components/ui/ScrollStack";
 import { cn } from "@/lib/utils";
-
-// A separate outer layer for cursor tilt, kept apart from FolderCard's own
-// CSS-transition hover lift (translate/scale) below -- mixing framer's
-// inline rotateX/rotateY with that class-based transform on the same
-// element would fight over the single `transform` property.
-function FolderTilt({ children }: { children: React.ReactNode }) {
-  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
-  return (
-    <motion.div
-      ref={ref}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={{ rotateX, rotateY, transformPerspective: 1000 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
 
 // A CTA meant to actually get clicked, not just acknowledged -- a filled
 // primary-color button with a continuous outward ping (an infinite
@@ -53,20 +35,6 @@ export function VisitSiteButton({ href, label }: { href: string; label: string }
         ↗
       </motion.span>
     </motion.a>
-  );
-}
-
-// Ref.36 replacement hover for the two non-anchor folder cards -- a soft
-// scale-up with a primary-color glow pulse, spring-eased, so it still reads
-// as genuinely animated rather than a flattened plain hover.
-function GlowPulseCard({ children }: { children: React.ReactNode }) {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.015, boxShadow: "0 0 0 1px var(--primary), 0 12px 32px -12px rgba(111,15,40,0.35)" }}
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-    >
-      {children}
-    </motion.div>
   );
 }
 
@@ -193,96 +161,40 @@ export function PlaceholderFrame({
   );
 }
 
-// Folder die-cut tab, same clip-path shape as the Stitch reference.
-function FolderTab({
-  label,
-  className,
-  rotate = "-rotate-1",
-}: {
-  label: string;
-  className?: string;
-  rotate?: string;
-}) {
+// Folder tab label, inline now rather than an overflowing absolute-positioned
+// die-cut -- ScrollStackItem clips overflow (needed for its own pin/scale
+// effect to read cleanly), so a tab poking above the card's edge would get
+// cut off. Same visual language (accent chip, rotated, caption type), just
+// living inside the card's own top edge instead of escaping it.
+function FolderTab({ label, rotate = "-rotate-1" }: { label: string; rotate?: string }) {
   return (
-    // w-40 + truncate was cutting "Filing pending" to "Filing pendin…" --
-    // widened and let it wrap to a second line instead of losing words.
-    <div
-      className={cn(
-        "folder-tab absolute -top-7 left-4 flex h-10 w-52 items-end bg-accent px-4 pb-1.5",
-        rotate,
-        className
-      )}
-    >
-      <span className="font-caption line-clamp-1 text-[9px] leading-tight text-primary">{label}</span>
-    </div>
-  );
-}
-
-interface FolderCardProps {
-  index: number;
-  hovered: number | null;
-  onHover: (index: number | null) => void;
-  tab: string;
-  rotate?: string;
-  className?: string;
-  children: React.ReactNode;
-}
-
-function FolderCard({ index, hovered, onHover, tab, rotate, className, children }: FolderCardProps) {
-  const dimmed = hovered !== null && hovered !== index;
-
-  return (
-    <div
-      onMouseEnter={() => onHover(index)}
-      onMouseLeave={() => onHover(null)}
-      className={cn(
-        // Dropped blur-[1px] from the dimmed state -- animating filter+
-        // transform+opacity together on the same element is exactly the
-        // kind of heavy, simultaneous compositing that can leave stale
-        // painted layers behind in some browsers on scroll (a real
-        // rendering-glitch risk, not just a screenshot-tool artifact).
-        // Opacity alone still reads as "dimmed" without that risk.
-        "relative mt-10 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        hovered === index ? "z-20 -translate-y-3 scale-[1.02]" : "z-10",
-        dimmed && "opacity-60",
-        className
-      )}
-    >
-      <FolderTab label={tab} rotate={rotate} />
-      <div
-        className={cn(
-          "flex h-full flex-col border border-border-strong bg-background-alt p-6 sm:p-8",
-          hovered === index && "shadow-premium-lg"
-        )}
-      >
-        {children}
-      </div>
-    </div>
+    <span className={cn("folder-tab inline-block bg-accent px-4 py-1.5", rotate)}>
+      <span className="font-caption text-[9px] leading-tight text-primary">{label}</span>
+    </span>
   );
 }
 
 export function CreatingArchive() {
-  const [hovered, setHovered] = useState<number | null>(null);
-
   return (
     <section className="border-t border-border-subtle py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl px-6 sm:px-8">
+      <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <Reveal>
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-border-strong pb-4">
             <span className="font-caption text-[11px] text-primary">Loc: /Creating/Drawer_04</span>
             <span className="font-caption text-[10px] text-foreground-subtle">File count: 03, 03 confirmed</span>
           </div>
         </Reveal>
+        <p className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase">
+          Scroll to flip through the files
+        </p>
+      </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-x-8 gap-y-16 lg:grid-cols-3">
-          {/* P-01 — FirstDay, built during Western Ivey's Summer Business
-              Program (Aug 3-7). Takes the anchor's large col-span-2 slot
-              and cursor-tilt hover, same treatment Mind Over Media used to
-              have here — the video preview needed the room. */}
-          <Reveal className="lg:col-span-2">
-            <FolderTilt>
-            <FolderCard index={0} hovered={hovered} onHover={setHovered} tab="P-01: FirstDay" rotate="rotate-1">
-              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+      <ScrollStack className="mx-auto mt-10 max-w-3xl px-6 sm:px-8">
+        {/* P-01 — FirstDay, built during Western Ivey's Summer Business
+            Program (Aug 3-7). */}
+        <ScrollStackItem className="bg-background-alt">
+          <FolderTab label="P-01: FirstDay" rotate="rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
                   <div className="mt-2 h-1 w-14 bg-primary" />
@@ -340,16 +252,12 @@ export function CreatingArchive() {
                 </Link>
                 <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
               </div>
-            </FolderCard>
-            </FolderTilt>
-          </Reveal>
+        </ScrollStackItem>
 
-          {/* P-02 — Mind Over Media. Still real and confirmed, now in the
-              smaller slot with the glow-pulse hover instead of tilt. */}
-          <Reveal delay={0.08}>
-            <GlowPulseCard>
-            <FolderCard index={1} hovered={hovered} onHover={setHovered} tab="P-02: Mind Over Media" rotate="-rotate-1">
-              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+        {/* P-02 — Mind Over Media. */}
+        <ScrollStackItem className="bg-background-alt">
+          <FolderTab label="P-02: Mind Over Media" rotate="-rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
                   <div className="mt-2 h-1 w-14 bg-primary" />
@@ -398,18 +306,11 @@ export function CreatingArchive() {
                   Read the full case →
                 </Link>
               </div>
-            </FolderCard>
-            </GlowPulseCard>
-          </Reveal>
+        </ScrollStackItem>
 
-          {/* P-03 — the karate training log, third confirmed, real project.
-              No screenshot or video asset yet (noted in-card), so it keeps
-              PlaceholderFrame for now instead of the video treatment P-01
-              got once one exists. */}
-          <Reveal delay={0.14}>
-            <GlowPulseCard>
-            <FolderCard index={2} hovered={hovered} onHover={setHovered} tab="P-03: Karate OS" rotate="-rotate-1">
-              <div className="flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+        <ScrollStackItem className="bg-background-alt">
+          <FolderTab label="P-03: Karate OS" rotate="-rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
                 <div>
                   <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
                   <div className="mt-2 h-1 w-14 bg-primary" />
@@ -441,11 +342,8 @@ export function CreatingArchive() {
               <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
                 Deployed, still actively edited
               </p>
-            </FolderCard>
-            </GlowPulseCard>
-          </Reveal>
-        </div>
-      </div>
+        </ScrollStackItem>
+      </ScrollStack>
     </section>
   );
 }
