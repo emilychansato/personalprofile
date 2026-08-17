@@ -58,7 +58,7 @@ export function MindOverMediaCase() {
       <p className="text-base leading-relaxed text-foreground-muted">
         The project later let me apply for Junior Achievement&rsquo;s Auditory and Presentation Skills Award,
         where I won a $2,500 scholarship award for sharing my experience in the Company Program. (More of that
-        side of things lives in the Speaking &amp; Leadership world.)
+        side of things lives in the Speaking world.)
       </p>
 
       <StatRow

@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
-import { ScrollStack, ScrollStackItem } from "@/components/ui/ScrollStack";
+import { SwipeCarousel, type SwipeCard } from "@/components/ui/swipe-carousel";
+import { ProjectReel } from "@/components/worlds/creating/ProjectReel";
 import { cn } from "@/lib/utils";
 
 // A CTA meant to actually get clicked, not just acknowledged -- a filled
@@ -175,6 +176,171 @@ function FolderTab({ label, rotate = "-rotate-1" }: { label: string; rotate?: st
 }
 
 export function CreatingArchive() {
+  const cards: SwipeCard[] = [
+    {
+      id: "firstday",
+      content: (
+        // Source recording's own crop (browser chrome already trimmed) is
+        // 2.06:1 -- a wide horizontal card so nothing gets zoomed/cropped.
+        <div className="w-[92vw] max-w-[560px] bg-background-alt p-6 sm:p-8">
+          <FolderTab label="P-01: FirstDay" rotate="rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+            <div>
+              <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
+              <div className="mt-2 h-1 w-14 bg-primary" />
+              <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
+                Western Ivey Summer Business Program, Team Capstone
+              </p>
+            </div>
+            <span className="font-caption text-[10px] text-primary">Live</span>
+          </div>
+
+          <InViewVideo
+            src="/worlds/creating/FirstDay.mp4"
+            className="mt-6 aspect-[1920/932] w-full border border-border-subtle object-cover"
+          />
+
+          <p className="mt-6 text-lg leading-relaxed text-foreground">
+            Given five days and one prompt, how can we reduce the barriers keeping youth from
+            participating in local activities, organizations, and support systems? We built FirstDay: a
+            platform that gathers trial days and drop-in sessions across the GTA into one searchable
+            place, so trying something new doesn&rsquo;t depend on already knowing someone on the inside.
+          </p>
+
+          <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">5 days</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">team capstone</span>
+            </div>
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">5</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to a team</span>
+            </div>
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">GTA</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">wide reach</span>
+            </div>
+          </div>
+
+          <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
+            <p className="font-signature text-lg text-foreground sm:text-xl">
+              &ldquo;Nobody shows up alone on Firstday.&rdquo;
+            </p>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+            <Link
+              href="/worlds/creating/firstday"
+              className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
+            >
+              Read the full case →
+            </Link>
+            <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "mind-over-media",
+      content: (
+        <div className="w-[88vw] max-w-[440px] bg-background-alt p-6 sm:p-8">
+          <FolderTab label="P-02: Mind Over Media" rotate="-rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+            <div>
+              <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
+              <div className="mt-2 h-1 w-14 bg-primary" />
+              <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
+                Junior Achievement Company Program, VP of Finance
+              </p>
+            </div>
+            <span className="font-caption text-[10px] text-primary">In production</span>
+          </div>
+
+          <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" className="mt-6" />
+
+          <p className="mt-6 text-lg leading-relaxed text-foreground">
+            A deck of 50 open-ended philosophy questions, no right answers, no outside influence steering
+            the conversation, built through Junior Achievement&rsquo;s Company Program and priced to
+            actually turn a profit.
+          </p>
+
+          <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">$15</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
+            </div>
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">$700+</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">revenue, week 1</span>
+            </div>
+            <div>
+              <span className="font-serif block text-2xl text-primary italic">$2,500</span>
+              <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">award won</span>
+            </div>
+          </div>
+
+          <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
+            <p className="font-signature text-lg text-foreground sm:text-xl">
+              &ldquo;We each put in over $100 of our own money just to get the product made.&rdquo;
+            </p>
+          </div>
+
+          <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
+            <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
+            <Link
+              href="/worlds/creating/mind-over-media"
+              className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
+            >
+              Read the full case →
+            </Link>
+          </div>
+        </div>
+      ),
+    },
+    {
+      id: "karate-os",
+      content: (
+        // Source clip is a tall 496x886 phone recording -- a narrow vertical
+        // card, same proportions, instead of cropping it into a square.
+        <div className="w-[68vw] max-w-[300px] bg-background-alt p-6 sm:p-8">
+          <FolderTab label="P-03: Karate OS" rotate="-rotate-1" />
+          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+            <div>
+              <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
+              <div className="mt-2 h-1 w-14 bg-primary" />
+              <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
+            </div>
+            <span className="font-caption text-[10px] text-primary">In beta</span>
+          </div>
+
+          <InViewVideo
+            src="/worlds/creating/karatetraininglog.mp4"
+            className="mt-6 aspect-[496/886] w-full border border-border-subtle object-cover"
+          />
+
+          <p className="mt-6 text-lg leading-relaxed text-foreground">
+            There was no real training log built for a sport this size, so I built one myself, for my club
+            and my teammates to actually use, five tabs deep, one of them built around the mental side of
+            the sport most training logs skip entirely.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+            <Link
+              href="/worlds/creating/karate-log"
+              className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
+            >
+              Read the full case →
+            </Link>
+            <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
+          </div>
+          <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
+            Deployed, still actively edited
+          </p>
+        </div>
+      ),
+    },
+  ];
+
   return (
     <section className="border-t border-border-subtle py-24 sm:py-32">
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
@@ -185,165 +351,12 @@ export function CreatingArchive() {
           </div>
         </Reveal>
         <p className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase">
-          Scroll to flip through the files
+          Drag, tap the arrows, or click a card to flip through the files
         </p>
       </div>
 
-      <ScrollStack className="mx-auto mt-10 max-w-3xl px-6 sm:px-8">
-        {/* P-01 — FirstDay, built during Western Ivey's Summer Business
-            Program (Aug 3-7). */}
-        <ScrollStackItem className="bg-background-alt">
-          <FolderTab label="P-01: FirstDay" rotate="rotate-1" />
-          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
-                <div>
-                  <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
-                  <div className="mt-2 h-1 w-14 bg-primary" />
-                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
-                    Western Ivey Summer Business Program, Team Capstone
-                  </p>
-                </div>
-                <span className="font-caption text-[10px] text-primary">Live</span>
-              </div>
-
-              {/* aspect-[1920/932] matches the source recording's actual
-                  crop exactly (browser chrome already trimmed off before
-                  encoding), so object-cover has nothing left to crop —
-                  the full frame shows uncropped instead of the zoomed-in
-                  look aspect-video's 16:9 box forced on a 2.06:1 clip. */}
-              <InViewVideo
-                src="/worlds/creating/FirstDay.mp4"
-                className="mt-6 aspect-[1920/932] w-full border border-border-subtle object-cover"
-              />
-
-              <p className="mt-6 text-lg leading-relaxed text-foreground">
-                Given five days and one prompt, how can we reduce the barriers keeping youth from
-                participating in local activities, organizations, and support systems? We built FirstDay: a
-                platform that gathers trial days and drop-in sessions across the GTA into one searchable
-                place, so trying something new doesn&rsquo;t depend on already knowing someone on the inside.
-              </p>
-
-              <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">5 days</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">team capstone</span>
-                </div>
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">5</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">to a team</span>
-                </div>
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">GTA</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">wide reach</span>
-                </div>
-              </div>
-
-              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
-                <p className="font-signature text-lg text-foreground sm:text-xl">
-                  &ldquo;Nobody shows up alone on Firstday.&rdquo;
-                </p>
-              </div>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-                <Link
-                  href="/worlds/creating/firstday"
-                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-                >
-                  Read the full case →
-                </Link>
-                <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
-              </div>
-        </ScrollStackItem>
-
-        {/* P-02 — Mind Over Media. */}
-        <ScrollStackItem className="bg-background-alt">
-          <FolderTab label="P-02: Mind Over Media" rotate="-rotate-1" />
-          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
-                <div>
-                  <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
-                  <div className="mt-2 h-1 w-14 bg-primary" />
-                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
-                    Junior Achievement Company Program, VP of Finance
-                  </p>
-                </div>
-                <span className="font-caption text-[10px] text-primary">In production</span>
-              </div>
-
-              <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" className="mt-6" />
-
-              <p className="mt-6 text-lg leading-relaxed text-foreground">
-                A deck of 50 open-ended philosophy questions, no right answers, no outside influence steering
-                the conversation, built through Junior Achievement&rsquo;s Company Program and priced to
-                actually turn a profit.
-              </p>
-
-              <div className="mt-6 grid grid-cols-3 gap-4 border-t border-border-subtle pt-6">
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">$15</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">vs. $27-$40</span>
-                </div>
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">$700+</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">revenue, week 1</span>
-                </div>
-                <div>
-                  <span className="font-serif block text-2xl text-primary italic">$2,500</span>
-                  <span className="font-caption mt-1 block text-[9px] text-foreground-subtle">award won</span>
-                </div>
-              </div>
-
-              <div className="mt-6 border-l-2 border-primary bg-accent/40 py-3 pl-5">
-                <p className="font-signature text-lg text-foreground sm:text-xl">
-                  &ldquo;We each put in over $100 of our own money just to get the product made.&rdquo;
-                </p>
-              </div>
-
-              <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
-                <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
-                <Link
-                  href="/worlds/creating/mind-over-media"
-                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-                >
-                  Read the full case →
-                </Link>
-              </div>
-        </ScrollStackItem>
-
-        <ScrollStackItem className="bg-background-alt">
-          <FolderTab label="P-03: Karate OS" rotate="-rotate-1" />
-          <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
-                <div>
-                  <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
-                  <div className="mt-2 h-1 w-14 bg-primary" />
-                  <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
-                </div>
-                <span className="font-caption text-[10px] text-primary">In beta</span>
-              </div>
-
-              <InViewVideo
-                src="/worlds/creating/karatetraininglog.mp4"
-                className="mt-6 aspect-[496/886] max-h-[520px] w-full border border-border-subtle object-cover"
-              />
-
-              <p className="mt-6 text-lg leading-relaxed text-foreground">
-                There was no real training log built for a sport this size, so I built one myself, for my club
-                and my teammates to actually use, five tabs deep, one of them built around the mental side of
-                the sport most training logs skip entirely.
-              </p>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-                <Link
-                  href="/worlds/creating/karate-log"
-                  className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-                >
-                  Read the full case →
-                </Link>
-                <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
-              </div>
-              <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
-                Deployed, still actively edited
-              </p>
-        </ScrollStackItem>
-      </ScrollStack>
+      <ProjectReel className="mt-10" />
+      <SwipeCarousel cards={cards} className="mt-10" />
     </section>
   );
 }

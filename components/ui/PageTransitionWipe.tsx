@@ -4,7 +4,6 @@ import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { worlds, momentsPreview } from "@/data/worlds";
-import { profile } from "@/data/profile";
 import { notifyPageRevealed } from "@/lib/pageTransition";
 
 // A single manila panel slides across to cover the outgoing page, then
@@ -31,7 +30,7 @@ const HOLD_MS = 250;
 type Phase = "parked" | "covering" | "revealed";
 
 function labelForPath(pathname: string): string {
-  if (pathname === "/") return profile.name;
+  if (pathname === "/") return "00 Home";
   if (pathname.startsWith("/moments")) return momentsPreview.label;
   if (pathname.startsWith("/worlds/")) {
     const slug = pathname.split("/")[2];

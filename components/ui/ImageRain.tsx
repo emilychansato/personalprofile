@@ -50,6 +50,17 @@ interface ImageRainProps {
   maxSize?: number;
   /** Multiplies gravity — 1 is normal fall speed, <1 falls slower. */
   gravityScale?: number;
+  /** When provided, the canvas only draws while this element is actually in
+   * the viewport. The canvas itself is always `fixed inset-0` (full
+   * viewport) so a page-entrance rain reads correctly regardless of scroll
+   * position at spawn time -- but that same full-viewport coverage meant a
+   * still-falling batch (up to ~10s: lifetimeMs + FADE_MS) stayed visible
+   * over whatever content the visitor had since scrolled to, not just the
+   * section that spawned it. This hides it the moment that section leaves
+   * view instead, without touching the physics (still runs, just isn't
+   * drawn) so it resumes correctly if scrolled back.
+   */
+  boundToRef?: React.RefObject<HTMLElement | null>;
 }
 
 export function ImageRain({
@@ -63,8 +74,10 @@ export function ImageRain({
   minSize = 46,
   maxSize = 72,
   gravityScale = 1,
+  boundToRef,
 }: ImageRainProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const visibleRef = useRef(true);
   const engineRef = useRef<Matter.Engine | null>(null);
   const bodiesRef = useRef<FallingImage[]>([]);
   const imagesRef = useRef<LoadedImage[]>([]);
@@ -153,6 +166,14 @@ export function ImageRain({
     resize();
     window.addEventListener("resize", resize);
 
+    let observer: IntersectionObserver | undefined;
+    if (boundToRef?.current) {
+      observer = new IntersectionObserver(([entry]) => {
+        visibleRef.current = entry.isIntersecting;
+      });
+      observer.observe(boundToRef.current);
+    }
+
     imagesRef.current = images.map((source) => {
       const isObject = typeof source === "object";
       const img = new window.Image();
@@ -173,25 +194,31 @@ export function ImageRain({
           Matter.Composite.remove(engine.world, d.body);
           return false;
         }
-        const fadeOut = age > lifetimeMs - FADE_MS ? Math.max(0, (lifetimeMs - age) / FADE_MS) : 1;
-        const { x, y } = d.body.position;
-        ctx.save();
-        ctx.globalAlpha = fadeOut;
-        ctx.translate(x, y);
-        ctx.rotate(d.body.angle);
-        // A missing/broken image (404, deleted asset, etc.) can throw when
-        // drawn — without this guard, one bad src silently killed the
-        // entire requestAnimationFrame loop, stopping every falling image,
-        // not just its own. complete/naturalWidth also skips draws before
-        // the image has actually finished loading.
-        if (d.img.complete && d.img.naturalWidth > 0) {
-          try {
-            ctx.drawImage(d.img, -d.width / 2, -d.height / 2, d.width, d.height);
-          } catch {
-            // Broken image — skip drawing it, keep the loop alive.
+        // Physics/lifetime bookkeeping (above and the `return true` below)
+        // stays unconditional even while hidden -- only the actual paint
+        // is skipped, so a batch that outlives its section scrolling out
+        // of view still expires/resumes correctly rather than piling up.
+        if (visibleRef.current) {
+          const fadeOut = age > lifetimeMs - FADE_MS ? Math.max(0, (lifetimeMs - age) / FADE_MS) : 1;
+          const { x, y } = d.body.position;
+          ctx.save();
+          ctx.globalAlpha = fadeOut;
+          ctx.translate(x, y);
+          ctx.rotate(d.body.angle);
+          // A missing/broken image (404, deleted asset, etc.) can throw when
+          // drawn — without this guard, one bad src silently killed the
+          // entire requestAnimationFrame loop, stopping every falling image,
+          // not just its own. complete/naturalWidth also skips draws before
+          // the image has actually finished loading.
+          if (d.img.complete && d.img.naturalWidth > 0) {
+            try {
+              ctx.drawImage(d.img, -d.width / 2, -d.height / 2, d.width, d.height);
+            } catch {
+              // Broken image — skip drawing it, keep the loop alive.
+            }
           }
+          ctx.restore();
         }
-        ctx.restore();
         return true;
       });
       raf = requestAnimationFrame(render);
@@ -216,6 +243,7 @@ export function ImageRain({
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
+      observer?.disconnect();
       unsubscribeWait?.();
       Matter.Runner.stop(runner);
       Matter.Engine.clear(engine);

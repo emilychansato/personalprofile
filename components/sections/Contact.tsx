@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
 import { useToast } from "@/components/ui/Toast";
+import { TextMorph } from "@/components/ui/TextMorph";
 
 // The "Combo" from the contact brainstorm: a casual chat-bubble composer
 // as the primary path ("shoot me a text" -> type -> send, no name/email
@@ -246,11 +247,11 @@ export function Contact() {
   }, []);
 
   return (
-    <section id="contact" className="py-32 sm:py-48">
+    <section id="contact" className="pt-20 pb-32 sm:pt-28 sm:pb-48">
       <div className="mx-auto max-w-2xl px-6 text-center sm:px-8">
         <Reveal>
-          <p className="font-serif text-4xl leading-tight text-foreground italic sm:text-5xl">
-            Say hey.
+          <p className="font-serif flex h-12 items-center justify-center text-4xl leading-tight text-foreground italic sm:h-16 sm:text-5xl">
+            <TextMorph words={["Say hey.", "Say hi.", "Let's talk."]} />
           </p>
         </Reveal>
 

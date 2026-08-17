@@ -15,6 +15,12 @@
 
 .itemWrapper > .itemImg {
   position: relative;
+  /* Fallback tone for the gap between a tile mounting and its
+     background-image actually finishing paint -- without this the tile is
+     fully transparent (shows the page background through it) for that
+     window, reading as a broken/missing photo rather than one still
+     loading. */
+  background-color: var(--manila);
   background-size: cover;
   background-position: center center;
   width: 100%;

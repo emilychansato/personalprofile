@@ -25,9 +25,9 @@ export const worlds: World[] = [
   {
     slug: "speaking",
     number: "01",
-    label: "Speaking & Leadership",
+    label: "Speaking",
     kicker: "Resonance",
-    title: "01 Speaking & Leadership:",
+    title: "01 Speaking:",
     subtitle: "The Stage",
     status: "published",
     summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
@@ -38,20 +38,13 @@ export const worlds: World[] = [
       caption:
         "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
     },
-    // PLACEHOLDER — layout/design scaffolding only, not real content.
-    // Emily asked for bracketed placeholders here specifically so the
-    // Takeaways section's design is visible before real answers exist —
-    // replace every bullet with an actual reflection before this ships.
     takeaways: {
       heading: "Takeaways",
       points: [
-        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
-        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
-        "[ PLACEHOLDER: replace with a real takeaway from Speaking & Leadership ]",
+        "Practice, practice, practice, until you're reciting it in your sleep.",
+        "Learned this from the backstage staff right before my speech: DON'T LOCK YOUR KNEES!",
+        "Picturing everyone naked does not help. Don't do it.",
       ],
-      // Emily's own line — she asked to write this herself rather than
-      // have one drafted for her.
-      mantra: "[ PLACEHOLDER: your own mantra/line goes here ]",
     },
   },
   {
@@ -85,7 +78,7 @@ export const worlds: World[] = [
       // something she wants to talk about right now.
       paragraphs: [
         "[ Still haven't figured out what to write here, lol. ]",
-        "Competing for Canada took me further than I expected, not just to Richmond, St. John's, Edmonton, Quebec, or Montreal, but to Mexico City and Asunción (and soon, Costa Rica, August 2026), standing on a mat across from athletes who grew up on the other side of the world with a completely different relationship to this sport. Winning there mattered, but so did realizing how much bigger the sport was than the version of it I'd trained in back home.",
+        "Competing for Canada took me further than I expected, not just to Richmond, St. John's, Edmonton, Quebec, or Montreal, but to Mexico City and Asunción, with Costa Rica next up in August 2026. Standing on a mat across from someone who grew up on the other side of the world, with a completely different relationship to this sport, made winning feel almost beside the point. What stuck was realizing how much bigger the sport actually was than the version I'd trained in back home.",
       ],
     },
     // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
@@ -118,7 +111,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
-    summary: "First job at 13 (dishwasher lol), 1400+ paid hours and nearly $30k earned since.",
+    summary: "First job at 13. A dishwasher. 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
@@ -128,7 +121,7 @@ export const worlds: World[] = [
     title: "The Studio",
     status: "published",
     summary:
-      "Random side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come.",
+      "Side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come.",
     // Only real, confirmed data goes here — no invented projects, dates, or
     // results. Prosper Vancouver is the one award on file for this world;
     // Story and Deeper stay unwritten until there's real material for them.

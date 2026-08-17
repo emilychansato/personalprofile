@@ -30,7 +30,9 @@ export interface CardItem {
   title: string;
   /** One-word theme, e.g. world.kicker ("Discipline") — expanded eyebrow. */
   kicker: string;
-  description: string;
+  /** Usually plain text, but a node when a card needs inline interactive
+   * content (e.g. Work's hover-reveal on "First job at 13"). */
+  description: React.ReactNode;
   /** Omit for worlds without real photography yet. Desktop-only insert --
    * mobile has no room for it without the clipping/dead-space issues that
    * got it pulled there before. */
@@ -147,7 +149,13 @@ function CardPanel({
           <h3 className={cn("font-serif text-xl font-normal italic sm:text-4xl", theme.title)}>{item.title}</h3>
 
           <div className="max-w-md space-y-2 sm:space-y-4">
-            <p className={cn("line-clamp-2 text-sm leading-relaxed sm:line-clamp-none sm:text-base", theme.paragraph)}>
+            {/* line-clamp-2 at text-sm was cutting these ~100-character
+                summaries off mid-thought on mobile -- "1000+" with no
+                "business leaders" after it, "$30" with no "k earned since."
+                A third line plus a smaller size gives enough room for the
+                real sentences to actually finish instead of dangling on a
+                bare number. */}
+            <p className={cn("line-clamp-3 text-xs leading-relaxed sm:line-clamp-none sm:text-base", theme.paragraph)}>
               {item.description}
             </p>
 

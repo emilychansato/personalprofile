@@ -29,7 +29,11 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 <div className="mt-3 h-1 w-20 bg-primary" />
 
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
-                  <p>[ PLACEHOLDER: still figuring out what to write here ]</p>
+                  <p>
+                    Beyond learning how to work hard, and importantly, how to lose, karate taught me the real
+                    definition of commitment: twelve years in, over two-thirds of my life, and hundreds of hours
+                    in exchange for thousands of memories.
+                  </p>
                   <ul className="font-caption space-y-2 pt-2 text-[10px] tracking-widest uppercase">
                     {DISCIPLINE_STATS.map((stat) => (
                       <li key={stat} className="flex items-start gap-3 text-foreground-subtle">

@@ -2,8 +2,8 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { getWorld, momentsPreview } from "@/data/worlds";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +42,35 @@ export function useUnlockGate() {
 
 const EXPO_OUT = [0.16, 1, 0.3, 1] as const;
 
+// Isolated so useSearchParams' Suspense requirement doesn't force the whole
+// provider tree through Suspense -- reacts to the `locked`/`redirect` query
+// params on every change (not just first mount), since a redirect that
+// lands back on the same pathname ("/") with only the query string
+// different wouldn't otherwise trigger a re-check.
+function LockedRedirectWatcher({ onLockedRedirect }: { onLockedRedirect: (redirect: string | undefined) => void }) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const handledRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (searchParams.get("locked") !== "1") return;
+    // Params objects are recreated on every navigation even when the
+    // relevant values haven't changed -- dedupe on the actual query string
+    // so this doesn't re-fire (and re-open a just-closed modal) on
+    // unrelated re-renders.
+    const key = searchParams.toString();
+    if (handledRef.current === key) return;
+    handledRef.current = key;
+
+    const redirect = searchParams.get("redirect") ?? undefined;
+    onLockedRedirect(redirect);
+    router.replace(window.location.pathname, { scroll: false });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
+
+  return null;
+}
+
 export function UnlockProvider({
   initialUnlocked,
   children,
@@ -58,7 +87,6 @@ export function UnlockProvider({
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const autoOpenedRef = useRef(false);
 
   const requestUnlock = useCallback((targetHref?: string) => {
     setPendingTarget(targetHref ?? null);
@@ -81,28 +109,21 @@ export function UnlockProvider({
     window.location.assign("/");
   }, []);
 
-  // Fallback path: a direct/bookmarked visit to a gated URL still goes through
-  // proxy.ts, which bounces here with ?locked=1&redirect=<path>. Plain
-  // window.location parsing (not useSearchParams) so this component never
-  // needs a Suspense boundary.
-  useEffect(() => {
-    if (autoOpenedRef.current || isUnlocked) return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("locked") === "1") {
-      autoOpenedRef.current = true;
-      const redirect = params.get("redirect") ?? undefined;
-      // window.location is the external system here — it isn't derivable from
-      // props or existing state, and can only be read after mount (see the
-      // comment above on why useSearchParams isn't used instead). This is the
-      // "read an external system on mount" case the lint rule is meant to allow.
-      /* eslint-disable react-hooks/set-state-in-effect */
-      setPendingTarget(redirect ?? null);
-      setReason("redirect");
-      setModalOpen(true);
-      /* eslint-enable react-hooks/set-state-in-effect */
-      window.history.replaceState(null, "", window.location.pathname);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // Fires whenever proxy.ts bounces a request to /?locked=1&redirect=<path>
+  // -- a direct/bookmarked visit, or (the case that actually kept breaking)
+  // a client-side nav that *thought* it was unlocked but wasn't. Pulled out
+  // to its own function below, watching useSearchParams instead of
+  // pathname: a redirect that lands back on "/" with only the query string
+  // changed doesn't change pathname at all, so a pathname-keyed effect here
+  // would silently miss it -- which is exactly the bug this replaced.
+  const handleLockedRedirect = useCallback((redirect: string | undefined) => {
+    // The server just told us, authoritatively, that we're not actually
+    // unlocked -- correct the stale client state instead of leaving it
+    // stuck on whatever the initial page load reported.
+    setIsUnlocked(false);
+    setPendingTarget(redirect ?? null);
+    setReason("redirect");
+    setModalOpen(true);
   }, []);
 
   useEffect(() => {
@@ -152,6 +173,12 @@ export function UnlockProvider({
 
   return (
     <UnlockContext.Provider value={{ isUnlocked, requestUnlock, lockGate }}>
+      {/* Suspense boundary scoped to just this watcher (useSearchParams
+          requires one) instead of wrapping the whole provider/children in
+          it. */}
+      <Suspense fallback={null}>
+        <LockedRedirectWatcher onLockedRedirect={handleLockedRedirect} />
+      </Suspense>
       {children}
 
       <AnimatePresence>

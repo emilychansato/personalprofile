@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useRef } from "react";
 import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useTilt } from "@/hooks/useTilt";
@@ -93,9 +94,10 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 
 export function WorkHero({ world }: { world: World }) {
   const { ref: tiltRef, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
+  const sectionRef = useRef<HTMLElement>(null);
 
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section ref={sectionRef} className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       <ImageRain
         images={MONEY_IMAGES}
         trigger={0}
@@ -105,6 +107,7 @@ export function WorkHero({ world }: { world: World }) {
         minSize={24}
         maxSize={38}
         gravityScale={0.75}
+        boundToRef={sectionRef}
       />
       <span
         aria-hidden

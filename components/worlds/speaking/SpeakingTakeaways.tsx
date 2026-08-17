@@ -21,14 +21,12 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
 
               <div className="grid grid-cols-1 gap-14 lg:grid-cols-2 lg:gap-16">
                 <div>
-                  <h2 className="font-serif text-3xl text-foreground sm:text-4xl">
-                    Lessons from the <span className="italic">podium</span>.
-                  </h2>
-                  <p className="mt-6 text-base leading-relaxed text-foreground-muted">
-                    A few things I keep coming back to, whether it&apos;s a one-minute speech or a full presentation.
-                  </p>
-
-                  <StaggerGroup className="mt-10 space-y-4" stagger={0.06}>
+                  {/* Dropped the "Lessons from the podium" heading (the
+                      folder tab above already says "Takeaways") and the
+                      "A few things I keep coming back to..." lead-in --
+                      neither added anything the numbered list below doesn't
+                      already say on its own. */}
+                  <StaggerGroup className="space-y-4" stagger={0.06}>
                     {takeaways.points.map((point, index) => (
                       <StaggerItem key={index}>
                         <div
@@ -44,20 +42,8 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
                 </div>
 
                 <div className="relative min-h-[22rem]">
-                  {takeaways.mantra && (
-                    <Reveal delay={0.1} className="absolute top-4 left-4 w-56 rotate-3 sm:w-64">
-                      <div className="relative bg-white p-6 shadow-premium">
-                        <span className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-1 bg-accent/50" />
-                        <span className="font-caption block text-[9px] tracking-widest text-primary uppercase">
-                          Mantra
-                        </span>
-                        <p className="font-serif mt-3 text-xl leading-relaxed text-foreground italic">
-                          &ldquo;{takeaways.mantra}&rdquo;
-                        </p>
-                      </div>
-                    </Reveal>
-                  )}
-
+                  {/* Mantra note dropped -- placeholder content, never
+                      filled in, and not needed. */}
                   <Reveal delay={0.18} className="absolute right-0 bottom-4 w-56 -rotate-6 sm:w-64">
                     <div className="bg-background-alt p-4 shadow-premium-lg">
                       {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
@@ -68,7 +54,6 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
                         decoding="async"
                         className="aspect-square w-full object-cover object-top"
                       />
-                      <p className="font-caption mt-2.5 text-[9px] text-foreground-subtle">In print, finally.</p>
                     </div>
                   </Reveal>
                 </div>

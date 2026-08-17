@@ -13,7 +13,7 @@ Run a design critique of the site (or part of it) using the `vogue-critic` subag
 |---|---|
 | Homepage | `/` |
 | Karate world | `/worlds/karate` |
-| Speaking & Leadership world | `/worlds/speaking` |
+| Speaking world | `/worlds/speaking` |
 | Work world | `/worlds/work` |
 | Creating world | `/worlds/creating` |
 | School world | `/worlds/school` |

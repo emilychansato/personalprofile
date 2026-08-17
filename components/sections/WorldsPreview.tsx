@@ -5,6 +5,8 @@ import { Reveal } from "@/public/animations/Reveal";
 import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
 import { MomentsPreviewCard } from "@/components/sections/MomentsPreviewCard";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
+import { Text3DFlip } from "@/components/ui/Text3DFlip";
+import { DishwasherReveal } from "@/components/worlds/work/DishwasherReveal";
 
 // Real photography only — worlds without a real photo yet simply have no
 // photo inset, matching the mockup's folders (none of which use a fake
@@ -94,6 +96,20 @@ const WORLD_THEME: Record<
 // their summary (see School's in data/worlds.ts) instead of having one
 // prefixed on here -- prefixing used to double it up into "Coming soon:
 // Coming soon." once School's summary started saying that itself.
+// Work's summary opens with "First job at 13. A dishwasher." -- wraps just
+// that first sentence in DishwasherReveal so hovering it flashes a photo
+// card, instead of turning the whole sentence into a link.
+function workDescription(summary: string) {
+  const marker = "First job at 13.";
+  const rest = summary.slice(marker.length);
+  return (
+    <>
+      <DishwasherReveal>{marker}</DishwasherReveal>
+      {rest}
+    </>
+  );
+}
+
 const cardItems: CardItem[] = worlds.map((world) => {
   const theme = WORLD_THEME[world.slug];
   return {
@@ -102,7 +118,7 @@ const cardItems: CardItem[] = worlds.map((world) => {
     label: world.label,
     title: world.title,
     kicker: world.kicker,
-    description: world.summary,
+    description: world.slug === "work" ? workDescription(world.summary) : world.summary,
     imgSrc: WORLD_PHOTO[world.slug],
     linkHref: `/worlds/${world.slug}`,
     theme: {
@@ -136,7 +152,7 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
           <div className="flex items-center gap-6">
             <span className="h-px flex-grow bg-border-strong" />
             <h2 className="font-caption text-center text-xs tracking-[0.4em] text-foreground-muted uppercase">
-              My Worlds Index
+              <Text3DFlip text="My Worlds Index" loop staggerDuration={0.09} />
             </h2>
             <span className="h-px flex-grow bg-border-strong" />
           </div>

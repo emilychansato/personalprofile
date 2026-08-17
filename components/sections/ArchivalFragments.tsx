@@ -64,7 +64,7 @@ const QUICK_INTEL = [
 ];
 
 const DACHSHUND_WISH = "A long-haired dachshund bestfriend";
-const FUTURE_WISHES = [DACHSHUND_WISH, "Yogurt prices drop", "[ placeholder for etc ]"];
+const FUTURE_WISHES = [DACHSHUND_WISH, "Cheaper yogurt", "[ placeholder for etc ]"];
 
 export function ArchivalFragments() {
   // Clicking the dachshund wish rains her three real dachshund photos down

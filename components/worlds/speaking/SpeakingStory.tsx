@@ -151,20 +151,14 @@ export function SpeakingStory() {
         </div>
       </div>
 
-      {/* Beat 4 — quiet close: a loose, small-scale cluster, not a hero image */}
+      {/* Beat 4 — quiet close: a loose, small-scale cluster, not a hero image.
+          Used to lead in with a "What it means now." reflection paragraph --
+          first-draft placeholder copy (see the file-level comment), cut
+          entirely rather than replaced. The photo cluster below closes the
+          page on its own; it doesn't need summary text bridging into it. */}
       <div className="mx-auto mt-32 max-w-3xl px-6 sm:mt-44 sm:px-8">
         <Reveal y={0}>
           <div className="h-px w-16 bg-border-strong" />
-        </Reveal>
-        <Reveal delay={0.05}>
-          <h3 className="font-serif mt-10 text-3xl text-foreground italic sm:text-4xl">What it means now.</h3>
-        </Reveal>
-        <Reveal delay={0.12} y={16}>
-          <p className="mt-6 max-w-lg text-base leading-relaxed text-foreground-muted">
-            I&apos;ll probably still get nervous speaking in front of a large audience. But I have this moment to
-            look back on now: if I can stand up in front of a thousand people, most rooms after that feel
-            smaller by comparison.
-          </p>
         </Reveal>
       </div>
 
