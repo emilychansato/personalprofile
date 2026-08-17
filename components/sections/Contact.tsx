@@ -6,6 +6,7 @@ import { socialLinks } from "@/data/social";
 import { Reveal } from "@/public/animations/Reveal";
 import { useToast } from "@/components/ui/Toast";
 import { TextMorph } from "@/components/ui/TextMorph";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 
 // The "Combo" from the contact brainstorm: a casual chat-bubble composer
 // as the primary path ("shoot me a text" -> type -> send, no name/email
@@ -271,15 +272,24 @@ export function Contact() {
 
         <Reveal delay={0.18}>
           <div className="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-            {socialLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="font-caption text-xs tracking-widest text-foreground-muted uppercase transition-colors hover:text-primary"
-              >
-                {link.label}
-              </a>
-            ))}
+            {socialLinks.map((link) =>
+              link.label === "LinkedIn" || link.label === "Instagram" ? (
+                <LinkPreview
+                  key={link.label}
+                  title={link.label}
+                  href={link.href}
+                  className="font-caption text-xs tracking-widest text-foreground-muted uppercase transition-colors hover:text-primary"
+                />
+              ) : (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  className="font-caption text-xs tracking-widest text-foreground-muted uppercase transition-colors hover:text-primary"
+                >
+                  {link.label}
+                </a>
+              )
+            )}
           </div>
         </Reveal>
       </div>

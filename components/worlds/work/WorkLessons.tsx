@@ -1,4 +1,5 @@
 import { Reveal } from "@/public/animations/Reveal";
+import { PaintText } from "@/components/ui/PaintText";
 import { cn } from "@/lib/utils";
 
 // First-draft reflective copy, grounded only in confirmed facts (Ancora's
@@ -39,8 +40,12 @@ export function WorkLessons() {
           <span className="font-caption text-[11px] text-primary">Section 03.2</span>
         </Reveal>
         <Reveal delay={0.05}>
-          <h2 className="font-serif mt-3 text-3xl text-foreground sm:text-4xl">
-            Lessons from the <span className="italic text-primary">shifts</span>.
+          {/* Single-color paint-trace reveal instead of the two-tone
+              plain/italic-primary split -- PaintText's per-character model
+              doesn't support mixed inline styling, so the "shifts"
+              highlight is traded for the hover-trace interaction instead. */}
+          <h2 className="font-serif mt-3 text-3xl text-foreground italic sm:text-4xl">
+            <PaintText text="Lessons from the shifts." />
           </h2>
         </Reveal>
         <Reveal delay={0.1}>

@@ -1,0 +1,93 @@
+"use client";
+
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef, useState } from "react";
+
+// Adapted from an Origin UI Framer code component -- dropped the "original"
+// mode entirely (it calls api.microlink.io to live-screenshot the
+// destination on every hover). Tested against the real URLs this is meant
+// for: LinkedIn's screenshot fails outright ("uses antibot protection,
+// upgrade to a PRO plan", a paid microlink tier), so a mixed
+// works-for-Instagram/broken-for-LinkedIn hover effect would read as a bug,
+// not a feature. Static images only -- pass `imageSrc`, or it falls back to
+// the site's own manila "photo pending" placeholder.
+export function LinkPreview({
+  title,
+  href,
+  imageSrc,
+  imageAlt,
+  previewWidth = 220,
+  previewHeight = 140,
+  className,
+}: {
+  title: string;
+  href: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  previewWidth?: number;
+  previewHeight?: number;
+  className?: string;
+}) {
+  const [hovered, setHovered] = useState(false);
+  const containerRef = useRef<HTMLSpanElement>(null);
+
+  const x = useMotionValue(0.5);
+  const springX = useSpring(x, { stiffness: 120, damping: 16, mass: 0.6 });
+  const translateX = useTransform(springX, [0, 1], [-30, 30]);
+
+  const onMove = (e: React.MouseEvent) => {
+    const el = containerRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    x.set(Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width))));
+  };
+
+  return (
+    <span
+      ref={containerRef}
+      className="relative inline-block"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onMouseMove={onMove}
+    >
+      <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+        {title}
+      </a>
+
+      <AnimatePresence>
+        {hovered && (
+          <motion.div
+            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 260, damping: 22 }}
+            style={{
+              position: "absolute",
+              left: "50%",
+              bottom: "calc(100% + 14px)",
+              x: translateX,
+              marginLeft: -previewWidth / 2,
+              width: previewWidth,
+              height: previewHeight,
+              zIndex: 50,
+            }}
+            className="pointer-events-none overflow-hidden border border-border-strong bg-manila shadow-premium-lg"
+          >
+            {imageSrc ? (
+              // eslint-disable-next-line @next/next/no-img-element -- small decorative hover preview, not primary content
+              <img src={imageSrc} alt={imageAlt ?? title} className="h-full w-full object-cover" />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center text-center">
+                <span className="font-caption rotate-[-6deg] border-2 border-[#4a3d28]/30 px-3 py-1.5 text-[9px] tracking-widest text-[#4a3d28]/70 uppercase">
+                  Preview pending
+                </span>
+              </div>
+            )}
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </span>
+  );
+}
+
+export default LinkPreview;
