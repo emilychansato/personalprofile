@@ -50,12 +50,6 @@ export function Footer() {
           <Link href="/#contact" className="font-caption text-xs text-foreground-muted transition-colors hover:text-primary">
             Contact
           </Link>
-          {/* Nu-Brutalism sitemap experiment -- self-contained (this link +
-              app/directory/page.tsx + DirectoryGrid.tsx), easy to pull if
-              it doesn't earn its place. */}
-          <Link href="/directory" className="font-caption text-xs text-foreground-muted transition-colors hover:text-primary">
-            Directory
-          </Link>
         </nav>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
