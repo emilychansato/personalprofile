@@ -70,14 +70,17 @@ export const worlds: World[] = [
     },
     story: {
       heading: "What Karate Gave Me",
-      // Opening paragraph is a deliberate placeholder, Emily's own choice
-      // rather than an invented reflection (2026-08-12). The Canada/Mexico
-      // City/Asunción paragraph is grounded in confirmed facts (Team Canada
+      // paragraphs[0] left as "" on purpose -- KarateStory renders that slot
+      // as a big pull-quote-style opener (see paragraphs[0] && ... in
+      // KarateStory.tsx), styled differently from paragraphs[1]. An empty
+      // string skips that block entirely without shifting the real
+      // Canada/Mexico City/Asunción paragraph into the wrong slot/style.
+      // The Canada paragraph is grounded in confirmed facts (Team Canada
       // since 2022, Pan-Am appearances, an upcoming Costa Rica competition
       // Aug 2026). The old volunteering paragraph was cut entirely, not
       // something she wants to talk about right now.
       paragraphs: [
-        "[ Still haven't figured out what to write here, lol. ]",
+        "",
         "Competing for Canada took me further than I expected: Richmond, St. John's, Edmonton, Quebec, Montreal, then Mexico City and Asunción, with Costa Rica next in August 2026. Standing across the mat from someone who grew up on the other side of the world, training in a completely different version of this sport, taught me more than winning ever did.",
       ],
     },
