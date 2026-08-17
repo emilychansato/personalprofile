@@ -15,6 +15,15 @@ const DISCIPLINE_STATS = [
   "[ PLACEHOLDER: number of international tours ]",
 ];
 
+// Same numbered-takeaway pattern as Speaking's Takeaways card -- Karate
+// didn't have one yet. Third slot left for her, same bracketed-placeholder
+// convention as everywhere else on the site pending real content.
+const TAKEAWAYS = [
+  "The best friendships don't always share a language.",
+  "Individual sports can still be team sports.",
+  "[ PLACEHOLDER: third takeaway ]",
+];
+
 export function KarateDisciplineNote({ world }: { world: World }) {
   const index = worlds.findIndex((w) => w.slug === world.slug);
 
@@ -30,7 +39,7 @@ export function KarateDisciplineNote({ world }: { world: World }) {
 
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
                   <p>
-                    Beyond learning how to work hard, and importantly, how to lose, karate taught me the real
+                    Beyond learning how to work hard, karate taught me how to lose. It also taught me the real
                     definition of commitment: twelve years in, over two-thirds of my life, and hundreds of hours
                     in exchange for thousands of memories.
                   </p>
@@ -44,6 +53,19 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                       </li>
                     ))}
                   </ul>
+
+                  <div className="space-y-3 pt-2">
+                    {TAKEAWAYS.map((point, i) => (
+                      <div
+                        key={point}
+                        className="flex items-start gap-4 border-l-4 bg-white/40 p-4 text-sm normal-case dark:bg-white/5"
+                        style={{ borderColor: `color-mix(in srgb, var(--primary) ${100 - i * 25}%, transparent)` }}
+                      >
+                        <span className="font-caption mt-0.5 text-primary">{String(i + 1).padStart(2, "0")}</span>
+                        <p>{point}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 

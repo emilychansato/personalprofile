@@ -41,10 +41,18 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
                   </StaggerGroup>
                 </div>
 
-                <div className="relative min-h-[22rem]">
+                <div className="relative lg:min-h-[22rem]">
                   {/* Mantra note dropped -- placeholder content, never
-                      filled in, and not needed. */}
-                  <Reveal delay={0.18} className="absolute right-0 bottom-4 w-56 -rotate-6 sm:w-64">
+                      filled in, and not needed.
+                      This column used to need a tall min-height so the
+                      absolutely-positioned photo had room to float near its
+                      bottom -- fine at lg+ where it sits beside the
+                      takeaways list, but on mobile (columns stacked) that
+                      same absolute-bottom positioning left a ~22rem empty
+                      gap between takeaway 3 and the photo. Mobile now flows
+                      the photo in normally, right after the list; lg+
+                      keeps the original floating placement. */}
+                  <Reveal delay={0.18} className="mx-auto w-56 -rotate-6 sm:w-64 lg:absolute lg:right-0 lg:bottom-4 lg:mx-0">
                     <div className="bg-background-alt p-4 shadow-premium-lg">
                       {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
                       <img

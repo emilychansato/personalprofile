@@ -158,7 +158,7 @@ export function WorkHero({ world }: { world: World }) {
             animate={{ opacity: 1, scale: 1, rotate: 2 }}
             transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             style={{ rotateX, rotateY, transformPerspective: 900 }}
-            className="relative z-10 w-full max-w-xs shrink-0 border-l-8 border-primary bg-background-alt p-6 shadow-premium-lg lg:w-1/4"
+            className="relative z-10 w-full max-w-[230px] shrink-0 border-l-8 border-primary bg-background-alt p-5 shadow-premium-lg lg:w-1/5"
           >
             <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
             <div className="relative mt-3 aspect-square w-full overflow-hidden">

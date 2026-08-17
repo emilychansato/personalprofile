@@ -78,7 +78,7 @@ export const worlds: World[] = [
       // something she wants to talk about right now.
       paragraphs: [
         "[ Still haven't figured out what to write here, lol. ]",
-        "Competing for Canada took me further than I expected, not just to Richmond, St. John's, Edmonton, Quebec, or Montreal, but to Mexico City and Asunción, with Costa Rica next up in August 2026. Standing on a mat across from someone who grew up on the other side of the world, with a completely different relationship to this sport, made winning feel almost beside the point. What stuck was realizing how much bigger the sport actually was than the version I'd trained in back home.",
+        "Competing for Canada took me further than I expected: Richmond, St. John's, Edmonton, Quebec, Montreal, then Mexico City and Asunción, with Costa Rica next in August 2026. Standing across the mat from someone who grew up on the other side of the world, training in a completely different version of this sport, taught me more than winning ever did.",
       ],
     },
     // PLACEHOLDER — same as Speaking's: design scaffolding only, not real

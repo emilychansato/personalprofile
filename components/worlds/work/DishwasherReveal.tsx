@@ -5,17 +5,18 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-// Wraps "First job at 13" so hovering it flashes a small photo card next to
-// the cursor -- the joke payoff for "(dishwasher lol)" without needing the
-// bracket. Same "tap for a surprise" touch-hint pattern ArchivalFragments
-// already uses for Miffy/the dachshund wish (auto-reveal periodically since
-// touch devices have no hover state at all).
+// Wraps "First job at 13" so hovering it flashes a small photo card -- the
+// joke payoff for "(dishwasher lol)" without needing the bracket. Same "tap
+// for a surprise" touch-hint pattern ArchivalFragments already uses for
+// Miffy/the dachshund wish (auto-reveal periodically since touch devices
+// have no hover state at all).
 //
-// Renders the floating image via a portal to document.body instead of a
-// plain absolutely-positioned child -- this trigger lives inside
-// ExpandingCards' card, which clips overflow for its own expand/collapse
-// animation, so anything positioned relative to the trigger itself would
-// get cut off at the card's edge.
+// Pinned to the card's own top-left corner (below the die-cut "03 // WORK"
+// tab, above the vertical "WORK" spine label) rather than following the
+// cursor/trigger -- portals directly into the nearest <li> ancestor (the
+// card itself, found via .closest("li")) so it can use plain absolute
+// positioning against the card without getting clipped by the inner
+// overflow-hidden text wrapper the trigger actually lives inside.
 //
 // No real photo exists yet (public/worlds/work/ is empty) -- this shows the
 // site's own manila "photo pending" placeholder until a real one is dropped
@@ -31,11 +32,12 @@ export function DishwasherReveal({
 }) {
   const [open, setOpen] = useState(false);
   const [showTouchHint, setShowTouchHint] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const [cardEl, setCardEl] = useState<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => setMounted(true), []);
+  useEffect(() => {
+    setCardEl(triggerRef.current?.closest("li") ?? null);
+  }, []);
 
   // Touch-device auto-hint: no hover state to discover this is interactive,
   // so periodically flash "tap for a surprise" while the trigger is on
@@ -82,25 +84,15 @@ export function DishwasherReveal({
     };
   }, []);
 
-  const updatePosition = () => {
-    const rect = triggerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setPos({ x: rect.left + rect.width / 2, y: rect.top });
-  };
-
   return (
     <>
       <button
         ref={triggerRef}
         type="button"
-        onMouseEnter={() => {
-          updatePosition();
-          setOpen(true);
-        }}
+        onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onClick={(e) => {
           e.stopPropagation();
-          updatePosition();
           setOpen((v) => !v);
         }}
         className="relative inline cursor-pointer underline decoration-dotted decoration-1 underline-offset-4"
@@ -116,26 +108,23 @@ export function DishwasherReveal({
         </span>
       </button>
 
-      {mounted &&
+      {cardEl &&
         createPortal(
           <AnimatePresence>
             {open && (
               <motion.div
-                // Smaller and further above the trigger, softer shadow, no
-                // caption/frame chrome -- reads as something ambient hovering
-                // in the background rather than a card popping up.
-                initial={{ opacity: 0, scale: 0.8, y: 6 }}
+                // Small, slightly slanted, tucked into the corner -- reads
+                // as something that's just always been sitting there, not a
+                // choreographed popup.
+                initial={{ opacity: 0, scale: 0.85, y: -4 }}
                 animate={{ opacity: 0.92, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: 6 }}
+                exit={{ opacity: 0, scale: 0.85, y: -4 }}
                 transition={{ duration: 0.25 }}
-                style={{
-                  position: "fixed",
-                  left: pos.x,
-                  top: pos.y,
-                  transform: "translate(-50%, calc(-100% - 34px))",
-                  zIndex: 100,
-                }}
-                className="pointer-events-none w-16 rotate-[-4deg] bg-manila p-1 shadow-md sm:w-20"
+                // Sits below the die-cut "03 // WORK" tab (which pokes
+                // above the card via -top-6) and clears the vertical
+                // spine's w-14/w-16 column, roughly where its rotated
+                // label begins.
+                className="pointer-events-none absolute top-3 left-16 z-20 w-14 rotate-[-6deg] bg-manila p-1 shadow-md sm:left-[4.5rem] sm:w-16"
               >
                 {imageSrc ? (
                   // eslint-disable-next-line @next/next/no-img-element -- small decorative popup image, not primary content
@@ -150,7 +139,7 @@ export function DishwasherReveal({
               </motion.div>
             )}
           </AnimatePresence>,
-          document.body
+          cardEl
         )}
     </>
   );
