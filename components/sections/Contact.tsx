@@ -278,6 +278,13 @@ export function Contact() {
                   key={link.label}
                   title={link.label}
                   href={link.href}
+                  // LinkedIn has no real preview here -- its profile page is
+                  // a hard signup wall for anyone not logged in, no way to
+                  // screenshot around that without her actual credentials,
+                  // so it falls back to the "Preview pending" placeholder.
+                  // Instagram's is a real screenshot of her actual profile.
+                  imageSrc={link.label === "Instagram" ? "/social/instagram-preview.jpg" : undefined}
+                  imageAlt={link.label === "Instagram" ? "em.kchan on Instagram" : undefined}
                   className="font-caption text-xs tracking-widest text-foreground-muted uppercase transition-colors hover:text-primary"
                 />
               ) : (

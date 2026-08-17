@@ -45,7 +45,7 @@ export function WorkLessons() {
               doesn't support mixed inline styling, so the "shifts"
               highlight is traded for the hover-trace interaction instead. */}
           <h2 className="font-serif mt-3 text-3xl text-foreground italic sm:text-4xl">
-            <PaintText text="Lessons from the shifts." />
+            <PaintText text="Lessons from the shifts." autoSweep autoSweepIntervalMs={4000} />
           </h2>
         </Reveal>
         <Reveal delay={0.1}>

@@ -7,13 +7,9 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // Adapted from the closing "Discipline as Design" manila-folder block in
 // Emily's Stitch "02 Karate" mockup — a section this world didn't have yet.
 // The mockup's own stat bullets (300+ matches, 15,000+ hours, 12 tours)
-// aren't in any of her confirmed records, so they stay bracketed placeholders
-// here rather than being invented, per her explicit choice.
-const DISCIPLINE_STATS = [
-  "[ PLACEHOLDER: total competition matches ]",
-  "[ PLACEHOLDER: total training hours ]",
-  "[ PLACEHOLDER: number of international tours ]",
-];
+// aren't in any of her confirmed records. Dropped entirely rather than kept
+// as bracketed placeholders -- she doesn't want the "not filled in yet" tell
+// showing here.
 
 // Same numbered-takeaway pattern as Speaking's Takeaways card -- Karate
 // didn't have one yet. Third slot left for her, same bracketed-placeholder
@@ -43,17 +39,6 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                     definition of commitment: twelve years in, over two-thirds of my life, and hundreds of hours
                     in exchange for thousands of memories.
                   </p>
-                  <ul className="font-caption space-y-2 pt-2 text-[10px] tracking-widest uppercase">
-                    {DISCIPLINE_STATS.map((stat) => (
-                      <li key={stat} className="flex items-start gap-3 text-foreground-subtle">
-                        <span aria-hidden className="mt-1 text-primary">
-                          ·
-                        </span>
-                        {stat}
-                      </li>
-                    ))}
-                  </ul>
-
                   <div className="space-y-3 pt-2">
                     {TAKEAWAYS.map((point, i) => (
                       <div

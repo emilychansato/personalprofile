@@ -120,11 +120,10 @@ export function DishwasherReveal({
                 animate={{ opacity: 0.92, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.85, y: -4 }}
                 transition={{ duration: 0.25 }}
-                // Sits below the die-cut "03 // WORK" tab (which pokes
-                // above the card via -top-6) and clears the vertical
-                // spine's w-14/w-16 column, roughly where its rotated
-                // label begins.
-                className="pointer-events-none absolute top-3 left-16 z-20 w-14 rotate-[-6deg] bg-manila p-1 shadow-md sm:left-[4.5rem] sm:w-16"
+                // Same height (top-3, below the die-cut "03 // WORK" tab),
+                // pulled further left -- now tucked in over/near the
+                // vertical spine column instead of clearing well past it.
+                className="pointer-events-none absolute top-3 left-8 z-20 w-14 rotate-[-6deg] bg-manila p-1 shadow-md sm:left-10 sm:w-16"
               >
                 {imageSrc ? (
                   // eslint-disable-next-line @next/next/no-img-element -- small decorative popup image, not primary content

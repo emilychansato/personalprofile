@@ -57,12 +57,19 @@ export function PaintText({
   paintColor = "var(--primary)",
   ghostColor = "rgba(127, 127, 127, 0.28)",
   autoResetDelay = 2.8,
+  autoSweep = false,
+  autoSweepIntervalMs = 4500,
 }: {
   text: string;
   className?: string;
   paintColor?: string;
   ghostColor?: string;
   autoResetDelay?: number;
+  /** Periodically self-triggers a left-to-right paint sweep, independent of
+   * the cursor -- for a heading that's meant to be discovered/hovered but
+   * otherwise just sits static with no cue that it's interactive at all. */
+  autoSweep?: boolean;
+  autoSweepIntervalMs?: number;
 }) {
   const characters = useMemo(() => Array.from(text), [text]);
   const wrapperRef = useRef<HTMLSpanElement>(null);
@@ -252,6 +259,36 @@ export function PaintText({
       ensureAnimation();
     };
 
+    // Self-triggered sweep: paints each character in, left to right, on a
+    // stagger -- then leans on the *existing* pointer-driven reset logic
+    // above to fade them back to ghost (by backdating lastContactTimes as
+    // if the cursor had just brushed past), rather than a second parallel
+    // fade system.
+    const sweepTimeouts: ReturnType<typeof setTimeout>[] = [];
+    const runAutoSweep = () => {
+      if (cancelled) return;
+      let stagger = 0;
+      characters.forEach((character, idx) => {
+        if (isSpace(character)) return;
+        sweepTimeouts.push(
+          setTimeout(() => {
+            if (cancelled) return;
+            applyProgress(idx, 1);
+            lastContactTimes[idx] = performance.now();
+            ensureAnimation();
+          }, stagger)
+        );
+        stagger += 45;
+      });
+    };
+
+    let sweepInterval: ReturnType<typeof setInterval> | undefined;
+    if (autoSweep) {
+      const firstSweep = setTimeout(runAutoSweep, 900);
+      sweepTimeouts.push(firstSweep);
+      sweepInterval = setInterval(runAutoSweep, autoSweepIntervalMs);
+    }
+
     resetAllGlyphs();
     measureGeometry();
 
@@ -267,9 +304,11 @@ export function PaintText({
       resizeObserver.disconnect();
       window.removeEventListener("pointermove", handlePointerMove);
       clearResetTimer();
+      sweepTimeouts.forEach(clearTimeout);
+      if (sweepInterval) clearInterval(sweepInterval);
       if (frameId !== null) cancelAnimationFrame(frameId);
     };
-  }, [autoResetMs, characters]);
+  }, [autoResetMs, characters, autoSweep, autoSweepIntervalMs]);
 
   return (
     <span ref={wrapperRef} aria-label={text} className={className} style={{ cursor: "crosshair", touchAction: "none" }}>
