@@ -16,6 +16,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { UnlockGate } from "@/components/ui/UnlockGate";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
+import { Analytics } from "@vercel/analytics/next";
 
 // Body copy — replaces Geist Sans everywhere `font-sans`/the bare body font is used.
 const hankenGrotesk = Hanken_Grotesk({
@@ -192,6 +193,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <Footer />
                 <UnlockGate />
                 <DraftNotice />
+                <Analytics />
               </UnlockProvider>
             </ToastProvider>
           </ThemeProvider>
