@@ -13,6 +13,7 @@ import { useRef, useState } from "react";
 // the site's own manila "photo pending" placeholder.
 export function LinkPreview({
   title,
+  children,
   href,
   imageSrc,
   imageAlt,
@@ -20,7 +21,13 @@ export function LinkPreview({
   previewHeight = 140,
   className,
 }: {
+  /** Visible link text/content -- plain text is fine (used as the default
+   * fallback image alt too), or pass `children` for richer content like an
+   * icon + label pairing. */
   title: string;
+  /** Overrides what actually renders inside the <a> -- `title` still
+   * supplies the fallback alt text either way. */
+  children?: React.ReactNode;
   href: string;
   imageSrc?: string;
   imageAlt?: string;
@@ -51,7 +58,7 @@ export function LinkPreview({
       onMouseMove={onMove}
     >
       <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-        {title}
+        {children ?? title}
       </a>
 
       <AnimatePresence>

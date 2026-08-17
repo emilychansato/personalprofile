@@ -6,6 +6,16 @@ export const socialLinks: SocialLink[] = [
   { label: "Email", href: "mailto:emilychansato@gmail.com", icon: "Mail" },
 ];
 
+// Real screenshots of Emily's actual profiles, taken while logged in --
+// neither platform renders anything real to a logged-out visitor/scraper
+// (confirmed by testing before these existed: LinkedIn shows a hard signup
+// wall, Instagram a "sign up to see more" modal). Used for the hover
+// preview card on both the Contact section's and the Footer's social links.
+export const socialPreviews: Record<string, { src: string; alt: string }> = {
+  LinkedIn: { src: "/social/linkedin-preview.png", alt: "Emily Chan-Sato on LinkedIn" },
+  Instagram: { src: "/social/instagram-preview.png", alt: "em.kchan on Instagram" },
+};
+
 export const navItems: NavItem[] = [
   { label: "Home", href: "#home" },
   { label: "About", href: "#about" },

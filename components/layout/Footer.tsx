@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { socialLinks } from "@/data/social";
+import { socialLinks, socialPreviews } from "@/data/social";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { profile } from "@/data/profile";
 import { LinkedinIcon } from "@/components/ui/icons/LinkedinIcon";
 import { InstagramIcon } from "@/components/ui/icons/InstagramIcon";
 import { BackToTopButton } from "@/components/ui/BackToTopButton";
+import { LinkPreview } from "@/components/ui/LinkPreview";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Mail,
@@ -55,15 +56,32 @@ export function Footer() {
           <div className="flex gap-5">
             {socialLinks.map((link) => {
               const Icon = iconMap[link.icon] ?? Mail;
-              return (
+              const preview = socialPreviews[link.label];
+              const content = (
+                <>
+                  <Icon className="h-4 w-4" />
+                  {link.label}
+                </>
+              );
+              return preview ? (
+                <LinkPreview
+                  key={link.label}
+                  title={link.label}
+                  href={link.href}
+                  imageSrc={preview.src}
+                  imageAlt={preview.alt}
+                  className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
+                >
+                  {content}
+                </LinkPreview>
+              ) : (
                 <a
                   key={link.label}
                   href={link.href}
                   aria-label={link.label}
                   className="flex items-center gap-1.5 text-sm font-medium text-foreground-muted transition-colors hover:text-primary"
                 >
-                  <Icon className="h-4 w-4" />
-                  {link.label}
+                  {content}
                 </a>
               );
             })}
