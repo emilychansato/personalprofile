@@ -11,6 +11,7 @@ import { useTheme } from "@/components/theme/ThemeProvider";
 import { CommandPalette } from "@/components/ui/CommandPalette";
 import { useProximityList } from "@/hooks/useProximityList";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
+import { isWorldLocked } from "@/lib/access";
 import { cn } from "@/lib/utils";
 import styles from "./Navbar.module.css";
 
@@ -91,8 +92,7 @@ function RailLink({
   const isDraft = item.status === "draft";
   const { isUnlocked, requestUnlock } = useUnlockGate();
   const href = worldHref(item.slug);
-  // Moments never needs the passcode -- exempt it the same way "prologue" is.
-  const locked = item.slug !== "prologue" && item.slug !== "moments" && !isUnlocked;
+  const locked = isWorldLocked(item.slug) && !isUnlocked;
 
   const railBaseVar = { "--rail-base": isActive ? "var(--primary)" : "var(--foreground)" } as React.CSSProperties;
 
@@ -316,7 +316,7 @@ export function Navbar() {
                         href={href}
                         onClick={(e) => {
                           setMobileOpen(false);
-                          if (!isUnlocked) {
+                          if (isWorldLocked(item.slug) && !isUnlocked) {
                             e.preventDefault();
                             requestUnlock(href);
                           }

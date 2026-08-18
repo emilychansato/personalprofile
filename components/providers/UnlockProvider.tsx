@@ -6,6 +6,7 @@ import Link from "next/link";
 import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getWorld, momentsPreview } from "@/data/worlds";
+import { isWorldLocked } from "@/lib/access";
 import { cn } from "@/lib/utils";
 
 type SubmitStatus = "idle" | "checking" | "error" | "success";
@@ -27,14 +28,16 @@ function fileLabelFor(target: string | null): string {
   return world ? `EC-${world.number}-${world.label.toUpperCase()}` : "All Volumes";
 }
 
-// Only Speaking and Karate actually require this gate (see proxy.ts) --
-// this just names which world it is so the modal can explain *why* it's
-// locked, instead of leaving the generic file-drawer framing to speak for
-// itself with no real explanation.
+// Names which world this is (via the shared LOCKED_WORLD_SLUGS list, so
+// this can't drift out of sync with proxy.ts/Navbar.tsx the way it did
+// before) so the modal can explain *why* it's locked, instead of leaving
+// the generic file-drawer framing to speak for itself with no explanation.
 function lockedWorldLabel(target: string | null): string | null {
-  if (target === "/worlds/speaking") return "Speaking";
-  if (target === "/worlds/karate") return "Karate";
-  return null;
+  if (!target) return null;
+  const slug = target.replace(/^\/worlds\//, "");
+  if (!isWorldLocked(slug)) return null;
+  const world = getWorld(slug);
+  return world?.label ?? null;
 }
 
 interface UnlockContextValue {

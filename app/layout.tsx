@@ -11,7 +11,6 @@ import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { PageTransitionWipe } from "@/components/ui/PageTransitionWipe";
 import SplashCursor from "@/components/ui/SplashCursor";
-import { DraftNotice } from "@/components/ui/DraftNotice";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { UnlockGate } from "@/components/ui/UnlockGate";
@@ -192,7 +191,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <main className="flex-1 lg:ml-64">{children}</main>
                 <Footer />
                 <UnlockGate />
-                <DraftNotice />
                 <Analytics />
               </UnlockProvider>
             </ToastProvider>

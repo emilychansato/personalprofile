@@ -1,10 +1,12 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { worlds } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { ExpandingCards, type CardItem } from "@/components/ui/expanding-cards";
 import { MomentsPreviewCard } from "@/components/sections/MomentsPreviewCard";
 import { useUnlockGate } from "@/components/providers/UnlockProvider";
+import { isWorldLocked } from "@/lib/access";
 import { Text3DFlip } from "@/components/ui/Text3DFlip";
 import { DishwasherReveal } from "@/components/worlds/work/DishwasherReveal";
 
@@ -144,6 +146,7 @@ interface WorldsPreviewProps {
 
 export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsPreviewProps) {
   const { isUnlocked, requestUnlock } = useUnlockGate();
+  const router = useRouter();
 
   return (
     <section id="worlds" className="overflow-hidden py-28 sm:py-36">
@@ -167,7 +170,19 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
           items={cardItems}
           defaultActiveIndex={0}
           className="mt-12"
-          onItemLinkClick={isUnlocked ? undefined : (item) => requestUnlock(item.linkHref)}
+          // ExpandingCards prevents the link's default navigation any time a
+          // handler is passed at all (see its own onClick), so an unlocked
+          // world has to be navigated manually here rather than just
+          // letting the click fall through to the <a> -- that default
+          // already got cancelled by the time this runs.
+          onItemLinkClick={(item) => {
+            const slug = item.linkHref.replace(/^\/worlds\//, "");
+            if (isWorldLocked(slug) && !isUnlocked) {
+              requestUnlock(item.linkHref);
+            } else {
+              router.push(item.linkHref);
+            }
+          }}
         />
       </div>
 
