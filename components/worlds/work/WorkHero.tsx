@@ -174,7 +174,7 @@ export function WorkHero({ world }: { world: World }) {
             <p className="font-signature mt-4 text-lg text-foreground">We all gotta start somewhere.</p>
             <p className="font-caption mt-1 text-[9px] text-foreground-subtle uppercase">August 2022</p>
             <p className="mt-3 text-xs leading-relaxed text-foreground-subtle">
-              Hey, even Jeff Bezos started as a dishwasher.
+              Hey, even Jensen Huang (Nvidia CEO) started as a dishwasher.
             </p>
           </motion.div>
         </div>
