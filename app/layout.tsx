@@ -77,7 +77,7 @@ const siteUrl = "https://personalprofile-lovat.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} · ${profile.taglines[0]} & National Karate Athlete`,
+    default: profile.name,
     template: `%s · ${profile.name}`,
   },
   description: profile.summary,
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     icon: "/icon.svg",
   },
   openGraph: {
-    title: `${profile.name} · ${profile.taglines[0]} & National Karate Athlete`,
+    title: profile.name,
     description: profile.summary,
     url: siteUrl,
     siteName: profile.name,
@@ -103,7 +103,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${profile.name} · ${profile.taglines[0]} & National Karate Athlete`,
+    title: profile.name,
     description: profile.summary,
   },
   robots: {
