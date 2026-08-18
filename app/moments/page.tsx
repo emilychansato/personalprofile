@@ -1,6 +1,8 @@
 import { readFileSync } from "fs";
 import type { Metadata } from "next";
 import exifr from "exifr";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { profile } from "@/data/profile";
 import { momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
@@ -73,6 +75,16 @@ export default async function MomentsPage() {
       </span>
 
       <div className="relative mx-auto max-w-3xl px-6 sm:px-8">
+        <Reveal>
+          <Link
+            href="/"
+            className="link-underline mb-8 inline-flex items-center gap-2 text-sm font-medium text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back to home
+          </Link>
+        </Reveal>
+
         <Reveal>
           <div className="chip font-caption rotate-[-2deg] text-[11px]">
             <span className="mr-2 font-semibold">{momentsPreview.number}</span>

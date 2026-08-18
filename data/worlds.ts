@@ -114,7 +114,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
-    summary: "First job at 13. A dishwasher. 1400+ paid hours and nearly $30k earned since.",
+    summary: "First job at 13 (dishwasher😂). 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
@@ -140,7 +140,7 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "I learned that timelines don't really exist if you actually lock in. I built Karate OS from an idea to a working web app in one Saturday morning.",
+        "If you want to get it done, just lock in. Karate OS went from a random idea to a working web app in one Saturday morning!",
         "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
       ],
     },
