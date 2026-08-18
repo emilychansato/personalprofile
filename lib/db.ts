@@ -30,11 +30,16 @@ declare global {
   var __visitorPinsPool: Pool | undefined;
 }
 
+// Certificate validation left on (the default) -- rejectUnauthorized:false
+// was set during initial setup, presumably to work around a cert-chain
+// error, but Prisma Postgres's cert validates fine against Node's default
+// trust store (confirmed by testing), so there's no reason to accept an
+// unverified TLS connection to a database holding visitor data.
 export const pool =
   global.__visitorPinsPool ??
   new Pool({
     connectionString,
-    ssl: { rejectUnauthorized: false },
+    ssl: true,
   });
 
 if (process.env.NODE_ENV !== "production") {

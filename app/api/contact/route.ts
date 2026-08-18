@@ -2,6 +2,27 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { Resend } from "resend";
 
+// Same in-memory soft rate limit as /api/unlock -- this endpoint had none
+// at all, meaning it could be hit as fast as a script could fire requests,
+// each one costing a real Resend send and/or a Telegram API call. Not
+// meant to stop a determined attacker (resets on redeploy, per-instance),
+// just to stop casual spam/abuse from running up usage or flooding the
+// inbox this pings.
+const attempts = new Map<string, { count: number; resetAt: number }>();
+const WINDOW_MS = 60_000;
+const MAX_ATTEMPTS = 5;
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const entry = attempts.get(ip);
+  if (!entry || now > entry.resetAt) {
+    attempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > MAX_ATTEMPTS;
+}
+
 // name/email/subject are optional -- the Contact section's casual "shoot me
 // a text" composer only collects a message (Ref: Combo brainstorm), while
 // its "prefer email?" fallback still sends all four. message is the only
@@ -83,6 +104,11 @@ async function sendTelegram(data: z.infer<typeof contactSchema>) {
 }
 
 export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  if (isRateLimited(ip)) {
+    return NextResponse.json({ error: "Too many messages. Try again in a minute." }, { status: 429 });
+  }
+
   const body = await request.json().catch(() => null);
   const result = contactSchema.safeParse(body);
 
