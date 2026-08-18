@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { World } from "@/types";
 import { WorldHero } from "@/components/worlds/WorldHero";
 import { WorldRecord } from "@/components/worlds/WorldRecord";
@@ -20,13 +20,27 @@ export function WorldTemplate({ world }: { world: World }) {
             <p className="mt-4 text-foreground-muted">
               {world.label} is next on the archive. Check back soon for the full story.
             </p>
-            <Link
-              href="/"
-              className="link-underline mt-8 inline-flex items-center gap-2 text-sm font-medium text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              Back to the archive
-            </Link>
+            {/* A dead-end "back to the archive" was the only way out --
+                since this chapter genuinely isn't written yet, pointing
+                straight at Moments (an already-full, published world)
+                gives visitors somewhere real to go instead of just
+                bouncing back where they came from. */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+              <Link
+                href="/"
+                className="link-underline inline-flex items-center gap-2 text-sm font-medium text-foreground"
+              >
+                <ArrowLeft className="h-4 w-4" />
+                Back to the archive
+              </Link>
+              <Link
+                href="/moments"
+                className="link-underline inline-flex items-center gap-2 text-sm font-medium text-foreground"
+              >
+                Go to Moments
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
         <WorldPagerNav currentSlug={world.slug} />

@@ -19,8 +19,12 @@ const DIRECTIVES = [
   {
     id: "directive-02",
     label: "Directive_02",
-    title: "[ PLACEHOLDER: still figuring out what to write here ]",
-    body: "[ PLACEHOLDER: still figuring out what to write here ]",
+    // First-pass draft, grounded in the real detail already told in
+    // WorkStory.tsx (Ancora's staff leaving in Aug 2023, and quitting soon
+    // after since the people were what she valued most about being
+    // there) -- written for Emily to edit or replace, not final copy.
+    title: "The people you work with matter the most.",
+    body: "I've had the same job title in two totally different kitchens, and the work itself barely moved the needle on whether I liked being there. What did was who I was standing next to. When a run of good coworkers at Ancora started leaving for other jobs one by one, I didn't stick around much longer either, not because the job changed, but because the reason I liked it did.",
     rotate: "rotate-1",
   },
   {
@@ -48,12 +52,6 @@ export function WorkLessons() {
             <PaintText text="Lessons from the shifts." autoSweep autoSweepIntervalMs={4000} />
           </h2>
         </Reveal>
-        <Reveal delay={0.1}>
-          <p className="mt-4 max-w-lg text-foreground-muted">
-            THE BELOW IS PLACEHOLDER TEXT, CURRENTLY BEING WRITTEN
-          </p>
-        </Reveal>
-
         {/* Ref.32 — more scroll-driven reveal beats here specifically: each
             directive's label, title, and body now land as three sequential
             beats rather than one flat card fade, breaking the section's

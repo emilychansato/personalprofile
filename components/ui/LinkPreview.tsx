@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Adapted from an Origin UI Framer code component -- dropped the "original"
 // mode entirely (it calls api.microlink.io to live-screenshot the
@@ -36,6 +36,7 @@ export function LinkPreview({
   className?: string;
 }) {
   const [hovered, setHovered] = useState(false);
+  const [touchReveal, setTouchReveal] = useState(false);
   const containerRef = useRef<HTMLSpanElement>(null);
 
   const x = useMotionValue(0.5);
@@ -48,6 +49,53 @@ export function LinkPreview({
     const rect = el.getBoundingClientRect();
     x.set(Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width))));
   };
+
+  // Touch devices have no hover state to discover this preview exists --
+  // same periodic auto-flash pattern as ArchivalFragments' Miffy/dachshund
+  // buttons and DishwasherReveal's photo popup, so it still gets seen.
+  useEffect(() => {
+    const hoverCapable = window.matchMedia("(hover: hover)").matches;
+    if (hoverCapable) return;
+
+    const el = containerRef.current;
+    if (!el) return;
+
+    let revealTimeout: ReturnType<typeof setTimeout> | undefined;
+    let hideTimeout: ReturnType<typeof setTimeout> | undefined;
+    let flashInterval: ReturnType<typeof setInterval> | undefined;
+
+    const flashOnce = () => {
+      setTouchReveal(true);
+      hideTimeout = setTimeout(() => setTouchReveal(false), 2000);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          revealTimeout = setTimeout(() => {
+            flashOnce();
+            flashInterval = setInterval(flashOnce, 4500);
+          }, 1000);
+        } else {
+          clearTimeout(revealTimeout);
+          clearTimeout(hideTimeout);
+          clearInterval(flashInterval);
+          setTouchReveal(false);
+        }
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(el);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(revealTimeout);
+      clearTimeout(hideTimeout);
+      clearInterval(flashInterval);
+    };
+  }, []);
+
+  const visible = hovered || touchReveal;
 
   return (
     <span
@@ -62,7 +110,7 @@ export function LinkPreview({
       </a>
 
       <AnimatePresence>
-        {hovered && (
+        {visible && (
           <motion.div
             initial={{ opacity: 0, y: 12, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}

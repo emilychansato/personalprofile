@@ -124,7 +124,7 @@ export const worlds: World[] = [
     title: "The Studio",
     status: "published",
     summary:
-      "Side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come.",
+      "Side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come!",
     // Only real, confirmed data goes here — no invented projects, dates, or
     // results. Prosper Vancouver is the one award on file for this world;
     // Story and Deeper stay unwritten until there's real material for them.
@@ -137,13 +137,11 @@ export const worlds: World[] = [
     // The old "Short Version, For Now" story stub is gone — the archive
     // cards (CreatingArchive) now carry real, confirmed narrative for all
     // three projects, so the self-aware placeholder is redundant.
-    // PLACEHOLDER — same rule as above: design scaffolding only.
     takeaways: {
       heading: "Takeaways",
       points: [
-        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
-        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
-        "[ PLACEHOLDER: replace with a real takeaway from Creating ]",
+        "I learned that timelines don't really exist if you actually lock in. I built Karate OS from an idea to a working web app in one Saturday morning.",
+        "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
       ],
     },
   },

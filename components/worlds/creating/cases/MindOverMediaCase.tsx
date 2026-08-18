@@ -1,6 +1,7 @@
-import { PlaceholderFrame } from "@/components/worlds/creating/CreatingArchive";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
 import { StatRow, PullQuote } from "@/components/worlds/creating/cases/CaseBits";
+import { PhotoGallery } from "@/components/worlds/creating/cases/PhotoGallery";
+import { ShinyText } from "@/components/ui/ShinyText";
 
 const SAMPLE_QUESTIONS = [
   "Would people still act morally if no one was watching?",
@@ -16,26 +17,37 @@ export function MindOverMediaCase() {
       fileId="P-02"
       title="Mind Over Media"
       subtitle="Junior Achievement Company Program, VP of Finance"
-      status="In production"
+      status="Completed"
+      slug="mind-over-media"
     >
-      <PlaceholderFrame label="Photo pending" aspect="aspect-[4/3]" />
+      <PhotoGallery
+        hero={{ src: "/worlds/creating/4D78E0C1-4CCE-444A-B6A1-469382182891.jpeg", alt: "Mind Over Media, cover art" }}
+        heroAspect="aspect-[5/7]"
+        photos={[
+          { src: "/worlds/creating/AA0A0C40-1116-4762-A379-465DE8EB1177.jpeg", alt: "Holding a finished box outside" },
+          { src: "/worlds/creating/9EDB1C11-0F58-4535-B066-2EDAB1CCCAD9.jpeg", alt: "A sample question card from the deck" },
+          { src: "/worlds/creating/4BCE0783-BE27-43D8-908B-CFC9FD408E37.jpeg", alt: "The back of the box, mission and about us" },
+          { src: "/worlds/creating/IMG_3328.jpeg", alt: "A full production run of boxes" },
+        ]}
+      />
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        In January 2026, I joined Junior Achievement&rsquo;s Company Program, a 16-week program where a small
-        team of high school students starts a real company from scratch: electing officers, raising money from
-        shareholders, building a product, and running the business through to a final sale before winding it
-        down at the end of the season. My team&rsquo;s starting point was a problem we all recognized: social
-        media, the internet, and other outside influences were leaving younger people, especially elementary
-        and high school students, with less room to build their own independent, critical thinking skills.
+        In January of 2026, I joined Junior Achievement&rsquo;s Company Program, a 16-week program where a team
+        of high school students starts a real company from scratch: assigning roles and positions, raising
+        money from shareholders, building a product, and running the business through to a final sale before
+        winding it down at the end of the season. My team&rsquo;s starting point was a problem we all
+        recognized: social media and other outside influences were leaving younger people, especially
+        elementary and high school students, less room to build independent, critical thinking skills.
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        So we built Mind Over Media, a deck of 50 open-ended philosophy prompts with no right answers and no
-        outside influence steering the conversation. I served as Vice President of Finance, building the
-        budget and cost structure, including margins that scaled from roughly 44% to 68% with volume. We priced
-        the deck at $15 against competitors charging $27 and $40, and set aside 10% of every sale for Foundry
-        BC, a nonprofit providing free youth mental health support. The whole project was built around two UN
-        Sustainable Development Goals: Good Health &amp; Well-Being, and Quality Education.
+        The result was <ShinyText text="Mind Over Media" className="font-medium" />, a deck of 50 open-ended
+        philosophy prompts with no right answers and no outside influence steering the conversation. I served
+        as Vice President of Finance, building the budget and cost structure, including margins that scaled
+        from roughly 44% to 68% with volume. We priced the deck at $15 against competitors charging $27 to $40,
+        and set aside 10% of every sale for Foundry BC, a nonprofit providing free youth mental health support.
+        The whole project was anchored to two UN Sustainable Development Goals from day one: Good Health &amp;
+        Well-Being, and Quality Education.
       </p>
 
       <StatRow
@@ -47,10 +59,10 @@ export function MindOverMediaCase() {
       />
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        Within the first week of finishing production, we&rsquo;d sold over half our stock and brought in more
-        than $700 in revenue. We did turn a profit, but the bigger lesson was learning to collaborate with a
-        large team to bring a real, visible product into the world, and learning what it means to take risks
-        and work hard for it: we each put in over $100 of our own money just to get the product made.
+        We sold through more than half our stock within the first week of production, bringing in over $700 in
+        revenue. We did turn a profit, but the bigger lesson was learning to collaborate with a large team to
+        bring a real, visible product into the world, and learning what it means to take risks and work hard
+        for it: we each put in over $100 of our own money just to get the product made.
       </p>
 
       <PullQuote>&ldquo;We each put in over $100 of our own money just to get the product made.&rdquo;</PullQuote>

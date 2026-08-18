@@ -104,7 +104,9 @@ function workDescription(summary: string) {
   const rest = summary.slice(marker.length);
   return (
     <>
-      <DishwasherReveal>{marker}</DishwasherReveal>
+      <DishwasherReveal imageSrc="/worlds/work/IMG_3180.jpg" imageAlt="In chef whites at Ancora Ambleside, August 2022">
+        {marker}
+      </DishwasherReveal>
       {rest}
     </>
   );

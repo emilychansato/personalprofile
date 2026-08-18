@@ -18,7 +18,7 @@ export const experience: ExperienceEntry[] = [
   },
   {
     id: "ancora",
-    role: "Dishwasher & Food Prep",
+    role: "Kitchen Staff",
     organization: "Ancora Ambleside",
     location: "West Vancouver, BC",
     startDate: "Sep 2022",
@@ -28,7 +28,7 @@ export const experience: ExperienceEntry[] = [
       "Upheld strict cleanliness and food-safety standards under fast-paced kitchen conditions",
       "Supported full kitchen operations, including food prep, dishwashing, and real-time restocking, to keep service running without delay",
     ],
-    tags: ["Teamwork", "Time Management", "Food Safety"],
+    tags: ["Kitchen Staff", "Teamwork", "Time Management", "Food Safety"],
   },
   {
     id: "joeys-shipyards",
@@ -41,7 +41,7 @@ export const experience: ExperienceEntry[] = [
     achievements: [
       "Worked a seven-day stretch across two scheduled weeks, all in 8-hour shifts, without missing a shift",
     ],
-    tags: ["First Job", "Endurance"],
+    tags: ["Kitchen Staff", "First Job", "Endurance"],
   },
   {
     id: "karate-academy",

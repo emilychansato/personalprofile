@@ -1,5 +1,6 @@
 import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingArchive";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
+import { ShinyText } from "@/components/ui/ShinyText";
 
 export function FirstDayCase() {
   return (
@@ -8,6 +9,7 @@ export function FirstDayCase() {
       title="FirstDay"
       subtitle="Western Ivey Summer Business Program, Team Capstone"
       status="Live"
+      slug="firstday"
     >
       <InViewVideo
         src="/worlds/creating/FirstDay.mp4"
@@ -15,20 +17,33 @@ export function FirstDayCase() {
       />
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        From August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a week-long immersion at
-        Ivey Business School where MBA mentors and faculty walk high schoolers through real venture-building:
-        market research, financial modeling, pitching. We were placed in randomized teams of five and given a
-        capstone brief: find the barriers keeping youth from participating in local activities, organizations,
-        and support systems, then design a solution.
+        This summer, from August 3 to 7, I attended Western Ivey&rsquo;s Summer Business Program, a five-day
+        immersion at Ivey Business School where MBA mentors and faculty walk high schoolers through real
+        venture-building: market research, financial modeling, pitching. We were placed in randomized teams of
+        five and given a capstone brief: <em>Find the barriers keeping youth from participating in local
+        activities, organizations, and support systems, then design a solution.</em>
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        My team built <span className="text-foreground">FirstDay</span>, a platform that gathers trial days and
-        drop-in sessions from sports teams, arts studios, tutoring programs, and community clubs across the
-        GTA into one searchable place, so trying something new doesn&rsquo;t depend on already knowing someone
-        on the inside. Users build an interest profile, get matched to nearby trial days ranked by relevance
-        and transit distance, then RSVP solo or with friends, with parental consent built in for anyone under
-        16.
+        Working through it, we kept landing on the same root cause: the programs themselves aren&rsquo;t the
+        problem, plenty already exist. What actually keeps teens and young people from joining a program,
+        opportunity, or activity is one feeling: if nobody I know is going, I&rsquo;m not going either. That
+        was something every one of us on the team had personally felt, so my team built{" "}
+        <ShinyText text="FirstDay" className="font-medium" /> to fix exactly that.
+      </p>
+
+      <p className="text-base leading-relaxed text-foreground-muted">
+        FirstDay gathers trial days and drop-in sessions, not just from sports teams and arts studios, but
+        tutoring programs, community clubs, counseling and support groups, and plenty of other opportunities
+        most teens never hear about, into a tailored, searchable place, displayed as a cumulative calendar.
+        Users build an interest profile, get matched to nearby trial days ranked by relevance and transit
+        distance, then RSVP solo or with friends, with parental consent built in for anyone under 16. This
+        means trying something new doesn&rsquo;t depend on already knowing someone on the inside.
+      </p>
+
+      <p className="text-base leading-relaxed text-foreground-muted">
+        Every listing shows what the activity is, where it is, the general age group, and how many new
+        first-timers are attending.
       </p>
 
       <blockquote className="border-l-2 border-primary bg-accent/40 py-3 pl-5 font-signature text-xl text-foreground italic">

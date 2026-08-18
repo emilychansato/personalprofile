@@ -59,12 +59,12 @@ const LITTLE_JOYS = ["Seeing little kids with glasses", "A perfect watermelon", 
 // placeholders) for her to fill in, not invented facts about her.
 const QUICK_INTEL = [
   "Fav hobby: Traveling",
-  "Most-used emoji: [ fill in ]",
-  "Guilty pleasure show: [ fill in ]",
+  "Most-used emoji: 😭 🕺 😋",
+  "Mint chocolate chip does not taste like toothpaste.",
 ];
 
 const DACHSHUND_WISH = "A long-haired dachshund bestfriend";
-const FUTURE_WISHES = [DACHSHUND_WISH, "Cheaper yogurt", "[ placeholder for etc ]"];
+const FUTURE_WISHES = [DACHSHUND_WISH, "Cheaper yogurt", "Unlimited Barebell cookies and cream"];
 
 export function ArchivalFragments() {
   // Clicking the dachshund wish rains her three real dachshund photos down

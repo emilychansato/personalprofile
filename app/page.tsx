@@ -5,6 +5,7 @@ import { WorldsPreview } from "@/components/sections/WorldsPreview";
 import { ArchivalFragments } from "@/components/sections/ArchivalFragments";
 import { WeeklyDispatch } from "@/components/sections/WeeklyDispatch";
 import { Contact } from "@/components/sections/Contact";
+import { VisitorMap } from "@/components/sections/VisitorMap";
 import { listPhotoFiles, photoHref } from "@/lib/photos";
 
 // Evenly spaced indices across the archive rather than the first N, so the
@@ -29,6 +30,7 @@ export default function Home() {
       <ArchivalFragments />
       <WeeklyDispatch />
       <Contact />
+      <VisitorMap />
     </>
   );
 }

@@ -168,6 +168,16 @@ export interface World {
   takeaways?: WorldTakeaways;
 }
 
+export interface VisitorPin {
+  id: string;
+  name: string;
+  location: string;
+  message: string | null;
+  lat: number;
+  lng: number;
+  created_at: string;
+}
+
 export interface WorldsPreviewTile {
   slug: string;
   number: string;

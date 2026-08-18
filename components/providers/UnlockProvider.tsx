@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
+import Link from "next/link";
 import { createContext, Suspense, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { getWorld, momentsPreview } from "@/data/worlds";
@@ -24,6 +25,16 @@ function fileLabelFor(target: string | null): string {
   const slug = target.replace(/^\/worlds\//, "");
   const world = getWorld(slug);
   return world ? `EC-${world.number}-${world.label.toUpperCase()}` : "All Volumes";
+}
+
+// Only Speaking and Karate actually require this gate (see proxy.ts) --
+// this just names which world it is so the modal can explain *why* it's
+// locked, instead of leaving the generic file-drawer framing to speak for
+// itself with no real explanation.
+function lockedWorldLabel(target: string | null): string | null {
+  if (target === "/worlds/speaking") return "Speaking";
+  if (target === "/worlds/karate") return "Karate";
+  return null;
 }
 
 interface UnlockContextValue {
@@ -226,6 +237,22 @@ export function UnlockProvider({
 
               {status !== "success" ? (
                 <>
+                  {lockedWorldLabel(pendingTarget) && (
+                    <p className="relative mt-4 text-center text-sm leading-relaxed text-foreground-muted">
+                      This world is currently locked. Work and Creating are open to the public if
+                      you&rsquo;d like to take a look around, this one just isn&rsquo;t, for now. If
+                      you&rsquo;d like to request access,{" "}
+                      <Link
+                        href="/#contact"
+                        onClick={closeModal}
+                        className="text-primary underline underline-offset-2 hover:no-underline"
+                      >
+                        shoot me a text
+                      </Link>
+                      .
+                    </p>
+                  )}
+
                   <dl className="font-caption relative mt-4 space-y-1.5 text-[11px] text-foreground-subtle">
                     <div className="flex justify-between border-b border-dotted border-border-strong pb-1.5">
                       <dt>File No.</dt>

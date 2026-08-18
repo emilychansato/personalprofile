@@ -26,10 +26,8 @@ export function Statement() {
             Hey!
           </h2>
           <motion.p style={{ opacity }} className="font-mono mt-6 text-sm leading-relaxed font-normal text-foreground sm:text-xl sm:leading-loose">
-            I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. What
-            you&apos;re looking at is a curation of &lsquo;Volumes,&rsquo; each one a world I inhabit,
-            sometimes simultaneously. Come get to know me! [This is AI placeholder, still figuring out what
-            to write.]
+            Hey! I&apos;m an incoming Grade 12 student who built this site to learn how to vibe code. Look
+            through the different worlds that make up my life, and come get to know me.
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">Emily</p>
         </div>
