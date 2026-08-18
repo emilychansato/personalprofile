@@ -5,7 +5,15 @@ import { Pool } from "pg";
 // `prisma+postgres://` Accelerate proxy URL -- using the plain one means a
 // standard `pg` connection works here, no Prisma client/Accelerate
 // extension needed for a single-table guestbook.
-const connectionString = process.env.DATABASE_URL;
+//
+// The Vercel integration was set up with a custom resource prefix
+// ("STORAGE"), so the var it actually created is
+// STORAGE_DATABASE_URL_DATABASE_URL, not plain DATABASE_URL -- this broke
+// the production build outright (it throws at module load, which happens
+// during Next's page-data-collection step) until this fallback chain went
+// in. DATABASE_URL is still checked first for local dev, where it's set
+// directly in .env.development.local under that plain name.
+const connectionString = process.env.DATABASE_URL ?? process.env.STORAGE_DATABASE_URL_DATABASE_URL;
 
 if (!connectionString) {
   throw new Error(
