@@ -101,12 +101,18 @@ export function CommandPalette() {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      requestAnimationFrame(() => inputRef.current?.focus());
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    // No `else` branch clearing overflow here on purpose -- this effect
+    // also runs once on mount with `open` still false (CommandPalette is
+    // mounted globally inside Navbar), and an unconditional clear there
+    // was stomping on any *other* component's scroll lock that happened
+    // to be active at that exact moment (e.g. LoadingScreen's, on first
+    // paint) even though this palette was never actually open. The
+    // cleanup below already resets it correctly whenever `open` itself
+    // transitions to false or this unmounts -- that's the only place a
+    // reset should come from.
+    if (!open) return;
+    requestAnimationFrame(() => inputRef.current?.focus());
+    document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };

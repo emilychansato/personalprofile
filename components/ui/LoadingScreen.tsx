@@ -11,13 +11,40 @@ export function LoadingScreen() {
   const [progress, setProgress] = useState(0);
   const startRef = useRef(0);
   const loadedRef = useRef(false);
-  const hideScheduledRef = useRef(false);
 
   useEffect(() => {
     startRef.current = performance.now();
     let frame: number;
+    let cancelled = false;
+    // A plain local, not a ref -- refs persist across React StrictMode's
+    // dev-only double-invoke of this effect (mount -> cleanup -> mount
+    // again), but `cancelled` is a fresh closure variable per invocation.
+    // With this as a ref, the first (soon-to-be-cancelled) invocation could
+    // claim it before its own cleanup ran -- whenever document.readyState
+    // was already "complete" at mount, hide() ran synchronously within
+    // that first invocation and permanently marked hideScheduled true,
+    // blocking the second (real, live) invocation from ever scheduling its
+    // own hide. The doomed invocation's own timer then correctly bailed
+    // out via `cancelled`, so nothing ever called setVisible(false) --
+    // the screen stayed up forever. Scoping this per-invocation instead
+    // keeps it in sync with `cancelled` exactly the way it needs to be.
+    let hideScheduled = false;
 
+    // The percentage readout is cosmetic only -- it must never be what
+    // actually decides whether the screen hides. It used to: hiding only
+    // happened via a separate effect watching `progress`, and `progress`
+    // only ever changed inside this rAF loop. Mobile browsers pause (not
+    // just throttle) requestAnimationFrame when a tab is backgrounded, the
+    // GPU is under pressure, or the OS briefly steals focus (an app
+    // switch, a share sheet, a permission prompt) -- exactly the kind of
+    // thing that can happen mid-load on a phone. If rAF never ticks again
+    // after that, `progress` was frozen forever and nothing downstream of
+    // it could ever fire, leaving this screen stuck full-screen while the
+    // real page underneath had already finished loading. Real hiding now
+    // happens on its own plain setTimeout/event path below, which keeps
+    // running even while rAF is paused.
     const tick = (now: number) => {
+      if (cancelled) return;
       const elapsed = now - startRef.current;
       const ceiling = loadedRef.current ? 100 : 90;
       const target = loadedRef.current ? 100 : Math.min(ceiling, (elapsed / 2200) * 90);
@@ -29,8 +56,25 @@ export function LoadingScreen() {
     };
     frame = requestAnimationFrame(tick);
 
+    const hide = () => {
+      if (hideScheduled) return;
+      hideScheduled = true;
+      const elapsed = performance.now() - startRef.current;
+      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
+      setTimeout(() => {
+        if (cancelled) return;
+        setProgress(100);
+        setTimeout(() => {
+          if (cancelled) return;
+          setVisible(false);
+          markAppLoaded();
+        }, 300);
+      }, remaining);
+    };
+
     const markLoaded = () => {
       loadedRef.current = true;
+      hide();
     };
     if (document.readyState === "complete") {
       markLoaded();
@@ -51,25 +95,45 @@ export function LoadingScreen() {
     // loading in the background.
     const fallback = setTimeout(markLoaded, 5000);
 
+    // A second, unconditional failsafe on top of the 5s one above -- that
+    // one still routes through `hide()`, which is plain setTimeout-based
+    // and should always fire, but this one doesn't call `hide()` at all,
+    // it forces `visible` false directly. Belt and suspenders: even if
+    // some future change reintroduces a dependency the hide path can
+    // silently stall on, the screen is still guaranteed to clear itself.
+    const hardStop = setTimeout(() => {
+      if (cancelled) return;
+      setVisible(false);
+      markAppLoaded();
+    }, 7000);
+
     return () => {
+      cancelled = true;
       cancelAnimationFrame(frame);
       window.removeEventListener("load", markLoaded);
       clearTimeout(fallback);
+      clearTimeout(hardStop);
     };
   }, []);
 
+  // Belt and suspenders on the interaction side too: even if the overlay
+  // somehow fails to visually cover the page correctly on some mobile
+  // browser/viewport combination, the page underneath still shouldn't be
+  // scrollable while this is showing -- that was the actual user-visible
+  // symptom (loading circle full-screen, but the homepage scrollable
+  // underneath it).
   useEffect(() => {
-    if (progress >= 99.5 && !hideScheduledRef.current) {
-      hideScheduledRef.current = true;
-      const elapsed = performance.now() - startRef.current;
-      const remaining = Math.max(0, MIN_DISPLAY_MS - elapsed);
-      const timer = setTimeout(() => {
-        setVisible(false);
-        markAppLoaded();
-      }, remaining + 300);
-      return () => clearTimeout(timer);
-    }
-  }, [progress]);
+    if (!visible) return;
+    // Matches the same document.body.style.overflow lock every modal on
+    // this site already uses (KarateStatModal, Lightbox, HighlightModal,
+    // CommandPalette) rather than locking documentElement -- keeping it
+    // consistent also means it correctly stacks with any of those if one
+    // happens to be open at the same time as this screen.
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [visible]);
 
   const displayValue = Math.min(100, Math.round(progress));
 
@@ -97,6 +161,7 @@ export function LoadingScreen() {
                   strokeWidth="2.5"
                   strokeLinecap="round"
                   strokeDasharray={2 * Math.PI * 36}
+                  initial={{ strokeDashoffset: 2 * Math.PI * 36 }}
                   animate={{ strokeDashoffset: 2 * Math.PI * 36 * (1 - progress / 100) }}
                   transition={{ duration: 0.15, ease: "linear" }}
                 />
