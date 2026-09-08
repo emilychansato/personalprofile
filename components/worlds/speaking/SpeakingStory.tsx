@@ -89,7 +89,8 @@ export function SpeakingStory() {
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
               Junior Achievement BC gives this award to graduates of one of their programs. Receiving it means
               the opportunity to give a one-minute speech at their Hall of Fame Gala, in a room that runs past
-              a thousand seats.
+              a thousand seats. Four students across BC receive it each year, each awarded $2,500 in
+              recognition of their speaking and presentation skills.
             </p>
           </Reveal>
         </div>
