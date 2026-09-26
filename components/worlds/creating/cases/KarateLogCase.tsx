@@ -1,4 +1,4 @@
-import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingArchive";
+import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingPrimitives";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
 
 export function KarateLogCase() {

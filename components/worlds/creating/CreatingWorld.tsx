@@ -1,23 +1,25 @@
 import type { World } from "@/types";
-import { WorldHero } from "@/components/worlds/WorldHero";
-import { WorldStory } from "@/components/worlds/WorldStory";
-import { WorldTakeaways } from "@/components/worlds/WorldTakeaways";
 import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
+import { CreatingHero } from "@/components/worlds/creating/CreatingHero";
+import { CreatingStory } from "@/components/worlds/creating/CreatingStory";
 import { CreatingArchive } from "@/components/worlds/creating/CreatingArchive";
+import { CreatingTakeaways } from "@/components/worlds/creating/CreatingTakeaways";
 
-// Early scaffold — Story is grounded in real, confirmed material;
-// Deeper/timeline isn't written yet. The archive-drawer grid
-// (CreatingArchive) replaces the old "still being written" stub with the
-// one real, confirmed project (Mind Over Media) plus honest filing-pending
-// stubs — not the full coming-soon stub anymore, since there's real content
-// to show now.
+// Was built on the generic WorldHero/WorldStory/WorldTakeaways template --
+// the fallback meant for Worlds without real material yet (currently just
+// School). Creating has three fully confirmed, photographed projects, so a
+// vogue-critic pass flagged that mismatch as the page's single biggest gap:
+// Karate and Speaking each got a bespoke hero/story/close, Creating only got
+// one for its middle section (CreatingArchive). These three components
+// extend that same archive/drawer visual language up through the rest of
+// the page instead.
 export function CreatingWorld({ world }: { world: World }) {
   return (
     <>
-      <WorldHero world={world} />
-      {world.story && <WorldStory story={world.story} />}
+      <CreatingHero world={world} />
+      <CreatingStory />
       <CreatingArchive />
-      {world.takeaways && <WorldTakeaways takeaways={world.takeaways} />}
+      {world.takeaways && <CreatingTakeaways takeaways={world.takeaways} />}
       <WorldPagerNav currentSlug={world.slug} />
     </>
   );

@@ -9,6 +9,13 @@ const StackIndexContext = createContext(0);
 interface ScrollStackItemProps {
   className?: string;
   children: ReactNode;
+  /** Work's timeline wants the paper-receding effect (scale/opacity/blur as
+   * the next card slides over); Creating's cards carry the CTAs a visitor
+   * actually needs to click ("Visit FirstDay", "Read the full case"), and
+   * even a well-tuned recede window turned out to still catch real clicks
+   * mid-transition. Defaults to on so WorkTimeline is unaffected; Creating
+   * passes false to keep the sticky-stack pin but drop the recede entirely. */
+  recede?: boolean;
 }
 
 // Alternating tilt per card -- a perfectly upright stack reads as UI
@@ -16,29 +23,25 @@ interface ScrollStackItemProps {
 // pile of paper files sitting on top of each other.
 const TILTS = ["-rotate-1", "rotate-1", "-rotate-[0.6deg]", "rotate-[0.6deg]"];
 
-export function ScrollStackItem({ className, children }: ScrollStackItemProps) {
+export function ScrollStackItem({ className, children, recede = true }: ScrollStackItemProps) {
   const index = useContext(StackIndexContext);
   const ref = useRef<HTMLDivElement>(null);
   // The card settles into its sticky position around top ~14-20vh
   // (14 + index*2.5, see below) and then holds there, motionless, until
   // the itemGap runway beneath it runs out and the next card shoves it
-  // off. The old offset ("start 0.35" -> "start -0.1") straddled that
-  // settle point, so by the time the card was actually pinned and
-  // readable it was already partway through its blur-out -- it arrived
-  // pre-faded instead of arriving crisp. Starting the range at 0.2 (just
-  // past the settle point, so it reads as fully sharp/at rest) and ending
-  // much further negative (-0.9) means the fade only completes once the
-  // card is well into actually being covered, giving a long flat "still
-  // pinned, still sharp" stretch in between.
+  // off.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.2", "start -1.4"] });
-  // Pushed much further than the original 1 -> 0.94 / opacity 1 -> 0.55 --
-  // that read as barely-there on a real scroll, easy to miss entirely.
   // Scaling down to ~0.72 and fading to ~0.25, plus a growing blur, makes
   // a card visibly recede and go out of focus as the next one pins over
-  // it, instead of just looking like a faint static shadow.
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.72 - index * 0.02]);
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.25]);
-  const blur = useTransform(scrollYProgress, [0, 1], [0, 6]);
+  // it, instead of just looking like a faint static shadow. Held flat
+  // through 0.7 of scrollYProgress so it doesn't start until the next card
+  // is already sliding over this one -- but on Creating, real-world
+  // scrolling (as opposed to the fixed-step scroll used to verify it)
+  // still let the blur/scale catch a click in flight, so Creating opts out
+  // of the whole recede rather than fighting the timing further.
+  const scale = useTransform(scrollYProgress, [0, 0.7, 1], [1, 1, recede ? 0.72 - index * 0.02 : 1]);
+  const opacity = useTransform(scrollYProgress, [0, 0.7, 1], [1, 1, recede ? 0.25 : 1]);
+  const blur = useTransform(scrollYProgress, [0, 0.7, 1], [0, 0, recede ? 6 : 0]);
   const filter = useTransform(blur, (b) => `blur(${b}px)`);
   // Tried gating pointer-events off below 85% opacity to stop a receding
   // card from stealing clicks -- that made it worse: mid-transition, the
