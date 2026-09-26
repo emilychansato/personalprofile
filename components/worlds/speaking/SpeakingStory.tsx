@@ -152,38 +152,53 @@ export function SpeakingStory() {
         </div>
       </div>
 
-      {/* Beat 4 — quiet close: a loose, small-scale cluster, not a hero image.
-          Used to lead in with a "What it means now." reflection paragraph --
-          first-draft placeholder copy (see the file-level comment), cut
-          entirely rather than replaced. The photo cluster below closes the
-          page on its own; it doesn't need summary text bridging into it. */}
+      {/* Beat 4 — quiet close: a small pair first (red carpet + walking off,
+          the candid in-between moments), then one larger closing frame by
+          itself (the Leadership/Legacy/Integrity/Vision wall portrait) --
+          vogue-critic flagged the old three-up grid for ending the essay on
+          whichever photo happened to be third rather than its strongest.
+          The wall portrait reads as the most "official," awarded moment of
+          the set, so it gets to be the one thing the essay actually lands
+          on, full width, not sharing space. */}
       <div className="mx-auto mt-32 max-w-3xl px-6 sm:mt-44 sm:px-8">
         <Reveal y={0}>
           <div className="h-px w-16 bg-border-strong" />
         </Reveal>
       </div>
 
-      <div className="relative mx-auto mt-16 max-w-4xl px-6 pb-8 sm:mt-20 sm:px-8">
-        <div className="grid grid-cols-2 items-end gap-6 sm:grid-cols-3 sm:gap-10">
-          <Reveal delay={0.05} y={20} className="col-span-1">
+      <div className="relative mx-auto mt-16 max-w-2xl px-6 sm:mt-20 sm:px-8">
+        <div className="grid grid-cols-2 items-end gap-6 sm:gap-10">
+          <Reveal delay={0.05} y={20}>
             <div className="polaroid-frame rotate-[-3deg]">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
               <img src={IMG.redCarpetPortrait} alt="Red carpet, holding flowers, a quiet moment" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             </div>
           </Reveal>
-          <Reveal delay={0.15} y={20} className="col-span-1 sm:mt-10">
-            <div className="polaroid-frame rotate-2">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img src={IMG.laureatesPortrait} alt="In front of the Leadership, Legacy, Integrity, Vision wall" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.25} y={20} className="col-span-2 sm:col-span-1">
+          <Reveal delay={0.15} y={20} className="mt-10">
             <div className="polaroid-frame rotate-[-1deg]">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img src={IMG.flowersCandid} alt="Walking off after, still holding the flowers" loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover sm:aspect-[3/4]" />
+              <img src={IMG.flowersCandid} alt="Walking off after, still holding the flowers" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             </div>
           </Reveal>
         </div>
+      </div>
+
+      <div className="relative mx-auto mt-16 max-w-2xl px-6 pb-8 sm:mt-24 sm:px-8">
+        <Reveal delay={0.1} y={24}>
+          <div className="polaroid-frame rotate-2">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+            <img
+              src={IMG.laureatesPortrait}
+              alt="In front of the Leadership, Legacy, Integrity, Vision wall"
+              loading="lazy"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <p className="font-caption mt-4 text-center text-[10px] text-foreground-subtle uppercase">
+            Leadership. Legacy. Integrity. Vision.
+          </p>
+        </Reveal>
       </div>
     </div>
   );

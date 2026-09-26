@@ -48,13 +48,25 @@ export function UnlockGate() {
       setCaptionText(CAPTION_TEXT);
       return;
     }
+    // vogue-critic flagged the old 55ms/indefinite loop as reading like a
+    // broken loading indicator on a persistent, always-visible chrome
+    // element a visitor might hover repeatedly over a session. Slowed to
+    // 180ms and capped to 3 cycles, then settles to plain text instead of
+    // scrambling for as long as the pointer/focus stays put.
+    let cycles = 0;
     const interval = setInterval(() => {
+      cycles += 1;
+      if (cycles > 3) {
+        setCaptionText(CAPTION_TEXT);
+        clearInterval(interval);
+        return;
+      }
       setCaptionText(
         CAPTION_TEXT.split("")
           .map((ch) => (ch === " " || Math.random() > 0.35 ? ch : SCRAMBLE_CHARS[Math.floor(Math.random() * SCRAMBLE_CHARS.length)]))
           .join("")
       );
-    }, 55);
+    }, 180);
     return () => clearInterval(interval);
   }, [showCaption, reducedMotion]);
 

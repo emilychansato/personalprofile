@@ -5,12 +5,23 @@ import { ShinyPill } from "@/components/ui/ShinyPill";
 import type { World } from "@/types";
 
 export function WorldHero({ world }: { world: World }) {
+  // vogue-critic flagged this template's watermark + rotateX "grand
+  // entrance" as a scale mismatch on draft ("coming soon") worlds -- both
+  // flourishes reach for the same weight a fully built world earns, on a
+  // page whose actual content is one sentence. Draft worlds get a much
+  // smaller, quieter watermark and skip the rotateX pop entirely.
+  const isDraft = world.status === "draft";
+
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
       {/* Oversized ghost watermark — restrained per the editorial calibration: one quiet accent, not a texture. */}
       <span
         aria-hidden
-        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+        className={
+          isDraft
+            ? "font-serif pointer-events-none absolute -top-6 right-0 select-none text-[5rem] leading-none text-primary/[0.05] italic sm:text-[7rem]"
+            : "font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+        }
       >
         {world.label}
       </span>
@@ -53,10 +64,10 @@ export function WorldHero({ world }: { world: World }) {
               degrees of rotateX from a bottom transform-origin, short travel
               distance -- not rolled out broadly. */}
           <motion.h1
-            initial={{ opacity: 0, y: 14, rotateX: 8 }}
-            animate={{ opacity: 1, y: 0, rotateX: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            style={{ transformOrigin: "bottom", transformPerspective: 800 }}
+            initial={isDraft ? { opacity: 0, y: 10 } : { opacity: 0, y: 14, rotateX: 8 }}
+            animate={isDraft ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: isDraft ? 0.6 : 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            style={isDraft ? undefined : { transformOrigin: "bottom", transformPerspective: 800 }}
             className="font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:text-[5.5rem]"
           >
             {world.title}

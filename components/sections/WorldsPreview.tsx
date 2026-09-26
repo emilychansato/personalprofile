@@ -98,11 +98,11 @@ const WORLD_THEME: Record<
 // their summary (see School's in data/worlds.ts) instead of having one
 // prefixed on here -- prefixing used to double it up into "Coming soon:
 // Coming soon." once School's summary started saying that itself.
-// Work's summary opens with "First job at 13 (dishwasher😂)." -- wraps just
+// Work's summary opens with "First job at 13 (dishwasher)." -- wraps just
 // that lead-in in DishwasherReveal so hovering it flashes a photo card,
 // instead of turning the whole sentence into a link.
 function workDescription(summary: string) {
-  const marker = "First job at 13 (dishwasher😂).";
+  const marker = "First job at 13 (dishwasher).";
   const rest = summary.slice(marker.length);
   return (
     <>
