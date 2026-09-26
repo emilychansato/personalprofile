@@ -4,6 +4,17 @@ import { useEffect, useMemo, useRef, useCallback } from "react";
 import { useGesture } from "@use-gesture/react";
 import styles from "./DomeGallery.module.css";
 
+// A light, uniform warm grade applied across every Moments photo -- the
+// source photos span phone-flash shots, saturated travel photos, dim
+// indoor event shots, and screenshots, all butted edge to edge with no
+// shared treatment, which read as an ungoverned camera-roll dump next to
+// the more disciplined photo grade used on Karate/Speaking. Previewed
+// against real photos before landing here (sepia 12%, +10% saturation,
+// +4% contrast, +2% brightness, a 2° cool-to-warm hue shift) -- subtle
+// enough that it doesn't fight any single photo's own color, just pulls
+// the whole set toward one consistent tone.
+const MOMENTS_GRADE = "sepia(0.12) saturate(1.1) contrast(1.04) brightness(1.02) hue-rotate(-2deg)";
+
 export interface DomeImage {
   src: string;
   alt?: string;
@@ -210,8 +221,8 @@ export default function DomeGallery({
       root.style.setProperty("--overlay-blur-color", overlayBlurColor);
       root.style.setProperty("--tile-radius", imageBorderRadius);
       root.style.setProperty("--enlarge-radius", openedImageBorderRadius);
-      root.style.setProperty("--tile-filter", grayscaleTiles ? "grayscale(1)" : "none");
-      root.style.setProperty("--enlarge-filter", "none");
+      root.style.setProperty("--tile-filter", grayscaleTiles ? "grayscale(1)" : MOMENTS_GRADE);
+      root.style.setProperty("--enlarge-filter", MOMENTS_GRADE);
       applyTransform(rotationRef.current.x, rotationRef.current.y);
 
       const enlargedOverlay = viewerRef.current?.querySelector<HTMLElement>(`.${styles.enlarge}`);
@@ -620,8 +631,8 @@ export default function DomeGallery({
           "--overlay-blur-color": overlayBlurColor,
           "--tile-radius": imageBorderRadius,
           "--enlarge-radius": openedImageBorderRadius,
-          "--tile-filter": grayscaleTiles ? "grayscale(1)" : "none",
-          "--enlarge-filter": "none",
+          "--tile-filter": grayscaleTiles ? "grayscale(1)" : MOMENTS_GRADE,
+          "--enlarge-filter": MOMENTS_GRADE,
         } as React.CSSProperties
       }
     >

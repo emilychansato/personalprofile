@@ -5,8 +5,22 @@ import { useRef } from "react";
 import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useTilt } from "@/hooks/useTilt";
+import { ImageRain } from "@/components/ui/ImageRain";
 import { ShinyPill } from "@/components/ui/ShinyPill";
 import { cn } from "@/lib/utils";
+
+// Swapped from real CAD bills to a single USD $1 bill — the CAD palette
+// (blues/greens/purples across denominations) clashed with the site's
+// burgundy/cream scheme, and USD's uniform green reads more consistently.
+// Rains down once, automatically, the moment this page mounts
+// (spawnOnMount), rather than needing a click like the dachshund rain on
+// the homepage.
+//
+// vogue-critic flagged this as the site's most "flashy" moment and it was
+// removed for a beat -- Emily explicitly wants it back, so it's staying.
+// Restraint is a house style, not a mandate that overrides what she
+// actually likes on her own page.
+const MONEY_IMAGES = ["/animations/money/new money.jpg"];
 
 // Adapted from Emily's two Stitch "Work World Archive" mockups — the manila
 // side-tag, oversized ghost watermark, and stats-banner layout are real to
@@ -71,6 +85,17 @@ export function WorkHero({ world }: { world: World }) {
 
   return (
     <section ref={sectionRef} className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      <ImageRain
+        images={MONEY_IMAGES}
+        trigger={0}
+        spawnOnMount
+        waitForAppLoad
+        spawnCount={120}
+        minSize={24}
+        maxSize={38}
+        gravityScale={0.75}
+        boundToRef={sectionRef}
+      />
       <span
         aria-hidden
         className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
