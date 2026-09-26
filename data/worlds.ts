@@ -43,7 +43,6 @@ export const worlds: World[] = [
       points: [
         "Practice, practice, practice, until you're reciting it in your sleep.",
         "Learned this from the backstage staff right before my speech: DON'T LOCK YOUR KNEES!",
-        "Picturing everyone naked does not help. Don't do it.",
       ],
     },
   },
@@ -114,7 +113,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
-    summary: "First job at 13 (dishwasher😂). 1400+ paid hours and nearly $30k earned since.",
+    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
