@@ -286,7 +286,14 @@ export default function Masonry<T extends MasonryItem>({
           >
             <div
               className={cn(styles.itemImg, desaturateOnScroll && !reducedMotion && styles.itemImgDesaturated)}
-              style={{ backgroundImage: `url(${item.img})` }}
+              // Quoted -- an unquoted CSS url() can't contain spaces or
+              // unescaped parentheses, and a few real filenames have both
+              // ("IMG_3936 (1).JPG", "bc team 2022.jpg"). Unquoted, the
+              // browser drops the whole declaration silently (no console
+              // error), leaving that tile's background-image: none --
+              // which read as a "gap" in the masonry grid, but was actually
+              // just two specific photos never painting at all.
+              style={{ backgroundImage: `url("${item.img}")` }}
             >
               {colorShiftOnHover && <div className={styles.colorOverlay} />}
             </div>

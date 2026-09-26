@@ -46,7 +46,7 @@ export function VisitSiteButton({ href, label }: { href: string; label: string }
 // This waits until the video is actually in view, rewinds to 0, and only
 // then plays after a short beat, so the loop always starts from scratch
 // for whoever's looking at it.
-export function InViewVideo({ src, className }: { src: string; className: string }) {
+export function InViewVideo({ src, className, poster }: { src: string; className: string; poster?: string }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -119,6 +119,13 @@ export function InViewVideo({ src, className }: { src: string; className: string
     <video
       ref={videoRef}
       src={src}
+      // vogue-critic flagged the gap before this: with no poster, the box
+      // is blank white until the intersection observer fires and the video
+      // actually decodes a frame -- a real, if brief, blank rectangle
+      // inside an otherwise carefully art-directed card. poster shows a
+      // real still immediately, so there's never a moment with nothing to
+      // look at.
+      poster={poster}
       muted
       loop
       playsInline

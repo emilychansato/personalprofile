@@ -49,7 +49,11 @@ export function CreatingProjectCard({
         </div>
 
         <Media variant={variant} className="mt-6 aspect-[1920/932] w-full border border-border-subtle">
-          <InViewVideo src="/worlds/creating/FirstDay.mp4" className="h-full w-full object-cover" />
+          <InViewVideo
+            src="/worlds/creating/FirstDay.mp4"
+            poster="/worlds/creating/FirstDay-poster.jpg"
+            className="h-full w-full object-cover"
+          />
         </Media>
 
         <p className="mt-6 text-lg leading-relaxed text-foreground">
@@ -170,7 +174,11 @@ export function CreatingProjectCard({
       </div>
 
       <Media variant={variant} className="mx-auto mt-6 aspect-[496/886] w-full max-w-[280px] border border-border-subtle">
-        <InViewVideo src="/worlds/creating/karatetraininglog.mp4" className="h-full w-full object-cover" />
+        <InViewVideo
+          src="/worlds/creating/karatetraininglog.mp4"
+          poster="/worlds/creating/karatetraininglog-poster.jpg"
+          className="h-full w-full object-cover"
+        />
       </Media>
 
       <p className="mt-6 text-lg leading-relaxed text-foreground">
