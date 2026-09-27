@@ -1,5 +1,6 @@
 import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingPrimitives";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
+import { KarateIndexTabs } from "@/components/worlds/creating/cases/KarateIndexTabs";
 
 export function KarateLogCase() {
   return (
@@ -18,11 +19,11 @@ export function KarateLogCase() {
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        The app runs on five tabs: Dashboard gives an overview at a glance, Logs is where training sessions get
-        recorded, Comps tracks competition results, and Profile holds personal settings. The fifth,{" "}
-        <em>Unfiltered</em>, is built around the mental side of the sport specifically, the part most training
-        logs skip entirely.
+        The app runs on five tabs, the fifth, <em>Unfiltered</em>, built around the mental side of the sport
+        specifically, the part most training logs skip entirely.
       </p>
+
+      <KarateIndexTabs />
 
       <p className="text-base leading-relaxed text-foreground-muted">
         Motivation isn&rsquo;t something that stays with you across eleven years of competing. I&rsquo;ve gone

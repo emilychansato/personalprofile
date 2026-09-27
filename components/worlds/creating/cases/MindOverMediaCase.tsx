@@ -1,15 +1,9 @@
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
-import { StatRow, PullQuote } from "@/components/worlds/creating/cases/CaseBits";
+import { PullQuote } from "@/components/worlds/creating/cases/CaseBits";
 import { PhotoGallery } from "@/components/worlds/creating/cases/PhotoGallery";
+import { MindOverMediaReceipt } from "@/components/worlds/creating/cases/MindOverMediaReceipt";
+import { SampleQuestionDeck } from "@/components/worlds/creating/cases/SampleQuestionDeck";
 import { ShinyText } from "@/components/ui/ShinyText";
-
-const SAMPLE_QUESTIONS = [
-  "Would people still act morally if no one was watching?",
-  "Are we born with a purpose, or is it up to ourselves to find it?",
-  "Is it worse to do harm or to allow harm?",
-  "If aliens visited Earth, what would they think is the strangest human behavior?",
-  "To what extent does admiring or idolizing someone become harmful to ourselves?",
-];
 
 export function MindOverMediaCase() {
   return (
@@ -50,14 +44,6 @@ export function MindOverMediaCase() {
         Well-Being, and Quality Education.
       </p>
 
-      <StatRow
-        stats={[
-          { value: "$15", label: "vs. $27-$40" },
-          { value: "44→68%", label: "margin at scale" },
-          { value: "10%", label: "to Foundry BC" },
-        ]}
-      />
-
       <p className="text-base leading-relaxed text-foreground-muted">
         We sold through more than half our stock within the first week of production, bringing in over $700 in
         revenue. We did turn a profit, but the bigger lesson was learning to collaborate with a large team to
@@ -73,21 +59,11 @@ export function MindOverMediaCase() {
         side of things lives in the Speaking world.)
       </p>
 
-      <StatRow
-        stats={[
-          { value: "50%+", label: "stock sold in week 1" },
-          { value: "$700+", label: "in revenue" },
-          { value: "$2,500", label: "Presentation Skills Award" },
-        ]}
-      />
+      <MindOverMediaReceipt />
 
-      <div className="space-y-2 border-t border-border-subtle pt-6">
+      <div className="space-y-2 border-t border-border-subtle pt-2">
         <span className="font-caption text-[9px] text-foreground-subtle">A few cards from the deck</span>
-        {SAMPLE_QUESTIONS.map((question) => (
-          <p key={question} className="font-signature text-lg text-foreground sm:text-xl">
-            &ldquo;{question}&rdquo;
-          </p>
-        ))}
+        <SampleQuestionDeck />
       </div>
     </CaseShell>
   );
