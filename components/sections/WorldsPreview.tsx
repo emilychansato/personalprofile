@@ -188,12 +188,21 @@ export function WorldsPreview({ momentsPhotoCount, momentsTrailPhotos }: WorldsP
 
       {/* The sixth world — Moments doesn't fit the ExpandingCards shell (it's
           an archive, not a chapter), so it gets its own launching card
-          instead. A centered hairline plus real breathing room marks this as
-          its own deliberate beat, rather than a crowded afterthought stacked
-          right under the panels. */}
-      <div className="mx-auto mt-12 flex max-w-6xl justify-center px-6 sm:mt-14 sm:px-8">
-        <Reveal delay={0.1}>
-          <div className="h-px w-16 bg-border-strong sm:w-24" />
+          instead. Moments is the one section that isn't a chapter of work
+          the way the five worlds above are -- it's the personal/off-duty
+          side, so it gets its own heading in the same flanking-hairline +
+          Text3DFlip language as "My Worlds Index" above, instead of just
+          falling under that heading's information architecture with only a
+          plain divider to separate it. */}
+      <div className="mx-auto mt-20 max-w-6xl px-6 sm:mt-28 sm:px-8">
+        <Reveal>
+          <div className="flex items-center gap-6">
+            <span className="h-px flex-grow bg-border-strong" />
+            <h2 className="font-caption text-center text-xs tracking-[0.4em] text-foreground-muted uppercase">
+              <Text3DFlip text="Get To Know Me" loop staggerDuration={0.09} />
+            </h2>
+            <span className="h-px flex-grow bg-border-strong" />
+          </div>
         </Reveal>
       </div>
 

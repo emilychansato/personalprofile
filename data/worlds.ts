@@ -21,41 +21,13 @@ const KARATE_AWARD_IDS = [
 
 const CREATING_AWARD_IDS = ["prosper-vancouver"];
 
-// Ordered so a recruiter/business-audience skim front-loads the strongest
-// external-validation content first: Speaking (a named, judged, dollar-
-// valued award alongside real executives) and Creating (shipped, revenue-
-// generating projects) read as the most immediately impressive to that
-// audience, ahead of Karate (elite-athlete discipline, a different kind of
-// impressive) and Work (reliability, the grounding coda rather than the
-// opener). School stays last of the real worlds since it's still a draft.
+// Reordered per Emily's own call: Speaking read as the flattest opener, so
+// Creating leads instead, followed by Work, then Speaking, then Karate.
+// School stays last of the real worlds since it's still a draft.
 export const worlds: World[] = [
   {
-    slug: "speaking",
-    number: "01",
-    label: "Speaking",
-    kicker: "Resonance",
-    title: "01 Speaking:",
-    subtitle: "The Stage",
-    status: "published",
-    summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
-    video: {
-      heading: "Watch",
-      youtubeId: "ljICGYYbBBY",
-      title: "Oratory Student Speech: Emily Chan-Sato",
-      caption:
-        "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
-    },
-    takeaways: {
-      heading: "Takeaways",
-      points: [
-        "Practice, practice, practice, until you're reciting it in your sleep.",
-        "Learned this from the backstage staff right before my speech: DON'T LOCK YOUR KNEES!",
-      ],
-    },
-  },
-  {
     slug: "creating",
-    number: "02",
+    number: "01",
     label: "Creating",
     kicker: "Ideas",
     title: "The Studio",
@@ -83,8 +55,42 @@ export const worlds: World[] = [
     },
   },
   {
-    slug: "karate",
+    slug: "work",
+    number: "02",
+    label: "Work",
+    kicker: "Stewardship",
+    title: "The Workplace",
+    subtitle: "The Shift",
+    status: "published",
+    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
+  },
+  {
+    slug: "speaking",
     number: "03",
+    label: "Speaking",
+    kicker: "Resonance",
+    title: "03 Speaking:",
+    subtitle: "The Stage",
+    status: "published",
+    summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
+    video: {
+      heading: "Watch",
+      youtubeId: "ljICGYYbBBY",
+      title: "Oratory Student Speech: Emily Chan-Sato",
+      caption:
+        "A one-minute speech for JA British Columbia's Oratory & Presentation Skills Award, given at the Business Laureates of BC Hall of Fame Gala.",
+    },
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "Practice, practice, practice, until you're reciting it in your sleep.",
+        "Learned this from the backstage staff right before my speech: DON'T LOCK YOUR KNEES!",
+      ],
+    },
+  },
+  {
+    slug: "karate",
+    number: "04",
     label: "Karate",
     kicker: "Discipline",
     title: "The Dojo",
@@ -140,16 +146,6 @@ export const worlds: World[] = [
         .slice()
         .sort((a, b) => firstYear(a.year) - firstYear(b.year)),
     },
-  },
-  {
-    slug: "work",
-    number: "04",
-    label: "Work",
-    kicker: "Stewardship",
-    title: "The Workplace",
-    subtitle: "The Shift",
-    status: "published",
-    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "school",
