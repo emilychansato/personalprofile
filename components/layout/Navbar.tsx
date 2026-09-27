@@ -116,6 +116,14 @@ function RailLink({
     <Link
       ref={itemRef}
       href={href}
+      // This rail sits in view on every single page, permanently -- with
+      // default prefetching, that meant every world's route bundle
+      // (Work's money-rain animation included) was being fetched in the
+      // background on every page load, homepage included, whether or not
+      // anyone ever clicked through. Prefetch stays off here; a real
+      // navigation click still loads the target page normally, just
+      // without the eager background fetch beforehand.
+      prefetch={false}
       onClick={(e) => {
         if (locked) {
           e.preventDefault();
@@ -314,6 +322,7 @@ export function Navbar() {
                     ) : (
                       <Link
                         href={href}
+                        prefetch={false}
                         onClick={(e) => {
                           setMobileOpen(false);
                           if (isWorldLocked(item.slug) && !isUnlocked) {

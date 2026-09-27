@@ -196,6 +196,15 @@ function CardPanel({
               />
               <MagneticLink
                 href={item.linkHref}
+                // Next.js prefetches a Link's target route (JS bundle
+                // included) once it scrolls into view -- with all six
+                // world cards visible on the homepage, that meant Work's
+                // bundle (money-rain animation included) was already
+                // being fetched in the background just from sitting on
+                // the homepage, on mobile included. These cards are all
+                // one tap away regardless; not worth eagerly loading
+                // every world's code before anyone's actually asked for it.
+                prefetch={false}
                 pull={0.3}
                 onClick={(e) => {
                   e.stopPropagation();
