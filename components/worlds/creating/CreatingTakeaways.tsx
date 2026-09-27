@@ -15,14 +15,20 @@ export function CreatingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
             <span className="font-caption text-[9px] leading-tight text-primary">{takeaways.heading}</span>
           </span>
 
-          <div className="mt-4 -rotate-[0.6deg] border border-border-strong bg-manila p-8 shadow-premium-lg sm:p-10">
+          {/* Vogue-critic flagged the full-strength bg-manila as reading like
+              a saturated yellow sticky note next to the site's burgundy/
+              cream system, and as the single largest solid-color shape on
+              the page. Toned down to the same aged-paper cream FirstDayBadge
+              uses (#f6f1e2), so it echoes the case pages' object language
+              instead of introducing an off-palette color at the very end. */}
+          <div className="mt-4 -rotate-[0.6deg] border border-border-strong bg-[#f6f1e2] p-8 text-[#241b16] shadow-premium-lg sm:p-10">
             <span className="font-caption text-[10px] text-primary/80">Loc: /Creating/Drawer_04/Close</span>
 
             <StaggerGroup className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2" stagger={0.06}>
               {takeaways.points.map((point, index) => (
                 <StaggerItem key={index}>
                   <div className="border-l-2 border-primary pl-4">
-                    <p className="text-base leading-relaxed text-foreground">{point}</p>
+                    <p className="text-base leading-relaxed text-[#241b16]">{point}</p>
                   </div>
                 </StaggerItem>
               ))}
