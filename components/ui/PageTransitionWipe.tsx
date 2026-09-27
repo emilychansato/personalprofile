@@ -126,6 +126,17 @@ export function PageTransitionWipe() {
     const wasCoveredByClick = coveredByClick.current;
     coveredByClick.current = false;
 
+    // history.scrollRestoration is set to 'manual' in app/layout.tsx (so a
+    // full page reload doesn't restore the old scroll position), but that
+    // only runs once on document load -- it does nothing for client-side
+    // route changes like this. Without an explicit reset here, navigating
+    // from partway down Speaking to Creating landed partway down Creating
+    // too, at whatever scrollY the old page happened to be at. The panel is
+    // already fully covering the screen at this point (either just-clicked,
+    // or the fallback's own "covering" phase about to start), so the jump
+    // to the top happens hidden behind it.
+    window.scrollTo(0, 0);
+
     if (wasCoveredByClick) {
       // The panel is already fully covering the screen (the click handler
       // above finished that slide before calling router.push) -- just swap
