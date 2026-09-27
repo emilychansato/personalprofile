@@ -37,7 +37,12 @@ export function CreatingStory() {
           </p>
         </Reveal>
 
-        <div className="mt-14 flex flex-wrap items-end justify-center gap-6 sm:justify-between sm:gap-4">
+        {/* Vogue-critic flagged the page's lack of rhythm -- every section sat
+            centered at the same max-w-3xl width. These three polaroids now
+            bleed past the paragraph's column edges (negative margins wider
+            than the section's own px-6/px-8 gutter) instead of sitting
+            centered and contained underneath it. */}
+        <div className="-mx-4 mt-14 flex flex-wrap items-end justify-center gap-6 sm:-mx-10 sm:justify-between sm:gap-4">
           {PHOTOS.map((photo, index) => (
             <Reveal key={photo.src} delay={0.1 + index * 0.08} y={20}>
               <div className={`polaroid-frame w-32 sm:w-40 ${photo.rotate}`}>

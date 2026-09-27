@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { cn } from "@/lib/utils";
@@ -87,18 +88,27 @@ export function SpeakingStory() {
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
-              <a
-                href="https://jabc.org/awards/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-underline text-foreground"
-              >
-                Junior Achievement BC
+              At the beginning of this year, in January 2026, I had the opportunity to participate in the{" "}
+              <a href="https://jabc.org/" target="_blank" rel="noopener noreferrer" className="link-underline text-foreground">
+                Junior Achievement British Columbia
               </a>{" "}
-              gives this award to graduates of one of their programs. Receiving it means the opportunity to
+              Company Program, a 16-week program where teams of high school students launch a real business,
+              taking on executive roles and running it with mentorship from local business professionals. Not
+              only was I able to walk out of this program making new connections and meeting new friends
+              that I&rsquo;ve since competed alongside in case competitions and still keep in contact with
+              today, but I also helped create{" "}
+              <Link href="/worlds/creating/mind-over-media" className="link-underline text-foreground">
+                Mind Over Media
+              </Link>
+              , a deck of 50 open-ended philosophy prompts with no right answers, priced to actually turn a
+              profit while donating 10% of every sale to Foundry BC. This program also allowed me to apply
+              for and receive the{" "}
+              <a href="https://jabc.org/awards/" target="_blank" rel="noopener noreferrer" className="link-underline text-foreground">
+                Oratory and Presentation Skills Award
+              </a>
+              . This award is given to four students across BC every year who are awarded $2,500 in
+              recognition of their speaking and presentation skills. Receiving it means the opportunity to
               give a one-minute speech at their Hall of Fame Gala, in a room that runs past a thousand seats.
-              Four students across BC receive it each year, each awarded $2,500 in recognition of their
-              speaking and presentation skills.
             </p>
           </Reveal>
         </div>
@@ -131,9 +141,9 @@ export function SpeakingStory() {
             Dr. Julia Levy, former CEO of QLT and a UBC professor whose pharmaceutical research reshaped an
             entire field; Amar Doman of Futura Corporation; Bob Gaglardi, who built Northland Properties from
             the ground up; Jake Kerr, chair of Mosaic Forest Management; and Barry Lapointe, chairman of KF
-            Aerospace. Getting to speak on the same stage as five people who&rsquo;d spent decades building
-            what this province runs on put my own minute in a different perspective, before I even said a
-            word.
+            Aerospace. Getting to speak on the same stage as five people who have spent decades building the
+            companies and institutions that shape this province was incredibly inspiring, and it&rsquo;s
+            pushed me to keep working toward that same kind of impact.
           </p>
         </Reveal>
       </div>

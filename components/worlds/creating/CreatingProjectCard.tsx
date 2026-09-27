@@ -42,7 +42,7 @@ export function CreatingProjectCard({
             <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
             <div className="mt-2 h-1 w-14 bg-primary" />
             <p className="font-caption mt-2 text-[10px] text-foreground-subtle">
-              Western Ivey Summer Business Program, Team Capstone
+              Western Ivey Summer Business Program, Team Capstone Project
             </p>
           </div>
           <span className="font-caption text-[10px] text-primary">Live</span>

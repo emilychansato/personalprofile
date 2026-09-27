@@ -1,5 +1,6 @@
 import { VisitSiteButton, InViewVideo } from "@/components/worlds/creating/CreatingPrimitives";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
+import { FirstDayBadge } from "@/components/worlds/creating/cases/FirstDayBadge";
 import { ShinyText } from "@/components/ui/ShinyText";
 
 export function FirstDayCase() {
@@ -7,7 +8,7 @@ export function FirstDayCase() {
     <CaseShell
       fileId="P-01"
       title="FirstDay"
-      subtitle="Western Ivey Summer Business Program, Team Capstone"
+      subtitle="Western Ivey Summer Business Program, Team Capstone Project"
       status="Live"
       slug="firstday"
     >
@@ -49,6 +50,8 @@ export function FirstDayCase() {
       <blockquote className="border-l-2 border-primary bg-accent/40 py-3 pl-5 font-signature text-xl text-foreground italic">
         &ldquo;Nobody shows up alone on Firstday.&rdquo;
       </blockquote>
+
+      <FirstDayBadge />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
         <span className="font-caption text-[10px] text-foreground-subtle">5-day team capstone</span>

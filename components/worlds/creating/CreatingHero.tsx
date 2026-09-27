@@ -26,9 +26,13 @@ export function CreatingHero({ world }: { world: World }) {
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+      {/* Vogue-critic flagged this watermark colliding with the real headline --
+          this hero has no photo to counterbalance a giant background wordmark
+          the way Karate/Speaking's photo-heavy heroes do, so it's shrunk down
+          to a quiet texture instead of a second competing title. */}
       <span
         aria-hidden
-        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[4rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[3rem] leading-none text-primary/[0.05] italic sm:text-[5rem] lg:text-[7rem]"
       >
         {world.label}
       </span>
@@ -91,16 +95,31 @@ export function CreatingHero({ world }: { world: World }) {
                   onFocus={() => setActive(entry.slug)}
                   onClick={() => setActive(isOpen ? null : entry.slug)}
                   aria-expanded={isOpen}
-                  className="group flex w-full items-center gap-4 py-4 pl-1 text-left transition-[background-color,padding] duration-200 hover:bg-manila hover:pl-4 data-[open=true]:bg-manila data-[open=true]:pl-4"
+                  className="group flex w-full items-center gap-4 py-4 pl-1 text-left transition-transform duration-200 hover:translate-x-1 data-[open=true]:translate-x-1"
                   data-open={isOpen}
                 >
                   <span className="font-caption -rotate-2 rounded-full border border-primary px-2.5 py-0.5 text-[10px] text-primary">
                     {entry.fileId}
                   </span>
-                  <span className="font-serif flex-1 text-lg text-foreground italic sm:text-xl">{entry.name}</span>
+                  <span className="font-serif flex-1 text-lg text-foreground italic transition-colors duration-200 group-hover:text-primary sm:text-xl">
+                    {entry.name}
+                  </span>
                   <span className="font-caption hidden text-[9px] tracking-widest text-foreground-subtle uppercase sm:block">
                     {entry.status}
                   </span>
+
+                  {/* A quiet, always-visible cue that this row hides a small
+                      stack, not just a flat toggle -- two folder edges
+                      peeking out behind the front tab, same rotate/translate
+                      offsets the open panel scales up to full size. */}
+                  <span aria-hidden className="relative h-5 w-5 shrink-0">
+                    <span className="absolute inset-0 rotate-[2deg] translate-x-[3px] translate-y-[3px] bg-manila/50" />
+                    <span className="absolute inset-0 -rotate-[1.5deg] translate-x-[1.5px] translate-y-[1.5px] bg-manila/80" />
+                    <span
+                      className={`absolute inset-0 border border-primary/40 bg-accent transition-transform duration-200 ${isOpen ? "-rotate-1" : "rotate-0 group-hover:-rotate-1"}`}
+                    />
+                  </span>
+
                   <ChevronDown
                     className={`h-3.5 w-3.5 text-foreground-subtle transition-transform duration-200 group-hover:text-primary ${isOpen ? "rotate-180 text-primary" : ""}`}
                   />
@@ -115,8 +134,37 @@ export function CreatingHero({ world }: { world: World }) {
                       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="border-t border-border-subtle bg-background-alt p-6 sm:p-8">
-                        <CreatingProjectCard slug={entry.slug} variant="preview" />
+                      {/* Folder-pull chrome: the card is a real file being
+                          dragged to the front of a small stack, not a plain
+                          height:0->auto panel. Two offset "files" stay
+                          peeking out behind it even once it's fully open,
+                          and the front card settles from a sharper pulled
+                          angle into its resting -1deg tilt while its shadow
+                          grows to match, matching the folder/paper-object
+                          language already used in FolderTab, PassportPage
+                          and WorkReceipt. */}
+                      <div className="relative p-6 pb-8 sm:p-8 sm:pb-10">
+                        <div
+                          aria-hidden
+                          className="absolute inset-x-8 top-8 bottom-4 rotate-[2deg] translate-x-[6px] translate-y-[6px] border border-border-subtle bg-manila/40 sm:inset-x-10"
+                        />
+                        <div
+                          aria-hidden
+                          className="absolute inset-x-8 top-8 bottom-4 -rotate-[1.5deg] translate-x-[3px] translate-y-[3px] border border-border-subtle bg-manila/70 sm:inset-x-10"
+                        />
+                        <motion.div
+                          initial={{ rotate: -3, opacity: 0, y: -10, boxShadow: "0 1px 2px rgba(89,13,42,0.08)" }}
+                          animate={{
+                            rotate: -1,
+                            opacity: 1,
+                            y: 0,
+                            boxShadow: "0 2px 4px rgba(89,13,42,0.06), 0 20px 48px -16px rgba(89,13,42,0.22)",
+                          }}
+                          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                          className="relative border border-border-subtle bg-background-alt p-6 sm:p-8"
+                        >
+                          <CreatingProjectCard slug={entry.slug} variant="preview" />
+                        </motion.div>
                       </div>
                     </motion.div>
                   )}
