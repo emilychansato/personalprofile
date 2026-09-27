@@ -74,7 +74,10 @@ export function LinkPreview({
         if (entry.isIntersecting) {
           revealTimeout = setTimeout(() => {
             flashOnce();
-            flashInterval = setInterval(flashOnce, 4500);
+            // Was 4500ms -- popping up nearly every 4.5s read as too much
+            // on a page a visitor might sit on for a while. Halved the
+            // frequency (not the visible duration) per explicit feedback.
+            flashInterval = setInterval(flashOnce, 9000);
           }, 1000);
         } else {
           clearTimeout(revealTimeout);
@@ -112,14 +115,19 @@ export function LinkPreview({
       <AnimatePresence>
         {visible && (
           <motion.div
-            initial={{ opacity: 0, y: 12, scale: 0.92 }}
+            initial={{ opacity: 0, y: -12, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            exit={{ opacity: 0, y: -8, scale: 0.96 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
             style={{
               position: "absolute",
               left: "50%",
-              bottom: "calc(100% + 14px)",
+              // Was bottom: calc(100% + 14px), opening upward over whatever
+              // sat above the link -- on the Contact section that's the
+              // text-composer/email-form area, so hovering a social link
+              // covered the exact controls someone might be about to use.
+              // Opens downward instead.
+              top: "calc(100% + 14px)",
               x: translateX,
               marginLeft: -previewWidth / 2,
               width: previewWidth,
