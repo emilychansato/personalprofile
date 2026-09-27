@@ -3,14 +3,16 @@
 import { motion } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 
-// A real till receipt closing out the Work story, itemizing the same
-// confirmed numbers already used in the hero (1,400+ hours, $30K+ earned,
-// started at 13) as line items rather than repeating the stat tiles --
-// prints in line by line as it scrolls into view, torn edge included.
+// A real till receipt closing out the Work story, itemizing the actual
+// jobs (dates from data/experience.ts) rather than repeating the hero's
+// aggregate stats -- prints in line by line as it scrolls into view, torn
+// edge included. Per-job amounts are approximate (her own estimate), not
+// exact payroll figures, but they add up to the site's existing "$30K+
+// earned since" claim used elsewhere.
 const LINES = [
-  { label: "Starting age", value: "13" },
-  { label: "Hours logged", value: "1,400+" },
-  { label: "Earned since", value: "$30K+" },
+  { label: "Joey's Shipyards", sub: "Aug 2022", value: "~$1K" },
+  { label: "Ancora Ambleside", sub: "Sep 2022 – Aug 2023", value: "~$15K" },
+  { label: "Hollyburn C.C.", sub: "Feb 2024 – Current", value: "~$14K" },
 ];
 
 export function WorkReceipt() {
@@ -32,7 +34,7 @@ export function WorkReceipt() {
             <p className="text-center text-[10px] tracking-widest uppercase">*** Work Archive ***</p>
             <p className="mt-1 text-center text-[9px] text-[#2b2b2b]/70">West Vancouver, BC</p>
 
-            <div className="mt-4 border-t border-dashed border-[#2b2b2b]/40 pt-4">
+            <div className="mt-4 space-y-2.5 border-t border-dashed border-[#2b2b2b]/40 pt-4">
               {LINES.map((line, i) => (
                 <motion.div
                   key={line.label}
@@ -40,10 +42,12 @@ export function WorkReceipt() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-20%" }}
                   transition={{ duration: 0.35, delay: i * 0.35 }}
-                  className="flex items-baseline justify-between text-[11px]"
                 >
-                  <span className="uppercase">{line.label}</span>
-                  <span>{line.value}</span>
+                  <div className="flex items-baseline justify-between text-[11px]">
+                    <span className="uppercase">{line.label}</span>
+                    <span>{line.value}</span>
+                  </div>
+                  <span className="text-[9px] text-[#2b2b2b]/60">{line.sub}</span>
                 </motion.div>
               ))}
             </div>
@@ -56,7 +60,7 @@ export function WorkReceipt() {
               className="mt-4 flex items-baseline justify-between border-t border-dashed border-[#2b2b2b]/40 pt-3 text-[12px] font-bold"
             >
               <span className="uppercase">Total</span>
-              <span>Still counting</span>
+              <span>$30K+</span>
             </motion.div>
 
             <p className="mt-6 text-center text-[9px] text-[#2b2b2b]/60">Thank you for shopping local.</p>
