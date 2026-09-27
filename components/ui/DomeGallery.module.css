@@ -205,6 +205,16 @@
   inset: 0;
   cursor: pointer;
   perspective: 1400px;
+  /* .viewer (this element's ancestor) sets pointer-events: none and
+     .enlarge never overrides it, so without this, every click here was
+     actually landing on .scrim behind it, closing the whole view -- the
+     click never reached this element's own listener at all. That's also
+     why the earlier "verification" looked like a pass: dispatchEvent()
+     bypasses pointer-events/hit-testing entirely, so it doesn't catch
+     this class of bug. Scoped to just this element (not all of .enlarge)
+     so tapping the photo flips it, tapping outside it still closes, same
+     as it always has for photos with no caption. */
+  pointer-events: auto;
   /* This has to live on the parent, not the faces -- transform-style
      only governs how an element's OWN children are positioned in 3D
      space relative to each other. Setting it on .postcardFace instead
