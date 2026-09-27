@@ -38,6 +38,49 @@ const HERO_STATS = [
   { id: "age", label: "Starting Age", value: 13, prefix: "", suffix: "" },
 ];
 
+// A real time-clock punch card for "Paid Hours Logged" specifically -- the
+// one stat that's actually about clocking in and out, so it gets the one
+// physical-object treatment instead of the plain tile the other two stats
+// still use.
+function PunchCardStat({ stat }: { stat: (typeof HERO_STATS)[number] }) {
+  const { ref, value } = useCountUp(stat.value, 2000);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-10%" }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      className="relative overflow-hidden border border-border-strong bg-background-alt p-6 font-mono"
+    >
+      {/* Punch holes down the left edge -- a real time card has these
+          physically punched through, not printed. */}
+      <div className="absolute left-2 top-0 flex h-full flex-col items-center justify-evenly py-3">
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} aria-hidden className="h-1.5 w-1.5 rounded-full bg-background" />
+        ))}
+      </div>
+
+      <div className="pl-4">
+        <div className="flex items-center justify-between border-b border-dashed border-border-strong pb-2 text-[8px] tracking-widest text-foreground-subtle uppercase">
+          <span>Clock In</span>
+          <span>Clock Out</span>
+        </div>
+        <div ref={ref} className="mt-3 text-center">
+          <span className="font-serif block text-4xl text-primary italic">
+            {stat.prefix}
+            {value.toLocaleString()}
+            {stat.suffix}
+          </span>
+          <span className="font-caption mt-2 block text-[10px] tracking-widest text-foreground-subtle uppercase">
+            {stat.label}
+          </span>
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
 function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: number }) {
   const { ref, value } = useCountUp(stat.value, 2000);
   const dark = index % 2 === 1;
@@ -145,9 +188,13 @@ export function WorkHero({ world }: { world: World }) {
             </motion.p>
 
             <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
-              {HERO_STATS.map((stat, index) => (
-                <StatTile key={stat.id} stat={stat} index={index} />
-              ))}
+              {HERO_STATS.map((stat, index) =>
+                stat.id === "hours" ? (
+                  <PunchCardStat key={stat.id} stat={stat} />
+                ) : (
+                  <StatTile key={stat.id} stat={stat} index={index} />
+                )
+              )}
             </div>
 
             <p className="font-signature mt-6 text-base text-foreground-subtle italic">

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { VisitSiteButton, InViewVideo, FolderTab, ScrollRevealMedia } from "@/components/worlds/creating/CreatingPrimitives";
+import { BlueprintUnfurl } from "@/components/worlds/creating/BlueprintUnfurl";
 
 export type CreatingProjectSlug = "firstday" | "mind-over-media" | "karate-log";
 
@@ -48,13 +49,15 @@ export function CreatingProjectCard({
           <span className="font-caption text-[10px] text-primary">Live</span>
         </div>
 
-        <Media variant={variant} className="mt-6 aspect-[1920/932] w-full border border-border-subtle">
-          <InViewVideo
-            src="/worlds/creating/FirstDay.mp4"
-            poster="/worlds/creating/FirstDay-poster.jpg"
-            className="h-full w-full object-cover"
-          />
-        </Media>
+        <BlueprintUnfurl fileId="P-01" title="FirstDay">
+          <div className="aspect-[1920/932] w-full">
+            <InViewVideo
+              src="/worlds/creating/FirstDay.mp4"
+              poster="/worlds/creating/FirstDay-poster.jpg"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </BlueprintUnfurl>
 
         <p className="mt-6 text-lg leading-relaxed text-foreground">
           The programs already exist, plenty of them. What actually keeps teens out is one feeling: if

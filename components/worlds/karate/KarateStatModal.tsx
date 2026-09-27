@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X } from "lucide-react";
 import { useEffect } from "react";
 import type { KarateStat } from "@/types/karate";
+import { PassportPage } from "@/components/worlds/karate/PassportPage";
 
 interface KarateStatModalProps {
   stat: KarateStat | null;
@@ -59,6 +60,17 @@ export function KarateStatModal({ stat, onClose }: KarateStatModalProps) {
               {stat.suffix}
             </h3>
 
+            {stat.id === "international-appearances" ? (
+              // A real passport page per placement instead of the generic
+              // year/photo/reflection row below -- "International
+              // Placements" is the one stat that's actually about travel,
+              // so it gets the one physical-object treatment built for it.
+              <div className="mt-8 space-y-6 border-t border-border-subtle pt-8">
+                {stat.breakdown.map((entry, i) => (
+                  <PassportPage key={`${entry.year}-${i}`} entry={entry} index={i} />
+                ))}
+              </div>
+            ) : (
             <div className="mt-8 space-y-8 border-t border-border-subtle pt-8">
               {stat.breakdown.map((entry, i) => (
                 <div key={`${entry.year}-${i}`} className="flex gap-5">
@@ -88,6 +100,7 @@ export function KarateStatModal({ stat, onClose }: KarateStatModalProps) {
                 </div>
               ))}
             </div>
+            )}
           </motion.div>
         </motion.div>
       )}
