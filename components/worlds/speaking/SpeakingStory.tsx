@@ -125,6 +125,17 @@ export function SpeakingStory() {
             Business Laureates of BC Hall of Fame Gala, Vancouver
           </p>
         </Reveal>
+        <Reveal delay={0.38} y={16}>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-foreground-muted">
+            That same night, JABC inducted five new members into the Business Laureates of BC Hall of Fame:
+            Dr. Julia Levy, former CEO of QLT and a UBC professor whose pharmaceutical research reshaped an
+            entire field; Amar Doman of Futura Corporation; Bob Gaglardi, who built Northland Properties from
+            the ground up; Jake Kerr, chair of Mosaic Forest Management; and Barry Lapointe, chairman of KF
+            Aerospace. Getting to speak on the same stage as five people who&rsquo;d spent decades building
+            what this province runs on put my own minute in a different perspective, before I even said a
+            word.
+          </p>
+        </Reveal>
       </div>
 
       {/* Beat 3 — in the moment: two small, equal-weight photos side by
