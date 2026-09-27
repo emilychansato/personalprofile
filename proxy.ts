@@ -1,10 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 
-// Only Speaking and Karate stay behind the passcode -- Work, Creating, and
+// Only Karate stays behind the passcode -- Speaking, Work, Creating, and
 // Moments are meant to be publicly viewable. This used to match all of
-// /worlds/:path*, gating every world; narrowed to just these two paths
-// (each already excludes its own static assets below).
+// /worlds/:path*, gating every world; narrowed to just this one path
+// (which already excludes its own static assets below).
 //
 // Must stay as literal strings -- Next's middleware matcher is analyzed
 // at build time and can't take a computed array. lib/access.ts's
@@ -12,7 +12,7 @@ import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 // the unlock modal); if that list ever changes, update this matcher to
 // match by hand.
 export const config = {
-  matcher: ["/worlds/speaking/:path*", "/worlds/karate/:path*"],
+  matcher: ["/worlds/karate/:path*"],
 };
 
 export async function proxy(request: NextRequest) {
