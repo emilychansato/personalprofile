@@ -21,6 +21,13 @@ const KARATE_AWARD_IDS = [
 
 const CREATING_AWARD_IDS = ["prosper-vancouver"];
 
+// Ordered so a recruiter/business-audience skim front-loads the strongest
+// external-validation content first: Speaking (a named, judged, dollar-
+// valued award alongside real executives) and Creating (shipped, revenue-
+// generating projects) read as the most immediately impressive to that
+// audience, ahead of Karate (elite-athlete discipline, a different kind of
+// impressive) and Work (reliability, the grounding coda rather than the
+// opener). School stays last of the real worlds since it's still a draft.
 export const worlds: World[] = [
   {
     slug: "speaking",
@@ -47,8 +54,37 @@ export const worlds: World[] = [
     },
   },
   {
-    slug: "karate",
+    slug: "creating",
     number: "02",
+    label: "Creating",
+    kicker: "Ideas",
+    title: "The Studio",
+    status: "published",
+    summary:
+      "Side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come!",
+    // Only real, confirmed data goes here — no invented projects, dates, or
+    // results. Prosper Vancouver is the one award on file for this world;
+    // Story and Deeper stay unwritten until there's real material for them.
+    record: {
+      heading: "The Record",
+      intro: "Not much on the record yet: one finals finish, and the rest of this chapter is still being written.",
+      stats: [{ label: "Competition Finals", value: "1×" }],
+      rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
+    },
+    // The old "Short Version, For Now" story stub is gone — the archive
+    // cards (CreatingArchive) now carry real, confirmed narrative for all
+    // three projects, so the self-aware placeholder is redundant.
+    takeaways: {
+      heading: "Takeaways",
+      points: [
+        "If you want to get it done, just lock in. Karate OS went from a random idea to a working web app in one Saturday morning!",
+        "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
+      ],
+    },
+  },
+  {
+    slug: "karate",
+    number: "03",
     label: "Karate",
     kicker: "Discipline",
     title: "The Dojo",
@@ -107,42 +143,13 @@ export const worlds: World[] = [
   },
   {
     slug: "work",
-    number: "03",
+    number: "04",
     label: "Work",
     kicker: "Stewardship",
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
     summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
-  },
-  {
-    slug: "creating",
-    number: "04",
-    label: "Creating",
-    kicker: "Ideas",
-    title: "The Studio",
-    status: "published",
-    summary:
-      "Side quests: a youth trial-day platform [5-day capstone project, from Western Ivey Summer Program], a philosophy deck born from Junior Achievement BC, and a training log mixing my world of karate with learning to code. More to come!",
-    // Only real, confirmed data goes here — no invented projects, dates, or
-    // results. Prosper Vancouver is the one award on file for this world;
-    // Story and Deeper stay unwritten until there's real material for them.
-    record: {
-      heading: "The Record",
-      intro: "Not much on the record yet: one finals finish, and the rest of this chapter is still being written.",
-      stats: [{ label: "Competition Finals", value: "1×" }],
-      rows: awards.filter((award) => CREATING_AWARD_IDS.includes(award.id)),
-    },
-    // The old "Short Version, For Now" story stub is gone — the archive
-    // cards (CreatingArchive) now carry real, confirmed narrative for all
-    // three projects, so the self-aware placeholder is redundant.
-    takeaways: {
-      heading: "Takeaways",
-      points: [
-        "If you want to get it done, just lock in. Karate OS went from a random idea to a working web app in one Saturday morning!",
-        "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
-      ],
-    },
   },
   {
     slug: "school",
