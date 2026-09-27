@@ -22,19 +22,6 @@ const QUESTIONS = [
 
 const BASE_ROTATIONS = [-16, -8, 0, 8, 16];
 
-function CardBackPattern() {
-  return (
-    <div
-      className="absolute inset-2 overflow-hidden rounded-[2px] border border-primary/20"
-      style={{
-        backgroundImage: "url(/worlds/creating/mind-over-media-card-back.jpg)",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
-    />
-  );
-}
-
 export function SampleQuestionDeck() {
   const [hoverCapable, setHoverCapable] = useState(true);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -62,8 +49,13 @@ export function SampleQuestionDeck() {
           return (
             <motion.div
               key={question}
-              className="absolute bottom-0 h-52 w-36 origin-bottom cursor-pointer select-none border border-border-strong bg-[#fdfdf5] p-3 shadow-[0_10px_20px_-10px_rgba(0,0,0,0.4)] sm:h-60 sm:w-40"
-              style={{ transformOrigin: "bottom center" }}
+              className="absolute bottom-0 h-52 w-36 origin-bottom cursor-pointer select-none overflow-hidden border border-border-strong shadow-[0_10px_20px_-10px_rgba(0,0,0,0.4)] sm:h-60 sm:w-40"
+              style={{
+                transformOrigin: "bottom center",
+                backgroundImage: "url(/worlds/creating/mind-over-media-card-back.jpg)",
+                backgroundSize: "cover",
+                backgroundPosition: "center",
+              }}
               initial={{ opacity: 0, y: 20, rotate }}
               whileInView={{ opacity: 1, y: 0, rotate }}
               viewport={{ once: true, margin: "-10%" }}
@@ -72,11 +64,18 @@ export function SampleQuestionDeck() {
               whileHover={hoverCapable ? { rotate: 0, y: -28, zIndex: 20 } : undefined}
               onTap={() => handleTap(index)}
             >
-              <span className="font-caption block text-[8px] text-primary">Q{index + 1}</span>
-              <p className="font-signature mt-3 text-sm leading-snug text-foreground italic">
-                &ldquo;{question}&rdquo;
-              </p>
-              {!isActive && index !== 2 && <CardBackPattern />}
+              {/* The card-back photo alone reads as a blank page -- the
+                  question is the actual content, so it sits in a cream
+                  scrim over the photo rather than only appearing once the
+                  card is lifted. Every card shows its real question at
+                  rest now; lifting (hover/tap) is just for legibility/focus,
+                  not to reveal previously-hidden text. */}
+              <div className="absolute inset-2 flex flex-col bg-[#fdfdf5]/85 p-3">
+                <span className="font-caption block text-[8px] text-primary">Q{index + 1}</span>
+                <p className="font-signature mt-3 text-sm leading-snug text-foreground italic">
+                  &ldquo;{question}&rdquo;
+                </p>
+              </div>
             </motion.div>
           );
         })}
