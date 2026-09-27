@@ -242,9 +242,9 @@ export function UnlockProvider({
                 <>
                   {lockedWorldLabel(pendingTarget) && (
                     <p className="relative mt-4 text-center text-sm leading-relaxed text-foreground-muted">
-                      This world is currently locked. Work and Creating are open to the public if
-                      you&rsquo;d like to take a look around, this one just isn&rsquo;t, for now. If
-                      you&rsquo;d like to request access,{" "}
+                      This world is currently locked. The rest of the archive is open to the public
+                      if you&rsquo;d like to take a look around, this one just isn&rsquo;t, for now.
+                      If you&rsquo;d like to request access,{" "}
                       <Link
                         href="/#contact"
                         onClick={closeModal}
