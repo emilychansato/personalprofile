@@ -38,20 +38,44 @@ export function CreatingStory() {
         </Reveal>
 
         {/* Vogue-critic flagged the page's lack of rhythm -- every section sat
-            centered at the same max-w-3xl width. These three polaroids now
-            bleed past the paragraph's column edges (negative margins wider
-            than the section's own px-6/px-8 gutter) instead of sitting
-            centered and contained underneath it. */}
-        <div className="-mx-4 mt-14 flex flex-wrap items-end justify-center gap-6 sm:-mx-10 sm:justify-between sm:gap-4">
-          {PHOTOS.map((photo, index) => (
-            <Reveal key={photo.src} delay={0.1 + index * 0.08} y={20}>
-              <div className={`polaroid-frame w-32 sm:w-40 ${photo.rotate}`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-                <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
-                <p className="font-caption mt-2 text-center text-[9px] text-foreground-subtle uppercase">{photo.caption}</p>
-              </div>
-            </Reveal>
-          ))}
+            centered at the same max-w-3xl width. These polaroids bleed past
+            the paragraph's column edges (negative margins wider than the
+            section's own px-6/px-8 gutter) instead of sitting centered and
+            contained underneath it.
+
+            A second vogue-critic pass flagged that all three ran at
+            thumbnail scale (~130-160px), the smallest images anywhere in
+            the Creating flow, on the one page meant to sell all three
+            projects at a glance. FirstDay (the flagship "Live" project) now
+            runs large, full supporting-column width; Mind Over Media and
+            Karate OS stay polaroid-scale beside it, same rotate/caption
+            treatment as before. */}
+        <div className="-mx-4 mt-14 flex flex-col items-center gap-8 sm:-mx-10 sm:flex-row sm:items-end sm:justify-center sm:gap-6">
+          <Reveal delay={0.1} y={20} className="w-56 sm:w-[19rem]">
+            <div className={`polaroid-frame w-full ${PHOTOS[0].rotate}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img
+                src={PHOTOS[0].src}
+                alt={PHOTOS[0].alt}
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <p className="font-caption mt-2 text-center text-[10px] text-foreground-subtle uppercase">{PHOTOS[0].caption}</p>
+            </div>
+          </Reveal>
+
+          <div className="flex gap-6 sm:flex-col sm:gap-8">
+            {PHOTOS.slice(1).map((photo, index) => (
+              <Reveal key={photo.src} delay={0.18 + index * 0.08} y={20}>
+                <div className={`polaroid-frame w-28 sm:w-32 ${photo.rotate}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+                  <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" className="aspect-[4/5] w-full object-cover" />
+                  <p className="font-caption mt-2 text-center text-[9px] text-foreground-subtle uppercase">{photo.caption}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

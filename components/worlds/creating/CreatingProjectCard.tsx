@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { VisitSiteButton, InViewVideo, FolderTab, ScrollRevealMedia } from "@/components/worlds/creating/CreatingPrimitives";
+import { ReadFullCaseButton } from "@/components/worlds/creating/ReadFullCaseButton";
 
 export type CreatingProjectSlug = "firstday" | "mind-over-media" | "karate-log";
 
@@ -85,12 +85,7 @@ export function CreatingProjectCard({
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-          <Link
-            href="/worlds/creating/firstday"
-            className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-          >
-            Read the full case →
-          </Link>
+          <ReadFullCaseButton href="/worlds/creating/firstday" />
           <VisitSiteButton href="https://www.firstday.space/" label="Visit FirstDay" />
         </div>
       </>
@@ -150,12 +145,7 @@ export function CreatingProjectCard({
 
         <div className="mt-6 flex items-center justify-between border-t border-border-subtle pt-4">
           <span className="font-caption text-[10px] text-foreground-subtle">Case file, condensed above</span>
-          <Link
-            href="/worlds/creating/mind-over-media"
-            className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-          >
-            Read the full case →
-          </Link>
+          <ReadFullCaseButton href="/worlds/creating/mind-over-media" />
         </div>
       </>
     );
@@ -188,12 +178,7 @@ export function CreatingProjectCard({
       </p>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
-        <Link
-          href="/worlds/creating/karate-log"
-          className="inline-flex items-center gap-1 border border-border-strong px-3 py-1.5 font-caption text-[10px] tracking-wide text-foreground-subtle uppercase transition-colors hover:border-primary hover:text-primary"
-        >
-          Read the full case →
-        </Link>
+        <ReadFullCaseButton href="/worlds/creating/karate-log" />
         <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
       </div>
       <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">

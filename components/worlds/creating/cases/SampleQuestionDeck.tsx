@@ -25,10 +25,11 @@ const BASE_ROTATIONS = [-16, -8, 0, 8, 16];
 function CardBackPattern() {
   return (
     <div
-      className="absolute inset-2 rounded-[2px] opacity-40"
+      className="absolute inset-2 overflow-hidden rounded-[2px] border border-primary/20"
       style={{
-        backgroundImage:
-          "repeating-linear-gradient(45deg, transparent 0 4px, var(--primary) 4px 5px), repeating-linear-gradient(-45deg, transparent 0 4px, var(--primary) 4px 5px)",
+        backgroundImage: "url(/worlds/creating/mind-over-media-card-back.jpg)",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     />
   );

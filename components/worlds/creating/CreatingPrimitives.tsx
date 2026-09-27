@@ -29,12 +29,17 @@ export function VisitSiteButton({ href, label }: { href: string; label: string }
           "0 0 0 0 rgba(89,13,42,0)",
         ],
       }}
-      transition={{ duration: 2, repeat: Infinity, ease: "easeOut" }}
+      // Vogue-critic flagged this ping ring plus the arrow bounce below
+      // running concurrently, forever -- "cinematic, not flashy" tips into
+      // flashy once a CTA never settles. A fixed 3 loops announces the
+      // button once it's on screen, then rests; whileHover still gives it
+      // life on direct interaction.
+      transition={{ duration: 2, repeat: 3, ease: "easeOut" }}
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.97 }}
     >
       <span className="underline decoration-primary-foreground/50 underline-offset-4">{label}</span>
-      <motion.span aria-hidden animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: Infinity }}>
+      <motion.span aria-hidden animate={{ x: [0, 4, 0] }} transition={{ duration: 1.1, repeat: 3 }}>
         ↗
       </motion.span>
     </motion.a>

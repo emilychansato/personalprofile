@@ -22,7 +22,13 @@ const CATALOG: { fileId: string; slug: CreatingProjectSlug; name: string; status
 ];
 
 export function CreatingHero({ world }: { world: World }) {
-  const [active, setActive] = useState<CreatingProjectSlug | null>(null);
+  // Vogue-critic flagged the page's default (nothing hovered/clicked yet)
+  // state as nearly empty -- every real screenshot, stat, and quote lives
+  // inside these panels, so a cold-loaded page showed three thin rows over
+  // a wall of blank space. Defaulting the flagship "Live" project open
+  // means the first viewport a visitor actually sees already has a real
+  // card in it, not just labels waiting to be interacted with.
+  const [active, setActive] = useState<CreatingProjectSlug | null>("firstday");
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -101,7 +107,7 @@ export function CreatingHero({ world }: { world: World }) {
                   <span className="font-caption -rotate-2 rounded-full border border-primary px-2.5 py-0.5 text-[10px] text-primary">
                     {entry.fileId}
                   </span>
-                  <span className="font-serif flex-1 text-lg text-foreground italic transition-colors duration-200 group-hover:text-primary sm:text-xl">
+                  <span className="font-serif flex-1 text-2xl text-foreground italic transition-colors duration-200 group-hover:text-primary sm:text-3xl">
                     {entry.name}
                   </span>
                   <span className="font-caption hidden text-[9px] tracking-widest text-foreground-subtle uppercase sm:block">
