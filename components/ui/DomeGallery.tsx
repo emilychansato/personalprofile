@@ -530,12 +530,44 @@ export default function DomeGallery({
       const img = document.createElement("img");
       img.src = rawSrc;
       img.alt = rawAlt;
-      overlay.appendChild(img);
+
+      // A real postcard flip -- front is the photo, back shows only what's
+      // actually on file for it (the same caption/date the grid already
+      // reads from EXIF or a deliberate filename), styled like a stamp and
+      // address lines. No note gets invented; a photo with no caption gets
+      // no flip affordance at all.
       if (rawCaption) {
-        const captionEl = document.createElement("p");
-        captionEl.className = styles.caption;
-        captionEl.textContent = rawCaption;
-        overlay.appendChild(captionEl);
+        const flipCard = document.createElement("div");
+        flipCard.className = styles.postcardFlip;
+
+        const front = document.createElement("div");
+        front.className = styles.postcardFace;
+        front.appendChild(img);
+
+        const back = document.createElement("div");
+        back.className = `${styles.postcardFace} ${styles.postcardBack}`;
+        const stampBox = document.createElement("span");
+        stampBox.className = styles.postcardStamp;
+        const note = document.createElement("p");
+        note.className = styles.postcardNote;
+        note.textContent = rawCaption;
+        back.appendChild(stampBox);
+        back.appendChild(note);
+
+        flipCard.appendChild(front);
+        flipCard.appendChild(back);
+        flipCard.addEventListener("click", (e) => {
+          e.stopPropagation();
+          flipCard.classList.toggle(styles.postcardFlipped);
+        });
+        overlay.appendChild(flipCard);
+
+        const hint = document.createElement("span");
+        hint.className = styles.postcardHint;
+        hint.textContent = "Tap to flip";
+        overlay.appendChild(hint);
+      } else {
+        overlay.appendChild(img);
       }
       viewerRef.current?.appendChild(overlay);
       const tx0 = tileR.left - frameR.left;
