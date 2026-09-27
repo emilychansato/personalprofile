@@ -205,6 +205,13 @@
   inset: 0;
   cursor: pointer;
   perspective: 1400px;
+  /* This has to live on the parent, not the faces -- transform-style
+     only governs how an element's OWN children are positioned in 3D
+     space relative to each other. Setting it on .postcardFace instead
+     (the actual bug here) does nothing for how the two faces relate to
+     one another, so the browser flattens the rotation and the class
+     toggles with no visible flip at all. */
+  transform-style: preserve-3d;
 }
 
 .postcardFace {
@@ -212,7 +219,6 @@
   inset: 0;
   backface-visibility: hidden;
   transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-  transform-style: preserve-3d;
 }
 
 .postcardBack {
