@@ -64,15 +64,18 @@ export function SampleQuestionDeck() {
               whileHover={hoverCapable ? { rotate: 0, y: -28, zIndex: 20 } : undefined}
               onTap={() => handleTap(index)}
             >
-              {/* The card-back photo alone reads as a blank page -- the
-                  question is the actual content, so it sits in a cream
-                  scrim over the photo rather than only appearing once the
-                  card is lifted. Every card shows its real question at
-                  rest now; lifting (hover/tap) is just for legibility/focus,
-                  not to reveal previously-hidden text. */}
-              <div className="absolute inset-2 flex flex-col bg-[#fdfdf5]/85 p-3">
+              {/* mind-over-media-card-back.jpg is a card template -- a wavy
+                  yellow/black striped border around a blank white panel
+                  meant for content. Text sits inside that blank panel only
+                  (roughly the middle 74% of the card, measured off the
+                  actual image), not in an opaque scrim over the whole
+                  card, so the striped border art stays visible instead of
+                  getting covered up. Every card shows its real question at
+                  rest now; lifting (hover/tap) is just for legibility/
+                  focus. */}
+              <div className="absolute inset-x-[13%] inset-y-[11%] flex flex-col items-center justify-center text-center">
                 <span className="font-caption block text-[8px] text-primary">Q{index + 1}</span>
-                <p className="font-signature mt-3 text-sm leading-snug text-foreground italic">
+                <p className="font-signature mt-2 text-sm leading-snug text-[#241b16] italic">
                   &ldquo;{question}&rdquo;
                 </p>
               </div>
