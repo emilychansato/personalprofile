@@ -80,7 +80,7 @@ export const worlds: World[] = [
       // something she wants to talk about right now.
       paragraphs: [
         "",
-        "Competing for Canada took me further than I expected: Richmond, St. John's, Edmonton, Quebec, Montreal, then Mexico City and Asunción, with Costa Rica next in August 2026. Standing across the mat from someone who grew up on the other side of the world, training in a completely different version of this sport, taught me more than winning ever did.",
+        "Competing for Canada took me further than I expected: Richmond, British Columbia; St. John's, Newfoundland and Labrador; Edmonton, Alberta; Quebec; Montreal, Quebec; then Mexico City, Mexico and Asunción, Paraguay, with Costa Rica next in August 2026. Standing across the mat from someone who grew up on the other side of the world, training in a completely different version of this sport, taught me more than winning ever did.",
       ],
     },
     // PLACEHOLDER — same as Speaking's: design scaffolding only, not real
