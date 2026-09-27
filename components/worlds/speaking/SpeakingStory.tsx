@@ -87,10 +87,18 @@ export function SpeakingStory() {
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
-              Junior Achievement BC gives this award to graduates of one of their programs. Receiving it means
-              the opportunity to give a one-minute speech at their Hall of Fame Gala, in a room that runs past
-              a thousand seats. Four students across BC receive it each year, each awarded $2,500 in
-              recognition of their speaking and presentation skills.
+              <a
+                href="https://jabc.org/awards/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline text-foreground"
+              >
+                Junior Achievement BC
+              </a>{" "}
+              gives this award to graduates of one of their programs. Receiving it means the opportunity to
+              give a one-minute speech at their Hall of Fame Gala, in a room that runs past a thousand seats.
+              Four students across BC receive it each year, each awarded $2,500 in recognition of their
+              speaking and presentation skills.
             </p>
           </Reveal>
         </div>
