@@ -100,7 +100,7 @@ export function MindOverMediaReceipt() {
         >
           <div>
             <span className="block text-[12px] font-bold uppercase">Award won</span>
-            <span className="block text-[9px] text-[#2b2b2b]/60">Auditory &amp; Presentation Skills</span>
+            <span className="block text-[9px] text-[#2b2b2b]/60">Oratory &amp; Presentation Skills</span>
           </div>
           <StampSvg />
         </motion.div>

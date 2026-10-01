@@ -30,7 +30,10 @@ export function FirstDayCase() {
         problem, plenty already exist. What actually keeps teens and young people from joining a program,
         opportunity, or activity is one feeling: if nobody I know is going, I&rsquo;m not going either. That
         was something every one of us on the team had personally felt, so my team built{" "}
-        <ShinyText text="FirstDay" className="font-medium" /> to fix exactly that.
+        <a href="https://www.firstday.space/" target="_blank" rel="noopener noreferrer">
+          <ShinyText text="FirstDay" className="font-medium" />
+        </a>{" "}
+        to fix exactly that.
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
