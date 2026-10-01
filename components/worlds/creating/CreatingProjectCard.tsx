@@ -153,10 +153,10 @@ export function CreatingProjectCard({
 
   return (
     <>
-      <FolderTab label="P-03: Karate OS" rotate="-rotate-1" />
+      <FolderTab label="P-03: Karate Log" rotate="-rotate-1" />
       <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
         <div>
-          <h3 className="font-serif text-2xl text-foreground">Karate OS</h3>
+          <h3 className="font-serif text-2xl text-foreground">Karate Log</h3>
           <div className="mt-2 h-1 w-14 bg-primary" />
           <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
         </div>

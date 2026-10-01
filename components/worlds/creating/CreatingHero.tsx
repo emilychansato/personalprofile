@@ -18,7 +18,7 @@ import { CreatingProjectCard, type CreatingProjectSlug } from "@/components/worl
 const CATALOG: { fileId: string; slug: CreatingProjectSlug; name: string; status: string }[] = [
   { fileId: "P-01", slug: "firstday", name: "FirstDay", status: "Live" },
   { fileId: "P-02", slug: "mind-over-media", name: "Mind Over Media", status: "Completed" },
-  { fileId: "P-03", slug: "karate-log", name: "Karate OS", status: "In beta" },
+  { fileId: "P-03", slug: "karate-log", name: "Karate Log", status: "In beta" },
 ];
 
 export function CreatingHero({ world }: { world: World }) {
