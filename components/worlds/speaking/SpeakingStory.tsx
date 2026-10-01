@@ -89,7 +89,12 @@ export function SpeakingStory() {
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
               In May 2026, I received the{" "}
-              <a href="https://jabc.org/awards/" target="_blank" rel="noopener noreferrer" className="link-underline text-foreground">
+              <a
+                href="https://jabc.org/awards/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
+              >
                 Oratory and Presentation Skills Award
               </a>{" "}
               at the Business Laureates of BC Hall of Fame Gala, one of four students recognized across the
@@ -126,19 +131,24 @@ export function SpeakingStory() {
             Dr. Julia Levy, former CEO of QLT and a UBC professor whose pharmaceutical research reshaped an
             entire field; Amar Doman of Futura Corporation; Bob Gaglardi, who built Northland Properties from
             the ground up; Jake Kerr, chair of Mosaic Forest Management; and Barry Lapointe, chairman of KF
-            Aerospace. Getting to speak on the same stage as five people who have spent decades building the
-            companies and institutions that shape this province was incredibly inspiring, and it&rsquo;s
-            pushed me to keep working toward that same kind of impact.
+            Aerospace.
           </p>
         </Reveal>
-        <Reveal delay={0.46} y={16}>
+        <Reveal delay={0.44} y={16}>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-foreground-muted">
+            Getting to speak on the same stage as five people who have spent decades building the companies
+            and institutions that shape this province was incredibly inspiring, and it&rsquo;s something I
+            still carry with me, working toward that same kind of impact.
+          </p>
+        </Reveal>
+        <Reveal delay={0.52} y={16}>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground-muted">
             At the beginning of this year, I had the opportunity to participate in the{" "}
             <a
               href="https://jabc.org/companyprogram/"
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline text-foreground"
+              className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
             >
               Junior Achievement British Columbia Company Program
             </a>
@@ -146,8 +156,11 @@ export function SpeakingStory() {
             executive roles and running it with mentorship from local business professionals. Not only was
             I able to walk out of this program making new connections and meeting new friends that
             I&rsquo;ve since competed alongside in case competitions and still keep in contact with today,
-            but I also helped create{" "}
-            <Link href="/worlds/creating/mind-over-media" className="link-underline text-foreground">
+            but I also created{" "}
+            <Link
+              href="/worlds/creating/mind-over-media"
+              className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
+            >
               Mind Over Media
             </Link>
             , a deck of 50 open-ended philosophy prompts with no right answers, priced to actually turn a

@@ -1,5 +1,6 @@
 import type { World } from "@/types";
 import { KarateHero } from "@/components/worlds/karate/KarateHero";
+import { KarateEditingNote } from "@/components/worlds/karate/KarateEditingNote";
 import { KarateStory } from "@/components/worlds/karate/KarateStory";
 import { KarateJourney } from "@/components/worlds/karate/KarateJourney";
 import { KarateArchive } from "@/components/worlds/karate/KarateArchive";
@@ -11,6 +12,7 @@ export function KarateWorld({ world }: { world: World }) {
   return (
     <>
       <KarateHero world={world} />
+      <KarateEditingNote />
       {world.story && <KarateStory story={world.story} />}
       <KarateJourney />
       <KarateArchive />
