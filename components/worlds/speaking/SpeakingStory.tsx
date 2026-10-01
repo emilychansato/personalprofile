@@ -153,10 +153,8 @@ export function SpeakingStory() {
               Junior Achievement British Columbia Company Program
             </a>
             , a 16-week program where teams of high school students launch a real business, taking on
-            executive roles and running it with mentorship from local business professionals. Not only was
-            I able to walk out of this program making new connections and meeting new friends that
-            I&rsquo;ve since competed alongside in case competitions and still keep in contact with today,
-            but I also created{" "}
+            executive roles and running it with mentorship from local business professionals. My team
+            created{" "}
             <Link
               href="/worlds/creating/mind-over-media"
               className="underline decoration-2 underline-offset-2 text-primary decoration-primary/70 hover:decoration-primary"
@@ -164,10 +162,12 @@ export function SpeakingStory() {
               Mind Over Media
             </Link>
             , a deck of 50 open-ended philosophy prompts with no right answers, priced to actually turn a
-            profit while donating 10% of every sale to Foundry BC. This program also allowed me to apply for
-            and receive the Oratory and Presentation Skills Award: it&rsquo;s given to four students across
-            BC every year who are awarded $2,500 in recognition of their speaking and presentation skills,
-            with the chance to give a one-minute speech at the Hall of Fame Gala, in a room that runs past a
+            profit while donating 10% of every sale to Foundry BC. I was also able to make new connections
+            and new friends that I&rsquo;ve since competed alongside in case competitions and still keep in
+            contact with today. This program therefore allowed me to apply for and receive the Oratory and
+            Presentation Skills Award: it&rsquo;s given to four students across BC every year who are
+            awarded $2,500 in recognition of their speaking and presentation skills, with the chance to
+            give a one-minute speech at the Hall of Fame Gala, in a room that runs past a
             thousand seats.
           </p>
         </Reveal>
