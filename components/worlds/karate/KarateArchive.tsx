@@ -9,7 +9,7 @@ import { Lightbox } from "@/components/ui/Lightbox";
 import Masonry, { type MasonryItem } from "@/components/ui/Masonry";
 import { cn } from "@/lib/utils";
 
-const CATEGORIES: ArchiveCategoryName[] = ["Competition", "International", "Behind the Mat", "Beginnings"];
+const CATEGORIES: ArchiveCategoryName[] = ["International", "Competition", "Behind the Mat", "Beginnings"];
 
 // Cycled per photo purely for masonry column-height variety — these are
 // placeholder photos, not real aspect ratios worth deriving height from.
@@ -21,7 +21,7 @@ interface ArchiveMasonryItem extends MasonryItem {
 }
 
 export function KarateArchive() {
-  const [active, setActive] = useState<ArchiveCategoryName>("Competition");
+  const [active, setActive] = useState<ArchiveCategoryName>("International");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const photos = useMemo(() => archivePhotos.filter((p) => p.category === active), [active]);
@@ -45,7 +45,7 @@ export function KarateArchive() {
           <span className="font-caption text-[11px] text-primary">Archive Reel 02 // Karate Files</span>
         </Reveal>
         <BlurText
-          text="A contact sheet from five years on the mat, competition, travel, and everything behind it."
+          text="A contact sheet from ten years on the mat, competition, travel, and everything behind it."
           className="mt-3 max-w-md text-lg text-foreground sm:text-xl"
         />
 
