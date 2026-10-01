@@ -8,10 +8,22 @@ import { StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 // "Unfiltered" gets the burgundy fill the case copy already treats it as the
 // standout tab, everything else stays manila.
 const TABS = [
-  { name: "Dashboard", desc: "An overview of training, competitions, and mood, all at a glance." },
-  { name: "Logs", desc: "Where every training session gets recorded, so nothing gets lost to memory." },
-  { name: "Comps", desc: "Tracks competition results across every tournament entered." },
-  { name: "Profile", desc: "Holds personal settings and basic account details." },
+  {
+    name: "Dashboard",
+    desc: "An overview of training, competitions, and mood, all at a glance, pulling recent logs and results into one place instead of digging through every other tab just to see how the last few weeks have gone.",
+  },
+  {
+    name: "Logs",
+    desc: "Where every training session gets recorded, so nothing gets lost to memory: sport, drills, intensity, and a note, built to fill out in under a minute right after practice.",
+  },
+  {
+    name: "Comps",
+    desc: "Tracks competition results across every tournament entered: placement, division, and date, so progress over a season is actually visible instead of scattered across memory.",
+  },
+  {
+    name: "Profile",
+    desc: "Holds personal settings and basic account details: name, belt rank, club, and the login info needed to actually use the rest of the app.",
+  },
   {
     name: "Unfiltered",
     desc: "Built around the mental side of the sport, the part most training logs skip. Holds a running mood log, an always-editable “Why I Do It” entry, and an AI chatbot that only answers from real, approved WKF resources.",
