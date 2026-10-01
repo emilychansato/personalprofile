@@ -88,7 +88,7 @@ export function SpeakingStory() {
           </Reveal>
           <Reveal delay={0.32} y={16}>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground-muted">
-              In January 2026, I received the{" "}
+              In May 2026, I received the{" "}
               <a href="https://jabc.org/awards/" target="_blank" rel="noopener noreferrer" className="link-underline text-foreground">
                 Oratory and Presentation Skills Award
               </a>{" "}
