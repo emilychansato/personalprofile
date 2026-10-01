@@ -37,9 +37,13 @@ export function KarateLogCase() {
         <em>Unfiltered</em> also holds a <em>&ldquo;Why I Do It&rdquo;</em> entry you can keep coming back to
         and editing whenever it changes, not something you write once and leave: the reason you train, saved
         somewhere you&rsquo;ll actually see it again. <em>Unfiltered</em> itself links out to research on
-        athlete burnout and motivation, shows an average-mood display, and includes a Resources page built
-        around real, approved WKF resources, along with an AI chatbot that only answers from those attached
-        sources, so what it tells you is actually vetted, not just the model guessing.
+        athlete burnout and motivation, and shows an average-mood display.
+      </p>
+
+      <p className="text-base leading-relaxed text-foreground-muted">
+        The app also includes a Resources page built around real, approved WKF sources. An AI chatbot sits on
+        top of it, answering only from those attached sources, so what it tells you is actually vetted, not
+        just the model guessing.
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
