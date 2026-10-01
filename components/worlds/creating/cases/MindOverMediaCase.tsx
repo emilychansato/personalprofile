@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CaseShell } from "@/components/worlds/creating/cases/CaseShell";
 import { PullQuote } from "@/components/worlds/creating/cases/CaseBits";
 import { PhotoGallery } from "@/components/worlds/creating/cases/PhotoGallery";
@@ -36,10 +37,9 @@ export function MindOverMediaCase() {
 
       <p className="text-base leading-relaxed text-foreground-muted">
         The result was <ShinyText text="Mind Over Media" className="font-medium" />, a deck of 50 open-ended
-        philosophy prompts with no right answers and no outside influence steering the conversation. I served
-        as Vice President of Finance, building the budget and cost structure, including margins that scaled
-        from roughly 44% to 68% with volume. We priced the deck at $15 against competitors charging $27 to $40,
-        and set aside 10% of every sale for Foundry BC, a nonprofit providing free youth mental health support.
+        philosophy prompts with no right answers and no outside influence steering the conversation. We priced
+        the deck at $15 against competitors charging $27 to $40, and set aside 10% of every sale for Foundry
+        BC, a nonprofit providing free youth mental health support.
         The whole project was anchored to two UN Sustainable Development Goals from day one: Good Health &amp;
         Well-Being, and Quality Education.
       </p>
@@ -48,15 +48,22 @@ export function MindOverMediaCase() {
         We sold through more than half our stock within the first week of production, bringing in over $700 in
         revenue. We did turn a profit, but the bigger lesson was learning to collaborate with a large team to
         bring a real, visible product into the world, and learning what it means to take risks and work hard
-        for it: we each put in over $100 of our own money just to get the product made.
+        for it.
       </p>
 
       <PullQuote>&ldquo;We each put in over $100 of our own money just to get the product made.&rdquo;</PullQuote>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        The project later let me apply for Junior Achievement&rsquo;s Auditory and Presentation Skills Award,
-        where I won a $2,500 scholarship award for sharing my experience in the Company Program. (More of that
-        side of things lives in the Speaking world.)
+        The project later let me apply for Junior Achievement&rsquo;s Oratory and Presentation Skills Award,
+        where I won a $2,500 scholarship for sharing my experience in the Company Program, a story told in
+        full over in the{" "}
+        <Link
+          href="/worlds/speaking"
+          className="underline decoration-2 underline-offset-2 text-primary decoration-primary/70 hover:decoration-primary"
+        >
+          Speaking world
+        </Link>
+        .
       </p>
 
       <MindOverMediaReceipt />
