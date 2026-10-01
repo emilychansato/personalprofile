@@ -190,7 +190,13 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <Navbar />
                 <main className="flex-1 lg:ml-64">{children}</main>
                 <Footer />
-                <UnlockGate />
+                {/* Hidden, not removed -- every world is currently public
+                    (LOCKED_WORLD_SLUGS in lib/access.ts is empty), so there's
+                    nothing left to unlock. UnlockProvider, the unlock modal,
+                    the /api/unlock route, and this floating padlock all stay
+                    wired up as-is so re-enabling a locked world later is just
+                    adding its slug back to that list, not rebuilding this. */}
+                {/* <UnlockGate /> */}
                 <Analytics />
               </UnlockProvider>
             </ToastProvider>

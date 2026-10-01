@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { World } from "@/types";
-import { worlds } from "@/data/worlds";
+import { worlds, momentsPreview } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { MagneticLink } from "@/components/ui/MagneticLink";
 
@@ -9,7 +9,11 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // The mockup's own stat bullets (300+ matches, 15,000+ hours, 12 tours)
 // aren't in any of her confirmed records. Dropped entirely rather than kept
 // as bracketed placeholders -- she doesn't want the "not filled in yet" tell
-// showing here.
+// showing here. Heading later renamed from "Discipline as Design" to "10
+// Years of Competing" per feedback, and this section now doubles as the
+// page's own "takeaways" anchor (id="takeaways" below) since Karate's
+// generic WorldTakeaways block was removed in KarateWorld.tsx -- this is
+// the real reflective content that section used to point to.
 
 // Same numbered-takeaway pattern as Speaking's Takeaways card -- Karate
 // didn't have one yet. Third slot left for her, same bracketed-placeholder
@@ -21,16 +25,14 @@ const TAKEAWAYS = [
 ];
 
 export function KarateDisciplineNote({ world }: { world: World }) {
-  const index = worlds.findIndex((w) => w.slug === world.slug);
-
   return (
-    <section className="mt-24 border-t border-border-subtle py-24 sm:mt-32 sm:py-32">
+    <section id="takeaways" className="mt-24 scroll-mt-24 border-t border-border-subtle py-24 sm:mt-32 sm:py-32">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <Reveal>
           <div className="relative overflow-hidden border border-border-strong bg-background-alt p-8 shadow-premium-lg sm:p-14">
             <div className="relative z-10 flex flex-col gap-14 lg:flex-row">
               <div className="lg:w-1/2">
-                <h3 className="font-serif text-3xl text-foreground sm:text-4xl">Discipline as Design</h3>
+                <h3 className="font-serif text-3xl text-foreground sm:text-4xl">10 Years of Competing</h3>
                 <div className="mt-3 h-1 w-20 bg-primary" />
 
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
@@ -72,16 +74,20 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                   </div>
                 </div>
 
-                {index !== -1 && (
-                  <MagneticLink
-                    href={`/worlds/${worlds[(index + 1) % worlds.length].slug}`}
-                    pull={0.15}
-                    className="font-caption group mt-8 flex items-center justify-between bg-foreground px-8 py-4 text-[11px] tracking-widest text-background uppercase transition-[letter-spacing] duration-300 hover:tracking-[0.2em]"
-                  >
-                    Explore next world
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </MagneticLink>
-                )}
+                {/* Was a generic "Explore next world" cycling through
+                    data/worlds.ts's own order (which would've landed on
+                    School, still a draft) -- points straight to Moments
+                    instead per feedback, as a deliberate closing CTA for
+                    this specific world rather than the generic pager
+                    (WorldPagerNav, rendered separately below this page). */}
+                <MagneticLink
+                  href={`/${momentsPreview.slug}`}
+                  pull={0.15}
+                  className="font-caption group mt-8 flex items-center justify-between bg-foreground px-8 py-4 text-[11px] tracking-widest text-background uppercase transition-[letter-spacing] duration-300 hover:tracking-[0.2em]"
+                >
+                  Visit Moments next
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </MagneticLink>
               </div>
             </div>
           </div>
