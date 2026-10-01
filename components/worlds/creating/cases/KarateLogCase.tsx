@@ -4,7 +4,7 @@ import { KarateIndexTabs } from "@/components/worlds/creating/cases/KarateIndexT
 
 export function KarateLogCase() {
   return (
-    <CaseShell fileId="P-03" title="Karate OS" subtitle="Personal project, a web app" status="In beta" slug="karate-log">
+    <CaseShell fileId="P-03" title="Karate Log" subtitle="Personal project, a web app" status="In beta" slug="karate-log">
       <InViewVideo
         src="/worlds/creating/karatetraininglog.mp4"
         className="mx-auto aspect-[496/886] max-h-[640px] w-full max-w-sm border border-border-subtle object-cover"

@@ -16,7 +16,7 @@ const PHOTOS = [
     caption: "Mind Over Media",
     rotate: "rotate-2",
   },
-  { src: "/worlds/creating/karateos-cover.jpg", alt: "Karate OS, cover", caption: "Karate OS", rotate: "-rotate-1" },
+  { src: "/worlds/creating/karateos-cover.jpg", alt: "Karate Log, cover", caption: "Karate Log", rotate: "-rotate-1" },
 ];
 
 export function CreatingStory() {
@@ -32,7 +32,7 @@ export function CreatingStory() {
             Building this website is what got me teaching myself to code, and karate was the first place I
             pointed that new skill. Not two passions forced together for the sake of it, just two things I
             already cared about finally landing on the same page. FirstDay and Mind Over Media came from
-            programs that handed me a team and a brief; Karate OS is the one I built entirely on my own, for
+            programs that handed me a team and a brief; Karate Log is the one I built entirely on my own, for
             people who actually use it every week.
           </p>
         </Reveal>
@@ -48,7 +48,7 @@ export function CreatingStory() {
             the Creating flow, on the one page meant to sell all three
             projects at a glance. FirstDay (the flagship "Live" project) now
             runs large, full supporting-column width; Mind Over Media and
-            Karate OS stay polaroid-scale beside it, same rotate/caption
+            Karate Log stay polaroid-scale beside it, same rotate/caption
             treatment as before. */}
         <div className="-mx-4 mt-14 flex flex-col items-center gap-8 sm:-mx-10 sm:flex-row sm:items-end sm:justify-center sm:gap-6">
           <Reveal delay={0.1} y={20} className="w-56 sm:w-[19rem]">

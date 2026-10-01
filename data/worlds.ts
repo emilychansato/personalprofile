@@ -49,7 +49,7 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "If you want to get it done, just lock in. Karate OS went from a random idea to a working web app in one Saturday morning!",
+        "If you want to get it done, just lock in. Karate Log went from a random idea to a working web app in one Saturday morning!",
         "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
       ],
     },
