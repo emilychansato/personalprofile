@@ -26,7 +26,7 @@ const TABS = [
   },
   {
     name: "Unfiltered",
-    desc: "Built around the mental side of the sport, the part most training logs skip. Holds a running mood log, an always-editable “Why I Do It” entry, and an AI chatbot that only answers from real, approved WKF resources.",
+    desc: "Built around the mental side of the sport, the part most training logs skip. Holds a running mood log and an always-editable “Why I Do It” entry, the reason you train, saved somewhere you’ll actually see it again.",
   },
 ];
 
