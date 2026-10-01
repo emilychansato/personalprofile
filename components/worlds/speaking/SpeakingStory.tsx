@@ -93,7 +93,7 @@ export function SpeakingStory() {
                 href="https://jabc.org/awards/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
+                className="underline decoration-2 underline-offset-2 text-primary decoration-primary/70 hover:decoration-primary"
               >
                 Oratory and Presentation Skills Award
               </a>{" "}
@@ -148,7 +148,7 @@ export function SpeakingStory() {
               href="https://jabc.org/companyprogram/"
               target="_blank"
               rel="noopener noreferrer"
-              className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
+              className="underline decoration-2 underline-offset-2 text-primary decoration-primary/70 hover:decoration-primary"
             >
               Junior Achievement British Columbia Company Program
             </a>
@@ -159,7 +159,7 @@ export function SpeakingStory() {
             but I also created{" "}
             <Link
               href="/worlds/creating/mind-over-media"
-              className="underline decoration-1 underline-offset-2 text-foreground hover:decoration-2"
+              className="underline decoration-2 underline-offset-2 text-primary decoration-primary/70 hover:decoration-primary"
             >
               Mind Over Media
             </Link>
