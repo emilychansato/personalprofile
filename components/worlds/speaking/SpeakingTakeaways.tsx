@@ -1,6 +1,7 @@
 import type { WorldTakeaways as WorldTakeawaysData } from "@/types";
 import { Reveal } from "@/public/animations/Reveal";
 import { SpeakingCueCards } from "@/components/worlds/speaking/SpeakingCueCards";
+import { AwardProgramCard } from "@/components/worlds/speaking/AwardProgramCard";
 
 // Adapted from Emily's Stitch mockup's "Lessons from the podium" section —
 // manila-folder card, renamed to "Takeaways" per her request since the hero
@@ -26,16 +27,7 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
               <SpeakingCueCards points={takeaways.points} />
 
               <Reveal delay={0.2} className="mt-12 flex items-end justify-end">
-                <div className="w-40 -rotate-3 bg-background-alt p-3 shadow-premium-lg sm:w-48">
-                  {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-                  <img
-                    src="/worlds/speaking/award-program-listing.jpg"
-                    alt="The printed BLBC Hall of Fame program, listing this year's JABC Oratory Award recipients"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-square w-full object-cover object-top"
-                  />
-                </div>
+                <AwardProgramCard />
               </Reveal>
             </div>
           </div>
