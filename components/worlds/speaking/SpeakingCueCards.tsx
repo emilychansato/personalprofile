@@ -68,13 +68,13 @@ export function SpeakingCueCards({ points }: { points: string[] }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative h-56 w-64 sm:h-64 sm:w-72" style={{ perspective: 700 }}>
+      <div className="relative h-44 w-32 sm:h-48 sm:w-36" style={{ perspective: 700 }}>
         {stack.map((card, index) => {
           const depth = stack.length - index - 1;
           return (
-            <CardRotate key={card.id} onSendToBack={() => sendToBack(card.id)} sensitivity={120}>
+            <CardRotate key={card.id} onSendToBack={() => sendToBack(card.id)} sensitivity={80}>
               <motion.div
-                className="h-full w-full cursor-pointer rounded-sm border border-[#c9b06a] bg-[#f3e5ab] p-6 shadow-[0_18px_30px_-16px_rgba(0,0,0,0.4)]"
+                className="h-full w-full cursor-pointer rounded-sm border border-[#c9b06a] bg-[#f3e5ab] p-3 shadow-[0_18px_30px_-16px_rgba(0,0,0,0.4)]"
                 onClick={() => sendToBack(card.id)}
                 animate={{
                   rotateZ: depth * 3.5,
@@ -88,13 +88,13 @@ export function SpeakingCueCards({ points }: { points: string[] }) {
                     in the object-concept mockup, not just a plain rectangle. */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-6 top-10"
+                  className="pointer-events-none absolute inset-3 top-6"
                   style={{
-                    backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 27px, #c9b06a55 27px, #c9b06a55 28px)",
+                    backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 16px, #c9b06a55 16px, #c9b06a55 17px)",
                   }}
                 />
-                <span className="font-caption text-[10px] text-[#590d2a]">{String(card.id).padStart(2, "0")}</span>
-                <p className="font-serif relative mt-3 text-lg leading-snug text-[#241b16] italic sm:text-xl">
+                <span className="font-caption text-[8px] text-[#590d2a]">{String(card.id).padStart(2, "0")}</span>
+                <p className="font-serif relative mt-1.5 text-[11px] leading-snug text-[#241b16] italic sm:text-xs">
                   {card.text}
                 </p>
               </motion.div>
@@ -102,7 +102,7 @@ export function SpeakingCueCards({ points }: { points: string[] }) {
           );
         })}
       </div>
-      <p className="font-caption mt-6 text-[10px] tracking-widest text-foreground-subtle uppercase">
+      <p className="font-caption mt-5 text-[9px] tracking-widest text-foreground-subtle uppercase">
         Tap a card, or drag it aside
       </p>
     </div>

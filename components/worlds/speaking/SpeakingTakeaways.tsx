@@ -24,11 +24,20 @@ export function SpeakingTakeaways({ takeaways }: { takeaways: WorldTakeawaysData
                 Takeaways
               </div>
 
-              <SpeakingCueCards points={takeaways.points} />
-
-              <Reveal delay={0.2} className="mt-12 flex items-end justify-end">
+              {/* Was a stacked layout -- the cue-card stack sat big and
+                  centered, then the award card floated small in the
+                  bottom-right corner, leaving a wide empty gap between them.
+                  Swapped which one is the prominent object (the award card
+                  is now the larger, centered piece; the cue-card stack is
+                  the smaller supporting one) and laid them out side by side
+                  so the box's own whitespace reads as intentional margin,
+                  not dead space. */}
+              <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-center sm:justify-center sm:gap-14">
                 <AwardProgramCard />
-              </Reveal>
+                <Reveal delay={0.15}>
+                  <SpeakingCueCards points={takeaways.points} />
+                </Reveal>
+              </div>
             </div>
           </div>
         </Reveal>
