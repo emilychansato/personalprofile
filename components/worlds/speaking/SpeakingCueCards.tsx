@@ -68,18 +68,25 @@ export function SpeakingCueCards({ points }: { points: string[] }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative h-44 w-32 sm:h-48 sm:w-36" style={{ perspective: 700 }}>
+      {/* Was a tall, tightly-stacked deck (portrait cards, ~3.5deg apart) --
+          widened into a landscape panel and spread the depth offset out
+          (both a real x/y translate now, not just rotation) so the cards
+          underneath actually peek out from behind the top one instead of
+          nearly hiding under it. */}
+      <div className="relative h-32 w-48 sm:h-36 sm:w-56" style={{ perspective: 700 }}>
         {stack.map((card, index) => {
           const depth = stack.length - index - 1;
           return (
             <CardRotate key={card.id} onSendToBack={() => sendToBack(card.id)} sensitivity={80}>
               <motion.div
-                className="h-full w-full cursor-pointer rounded-sm border border-[#c9b06a] bg-[#f3e5ab] p-3 shadow-[0_18px_30px_-16px_rgba(0,0,0,0.4)]"
+                className="h-full w-full cursor-pointer rounded-sm border border-[#c9b06a] bg-[#f3e5ab] p-4 shadow-[0_18px_30px_-16px_rgba(0,0,0,0.4)]"
                 onClick={() => sendToBack(card.id)}
                 animate={{
-                  rotateZ: depth * 3.5,
-                  scale: 1 + index * 0.05 - stack.length * 0.05,
-                  transformOrigin: "85% 90%",
+                  rotateZ: depth * 5,
+                  x: depth * 14,
+                  y: depth * 12,
+                  scale: 1 - depth * 0.06,
+                  transformOrigin: "15% 15%",
                 }}
                 initial={false}
                 transition={{ type: "spring", stiffness: 260, damping: 20 }}
@@ -88,13 +95,13 @@ export function SpeakingCueCards({ points }: { points: string[] }) {
                     in the object-concept mockup, not just a plain rectangle. */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute inset-3 top-6"
+                  className="pointer-events-none absolute inset-4 top-7"
                   style={{
                     backgroundImage: "repeating-linear-gradient(to bottom, transparent 0, transparent 16px, #c9b06a55 16px, #c9b06a55 17px)",
                   }}
                 />
                 <span className="font-caption text-[8px] text-[#590d2a]">{String(card.id).padStart(2, "0")}</span>
-                <p className="font-serif relative mt-1.5 text-[11px] leading-snug text-[#241b16] italic sm:text-xs">
+                <p className="font-serif relative mt-1.5 text-xs leading-snug text-[#241b16] italic sm:text-sm">
                   {card.text}
                 </p>
               </motion.div>
