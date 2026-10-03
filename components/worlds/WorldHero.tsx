@@ -20,7 +20,16 @@ export function WorldHero({ world }: { world: World }) {
         className={
           isDraft
             ? "font-serif pointer-events-none absolute -top-6 right-0 select-none text-[5rem] leading-none text-primary/[0.05] italic sm:text-[7rem]"
-            : "font-serif pointer-events-none absolute -top-6 right-0 select-none text-[9rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+            // EXPERIMENTAL, may get reverted: vogue-critic flagged this
+            // watermark as identical staging on every world page (same
+            // size/position/opacity everywhere). Only Speaking currently
+            // renders through this non-draft branch (Work, Karate, Creating
+            // each have their own bespoke hero), so sitting it higher
+            // (top-2 vs. the old -top-6) and lighter (0.045 vs. 0.06, and a
+            // touch smaller at lg) gives it more air -- meant to read as a
+            // considered match for Speaking's own more formal, gala-photo
+            // tone rather than the same weight Work/Karate's heroes use.
+            : "font-serif pointer-events-none absolute top-2 right-0 select-none text-[9rem] leading-none text-primary/[0.045] italic sm:text-[12rem] lg:text-[14rem]"
         }
       >
         {world.label}
