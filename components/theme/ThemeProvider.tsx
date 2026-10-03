@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 
 type Theme = "light" | "dark";
 
@@ -14,7 +14,15 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 const STORAGE_KEY = "emily-portfolio-theme";
 
-export const themeInitScript = `(function(){try{var stored=localStorage.getItem('${STORAGE_KEY}');var prefersDark=window.matchMedia('(prefers-color-scheme: dark)').matches;var theme=stored||(prefersDark?'dark':'light');if(theme==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+// Only the ABSENCE of a stored choice falls through to this time check --
+// the moment a visitor manually toggles the theme (setTheme/toggleTheme
+// below), that choice is written to localStorage and wins on every later
+// load, this logic included, until they toggle again. new Date().getHours()
+// reads the browser's own local clock, which already reflects the
+// visitor's real time zone with no geolocation/IP lookup needed -- a
+// visitor in Tokyo at 10pm and one in Vancouver at 10am both get the
+// right answer for where they actually are.
+export const themeInitScript = `(function(){try{var stored=localStorage.getItem('${STORAGE_KEY}');var hour=new Date().getHours();var timeDark=hour>=21||hour<7;var theme=stored||(timeDark?'dark':'light');if(theme==='dark'){document.documentElement.classList.add('dark');}}catch(e){}})();`;
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   // Was hardcoded to "light" and only corrected a render later via an
@@ -30,6 +38,23 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(() =>
     typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light"
   );
+
+  // React owns <html>'s className (the font-variable classes set in
+  // app/layout.tsx) and reconciles it to match that JSX on hydration --
+  // which strips the "dark" class themeInitScript added during the raw
+  // HTML parse, since that class isn't part of what React rendered there.
+  // suppressHydrationWarning (set on <html>) only silences the dev warning
+  // about the mismatch; it doesn't stop the reconciliation itself. Confirmed
+  // via a real headless-browser timeline: the class is present right after
+  // DOMContentLoaded and gone by the window "load" event. Without this
+  // effect, a visitor whose only signal for dark mode is the init script
+  // (OS preference, or the time-of-day default below) would have the
+  // lazy state above correctly say "dark" while the page kept rendering
+  // light, because nothing re-applied the class after hydration wiped it.
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
