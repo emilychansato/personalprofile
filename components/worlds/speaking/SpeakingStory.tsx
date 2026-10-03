@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { useTilt } from "@/hooks/useTilt";
+import { SpeechExcerptScrubber } from "@/components/worlds/speaking/SpeechExcerptScrubber";
 import { cn } from "@/lib/utils";
 
 const IMG = {
@@ -286,6 +287,12 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
           <p className="font-caption mt-4 text-center text-[10px] text-foreground-subtle uppercase">
             Leadership. Legacy. Integrity. Vision.
           </p>
+        </Reveal>
+      </div>
+
+      <div className="mt-20 sm:mt-28">
+        <Reveal delay={0.1} y={16}>
+          <SpeechExcerptScrubber />
         </Reveal>
       </div>
     </div>
