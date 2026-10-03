@@ -19,8 +19,9 @@ export function SpeakingWorld({ world }: { world: World }) {
   return (
     <>
       <WorldHero world={world} />
-      <SpeakingStory />
-      {world.takeaways && <SpeakingTakeaways takeaways={world.takeaways} />}
+      <SpeakingStory>
+        {world.takeaways && <SpeakingTakeaways takeaways={world.takeaways} />}
+      </SpeakingStory>
       <WorldPagerNav currentSlug={world.slug} />
     </>
   );
