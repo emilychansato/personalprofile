@@ -4,6 +4,7 @@ import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
+import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/utils";
 
 const IMG = {
@@ -40,6 +41,28 @@ function ParallaxImage({
     <div ref={ref} className="h-full w-full overflow-hidden" style={style}>
       <motion.img src={src} alt={alt} loading="lazy" decoding="async" style={{ y }} className={cn("h-full w-full scale-110 object-cover", className)} />
     </div>
+  );
+}
+
+// Cursor-reactive 3D tilt on the closing portrait specifically -- reusing
+// the same useTilt hook ArchivalFragments.tsx's corkboard cards and
+// WorkHero.tsx's identity panel already use, rather than inventing a new
+// mechanic. Picked for this one photo (not any of the other seven) because
+// the existing code comment above Beat 4 already treats this as the
+// essay's intentional "landing" image, the one thing it's meant to end
+// on -- tilt gives that specific moment some life instead of it just
+// fading in like every other photo on the page.
+function TiltablePortrait({ children }: { children: React.ReactNode }) {
+  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(8);
+  return (
+    <motion.div
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      style={{ rotateX, rotateY, transformPerspective: 800 }}
+    >
+      {children}
+    </motion.div>
   );
 }
 
@@ -239,16 +262,18 @@ export function SpeakingStory() {
 
       <div className="relative mx-auto mt-16 max-w-2xl px-6 pb-8 sm:mt-24 sm:px-8">
         <Reveal delay={0.1} y={24}>
-          <div className="polaroid-frame rotate-2">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-            <img
-              src={IMG.laureatesPortrait}
-              alt="In front of the Leadership, Legacy, Integrity, Vision wall"
-              loading="lazy"
-              decoding="async"
-              className="aspect-[4/3] w-full object-cover"
-            />
-          </div>
+          <TiltablePortrait>
+            <div className="polaroid-frame rotate-2 cursor-grab">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img
+                src={IMG.laureatesPortrait}
+                alt="In front of the Leadership, Legacy, Integrity, Vision wall"
+                loading="lazy"
+                decoding="async"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </TiltablePortrait>
           <p className="font-caption mt-4 text-center text-[10px] text-foreground-subtle uppercase">
             Leadership. Legacy. Integrity. Vision.
           </p>
