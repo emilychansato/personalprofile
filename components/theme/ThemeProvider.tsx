@@ -12,7 +12,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const STORAGE_KEY = "emily-portfolio-theme";
+export const STORAGE_KEY = "emily-portfolio-theme";
 
 // Only the ABSENCE of a stored choice falls through to this time check --
 // the moment a visitor manually toggles the theme (setTheme/toggleTheme

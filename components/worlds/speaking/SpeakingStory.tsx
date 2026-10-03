@@ -70,7 +70,14 @@ function TiltablePortrait({ children }: { children: React.ReactNode }) {
 // Award, Prosper Vancouver finalist, the karate discipline throughline
 // already established elsewhere on the site). Written for Emily to rewrite
 // into her own specific memories — not asserted as her verbatim voice.
-export function SpeakingStory() {
+// `children` renders between Beat 2 and Beat 3 -- vogue-critic's Speaking
+// brainstorm flagged the cue-card stack (SpeakingTakeaways) as buried at
+// the very end of the page, after every beat, making this whole essay the
+// site's longest unbroken passive scroll. SpeakingWorld.tsx now passes
+// SpeakingTakeaways in here instead of rendering it after SpeakingStory
+// entirely, so there's a touchable object roughly a third of the way
+// through instead of only at the finish line.
+export function SpeakingStory({ children }: { children?: React.ReactNode }) {
   return (
     <div className="overflow-x-hidden">
       {/* Beat 1 — opening hero: full-bleed, then a smaller layered caption on
@@ -195,6 +202,8 @@ export function SpeakingStory() {
           </p>
         </Reveal>
       </div>
+
+      {children}
 
       {/* Beat 3 — in the moment: two small, equal-weight photos side by
           side, neither one dominating. Emily didn't like either version of

@@ -14,6 +14,7 @@ import SplashCursor from "@/components/ui/SplashCursor";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { UnlockGate } from "@/components/ui/UnlockGate";
+import { DarkModeAutoNotice } from "@/components/ui/DarkModeAutoNotice";
 import { COOKIE_NAME, verifyUnlockToken } from "@/lib/unlock-cookie";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -187,6 +188,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                   COLOR="#590d2a"
                 />
                 <ScrollProgress />
+                <DarkModeAutoNotice />
                 <Navbar />
                 <main className="flex-1 lg:ml-64">{children}</main>
                 <Footer />
