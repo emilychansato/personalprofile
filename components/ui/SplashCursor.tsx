@@ -1,9 +1,26 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 type GL = WebGLRenderingContext | WebGL2RenderingContext;
+
+// Per-world cursor tint -- vogue-critic flagged the fluid cursor as a
+// one-note flourish, identical everywhere, with nothing else on the site
+// acknowledging it. These reuse the exact accent hues WorldsPreview.tsx's
+// own WORLD_THEME already assigns each world (its "eyebrow" tone, or for
+// Creating -- whose eyebrow is a pale color meant for its own dark panel,
+// not a light page background -- its panel/anchor taupe instead), so the
+// cursor itself signals "you're in a different chapter" using colors that
+// already exist in the design system rather than introducing new ones.
+// Home, Moments, and School keep the global default (the COLOR prop).
+const WORLD_CURSOR_COLORS: Record<string, string> = {
+  creating: "#8a7566",
+  work: "#5c3d24",
+  speaking: "#6e5a3c",
+  karate: "#7a3a46",
+};
 
 interface PointerState {
   id: number;
@@ -80,6 +97,9 @@ export default function SplashCursor({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameId = useRef<number | null>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const pathname = usePathname();
+  const worldSlug = pathname.startsWith("/worlds/") ? pathname.split("/")[2] : null;
+  const resolvedColor = (worldSlug && WORLD_CURSOR_COLORS[worldSlug]) || COLOR;
 
   useEffect(() => {
     // A fluid sim running an indefinite rAF loop is exactly the kind of
@@ -112,7 +132,7 @@ export default function SplashCursor({
       BACK_COLOR,
       TRANSPARENT,
       RAINBOW_MODE,
-      COLOR,
+      COLOR: resolvedColor,
     };
 
     const pointers: PointerState[] = [pointerPrototype()];
@@ -1213,7 +1233,7 @@ export default function SplashCursor({
     BACK_COLOR,
     TRANSPARENT,
     RAINBOW_MODE,
-    COLOR,
+    resolvedColor,
   ]);
 
   return (
