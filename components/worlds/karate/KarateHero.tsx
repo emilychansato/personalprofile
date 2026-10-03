@@ -83,7 +83,14 @@ export function KarateHero({ world }: { world: World }) {
         // desktop (which has room for the oversized type to breathe past
         // the frame). Scaled down so it composes fully in view on mobile;
         // sm:/lg: (the actual bleed effect) are untouched.
-        className="font-serif pointer-events-none absolute -top-6 right-0 select-none text-[4rem] leading-none text-primary/[0.06] italic sm:text-[13rem] lg:text-[16rem]"
+        // EXPERIMENTAL, may get reverted: per the same per-world watermark
+        // variation as Speaking's (WorldHero.tsx) -- pressed lower and
+        // tighter against the action photo below (top-6 vs. the old
+        // -top-6, -right-4 instead of right-0 for a tighter crop) and a
+        // touch bigger/denser (0.075 vs 0.06) for a more combative, pressed
+        // feel suited to Karate specifically. sm:/lg only; the mobile-only
+        // text-[4rem] override above stays untouched.
+        className="font-serif pointer-events-none absolute top-6 -right-4 select-none text-[4rem] leading-none text-primary/[0.075] italic sm:text-[13rem] lg:text-[18rem]"
       >
         {world.label}
       </span>
