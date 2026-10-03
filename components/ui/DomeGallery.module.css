@@ -35,7 +35,13 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  background: transparent;
+  /* EXPERIMENTAL, may get reverted: was `transparent`. At the current
+     camera angle a couple of tiles sit past the visible-front threshold
+     and backface-visibility:hidden (further down this file) correctly
+     hides them -- against transparent/page-cream that read as a flat
+     blank hole. A warm radial gradient here means a hidden tile now
+     reads as soft shadow behind the sphere instead of a void. */
+  background: radial-gradient(circle at 50% 45%, #f3e8d8 0%, #d9c7ab 100%);
   cursor: grab;
 }
 
