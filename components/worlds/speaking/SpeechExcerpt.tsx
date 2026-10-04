@@ -17,7 +17,7 @@ const EXCERPT = "“The difference between an idea and success is the courage to
 export function SpeechExcerpt() {
   return (
     <div className="mx-auto max-w-lg px-6 sm:px-8">
-      <div className="relative border-l-2 border-primary bg-accent/40 py-8 pr-6 pl-7 sm:py-10 sm:pr-10 sm:pl-9">
+      <div className="relative border-l-2 border-primary bg-[#f2e8da] py-8 pr-6 pl-7 sm:py-10 sm:pr-10 sm:pl-9">
         {/* A large faint serif quotation mark, the same device PullQuote
             uses on the Creating case pages, instead of a bare floating
             sentence -- gives the excerpt a real object to sit inside. */}
