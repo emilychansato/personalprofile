@@ -25,17 +25,24 @@ type TrailMode = "off" | "hover" | "auto";
 // plays on its own in a slow drifting loop, so the interaction isn't lost.
 export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: MomentsPreviewCardProps) {
   const [trailMode, setTrailMode] = useState<TrailMode>("off");
+  // Tracked separately from trailMode -- touch devices stay in "auto"
+  // forever, while hover-capable devices only pass through "auto" briefly
+  // for the demo, so "hover to view" (which is only true on a device that
+  // actually can hover) can't be derived from trailMode alone.
+  const [hoverCapable, setHoverCapable] = useState(false);
   const cardRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
-    const hoverCapable = window.matchMedia("(hover: hover)").matches;
+    const canHover = window.matchMedia("(hover: hover)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setHoverCapable(canHover);
 
     if (reducedMotion) {
       setTrailMode("off");
       return;
     }
-    if (!hoverCapable) {
+    if (!canHover) {
       setTrailMode("auto");
       return;
     }
@@ -127,7 +134,17 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
       <div className="relative flex items-center justify-between border-t border-white/10 py-4">
         <span className="font-caption text-[11px] text-[#8f7579]">
           {photoCount} photos, off the record
-          {trailMode === "hover" && <span className="text-[#8f7579]/70"> · hover to view</span>}
+          {hoverCapable && (trailMode === "hover" || trailMode === "auto") && (
+            <motion.span
+              initial={{ opacity: 0, scale: 0.7 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ type: "spring", stiffness: 300, damping: 15 }}
+              className="inline-block text-[#8f7579]/70"
+            >
+              {" "}
+              &middot; hover to view
+            </motion.span>
+          )}
         </span>
         <span className="flex items-center gap-2.5">
           <span className="font-caption text-[11px] text-[#8f7579] transition-colors duration-300 ease-out group-hover:text-[#f2d9dd]">
