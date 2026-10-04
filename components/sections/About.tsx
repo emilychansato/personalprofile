@@ -28,7 +28,7 @@ export function About() {
         <div className="mt-8 space-y-6">
           <Reveal delay={0.05}>
             <p className="text-lg leading-relaxed text-foreground sm:text-xl">
-              Emily is an incoming Grade 12 student at Sentinel Secondary School in West Vancouver. She&apos;s been on the
+              Emily is a Grade 12 student at Sentinel Secondary School in West Vancouver. She&apos;s been on the
               Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside
               that, she&apos;s put in over 1,400 hours of paid work: currently as a Youth Leader at Hollyburn
               Country Club, and before that at Joey&apos;s Shipyards and Ancora Ambleside.

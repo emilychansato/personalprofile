@@ -16,7 +16,7 @@ export const profile: Profile = {
   summary:
     "Motivated student with 1,400+ hours of paid work experience, able to handle tasks with minimal oversight, a great multitasker and skilled in time management. Strong written and spoken communication skills and the ability to perform effectively in fast-paced environments.",
   longBio: [
-    "Emily is an incoming Grade 12 student at Sentinel Secondary School in West Vancouver. She's been on the Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside that, she's put in over 1,400 hours of paid work: currently as a Youth Leader at Hollyburn Country Club, and before that at Joey's Shipyards and Ancora Ambleside.",
+    "Emily is a Grade 12 student at Sentinel Secondary School in West Vancouver. She's been on the Canadian National Karate Team since 2022 and became a three-time national champion in 2026. Alongside that, she's put in over 1,400 hours of paid work: currently as a Youth Leader at Hollyburn Country Club, and before that at Joey's Shipyards and Ancora Ambleside.",
     "She's fluent in Japanese, types 80+ words per minute, and is learning Mandarin in her spare time. In 2026 she was a finalist at Prosper Vancouver and won the $2,500 JABC Oratory and Presentation Skills Award for public speaking.",
   ],
   resumeUrl: "/resume/emily-chan-sato-resume.pdf",
