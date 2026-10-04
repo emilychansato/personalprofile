@@ -16,7 +16,6 @@ const IMG = {
   galaAmbient: "/worlds/speaking/gala-ambient.jpg",
   redCarpetPortrait: "/worlds/speaking/red-carpet-portrait.jpg",
   laureatesPortrait: "/worlds/speaking/laureates-portrait.jpg",
-  flowersCandid: "/worlds/speaking/flowers-candid.jpg",
 };
 
 // A gentle scroll-linked drift — same useScroll/useTransform idiom Hero.tsx
@@ -239,35 +238,28 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
         </div>
       </div>
 
-      {/* Beat 4 — quiet close: a small pair first (red carpet + walking off,
-          the candid in-between moments), then one larger closing frame by
-          itself (the Leadership/Legacy/Integrity/Vision wall portrait) --
-          vogue-critic flagged the old three-up grid for ending the essay on
-          whichever photo happened to be third rather than its strongest.
-          The wall portrait reads as the most "official," awarded moment of
-          the set, so it gets to be the one thing the essay actually lands
-          on, full width, not sharing space. */}
+      {/* Beat 4 — quiet close: a single red-carpet frame (the flowers-candid
+          pair photo that used to sit beside it is gone per feedback), then
+          one larger closing frame by itself (the Leadership/Legacy/
+          Integrity/Vision wall portrait) -- vogue-critic flagged the old
+          three-up grid for ending the essay on whichever photo happened to
+          be third rather than its strongest. The wall portrait reads as the
+          most "official," awarded moment of the set, so it gets to be the
+          one thing the essay actually lands on, full width, not sharing
+          space. */}
       <div className="mx-auto mt-32 max-w-3xl px-6 sm:mt-44 sm:px-8">
         <Reveal y={0}>
           <div className="h-px w-16 bg-border-strong" />
         </Reveal>
       </div>
 
-      <div className="relative mx-auto mt-16 max-w-2xl px-6 sm:mt-20 sm:px-8">
-        <div className="grid grid-cols-2 items-end gap-6 sm:gap-10">
-          <Reveal delay={0.05} y={20}>
-            <div className="polaroid-frame rotate-[-3deg]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img src={IMG.redCarpetPortrait} alt="Red carpet, holding flowers, a quiet moment" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-            </div>
-          </Reveal>
-          <Reveal delay={0.15} y={20} className="mt-10">
-            <div className="polaroid-frame rotate-[-1deg]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img src={IMG.flowersCandid} alt="Walking off after, still holding the flowers" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-            </div>
-          </Reveal>
-        </div>
+      <div className="relative mx-auto mt-16 flex max-w-2xl justify-center px-6 sm:mt-20 sm:px-8">
+        <Reveal delay={0.05} y={20} className="w-48 sm:w-56">
+          <div className="polaroid-frame rotate-[-3deg]">
+            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+            <img src={IMG.redCarpetPortrait} alt="Red carpet, holding flowers, a quiet moment" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
+          </div>
+        </Reveal>
       </div>
 
       <div className="relative mx-auto mt-16 max-w-2xl px-6 pb-8 sm:mt-24 sm:px-8">
