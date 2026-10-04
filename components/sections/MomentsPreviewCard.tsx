@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -25,20 +25,53 @@ type TrailMode = "off" | "hover" | "auto";
 // plays on its own in a slow drifting loop, so the interaction isn't lost.
 export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: MomentsPreviewCardProps) {
   const [trailMode, setTrailMode] = useState<TrailMode>("off");
+  const cardRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const hoverCapable = window.matchMedia("(hover: hover)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mode: TrailMode = reducedMotion ? "off" : hoverCapable ? "hover" : "auto";
-    // One-time client-only feature detection — the effect exists solely to
-    // avoid an SSR/hydration mismatch (window is unavailable server-side),
-    // not to synchronize with an external store.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTrailMode(mode);
+
+    if (reducedMotion) {
+      setTrailMode("off");
+      return;
+    }
+    if (!hoverCapable) {
+      setTrailMode("auto");
+      return;
+    }
+
+    // Hover-capable devices used to sit in pure hover-only mode from the
+    // start -- per feedback, a visitor scrolling past had no reason to
+    // think to hover at all ("hover to view" at the bottom reads too
+    // quietly to notice). Demos the same auto-playing trail touch devices
+    // get, once, the moment the card actually scrolls into view, then
+    // settles into real hover-only mode after a few seconds so hovering
+    // still works normally afterward.
+    const el = cardRef.current;
+    if (!el) {
+      setTrailMode("hover");
+      return;
+    }
+    let settleTimeout: ReturnType<typeof setTimeout> | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setTrailMode("auto");
+        settleTimeout = setTimeout(() => setTrailMode("hover"), 3200);
+        observer.disconnect();
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(el);
+    return () => {
+      observer.disconnect();
+      if (settleTimeout) clearTimeout(settleTimeout);
+    };
   }, []);
 
   return (
     <Link
+      ref={cardRef}
       href="/moments"
       onClick={(e) => {
         if (onNavigate) {
@@ -73,6 +106,21 @@ export function MomentsPreviewCard({ photoCount, trailPhotos, onNavigate }: Mome
             autoplay={trailMode === "auto"}
             className="absolute inset-0"
           />
+        )}
+        {/* Small, quiet hint centered on the card itself -- same small-
+            caption register as "Get To Know Me"/Archival Fragments'
+            eyebrows -- instead of relying only on the "hover to view"
+            caption at the very bottom, which nobody was reading. Only
+            shown once settled into real hover-only mode (not during the
+            auto-play demo, and gone the instant an actual hover reveals
+            the photos). */}
+        {trailMode === "hover" && (
+          <span
+            aria-hidden
+            className="font-caption pointer-events-none absolute inset-0 flex items-center justify-center text-[10px] tracking-[0.3em] text-white/25 uppercase transition-opacity duration-300 group-hover:opacity-0"
+          >
+            Hover
+          </span>
         )}
       </div>
 
