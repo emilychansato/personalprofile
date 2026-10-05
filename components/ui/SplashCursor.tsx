@@ -1192,7 +1192,27 @@ export default function SplashCursor({
     window.addEventListener("touchmove", handleTouchMove, false);
     window.addEventListener("touchend", handleTouchEnd);
 
-    updateFrame();
+    // This is a full WebGL fluid simulation (multiple shader passes --
+    // advection, curl, vorticity, divergence, pressure iterations -- every
+    // single frame) mounted once in the root layout, so it otherwise runs
+    // non-stop for as long as the tab is open, on every page, whether
+    // you're actually looking at it or not. Most browsers already throttle
+    // rAF in a backgrounded tab, but that's a courtesy, not a guarantee --
+    // this explicitly stops the loop (and the GPU work with it) the moment
+    // the tab is hidden, and only picks back up once it's visible again.
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        if (animationFrameId.current) {
+          cancelAnimationFrame(animationFrameId.current);
+          animationFrameId.current = null;
+        }
+      } else if (isActive && animationFrameId.current === null) {
+        updateFrame();
+      }
+    }
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    if (!document.hidden) updateFrame();
 
     return () => {
       isActive = false;
@@ -1202,6 +1222,7 @@ export default function SplashCursor({
         animationFrameId.current = null;
       }
 
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("mousedown", handleMouseDown);
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("touchstart", handleTouchStart);
