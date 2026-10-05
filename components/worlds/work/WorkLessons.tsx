@@ -24,7 +24,7 @@ const DIRECTIVES = [
     // after since the people were what she valued most about being
     // there) -- written for Emily to edit or replace, not final copy.
     title: "The people you work with matter the most.",
-    body: "I've had the same job title in two totally different kitchens, and the work itself barely moved the needle on whether I liked being there. What did was who I was standing next to. When a run of good coworkers at Ancora started leaving for other jobs one by one, I didn't stick around much longer either, not because the job changed, but because the reason I liked it did.",
+    body: "Having worked in three separate work environments, I learned it really is the people you work with that make the biggest difference. A great work environment and team changes what is supposed to be work into fun. When many great coworkers at Ancora started leaving for other jobs, I didn't stick around much longer either, as the reason I loved the job was never really the job itself.",
     rotate: "rotate-1",
   },
   {
