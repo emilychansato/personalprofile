@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import type { World } from "@/types";
@@ -29,6 +29,15 @@ export function CreatingHero({ world }: { world: World }) {
   // means the first viewport a visitor actually sees already has a real
   // card in it, not just labels waiting to be interacted with.
   const [active, setActive] = useState<CreatingProjectSlug | null>("firstday");
+  // Clicking a row lower in the list (e.g. Karate Log, the third/last one)
+  // while a taller card further up is open collapses that card and expands
+  // this one below it, in place, with no scroll adjustment -- the viewport
+  // stays at the same pixel offset while the layout shifts underneath it,
+  // so the row you just clicked can land scrolled past, showing its
+  // takeaways/footer instead of its top. Scrolling the clicked row to the
+  // top of the viewport on open fixes that regardless of which row was
+  // open before.
+  const rowRefs = useRef<Partial<Record<CreatingProjectSlug, HTMLDivElement | null>>>({});
 
   return (
     <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
@@ -94,12 +103,34 @@ export function CreatingHero({ world }: { world: World }) {
           {CATALOG.map((entry) => {
             const isOpen = active === entry.slug;
             return (
-              <div key={entry.slug} className="border-b border-border-subtle">
+              <div
+                key={entry.slug}
+                ref={(el) => {
+                  rowRefs.current[entry.slug] = el;
+                }}
+                className="scroll-mt-28 border-b border-border-subtle"
+              >
                 <button
                   type="button"
                   onMouseEnter={() => setActive(entry.slug)}
                   onFocus={() => setActive(entry.slug)}
-                  onClick={() => setActive(isOpen ? null : entry.slug)}
+                  onClick={() => {
+                    const opening = !isOpen;
+                    setActive(opening ? entry.slug : null);
+                    if (opening) {
+                      // Waiting one rAF tick wasn't enough -- if another row
+                      // was open, its collapse animation (350ms, same
+                      // AnimatePresence transition below) is still shrinking
+                      // the space above this row when scrollIntoView reads
+                      // its position, so the scroll lands short and this row
+                      // keeps drifting upward out of view as that collapse
+                      // finishes. Matching the full transition duration lets
+                      // the layout settle first.
+                      setTimeout(() => {
+                        rowRefs.current[entry.slug]?.scrollIntoView({ behavior: "smooth", block: "start" });
+                      }, 360);
+                    }
+                  }}
                   aria-expanded={isOpen}
                   className="group flex w-full items-center gap-4 py-4 pl-1 text-left transition-transform duration-200 hover:translate-x-1 data-[open=true]:translate-x-1"
                   data-open={isOpen}
