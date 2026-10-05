@@ -271,14 +271,19 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
       <div className="relative mx-auto mt-16 max-w-2xl px-6 pb-8 sm:mt-24 sm:px-8">
         <Reveal delay={0.1} y={24}>
           <TiltablePortrait>
-            <div className="polaroid-frame rotate-2 cursor-grab">
+            {/* Was aspect-[4/3] (landscape) on a portrait-orientation photo
+                (a full-body shot in front of a tall sign), so the crop cut
+                off either the signage above or her feet below. Switched to
+                aspect-[3/4] and capped the width so it doesn't just get
+                taller at the old full-bleed container width. */}
+            <div className="polaroid-frame mx-auto w-full max-w-sm rotate-2 cursor-grab">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
               <img
                 src={IMG.laureatesPortrait}
                 alt="In front of the Leadership, Legacy, Integrity, Vision wall"
                 loading="lazy"
                 decoding="async"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[3/4] w-full object-cover"
               />
             </div>
           </TiltablePortrait>
