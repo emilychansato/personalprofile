@@ -214,7 +214,11 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
           the big-plus-overlapping-polaroid pairing, so this drops the
           asymmetry entirely instead of picking one of the two options. */}
       <div className="mx-auto mt-24 max-w-2xl px-6 sm:mt-32 sm:px-8">
-        <div className="grid grid-cols-2 gap-6 sm:gap-8">
+        {/* Was an even 2-up grid -- the right photo (candid profile) is now
+            the smaller supporting one per feedback, so this uses an
+            unequal grid + bottom alignment instead of two same-size
+            columns. */}
+        <div className="grid grid-cols-[1.4fr_1fr] items-end gap-6 sm:gap-8">
           <Reveal delay={0.05} y={0}>
             <div className="polaroid-frame -rotate-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
