@@ -167,8 +167,8 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
         <Reveal delay={0.44} y={16}>
           <p className="mt-4 max-w-md text-base leading-relaxed text-foreground-muted">
             Getting to speak on the same stage as five people who have spent decades building the companies
-            and institutions that shape this province was incredibly inspiring, and it&rsquo;s something I
-            still carry with me, working toward that same kind of impact.
+            and institutions that shape this province was incredibly inspiring. It&rsquo;s the kind of
+            impact I want to build toward myself.
           </p>
         </Reveal>
         <Reveal delay={0.52} y={16}>
