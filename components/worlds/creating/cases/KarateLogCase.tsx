@@ -41,9 +41,9 @@ export function KarateLogCase() {
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        The app also includes a Resources page built around real, approved WKF sources. An AI chatbot sits on
-        top of it, answering only from those attached sources, so what it tells you is actually vetted, not
-        just the model guessing.
+        The app also includes a Resources page: a collection of approved WKF resources, with an AI chatbot
+        that answers using only those sources. The idea is to make the information easier to search without
+        having the chatbot make things up or rely on unverified information.
       </p>
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">

@@ -10,11 +10,11 @@ import { StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 const TABS = [
   {
     name: "Dashboard",
-    desc: "An overview of training, competitions, and mood, all at a glance, pulling recent logs and results into one place instead of digging through every other tab just to see how the last few weeks have gone.",
+    desc: "A quick overview of recent training, competition results, and mood, so you can see how things have been going without going through individual entries.",
   },
   {
     name: "Logs",
-    desc: "Where every training session gets recorded, so nothing gets lost to memory: sport, drills, intensity, and a note, built to fill out in under a minute right after practice.",
+    desc: "A simple way to record each training session, including the sport, drills, intensity, and a short note. The goal is for it to take less than a minute to fill out after practice.",
   },
   {
     name: "Comps",
