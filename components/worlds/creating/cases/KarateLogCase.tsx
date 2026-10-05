@@ -17,8 +17,8 @@ export function KarateLogCase() {
 
       <p className="text-base leading-relaxed text-foreground-muted">
         I&rsquo;ve trained and competed for over twelve years, and I couldn&rsquo;t find a training log that
-        really worked for the way my teammates and I train. Most were either too general or focused almost
-        entirely on physical performance. So I decided to build one myself.
+        really worked for my teammates and I. Most were either too general or focused almost entirely on
+        physical performance. So I decided to build one myself.
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
