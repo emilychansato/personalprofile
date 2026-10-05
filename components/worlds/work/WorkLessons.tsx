@@ -27,8 +27,8 @@ const DIRECTIVES = [
   {
     id: "directive-02",
     label: "Directive_02",
-    title: "[ PLACEHOLDER: still figuring out what to write here ]",
-    body: "[ PLACEHOLDER: still figuring out what to write here ]",
+    title: "The best way to learn is to start before you're ready.",
+    body: "Whether it was drowning in over 200 plates and bowls at Joey's Shipyards while three different waitresses asked me where the cutlery was, or trying to manage a rush of more than 50 kids on my first day as a youth leader at Hollyburn, I've learned that you rarely feel ready when you actually have to figure things out. Sometimes the best way to learn, improve, and grow is to just get thrown into it. I'd rather be scrambling to figure things out than sitting at home waiting until I feel ready enough to start.",
     rotate: "-rotate-2",
   },
 ];

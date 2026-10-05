@@ -1,7 +1,6 @@
 import type { World } from "@/types";
 import { WorldPagerNav } from "@/components/worlds/WorldPagerNav";
 import { CreatingHero } from "@/components/worlds/creating/CreatingHero";
-import { CreatingStory } from "@/components/worlds/creating/CreatingStory";
 import { CreatingTakeaways } from "@/components/worlds/creating/CreatingTakeaways";
 
 // Was built on the generic WorldHero/WorldStory/WorldTakeaways template --
@@ -23,7 +22,6 @@ export function CreatingWorld({ world }: { world: World }) {
   return (
     <>
       <CreatingHero world={world} />
-      <CreatingStory />
       {world.takeaways && <CreatingTakeaways takeaways={world.takeaways} />}
       <WorldPagerNav currentSlug={world.slug} />
     </>

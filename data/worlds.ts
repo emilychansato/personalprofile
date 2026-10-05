@@ -21,13 +21,23 @@ const KARATE_AWARD_IDS = [
 
 const CREATING_AWARD_IDS = ["prosper-vancouver"];
 
-// Reordered per Emily's own call: Creating leads, followed by Work, then
+// Reordered per Emily's own call: Work leads, followed by Creating, then
 // Karate, then Speaking. School stays last of the real worlds since it's
 // still a draft.
 export const worlds: World[] = [
   {
-    slug: "creating",
+    slug: "work",
     number: "01",
+    label: "Work",
+    kicker: "Stewardship",
+    title: "The Workplace",
+    subtitle: "The Shift",
+    status: "published",
+    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
+  },
+  {
+    slug: "creating",
+    number: "02",
     label: "Creating",
     kicker: "Ideas",
     title: "The Studio",
@@ -53,16 +63,6 @@ export const worlds: World[] = [
         "It's a lot easier to build when you actually care about what you're making. When you're genuinely interested in it, the process becomes way more fun, and you just want to keep making it better.",
       ],
     },
-  },
-  {
-    slug: "work",
-    number: "02",
-    label: "Work",
-    kicker: "Stewardship",
-    title: "The Workplace",
-    subtitle: "The Shift",
-    status: "published",
-    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "karate",
