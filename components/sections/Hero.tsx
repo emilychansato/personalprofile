@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useTransform, useScroll } from "framer-motion";
-import { Download, Mail } from "lucide-react";
+import { Download, Mail, ArrowDownCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { profile } from "@/data/profile";
@@ -113,7 +113,22 @@ export function Hero() {
               transition={{ duration: 0.7, delay: 0.7 }}
               className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-12 sm:gap-x-8 sm:gap-y-4"
             >
-              <MagnetizeButton onClick={() => scrollTo("#worlds")}>Explore the archive</MagnetizeButton>
+              <MagnetizeButton onClick={() => scrollTo("#worlds")}>Start here</MagnetizeButton>
+              {/* Vogue-critic's traffic read: most visitors click into a
+                  World from here and never scroll the homepage itself past
+                  the Worlds grid/Moments preview, so everything below that
+                  (ArchivalFragments, the corkboard of smaller personal
+                  notes) goes mostly unseen. A direct link straight to it,
+                  alongside the existing "come say hi"/resume links, gives
+                  people who aren't ready to commit to a World yet a second,
+                  lower-stakes way into the page. */}
+              <button
+                onClick={() => scrollTo("#archival-fragments")}
+                className="link-underline flex items-center gap-1.5 text-xs font-medium text-foreground sm:text-sm"
+              >
+                <ArrowDownCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+                Get to know me
+              </button>
               <button
                 onClick={() => scrollTo("#contact")}
                 className="link-underline flex items-center gap-1.5 text-xs font-medium text-foreground sm:text-sm"
