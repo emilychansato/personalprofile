@@ -49,8 +49,8 @@ export const worlds: World[] = [
     takeaways: {
       heading: "Takeaways",
       points: [
-        "If you want to get it done, just lock in. Karate Log went from a random idea to a working web app in one Saturday morning!",
-        "I learned you have to build something you're actually passionate about. Then it stops feeling like work and starts feeling genuinely fun, and that's exactly where you're most likely to succeed.",
+        "If you want to make something, just start. Karate Log went from a random idea to a working web app in one Saturday morning.",
+        "It's a lot easier to build when you actually care about what you're making. When you're genuinely interested in it, the process becomes way more fun, and you just want to keep making it better.",
       ],
     },
   },
