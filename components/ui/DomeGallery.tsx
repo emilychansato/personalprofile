@@ -146,6 +146,15 @@ export default function DomeGallery({
   const viewerRef = useRef<HTMLDivElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
   const focusedElRef = useRef<HTMLElement | null>(null);
+  // Appended to document.body, not inside the overlay -- DomeGallery's
+  // ancestor chain uses CSS 3D transforms/perspective for the sphere, which
+  // forces its own descendants (scrim, enlarge overlay) into a real 3D
+  // stacking order instead of simple paint-order z-index. Confirmed via a
+  // real click test: elementFromPoint kept resolving to the scrim at the
+  // button's coordinates even with a higher z-index and correct DOM
+  // position, because both were still inside that 3D-transformed tree.
+  // Escaping to body sidesteps the whole problem.
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const originalTilePositionRef = useRef<{ left: number; top: number; width: number; height: number } | null>(null);
 
   const rotationRef = useRef({ x: 0, y: 0 });
@@ -379,6 +388,8 @@ export default function DomeGallery({
       const originalPos = originalTilePositionRef.current;
       if (!originalPos) {
         overlay.remove();
+        closeBtnRef.current?.remove();
+        closeBtnRef.current = null;
         if (refDiv) refDiv.remove();
         parent.style.setProperty("--rot-y-delta", "0deg");
         parent.style.setProperty("--rot-x-delta", "0deg");
@@ -414,6 +425,8 @@ export default function DomeGallery({
         animatingOverlay.appendChild(img);
       }
       overlay.remove();
+      closeBtnRef.current?.remove();
+      closeBtnRef.current = null;
       rootRef.current!.appendChild(animatingOverlay);
       void animatingOverlay.getBoundingClientRect();
       requestAnimationFrame(() => {
@@ -538,6 +551,29 @@ export default function DomeGallery({
         overlay.appendChild(captionEl);
       }
       viewerRef.current?.appendChild(overlay);
+      // Explicit close button -- clicking outside the image (the scrim)
+      // already closes it; this reuses that exact same close logic by
+      // dispatching a click on the scrim itself, rather than duplicating
+      // the whole animated-close sequence defined in the scrim's own
+      // click-listener effect below. Appended to document.body (see
+      // closeBtnRef's own comment) and positioned via the overlay's actual
+      // on-screen rect (frameR, already viewport-relative) rather than
+      // nested inside the overlay itself.
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.className = styles.closeButton;
+      closeBtn.style.position = "fixed";
+      closeBtn.style.left = `${frameR.right - 42}px`;
+      closeBtn.style.top = `${frameR.top + 10}px`;
+      closeBtn.style.zIndex = "99999";
+      closeBtn.setAttribute("aria-label", "Close");
+      closeBtn.textContent = "✕";
+      closeBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        scrimRef.current?.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      });
+      document.body.appendChild(closeBtn);
+      closeBtnRef.current = closeBtn;
       const tx0 = tileR.left - frameR.left;
       const ty0 = tileR.top - frameR.top;
       const sx0 = tileR.width / frameR.width;
