@@ -148,6 +148,7 @@ export function WorkHero({ world }: { world: World }) {
       </span>
 
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
+        <WorkFunNote />
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
           <div className="lg:w-2/3">
             <motion.div
@@ -201,8 +202,6 @@ export function WorkHero({ world }: { world: World }) {
             <p className="font-signature mt-6 text-base text-foreground-subtle italic">
               Loving to travel also means having to love clocking in and out.
             </p>
-
-            <WorkFunNote />
           </div>
 
           <motion.div
