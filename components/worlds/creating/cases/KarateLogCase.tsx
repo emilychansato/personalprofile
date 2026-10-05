@@ -11,7 +11,7 @@ export function KarateLogCase() {
       />
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        Building this personal profile is what got me learning how to code (more like vibe coding, honestly),
+        Building this personal profile is what got me learning how to code (more like vibe coding, lol),
         and I decided to point those new skills at another passion of mine: karate.
       </p>
 
