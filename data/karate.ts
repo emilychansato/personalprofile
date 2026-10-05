@@ -195,6 +195,16 @@ export const journeyEntries: JourneyEntry[] = [
     galleryText: "2022: National Champion",
   },
   {
+    year: 2022,
+    title: "PKF Junior Pan American Championships",
+    location: "Mexico City (Bronze)",
+    era: "international",
+    // Was the real photo under the 2025 Asunción entry below -- moved here
+    // per feedback, since it's actually from the 2022 Mexico City trip.
+    photo: "/worlds/karate/timeline-9.jpg",
+    galleryText: "2022: Mexico City",
+  },
+  {
     year: 2023,
     title: "Bronze Medalist",
     era: "national-team",
@@ -229,7 +239,10 @@ export const journeyEntries: JourneyEntry[] = [
     title: "PKF Junior Pan American Championships",
     location: "Asunción, Paraguay (5th place)",
     era: "international",
-    photo: "/worlds/karate/timeline-9.jpg",
+    // Its real photo (timeline-9.jpg) moved to the new 2022 Mexico City
+    // entry above -- that's actually where it's from. Placeholder until a
+    // real Asunción photo is matched in.
+    photo: placeholder("journey-2025-asuncion"),
     galleryText: "2025: Asunción",
   },
   {
