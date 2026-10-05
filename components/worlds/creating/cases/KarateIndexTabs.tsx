@@ -18,7 +18,7 @@ const TABS = [
   },
   {
     name: "Comps",
-    desc: "Tracks competition results across every tournament entered: placement, division, and date, so progress over a season is actually visible instead of scattered across memory.",
+    desc: "Connects and syncs with Sportdata and the BC Team calendar to show upcoming competitions, seminars, and other events, along with their dates, locations, and details. You can also track your own competition history, including tournaments, results, placements, and opponents faced, and save upcoming competitions to your personal list.",
   },
   {
     name: "Profile",
