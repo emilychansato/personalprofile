@@ -618,6 +618,17 @@ export default function DomeGallery({
           const cleanupSecond = () => {
             overlay.removeEventListener("transitionend", cleanupSecond);
             overlay.style.transition = prevTransition;
+            // The close button was positioned from the pre-resize frameR;
+            // the overlay has now resized/recentered to openedImageWidth/
+            // openedImageHeight (typically smaller than the frame), so the
+            // button needs to move to match its real final box, or it sits
+            // wherever the old, larger frame used to be -- including
+            // mid-image once the photo shrinks around it.
+            if (closeBtnRef.current) {
+              const finalRect = overlay.getBoundingClientRect();
+              closeBtnRef.current.style.left = `${finalRect.right - 42}px`;
+              closeBtnRef.current.style.top = `${finalRect.top + 10}px`;
+            }
           };
           overlay.addEventListener("transitionend", cleanupSecond, { once: true });
         };
