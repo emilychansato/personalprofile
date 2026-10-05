@@ -26,7 +26,7 @@ export function Statement() {
             Hey!
           </h2>
           <motion.p style={{ opacity }} className="font-mono mt-6 text-sm leading-relaxed font-normal text-foreground sm:text-xl sm:leading-loose">
-            I&apos;m currently a Grade 12 student based in West Vancouver who built this site to learn how
+            I&apos;m currently a Grade 12 student based in West Vancouver, who built this site to learn how
             to code. Look through the different worlds that make up my life, and come get to know me!
           </motion.p>
           <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">Emily</p>
