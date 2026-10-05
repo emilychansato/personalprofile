@@ -201,7 +201,7 @@ export function ArchivalFragments() {
   };
 
   return (
-    <section className="border-t border-border-subtle py-24 sm:py-32">
+    <section id="archival-fragments" className="scroll-mt-20 border-t border-border-subtle py-24 sm:py-32">
       <div className="mx-auto max-w-5xl px-6 sm:px-8">
         <Reveal>
           <div className="flex items-center gap-6">
