@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { World } from "@/types";
-import { worlds, momentsPreview } from "@/data/worlds";
+import { worlds } from "@/data/worlds";
 import { Reveal } from "@/public/animations/Reveal";
 import { MagneticLink } from "@/components/ui/MagneticLink";
 
@@ -75,17 +75,19 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 </div>
 
                 {/* Was a generic "Explore next world" cycling through
-                    data/worlds.ts's own order (which would've landed on
-                    School, still a draft) -- points straight to Moments
-                    instead per feedback, as a deliberate closing CTA for
-                    this specific world rather than the generic pager
-                    (WorldPagerNav, rendered separately below this page). */}
+                    data/worlds.ts's own order, which would've landed on
+                    School (still a draft) -- points straight to Speaking
+                    instead, the next real published world now that the
+                    order is Work/Creating/Karate/Speaking/School, as a
+                    deliberate closing CTA for this specific world rather
+                    than the generic pager (WorldPagerNav, rendered
+                    separately below this page). */}
                 <MagneticLink
-                  href={`/${momentsPreview.slug}`}
+                  href="/worlds/speaking"
                   pull={0.15}
                   className="font-caption group mt-8 flex items-center justify-between bg-foreground px-8 py-4 text-[11px] tracking-widest text-background uppercase transition-[letter-spacing] duration-300 hover:tracking-[0.2em]"
                 >
-                  Visit Moments next
+                  Visit Speaking next
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </MagneticLink>
               </div>

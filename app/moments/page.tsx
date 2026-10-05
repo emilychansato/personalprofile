@@ -115,6 +115,21 @@ export default async function MomentsPage() {
           </p>
         </div>
       </Reveal>
+
+      {/* Moments is the last stop in the archive (the real worlds end at
+          Speaking, which now closes with its own "Visit Moments next" CTA
+          -- see SpeakingWorld.tsx), so this closes the loop back to the
+          homepage instead of cycling to another world, same visual
+          language as the Karate/Speaking closing CTAs. */}
+      <div className="relative mx-auto mt-16 max-w-3xl px-6 sm:px-8">
+        <Link
+          href="/"
+          className="font-caption group flex items-center justify-between bg-foreground px-8 py-4 text-[11px] tracking-widest text-background uppercase transition-[letter-spacing] duration-300 hover:tracking-[0.2em]"
+        >
+          Back to homepage
+          <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
+        </Link>
+      </div>
     </section>
   );
 }
