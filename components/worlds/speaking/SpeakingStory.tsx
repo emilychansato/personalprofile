@@ -197,12 +197,10 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
         </Reveal>
         <Reveal delay={0.58} y={16}>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground-muted">
-            I was also able to make new connections and new friends, people I&rsquo;ve since competed
-            alongside in case competitions and still keep in contact with today. This program, therefore,
-            allowed me to apply for and receive the Oratory and Presentation Skills Award: it&rsquo;s given
-            to four students across BC every year, awarded $2,500 in recognition of their speaking and
-            presentation skills, with the chance to give a one-minute speech at the Hall of Fame Gala, in a
-            room that runs past a thousand seats.
+            This program allowed me to apply for and receive the Oratory and Presentation Skills Award:
+            it&rsquo;s given to four students across BC every year, awarded $2,500 in recognition of their
+            speaking and presentation skills, with the chance to give a one-minute speech at the Hall of
+            Fame Gala, in a room that runs past a thousand seats.
           </p>
         </Reveal>
       </div>
