@@ -85,6 +85,7 @@ export const worlds: World[] = [
       points: [
         "Practice, practice, practice, until you're reciting it in your sleep.",
         "Learned this from the backstage staff right before my speech: DON'T LOCK YOUR KNEES!",
+        "The audience is on your side!",
       ],
     },
   },
