@@ -14,13 +14,20 @@ export function WorkFunNote() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="fixed top-1/3 right-0 z-40 translate-x-3 sm:translate-x-4">
+    <div className="fixed top-1/3 right-0 z-40">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={open ? "Close pro tip" : "Open pro tip"}
-        className="font-caption block bg-manila px-2 py-5 text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28]"
+        // `right-0` on a `fixed` element already sits flush against the
+        // real viewport edge (fixed ignores the hero's own padding/layout),
+        // so no translate-x is needed to pin it there. The real mobile bug
+        // was the button's own height: at narrow widths it was only ~50px
+        // tall, not enough room to stack all 7 vertical-rl glyphs of "Pro
+        // tip", so the last couple letters got clipped by the button's own
+        // bounds. min-h guarantees enough room regardless of viewport.
+        className="font-caption block min-h-28 bg-manila py-4 pr-1 pl-2 text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28]"
         style={{ writingMode: "vertical-rl" }}
       >
         Pro tip
