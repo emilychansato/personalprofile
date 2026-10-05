@@ -6,13 +6,15 @@ import { AnimatePresence, motion } from "framer-motion";
 // The "gaslighting yourself through a shift" lesson pulled out of
 // WorkLessons' serious takeaways list (see the comment there) -- too light
 // a joke for a full directive card. Reads instead as a small manila tab
-// pinned to the edge of the hero card, sticking out just enough to notice;
-// click it to pull the actual note out.
+// pinned to the edge of the screen, sticking out just enough to notice;
+// click it to pull the actual note out. `fixed` (not `absolute`) so it
+// rides along the viewport edge down the whole Work page instead of
+// scrolling away with the hero.
 export function WorkFunNote() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="absolute top-32 right-0 z-30 translate-x-3 sm:top-40 sm:translate-x-4">
+    <div className="fixed top-1/3 right-0 z-40 translate-x-3 sm:translate-x-4">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
