@@ -27,7 +27,16 @@ export function WorkFunNote() {
         // tall, not enough room to stack all 7 vertical-rl glyphs of "Pro
         // tip", so the last couple letters got clipped by the button's own
         // bounds. min-h guarantees enough room regardless of viewport.
-        className="font-caption block min-h-28 bg-manila py-4 pr-1 pl-2 text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28]"
+        //
+        // --manila flips from a pale tan (#f3e5ab) in light mode to a dark
+        // olive (#5c5029) in dark mode (globals.css), but this button's
+        // text was hardcoded to the dark-brown light-mode color -- dark
+        // brown on dark olive has almost no contrast, so in dark mode (or
+        // after 9pm, when the site switches automatically) the tab itself
+        // was visible but the "Pro tip" text inside it basically wasn't.
+        // dark:text-manila-foreground swaps in a light tan that actually
+        // reads against the dark background.
+        className="font-caption block min-h-28 bg-manila py-4 pr-1 pl-2 text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28] dark:text-[#f3e5ab]/90 dark:hover:text-[#f3e5ab]"
         style={{ writingMode: "vertical-rl" }}
       >
         Pro tip
@@ -40,7 +49,7 @@ export function WorkFunNote() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 12, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-0 right-full mr-2 w-60 rotate-[-2deg] bg-manila p-3 text-[#241b16] shadow-lg sm:w-64"
+            className="absolute top-0 right-full mr-2 w-60 rotate-[-2deg] bg-manila p-3 text-[#241b16] shadow-lg sm:w-64 dark:text-[#f3e5ab]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
             <img
@@ -51,7 +60,7 @@ export function WorkFunNote() {
             <p className="font-signature mt-2 text-base italic">
               Gaslighting yourself is the way to survive long shifts.
             </p>
-            <p className="mt-2 text-[11px] leading-snug text-[#241b16]/75">
+            <p className="mt-2 text-[11px] leading-snug text-[#241b16]/75 dark:text-[#f3e5ab]/80">
               Having worked many eight-hour shifts, I&rsquo;ve learned a strategy to make time pass quicker.
               Midway through your shift, walk out of the building, the restaurant, or even the room. Wait a
               few seconds, then walk back in, gaslighting yourself that you just arrived and only have four
