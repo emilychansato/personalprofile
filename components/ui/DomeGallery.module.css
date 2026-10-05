@@ -202,6 +202,33 @@
   filter: var(--enlarge-filter, none);
 }
 
+/* Explicit close affordance on the opened image itself -- clicking
+   anywhere outside the image (the scrim) already closes it, but that was
+   the only way to exit; this gives a visible, discoverable alternative.
+   position/top/left/z-index are set inline in DomeGallery.tsx (fixed,
+   appended to document.body -- see closeBtnRef's comment there), so this
+   only carries the visual styling. */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(2px);
+  transition: background 150ms ease-out;
+}
+
+.closeButton:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
 .caption {
   position: absolute;
   left: 0;
