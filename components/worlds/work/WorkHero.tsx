@@ -7,6 +7,7 @@ import { useCountUp } from "@/hooks/useCountUp";
 import { useTilt } from "@/hooks/useTilt";
 import { ImageRain } from "@/components/ui/ImageRain";
 import { ShinyPill } from "@/components/ui/ShinyPill";
+import { WorkFunNote } from "@/components/worlds/work/WorkFunNote";
 import { cn } from "@/lib/utils";
 
 // Swapped from real CAD bills to a single USD $1 bill — the CAD palette
@@ -200,6 +201,8 @@ export function WorkHero({ world }: { world: World }) {
             <p className="font-signature mt-6 text-base text-foreground-subtle italic">
               Loving to travel also means having to love clocking in and out.
             </p>
+
+            <WorkFunNote />
           </div>
 
           <motion.div

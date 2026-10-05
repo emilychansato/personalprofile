@@ -8,17 +8,14 @@ import { cn } from "@/lib/utils";
 // written for Emily to edit, revise, or replace with her own specific
 // memories, same convention as KarateStory's paragraphs. Not asserted as
 // her verbatim voice yet.
+// The old "gaslighting yourself through a shift" directive moved out of
+// this serious-takeaways list entirely -- it reads as a much lighter,
+// jokier lesson than the other two, so it's now a small fun sticky note
+// in WorkHero instead (see WorkFunNote.tsx), higher up the page.
 const DIRECTIVES = [
   {
     id: "directive-01",
     label: "Directive_01",
-    title: "Gaslighting yourself is the way to survive long shifts.",
-    body: "Having worked many eight-hour shifts, I've learned a strategy to make time pass quicker. Midway through your shift, walk out of the building, the restaurant, or even the room. Wait a few seconds, then walk back in, gaslighting yourself that you just arrived and only have four hours left to go. Sounds crazy, but I'm telling you, it works.",
-    rotate: "-rotate-1",
-  },
-  {
-    id: "directive-02",
-    label: "Directive_02",
     // First-pass draft, grounded in the real detail already told in
     // WorkStory.tsx (Ancora's staff leaving in Aug 2023, and quitting soon
     // after since the people were what she valued most about being
@@ -28,8 +25,8 @@ const DIRECTIVES = [
     rotate: "rotate-1",
   },
   {
-    id: "directive-03",
-    label: "Directive_03",
+    id: "directive-02",
+    label: "Directive_02",
     title: "[ PLACEHOLDER: still figuring out what to write here ]",
     body: "[ PLACEHOLDER: still figuring out what to write here ]",
     rotate: "-rotate-2",
