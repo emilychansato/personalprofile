@@ -50,6 +50,7 @@ export function CreatingProjectCard({
           <InViewVideo
             src="/worlds/creating/homeroom.mp4"
             poster="/worlds/creating/homeroom-poster.jpg"
+            viewerControls
             className="h-full w-full object-cover"
           />
         </Media>

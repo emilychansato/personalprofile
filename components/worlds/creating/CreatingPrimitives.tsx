@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
@@ -51,8 +51,21 @@ export function VisitSiteButton({ href, label }: { href: string; label: string }
 // This waits until the video is actually in view, rewinds to 0, and only
 // then plays after a short beat, so the loop always starts from scratch
 // for whoever's looking at it.
-export function InViewVideo({ src, className, poster }: { src: string; className: string; poster?: string }) {
+export function InViewVideo({
+  src,
+  className,
+  poster,
+  viewerControls = false,
+}: {
+  src: string;
+  className: string;
+  poster?: string;
+  /** Adds 2x speed and full screen buttons over the video. */
+  viewerControls?: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [fast, setFast] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -120,7 +133,7 @@ export function InViewVideo({ src, className, poster }: { src: string; className
     };
   }, [src]);
 
-  return (
+  const video = (
     <video
       ref={videoRef}
       src={src}
@@ -140,6 +153,46 @@ export function InViewVideo({ src, className, poster }: { src: string; className
       controls={false}
       className={className}
     />
+  );
+
+  if (!viewerControls) return video;
+
+  // The whole frame goes full screen (so the speed button stays with it).
+  // iPhone Safari can only do that with the video itself.
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) return void document.exitFullscreen();
+    if (frameRef.current?.requestFullscreen) return void frameRef.current.requestFullscreen();
+    (videoRef.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null)?.webkitEnterFullscreen?.();
+  };
+
+  const toggleSpeed = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    const rate = fast ? 1 : 2;
+    // defaultPlaybackRate too, so a reload of the video keeps the choice.
+    el.defaultPlaybackRate = rate;
+    el.playbackRate = rate;
+    setFast(!fast);
+  };
+
+  const button =
+    "font-caption cursor-pointer bg-foreground/80 px-3 py-2 text-[10px] tracking-widest text-background uppercase hover:bg-foreground";
+
+  return (
+    <div
+      ref={frameRef}
+      className="relative h-full w-full [&:fullscreen]:bg-black [&:fullscreen_video]:h-full [&:fullscreen_video]:border-0 [&:fullscreen_video]:object-contain"
+    >
+      {video}
+      <div className="absolute right-2 bottom-2 flex gap-2">
+        <button type="button" onClick={toggleSpeed} aria-pressed={fast} className={button}>
+          {fast ? "Normal speed" : "2× speed"}
+        </button>
+        <button type="button" onClick={toggleFullscreen} className={button}>
+          Full screen
+        </button>
+      </div>
+    </div>
   );
 }
 
