@@ -56,8 +56,16 @@ export function CreatingProjectCard({
 
         <p className="mt-6 text-lg leading-relaxed text-foreground">
           One page for school, deadlines, email drafts, languages and news, built around my own week, on
-          laptop and phone. My friends can make their own and change the languages, news topics, colours and
+          laptop and phone. Others can make their own and change the languages, news topics, colours and
           mascot.
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
+          <ReadFullCaseButton href="/worlds/creating/homeroom" />
+          <VisitSiteButton href="https://homeroom-friends.vercel.app" label="Visit Homeroom" />
+        </div>
+        <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
+          Making an account needs an invite code
         </p>
       </>
     );
@@ -183,10 +191,10 @@ export function CreatingProjectCard({
 
   return (
     <>
-      <FolderTab label="P-04: Karate Log" rotate="-rotate-1" />
+      <FolderTab label="P-04: KarateOS" rotate="-rotate-1" />
       <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
         <div>
-          <h3 className="font-serif text-2xl text-foreground">Karate Log</h3>
+          <h3 className="font-serif text-2xl text-foreground">KarateOS</h3>
           <div className="mt-2 h-1 w-14 bg-primary" />
           <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
         </div>
@@ -209,7 +217,7 @@ export function CreatingProjectCard({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
         <ReadFullCaseButton href="/worlds/creating/karate-log" />
-        <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
+        <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit KarateOS" />
       </div>
       <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
         Deployed, still actively edited
