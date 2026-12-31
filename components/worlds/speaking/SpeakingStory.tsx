@@ -4,7 +4,6 @@ import { useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
-import { useTilt } from "@/hooks/useTilt";
 import { cn } from "@/lib/utils";
 
 const IMG = {
@@ -43,28 +42,6 @@ function ParallaxImage({
   );
 }
 
-// Cursor-reactive 3D tilt on the closing portrait specifically -- reusing
-// the same useTilt hook ArchivalFragments.tsx's corkboard cards and
-// WorkHero.tsx's identity panel already use, rather than inventing a new
-// mechanic. Picked for this one photo (not any of the other seven) because
-// the existing code comment above Beat 4 already treats this as the
-// essay's intentional "landing" image, the one thing it's meant to end
-// on -- tilt gives that specific moment some life instead of it just
-// fading in like every other photo on the page.
-function TiltablePortrait({ children }: { children: React.ReactNode }) {
-  const { ref, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(8);
-  return (
-    <motion.div
-      ref={ref}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
-      style={{ rotateX, rotateY, transformPerspective: 800 }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 // First-draft reflective copy, grounded only in confirmed facts (JABC Oratory
 // Award, Prosper Vancouver finalist, the karate discipline throughline
 // already established elsewhere on the site). Written for Emily to rewrite
@@ -82,7 +59,7 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
       {/* Beat 1 — opening hero: full-bleed, then a smaller layered caption on
           the lower edge. The scale first — a wide view of the ballroom
           before zooming into the stage in the beats that follow. */}
-      <section className="relative pt-4 pb-24 sm:pt-8 sm:pb-32">
+      <section className="relative pt-4 sm:pt-8">
         <Reveal y={0} className="w-full">
           {/* Was aspect-[4/5] on mobile -- a portrait box forcing object-cover
               to crop the sides off a wide room shot, same issue fixed on
@@ -128,7 +105,7 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
           smaller photo tucked over its corner. Follows straight from Beat 1's
           empty-room scale shot with the same room now showing exactly how
           big the stage/screens were relative to one person standing on it. */}
-      <div className="relative mx-auto mt-24 max-w-4xl px-6 sm:mt-32 sm:px-8">
+      <div className="relative mx-auto mt-10 max-w-4xl px-6 sm:mt-12 sm:px-8">
         <Reveal delay={0.05} y={0}>
           <div className="aspect-[16/10] w-full overflow-hidden sm:aspect-[16/8]">
             <ParallaxImage src={IMG.galaWide} alt="On stage at the BC Business Laureates Hall of Fame, both jumbotron screens live behind" range={20} />
@@ -197,90 +174,35 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
 
       {children}
 
-      {/* Beat 3 — in the moment: two small, equal-weight photos side by
-          side, neither one dominating. Emily didn't like either version of
-          the big-plus-overlapping-polaroid pairing, so this drops the
-          asymmetry entirely instead of picking one of the two options. */}
-      <div className="mx-auto mt-24 max-w-2xl px-6 sm:mt-32 sm:px-8">
-        {/* Was an even 2-up grid -- the right photo (candid profile) is now
-            the smaller supporting one per feedback, so this uses an
-            unequal grid + bottom alignment instead of two same-size
-            columns. */}
-        <div className="grid grid-cols-[1.4fr_1fr] items-end gap-6 sm:gap-8">
+      {/* The night in four small, equal frames: one row on wider screens,
+          two by two on phones. */}
+      <div className="mx-auto mt-16 max-w-3xl px-6 pb-8 sm:mt-20 sm:px-8">
+        <div className="grid grid-cols-2 items-start gap-4 sm:grid-cols-4">
           <Reveal delay={0.05} y={0}>
             <div className="polaroid-frame -rotate-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img
-                src={IMG.teamStage}
-                alt="On stage with the team, the Hall of Fame title card behind"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover"
-              />
+              <img src={IMG.teamStage} alt="On stage with the team, the Hall of Fame title card behind" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             </div>
           </Reveal>
-          <Reveal delay={0.15} y={0}>
+          <Reveal delay={0.12} y={0}>
+            <div className="polaroid-frame rotate-1">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img src={IMG.candidProfile} alt="Mid-sentence, profile, teammates soft-focus behind" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover object-left" />
+            </div>
+          </Reveal>
+          <Reveal delay={0.19} y={0}>
+            <div className="polaroid-frame -rotate-1">
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
+              <img src={IMG.redCarpetPortrait} alt="Red carpet, holding flowers, a quiet moment" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
+            </div>
+          </Reveal>
+          <Reveal delay={0.26} y={0}>
             <div className="polaroid-frame rotate-2">
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img
-                src={IMG.candidProfile}
-                alt="Mid-sentence, profile, teammates soft-focus behind"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[4/5] w-full object-cover object-left"
-              />
+              <img src={IMG.laureatesPortrait} alt="In front of the Leadership, Legacy, Integrity, Vision wall" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
             </div>
           </Reveal>
         </div>
-      </div>
-
-      {/* Beat 4 — quiet close: a single red-carpet frame (the flowers-candid
-          pair photo that used to sit beside it is gone per feedback), then
-          one larger closing frame by itself (the Leadership/Legacy/
-          Integrity/Vision wall portrait) -- vogue-critic flagged the old
-          three-up grid for ending the essay on whichever photo happened to
-          be third rather than its strongest. The wall portrait reads as the
-          most "official," awarded moment of the set, so it gets to be the
-          one thing the essay actually lands on, full width, not sharing
-          space. */}
-      <div className="mx-auto mt-32 max-w-3xl px-6 sm:mt-44 sm:px-8">
-        <Reveal y={0}>
-          <div className="h-px w-16 bg-border-strong" />
-        </Reveal>
-      </div>
-
-      <div className="relative mx-auto mt-16 flex max-w-2xl justify-center px-6 sm:mt-20 sm:px-8">
-        <Reveal delay={0.05} y={20} className="w-48 sm:w-56">
-          <div className="polaroid-frame rotate-[-3deg]">
-            {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-            <img src={IMG.redCarpetPortrait} alt="Red carpet, holding flowers, a quiet moment" loading="lazy" decoding="async" className="aspect-[3/4] w-full object-cover" />
-          </div>
-        </Reveal>
-      </div>
-
-      <div className="relative mx-auto mt-16 max-w-2xl px-6 pb-8 sm:mt-24 sm:px-8">
-        <Reveal delay={0.1} y={24}>
-          <TiltablePortrait>
-            {/* Was aspect-[4/3] (landscape) on a portrait-orientation photo
-                (a full-body shot in front of a tall sign), so the crop cut
-                off either the signage above or her feet below. Switched to
-                aspect-[3/4] and capped the width so it doesn't just get
-                taller at the old full-bleed container width. */}
-            <div className="polaroid-frame mx-auto w-full max-w-sm rotate-2 cursor-grab">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img
-                src={IMG.laureatesPortrait}
-                alt="In front of the Leadership, Legacy, Integrity, Vision wall"
-                loading="lazy"
-                decoding="async"
-                className="aspect-[3/4] w-full object-cover"
-              />
-            </div>
-          </TiltablePortrait>
-          <p className="font-caption mt-4 text-center text-[10px] text-foreground-subtle uppercase">
-            Leadership. Legacy. Integrity. Vision.
-          </p>
-        </Reveal>
       </div>
     </div>
   );

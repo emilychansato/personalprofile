@@ -19,7 +19,6 @@ export const karateStats: KarateStat[] = [
         competition: "Canadian National Championships",
         location: "St. John's, Newfoundland and Labrador",
         result: "Gold Medal",
-        photo: placeholder("national-2022"),
         reflection: "2022 marked my first national title and the beginning of my time representing Canada.",
       },
       {
@@ -27,14 +26,12 @@ export const karateStats: KarateStat[] = [
         competition: "Canadian National Championships",
         location: "Richmond, British Columbia",
         result: "Gold Medal",
-        photo: placeholder("national-2025"),
       },
       {
         year: 2026,
         competition: "Canadian National Championships",
         location: "Edmonton, Alberta",
         result: "Gold Medal",
-        photo: placeholder("national-2026"),
       },
     ],
   },

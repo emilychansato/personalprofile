@@ -8,6 +8,10 @@ import { Contact } from "@/components/sections/Contact";
 import { VisitorMap } from "@/components/sections/VisitorMap";
 import { listPhotoFiles, photoHref } from "@/lib/photos";
 
+// The visitor map is stored, not deleted: set this to true to bring it back.
+// Its component, API routes and saved pins are all left as they were.
+const SHOW_VISITOR_MAP = false;
+
 // Evenly spaced indices across the archive rather than the first N, so the
 // hover trail isn't just whatever sorts first alphabetically.
 function sampleEvenly<T>(items: T[], count: number): T[] {
@@ -30,7 +34,7 @@ export default function Home() {
       <ArchivalFragments />
       <WeeklyDispatch />
       <Contact />
-      <VisitorMap />
+      {SHOW_VISITOR_MAP && <VisitorMap />}
     </>
   );
 }

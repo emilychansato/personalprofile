@@ -4,6 +4,7 @@ import { motion, useTransform, useScroll } from "framer-motion";
 import { Download, Mail, ArrowDownCircle } from "lucide-react";
 import dynamic from "next/dynamic";
 import { useRef } from "react";
+import { preload } from "react-dom";
 import { profile } from "@/data/profile";
 import { MagnetizeButton } from "@/components/ui/MagnetizeButton";
 import DecryptedText from "@/components/ui/DecryptedText";
@@ -12,12 +13,23 @@ import { IdentityCard } from "@/components/sections/HeroIdentityPanel";
 // The lanyard scene is WebGL + a physics engine — keep it out of the initial
 // bundle and never render it server-side. `IdentityCard` (the static "EC"
 // panel) covers the gap while the chunk itself is still downloading.
-const HeroIdentityPanel = dynamic(() => import("@/components/sections/HeroIdentityPanel"), {
+// Start fetching the chunk as soon as this file runs, not when the hero mounts.
+const loadIdentityPanel = () => import("@/components/sections/HeroIdentityPanel");
+if (typeof window !== "undefined") void loadIdentityPanel();
+
+const HeroIdentityPanel = dynamic(loadIdentityPanel, {
   ssr: false,
   loading: () => <IdentityCard />,
 });
 
 export function Hero() {
+  // The lanyard's files are requested with the page itself, side by side,
+  // instead of one after another once the 3D scene has started.
+  preload("/lanyard/card.glb", { as: "fetch", crossOrigin: "anonymous" });
+  for (const src of ["/lanyard/card-base.webp", "/lanyard/profile-front.jpg", "/lanyard/lanyard.png"]) {
+    preload(src, { as: "image", crossOrigin: "anonymous" });
+  }
+
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
