@@ -20,7 +20,7 @@ export function Experience() {
         </Reveal>
         <Reveal delay={0.05}>
           <p className="mt-3 max-w-md text-lg text-foreground sm:text-xl">
-            Over 1,400 hours of paid work across three roles, alongside karate and school.
+            Over 1,500 hours of paid work across three roles, alongside karate and school.
           </p>
         </Reveal>
 

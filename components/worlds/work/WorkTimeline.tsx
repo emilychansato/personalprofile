@@ -89,77 +89,45 @@ function RoleCard({ role }: { role: (typeof PAID_ROLES)[number] }) {
   );
 }
 
-// An original character design (round ears, muzzle, tail) -- not modeled
-// on any existing copyrighted character. Two poses: standing (landed) and
-// tucked into a ball (mid-air), the second one rendered inside a wrapper
-// that spins the whole character a full rotation, so a hop between panels
-// reads as an actual tuck-and-flip instead of just limbs waving.
+// A shaggy orange plush orangutan, a nod to Punch the monkey's comfort toy.
+// Our own drawing. Arms hang long when landed and hug in when mid-flip.
+const FUR = "#d9722b";
+const FUR_DARK = "#a94f17";
+const FACE = "#f0c49a";
+const INK = "#3b1f10";
+
 function TimelineBuddy({ jumping }: { jumping: boolean }) {
+  const limb = { fill: "none", strokeLinecap: "round" as const };
   return (
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden>
-      {jumping ? (
-        <>
-          {/* tail, wrapped tight around the tucked body */}
-          <path d="M24 22 Q30 21 27 15 Q25 12 21 14" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" fill="none" />
-          {/* legs, tucked under */}
-          <path d="M14 24 Q12 29 17 30" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          <path d="M22 24 Q24 29 19 30" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          {/* body, curled into a ball */}
-          <circle cx="18" cy="20" r="7" className="fill-primary" />
-          {/* arms, wrapped around knees */}
-          <path d="M12 18 Q10 24 16 25" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          <path d="M24 18 Q26 24 20 25" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          {/* ears */}
-          <circle cx="11.5" cy="10" r="3.6" className="fill-primary" />
-          <circle cx="24.5" cy="10" r="3.6" className="fill-primary" />
-          <circle cx="11.5" cy="10" r="1.6" className="fill-background-alt" />
-          <circle cx="24.5" cy="10" r="1.6" className="fill-background-alt" />
-          {/* head, chin tucked toward knees */}
-          <circle cx="18" cy="12.5" r="7" className="fill-primary" />
-          <ellipse cx="18" cy="15" rx="4.2" ry="3.2" className="fill-background-alt" />
-          <circle cx="15.8" cy="11.6" r="0.9" className="fill-background-alt" />
-          <circle cx="20.2" cy="11.6" r="0.9" className="fill-background-alt" />
-          <circle cx="16.8" cy="15.2" r="0.6" fill="var(--primary)" />
-          <circle cx="19.2" cy="15.2" r="0.6" fill="var(--primary)" />
-        </>
-      ) : (
-        <>
-          {/* tail, curls behind the body */}
-          <path d="M23 25 Q29 27 28 21 Q27 16 22 17" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" fill="none" />
-          {/* legs */}
-          <path d="M15 26 L12 33" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M21 26 L23 33" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-          {/* body */}
-          <ellipse cx="18" cy="21" rx="6.5" ry="7" className="fill-primary" />
-          {/* arms */}
-          <path d="M12 20 L7 24" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-          <path d="M24 20 L29 24" stroke="var(--primary)" strokeWidth="2.5" strokeLinecap="round" />
-          {/* ears */}
-          <circle cx="10.5" cy="9" r="4" className="fill-primary" />
-          <circle cx="25.5" cy="9" r="4" className="fill-primary" />
-          <circle cx="10.5" cy="9" r="1.8" className="fill-background-alt" />
-          <circle cx="25.5" cy="9" r="1.8" className="fill-background-alt" />
-          {/* head */}
-          <circle cx="18" cy="11" r="7.5" className="fill-primary" />
-          {/* muzzle */}
-          <ellipse cx="18" cy="13.5" rx="4.5" ry="3.5" className="fill-background-alt" />
-          <circle cx="15.6" cy="10.3" r="1" className="fill-background-alt" />
-          <circle cx="20.4" cy="10.3" r="1" className="fill-background-alt" />
-          <circle cx="16.7" cy="13.8" r="0.7" fill="var(--primary)" />
-          <circle cx="19.3" cy="13.8" r="0.7" fill="var(--primary)" />
-          <path d="M17 15.3 Q18 16 19 15.3" stroke="var(--primary)" strokeWidth="0.8" strokeLinecap="round" fill="none" />
-        </>
-      )}
+    <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden>
+      {/* legs */}
+      <path d={jumping ? "M21 38 Q15 44 23 45" : "M21 38 Q18 45 13 45"} stroke={FUR_DARK} strokeWidth="6" {...limb} />
+      <path d={jumping ? "M31 38 Q37 44 29 45" : "M31 38 Q34 45 39 45"} stroke={FUR_DARK} strokeWidth="6" {...limb} />
+      {/* body and tummy */}
+      <ellipse cx="26" cy="32" rx="10" ry="11" fill={FUR} />
+      <ellipse cx="26" cy="34" rx="5.5" ry="6.5" fill={FUR_DARK} />
+      {/* long arms */}
+      <path d={jumping ? "M18 27 Q10 37 28 35" : "M18 27 Q5 30 6 44"} stroke={FUR} strokeWidth="6" {...limb} />
+      <path d={jumping ? "M34 27 Q42 37 24 35" : "M34 27 Q47 30 46 44"} stroke={FUR} strokeWidth="6" {...limb} />
+      {/* ears, head and tuft */}
+      <circle cx="13.5" cy="17" r="3.5" fill={FACE} />
+      <circle cx="38.5" cy="17" r="3.5" fill={FACE} />
+      <circle cx="26" cy="17" r="12.5" fill={FUR} />
+      <path d="M23 6 Q24 1 27 5 Q29 1 31 7" stroke={FUR} strokeWidth="2.5" {...limb} />
+      {/* face */}
+      <circle cx="22.5" cy="15.5" r="5" fill={FACE} />
+      <circle cx="29.5" cy="15.5" r="5" fill={FACE} />
+      <ellipse cx="26" cy="21.5" rx="7.5" ry="5.5" fill={FACE} />
+      <circle cx="22.8" cy="15.5" r="1.5" fill={INK} />
+      <circle cx="29.2" cy="15.5" r="1.5" fill={INK} />
+      <circle cx="24.8" cy="20" r="0.7" fill={INK} />
+      <circle cx="27.2" cy="20" r="0.7" fill={INK} />
+      <path d="M23 23 Q26 25 29 23" stroke={INK} strokeWidth="1" {...limb} />
     </svg>
   );
 }
 
-// A placeholder character (a minimal line-art figure, swap for a real
-// illustration whenever one exists) that rides the same rail as the dots.
-// Legs splay out mid-jump and tuck in when landed -- a cheap but effective
-// "hop" read using only two poses, no sprite sheet needed.
-//
-// Its vertical position is driven by the same scrollYProgress that scales
+// The buddy rides the same rail as the dots. Its vertical position is driven by the same scrollYProgress that scales
 // the rail below, but through a *stepped* transform instead of a
 // continuous one -- input breakpoints hold flat around each dot's position
 // and only move during a short window between them, so it reads as landing

@@ -77,7 +77,11 @@ export function WorldHero({ world }: { world: World }) {
             animate={isDraft ? { opacity: 1, y: 0 } : { opacity: 1, y: 0, rotateX: 0 }}
             transition={{ duration: isDraft ? 0.6 : 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             style={isDraft ? undefined : { transformOrigin: "bottom", transformPerspective: 800 }}
-            className="font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:text-[5.5rem]"
+            className={
+              isDraft
+                ? "font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:text-[5.5rem]"
+                : "font-serif mt-8 text-3xl leading-[0.95] font-semibold text-foreground sm:text-5xl lg:text-6xl"
+            }
           >
             {world.title}
             {world.subtitle && world.status === "published" && (
