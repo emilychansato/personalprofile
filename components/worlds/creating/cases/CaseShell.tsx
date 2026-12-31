@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Cyclic order matching the file numbering (P-01/P-02/P-03) -- each case
+// Cyclic order matching the file numbering (P-02/P-03/P-04; P-01 has no case page) -- each case
 // links forward to the next one in the drawer, wrapping back to FirstDay
 // after Karate Log.
 const CASE_ORDER: { slug: string; title: string }[] = [
