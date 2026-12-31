@@ -30,9 +30,6 @@ export function WorkStory() {
         <Reveal>
           <span className="font-caption text-[11px] text-primary">How It Started</span>
         </Reveal>
-        <Reveal delay={0.05}>
-          <h2 className="font-serif mt-3 text-3xl text-foreground italic sm:text-4xl">The long way to Hollyburn.</h2>
-        </Reveal>
 
         <div className="mt-10 space-y-5 text-base leading-relaxed text-foreground-muted">
           {PARAGRAPHS.map((paragraph, index) => (
