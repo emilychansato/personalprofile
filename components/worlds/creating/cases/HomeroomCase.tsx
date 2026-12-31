@@ -24,7 +24,7 @@ export function HomeroomCase() {
       </p>
 
       <p className={text}>
-        Then I made a version other people can use. They sign up, sync their own classes and documents,
+        Then I made a version other people can use. They sign up, upload their own documents,
         and choose their languages, news topics, colours and mascot.
       </p>
 
