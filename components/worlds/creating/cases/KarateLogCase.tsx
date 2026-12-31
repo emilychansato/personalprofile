@@ -4,7 +4,7 @@ import { KarateIndexTabs } from "@/components/worlds/creating/cases/KarateIndexT
 
 export function KarateLogCase() {
   return (
-    <CaseShell fileId="P-04" title="Karate Log" subtitle="Personal project, a web app" status="In beta" slug="karate-log">
+    <CaseShell fileId="P-04" title="KarateOS" subtitle="Personal project, a web app" status="In beta" slug="karate-log">
       <InViewVideo
         src="/worlds/creating/karatetraininglog.mp4"
         className="mx-auto aspect-[496/886] max-h-[640px] w-full max-w-sm border border-border-subtle object-cover"
@@ -22,7 +22,7 @@ export function KarateLogCase() {
       </p>
 
       <p className="text-base leading-relaxed text-foreground-muted">
-        Karate Log brings training sessions, competition results, and the mental side of training into one
+        KarateOS brings training sessions, competition results, and the mental side of training into one
         place. It runs on five main tabs:
       </p>
 
@@ -53,7 +53,7 @@ export function KarateLogCase() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
         <span className="font-caption text-[10px] text-foreground-subtle">Deployed, still actively edited</span>
-        <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit the log" />
+        <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit KarateOS" />
       </div>
     </CaseShell>
   );
