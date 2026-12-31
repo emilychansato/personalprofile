@@ -9,6 +9,7 @@ export function HomeroomCase() {
       <InViewVideo
         src="/worlds/creating/homeroom.mp4"
         poster="/worlds/creating/homeroom-poster.jpg"
+        viewerControls
         className="aspect-video w-full border border-border-subtle object-cover"
       />
 
