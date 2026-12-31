@@ -39,7 +39,7 @@ const DEFAULT_LANYARD_PNG = "/lanyard/lanyard.png";
 // to a real static file and loaded the same proven way as lanyard.png/
 // profile-front.jpg below, which never hit this failure mode, instead of
 // working around a race inside a third-party loader.
-const DEFAULT_CARD_BASE_PNG = "/lanyard/card-base.png";
+const DEFAULT_CARD_BASE_PNG = "/lanyard/card-base.webp";
 
 // 1x1 transparent pixel — lets useTexture be called unconditionally when a
 // front/back image isn't supplied.
