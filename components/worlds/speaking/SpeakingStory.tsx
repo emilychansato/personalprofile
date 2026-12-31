@@ -5,7 +5,6 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/public/animations/Reveal";
 import { useTilt } from "@/hooks/useTilt";
-import { SpeechExcerpt } from "@/components/worlds/speaking/SpeechExcerpt";
 import { cn } from "@/lib/utils";
 
 const IMG = {
@@ -98,19 +97,10 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
               range={22}
               className="scale-100 object-contain sm:scale-110 sm:object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
           </div>
         </Reveal>
 
-        {/* -mt-24 was tuned for the old tall aspect-[4/5] mobile frame, where
-            pulling the caption up 96px still only reached the image's own
-            bottom gradient fade. Now that mobile uses a much shorter
-            aspect-[4/3] frame, that same overlap pulled the text up into
-            the middle of the photo instead, making it unreadable against
-            the busy background. Mobile now sits just below the frame
-            instead of overlapping it; sm+ (still the tall widescreen crop)
-            keeps the original overlap effect untouched. */}
-        <div className="relative z-10 mx-auto mt-4 max-w-4xl px-6 sm:-mt-32 sm:px-8">
+        <div className="relative z-10 mx-auto mt-4 max-w-4xl px-6 sm:mt-8 sm:px-8">
           <Reveal delay={0.22}>
             <p className="font-caption mt-6 text-xs tracking-widest text-foreground-subtle uppercase">
               JABC Oratory &amp; Presentation Skills Award, BLBC Hall of Fame Gala
@@ -290,12 +280,6 @@ export function SpeakingStory({ children }: { children?: React.ReactNode }) {
           <p className="font-caption mt-4 text-center text-[10px] text-foreground-subtle uppercase">
             Leadership. Legacy. Integrity. Vision.
           </p>
-        </Reveal>
-      </div>
-
-      <div className="mt-20 sm:mt-28">
-        <Reveal delay={0.1} y={16}>
-          <SpeechExcerpt />
         </Reveal>
       </div>
     </div>

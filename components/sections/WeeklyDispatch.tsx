@@ -18,7 +18,7 @@ export function WeeklyDispatch() {
       <div className="mx-auto max-w-3xl px-6 sm:px-8">
         <Reveal>
           <div className="flex items-center gap-6">
-            <h2 className="font-caption text-xs tracking-[0.4em] text-foreground-muted uppercase">Weekly Dispatch</h2>
+            <h2 className="font-caption text-xs tracking-[0.4em] text-foreground-muted uppercase">Random Highlights</h2>
             <span className="h-px flex-grow bg-border-subtle" />
             <span className="font-caption text-[10px] text-foreground-subtle opacity-60">Vol_01 // Issue_42</span>
           </div>
@@ -52,7 +52,7 @@ export function WeeklyDispatch() {
                 Specimen label: 042
               </h3>
               <p className="font-mono mt-3 text-sm text-foreground italic">
-                &ldquo;Buying four watermelon, $6.99 each!&rdquo;
+                &ldquo;Four watermelon, $6.99 each!&rdquo;
               </p>
               <div className="font-caption mt-3 flex items-center gap-3 border-t border-primary/10 pt-3 text-[9px] text-foreground-subtle uppercase">
                 <span>2026.07.25</span>
@@ -62,13 +62,6 @@ export function WeeklyDispatch() {
             </div>
           </Reveal>
         </div>
-
-        <Reveal delay={0.18}>
-          <p className="mt-10 max-w-md border-l-2 border-border-strong pl-4 text-sm leading-relaxed text-foreground-muted italic">
-            A recurring log of visual discoveries and structural observations from the ongoing digitization of the
-            Chan-Sato archives.
-          </p>
-        </Reveal>
       </div>
       </Reveal>
     </section>

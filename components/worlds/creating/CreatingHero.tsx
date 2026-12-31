@@ -84,15 +84,6 @@ export function CreatingHero({ world }: { world: World }) {
           {world.title}
         </motion.h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.25 }}
-          className="mt-8 max-w-md text-base leading-relaxed text-foreground-muted"
-        >
-          Three files, three real things built. Open one below.
-        </motion.p>
-
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

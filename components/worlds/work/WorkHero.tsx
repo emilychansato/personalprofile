@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import { useRef } from "react";
 import type { World } from "@/types";
 import { useCountUp } from "@/hooks/useCountUp";
-import { useTilt } from "@/hooks/useTilt";
 import { ImageRain } from "@/components/ui/ImageRain";
 import { ShinyPill } from "@/components/ui/ShinyPill";
 import { WorkFunNote } from "@/components/worlds/work/WorkFunNote";
@@ -29,12 +28,12 @@ const MONEY_IMAGES = ["/animations/money/new money.jpg"];
 // consultancy," "12+ clients," "450 sessions," "2,140 hours logged,"
 // "98.2% efficiency") is all invented and doesn't match her real jobs, so
 // none of it carries over — only real, confirmed numbers are used here
-// (1,400+ hours, ~$30K earned, age 13 — all her own words, not derived).
+// (1,500+ hours, ~$30K earned, age 13 — all her own words, not derived).
 // "Years of shifts" was dropped from this trio — it's the least striking
 // of the four real numbers on file, so the panel leads with the three
 // that actually land.
 const HERO_STATS = [
-  { id: "hours", label: "Paid Hours Logged", value: 1400, prefix: "", suffix: "+" },
+  { id: "hours", label: "Paid Hours Logged", value: 1500, prefix: "", suffix: "+" },
   { id: "earned", label: "Earned Since", value: 30, prefix: "$", suffix: "K+" },
   { id: "age", label: "Starting Age", value: 13, prefix: "", suffix: "" },
 ];
@@ -124,7 +123,6 @@ function StatTile({ stat, index }: { stat: (typeof HERO_STATS)[number]; index: n
 }
 
 export function WorkHero({ world }: { world: World }) {
-  const { ref: tiltRef, rotateX, rotateY, handlePointerMove, handlePointerLeave } = useTilt(5);
   const sectionRef = useRef<HTMLElement>(null);
 
   return (
@@ -150,7 +148,7 @@ export function WorkHero({ world }: { world: World }) {
       <div className="relative mx-auto max-w-6xl px-6 sm:px-8">
         <WorkFunNote />
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
-          <div className="lg:w-2/3">
+          <div className="w-full">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -204,30 +202,6 @@ export function WorkHero({ world }: { world: World }) {
             </p>
           </div>
 
-          <motion.div
-            ref={tiltRef}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-            initial={{ opacity: 0, scale: 0.94, rotate: 2 }}
-            animate={{ opacity: 1, scale: 1, rotate: 2 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            style={{ rotateX, rotateY, transformPerspective: 900 }}
-            className="relative z-10 w-full max-w-[230px] shrink-0 border-l-8 border-primary bg-background-alt p-5 shadow-premium-lg lg:w-1/5"
-          >
-            <span className="font-caption block text-[10px] text-primary uppercase">Physical Copy 01</span>
-            <div className="relative mt-3 aspect-square w-full overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
-              <img
-                src="/worlds/work/IMG_3180.jpg"
-                alt="In chef whites at Ancora Ambleside, August 2022"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <p className="font-signature mt-4 text-lg text-foreground">We all gotta start somewhere.</p>
-            <p className="font-caption mt-1 text-[9px] text-foreground-subtle uppercase">August 2022</p>
-          </motion.div>
         </div>
       </div>
     </section>

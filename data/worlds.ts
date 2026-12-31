@@ -33,7 +33,7 @@ export const worlds: World[] = [
     title: "The Workplace",
     subtitle: "The Shift",
     status: "published",
-    summary: "First job at 13 (dishwasher). 1400+ paid hours and nearly $30k earned since.",
+    summary: "First job at 13 (dishwasher). 1500+ paid hours and nearly $30k earned since.",
   },
   {
     slug: "creating",
@@ -128,8 +128,7 @@ export const worlds: World[] = [
     number: "04",
     label: "Speaking",
     kicker: "Resonance",
-    title: "04 Speaking:",
-    subtitle: "The Stage",
+    title: "04 Speaking",
     status: "published",
     summary: "One year ago today, if you told me I'd speak in front of 1000+ business leaders, I'd say you were lying.",
     video: {
