@@ -28,18 +28,6 @@ export function HomeroomCase() {
         and choose their languages, news topics, colours and mascot.
       </p>
 
-      <p className={text}>
-        I built it with Claude. I decided what it should do and how it should look, tested it, and kept
-        sending back what did not work.
-      </p>
-
-      <p className={text}>
-        One bug: I added two purchases and they disappeared. Saves were failing because of how the file
-        storage labelled each version of my data. Removing that extra label from the check fixed it.
-      </p>
-
-      <p className={text}>It runs on Vercel, with serverless functions and private file storage.</p>
-
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
         <span className="font-caption text-[10px] text-foreground-subtle">
           Making an account needs an invite code
