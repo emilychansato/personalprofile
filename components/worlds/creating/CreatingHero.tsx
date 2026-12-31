@@ -16,9 +16,10 @@ import { CreatingProjectCard, type CreatingProjectSlug } from "@/components/worl
 // not a second summary of it. CreatingProjectCard is shared between both
 // places for exactly that reason: one card, two locations.
 const CATALOG: { fileId: string; slug: CreatingProjectSlug; name: string; status: string }[] = [
-  { fileId: "P-01", slug: "firstday", name: "FirstDay", status: "Live" },
-  { fileId: "P-02", slug: "mind-over-media", name: "Mind Over Media", status: "Completed" },
-  { fileId: "P-03", slug: "karate-log", name: "Karate Log", status: "In beta" },
+  { fileId: "P-01", slug: "homeroom", name: "Homeroom", status: "Live" },
+  { fileId: "P-02", slug: "firstday", name: "FirstDay", status: "Live" },
+  { fileId: "P-03", slug: "mind-over-media", name: "Mind Over Media", status: "Completed" },
+  { fileId: "P-04", slug: "karate-log", name: "Karate Log", status: "In beta" },
 ];
 
 export function CreatingHero({ world }: { world: World }) {
@@ -28,7 +29,7 @@ export function CreatingHero({ world }: { world: World }) {
   // a wall of blank space. Defaulting the flagship "Live" project open
   // means the first viewport a visitor actually sees already has a real
   // card in it, not just labels waiting to be interacted with.
-  const [active, setActive] = useState<CreatingProjectSlug | null>("firstday");
+  const [active, setActive] = useState<CreatingProjectSlug | null>("homeroom");
   // Clicking a row lower in the list (e.g. Karate Log, the third/last one)
   // while a taller card further up is open collapses that card and expands
   // this one below it, in place, with no scroll adjustment -- the viewport

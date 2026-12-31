@@ -1,7 +1,7 @@
 import { VisitSiteButton, InViewVideo, FolderTab, ScrollRevealMedia } from "@/components/worlds/creating/CreatingPrimitives";
 import { ReadFullCaseButton } from "@/components/worlds/creating/ReadFullCaseButton";
 
-export type CreatingProjectSlug = "firstday" | "mind-over-media" | "karate-log";
+export type CreatingProjectSlug = "homeroom" | "firstday" | "mind-over-media" | "karate-log";
 
 // The exact card content CreatingArchive's scroll-stack already shows,
 // pulled out so CreatingHero's hover/click preview can show the identical
@@ -33,10 +33,40 @@ export function CreatingProjectCard({
   slug: CreatingProjectSlug;
   variant?: "archive" | "preview";
 }) {
+  if (slug === "homeroom") {
+    return (
+      <>
+        <FolderTab label="P-01: Homeroom" rotate="-rotate-1" />
+        <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
+          <div>
+            <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Homeroom</h3>
+            <div className="mt-2 h-1 w-14 bg-primary" />
+            <p className="font-caption mt-2 text-[10px] text-foreground-subtle">Personal project, a web app</p>
+          </div>
+          <span className="font-caption text-[10px] text-primary">Live</span>
+        </div>
+
+        <Media variant={variant} className="mt-6 aspect-video w-full border border-border-subtle">
+          <InViewVideo
+            src="/worlds/creating/homeroom.mp4"
+            poster="/worlds/creating/homeroom-poster.jpg"
+            className="h-full w-full object-cover"
+          />
+        </Media>
+
+        <p className="mt-6 text-lg leading-relaxed text-foreground">
+          One page for school, deadlines, email drafts, languages and news, built around my own week, on
+          laptop and phone. My friends can make their own and change the languages, news topics, colours and
+          mascot.
+        </p>
+      </>
+    );
+  }
+
   if (slug === "firstday") {
     return (
       <>
-        <FolderTab label="P-01: FirstDay" rotate="rotate-1" />
+        <FolderTab label="P-02: FirstDay" rotate="rotate-1" />
         <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
@@ -95,7 +125,7 @@ export function CreatingProjectCard({
   if (slug === "mind-over-media") {
     return (
       <>
-        <FolderTab label="P-02: Mind Over Media" rotate="-rotate-1" />
+        <FolderTab label="P-03: Mind Over Media" rotate="-rotate-1" />
         <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
@@ -153,7 +183,7 @@ export function CreatingProjectCard({
 
   return (
     <>
-      <FolderTab label="P-03: Karate Log" rotate="-rotate-1" />
+      <FolderTab label="P-04: Karate Log" rotate="-rotate-1" />
       <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
         <div>
           <h3 className="font-serif text-2xl text-foreground">Karate Log</h3>
