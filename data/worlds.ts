@@ -56,13 +56,6 @@ export const worlds: World[] = [
     // The old "Short Version, For Now" story stub is gone — the archive
     // cards (CreatingArchive) now carry real, confirmed narrative for all
     // three projects, so the self-aware placeholder is redundant.
-    takeaways: {
-      heading: "Takeaways",
-      points: [
-        "If you want to make something, just start. KarateOS went from a random idea to a working web app in one Saturday morning.",
-        "It's a lot easier to build when you actually care about what you're making. When you're genuinely interested in it, the process becomes way more fun, and you just want to keep making it better.",
-      ],
-    },
   },
   {
     slug: "karate",
