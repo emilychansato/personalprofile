@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
+import { DotHero } from "@/components/sections/DotHero";
 import { Statement } from "@/components/sections/Statement";
 import { WorldsMarquee } from "@/components/sections/WorldsMarquee";
 import { WorldsPreview } from "@/components/sections/WorldsPreview";
@@ -11,6 +12,9 @@ import { listPhotoFiles, photoHref } from "@/lib/photos";
 // The visitor map is stored, not deleted: set this to true to bring it back.
 // Its component, API routes and saved pins are all left as they were.
 const SHOW_VISITOR_MAP = false;
+
+// Set to false to bring back the folder-and-lanyard hero.
+const USE_DOT_HERO = true;
 
 // Evenly spaced indices across the archive rather than the first N, so the
 // hover trail isn't just whatever sorts first alphabetically.
@@ -27,7 +31,7 @@ export default function Home() {
 
   return (
     <>
-      <Hero />
+      {USE_DOT_HERO ? <DotHero /> : <Hero />}
       <Statement />
       <WorldsMarquee />
       <WorldsPreview momentsPhotoCount={momentsPhotoCount} momentsTrailPhotos={momentsTrailPhotos} />
