@@ -7,6 +7,7 @@ import { profile } from "@/data/profile";
 import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
 import { ToastProvider } from "@/components/ui/Toast";
 import { UnlockProvider } from "@/components/providers/UnlockProvider";
+import { LampPull } from "@/components/ui/LampPull";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
 import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { PageTransitionWipe } from "@/components/ui/PageTransitionWipe";
@@ -194,7 +195,10 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                 <ScrollProgress />
                 <DarkModeAutoNotice />
                 <Navbar />
-                <main className="flex-1 lg:ml-64">{children}</main>
+                <main className="relative flex-1 lg:ml-64">
+                  <LampPull />
+                  {children}
+                </main>
                 <Footer />
                 {/* Hidden, not removed -- every world is currently public
                     (LOCKED_WORLD_SLUGS in lib/access.ts is empty), so there's
