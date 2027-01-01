@@ -1,37 +1,129 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
-import Image from "next/image";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { Fragment, type ReactNode } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+
+// One oversized sentence with small drawn objects set into the line. The
+// words arrive one after another as the section scrolls into view.
+
+const INK = "var(--primary)";
+
+function Mark({ children }: { children: ReactNode }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 48 48"
+      className="mx-1 inline-block h-[1.15em] w-[1.15em] -rotate-3 align-[-0.22em] transition-transform duration-500 hover:rotate-6"
+      fill="none"
+      stroke={INK}
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {children}
+    </svg>
+  );
+}
+
+const Mountains = (
+  <Mark>
+    <path d="M4 38 18 14l8 13 6-8 12 19Z" fill="var(--accent)" />
+    <path d="M13 23l5 4 4-3" />
+  </Mark>
+);
+const Belt = (
+  <Mark>
+    <path d="M5 20h38v8H5Z" fill="var(--accent)" />
+    <path d="M20 19h9v10h-9ZM22 29l-8 13M27 29l8 13" />
+  </Mark>
+);
+const Window = (
+  <Mark>
+    <rect x="5" y="9" width="38" height="30" rx="4" fill="var(--accent)" />
+    <path d="M5 17h38M10 13h.1M15 13h.1M17 27l-4 4 4 4M31 27l4 4-4 4" />
+  </Mark>
+);
+const Bubble = (
+  <Mark>
+    <path d="M7 10h34v23H23l-10 8v-8H7Z" fill="var(--accent)" />
+    <path d="M16 22h.1M24 22h.1M32 22h.1" />
+  </Mark>
+);
+
+type Piece = { text: string; className?: string; href?: string } | { mark: ReactNode };
+
+const italic = "font-serif italic text-primary";
+const pill = "font-mono rounded-md border border-border-strong bg-surface px-2 py-0.5 text-[0.72em]";
+
+const PIECES: Piece[] = [
+  { text: "Hey! I’m" },
+  { text: "Emily,", className: italic },
+  { text: "a Grade 12 student in West Vancouver" },
+  { mark: Mountains },
+  { text: "who trains with" },
+  { text: "Team Canada karate", className: italic, href: "/worlds/karate" },
+  { mark: Belt },
+  { text: "and builds web apps like" },
+  { text: "Homeroom", className: pill, href: "/worlds/creating/homeroom" },
+  { text: "and" },
+  { text: "KarateOS", className: pill, href: "/worlds/creating/karate-log" },
+  { mark: Window },
+  { text: "I’m interested in a future in business and technology, and always down to meet new people!" },
+  { mark: Bubble },
+];
 
 export function Statement() {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "start 0.35"] });
-  const opacity = useTransform(scrollYProgress, [0, 1], [0.25, 1]);
+  const reduced = usePrefersReducedMotion();
+  let order = 0;
+
+  const reveal = (key: string, children: ReactNode) => {
+    const delay = order++ * 0.045;
+    return (
+      <motion.span
+        key={key}
+        variants={{ hidden: { opacity: reduced ? 1 : 0.12 }, shown: { opacity: 1, transition: { delay, duration: 0.5 } } }}
+      >
+        {children}
+      </motion.span>
+    );
+  };
 
   return (
-    <section id="statement" ref={ref} className="bg-background-alt py-28 sm:py-36">
-      <div className="mx-auto max-w-5xl px-6 sm:px-8">
-        {/* "Hey!" note — back to the original plain card; the burgundy
-            full-bleed version read as too bold/heavy. */}
-        <div className="shadow-premium relative border border-border-subtle bg-surface p-8 sm:p-14">
-          <div aria-hidden className="absolute -top-8 right-10 h-16 w-16 rotate-6 opacity-90 sm:right-16">
-            <Image src="/homepage/pin-pushpin.png" alt="" fill sizes="64px" className="float-element object-contain" />
-          </div>
-
-          <span className="font-caption absolute top-6 right-6 text-[9px] tracking-widest text-foreground-subtle opacity-60 sm:top-8 sm:right-10">
-            Item ref: 008-collector
-          </span>
-          <h2 className="font-serif border-b border-border-subtle pb-4 text-xl text-foreground italic sm:text-4xl">
-            Hey!
-          </h2>
-          <motion.p style={{ opacity }} className="font-mono mt-6 text-sm leading-relaxed font-normal text-foreground sm:text-xl sm:leading-loose">
-            I&apos;m a Grade 12 student in West Vancouver, interested in a future in business and technology, and
-            always down to meet new people!
-          </motion.p>
-          <p className="font-signature mt-8 border-t border-border-subtle pt-6 text-lg text-primary">Emily</p>
-        </div>
-      </div>
+    <section id="statement" className="bg-background-alt py-28 sm:py-40">
+      <motion.div
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, amount: 0.45 }}
+        className="mx-auto max-w-4xl px-6 sm:px-8"
+      >
+        <h2 className="sr-only">Hey!</h2>
+        <p className="text-[1.7rem] leading-[1.55] text-foreground sm:text-[2.6rem] sm:leading-[1.5]">
+          {PIECES.map((piece, i) => {
+            if ("mark" in piece) return <Fragment key={i}>{reveal(`m${i}`, piece.mark)} </Fragment>;
+            if (piece.href || piece.className === pill) {
+              return (
+                <Fragment key={i}>
+                  {reveal(
+                    `l${i}`,
+                    <Link href={piece.href!} className={`${piece.className} underline-offset-4 hover:underline`}>
+                      {piece.text}
+                    </Link>
+                  )}{" "}
+                </Fragment>
+              );
+            }
+            const words = piece.text.split(" ");
+            return words.map((word, w) => (
+              <Fragment key={`${i}-${w}`}>
+                {reveal(`w${i}-${w}`, <span className={piece.className}>{word}</span>)}{" "}
+              </Fragment>
+            ));
+          })}
+        </p>
+        <p className="font-signature mt-10 text-2xl text-primary">Emily</p>
+      </motion.div>
     </section>
   );
 }
