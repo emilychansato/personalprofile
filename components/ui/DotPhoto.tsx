@@ -106,13 +106,9 @@ export function DotPhoto() {
 
     const move = (e: PointerEvent) => {
       if (still) return;
-      // The canvas is letterboxed by object-contain, so map through the fit.
-      const box = canvas.getBoundingClientRect();
-      const scale = Math.min(box.width / W, box.height / H);
-      pointer = {
-        x: (e.clientX - box.left - (box.width - W * scale) / 2) / scale,
-        y: (e.clientY - box.top - (box.height - H * scale) / 2) / scale,
-      };
+      // offsetX/Y are measured inside the canvas itself, so the tilt on the
+      // card around it doesn't throw the pointer off.
+      pointer = { x: (e.offsetX * W) / canvas.clientWidth, y: (e.offsetY * H) / canvas.clientHeight };
       kick();
     };
     const leave = () => {
@@ -148,7 +144,7 @@ export function DotPhoto() {
       height={H}
       role="img"
       aria-label="A karate match drawn in dots"
-      className="mx-auto block aspect-[72/86] max-h-[60vh] w-full touch-pan-y object-contain md:max-h-[88vh]"
+      className="block h-full w-full touch-pan-y bg-[#590d2a]"
     />
   );
 }

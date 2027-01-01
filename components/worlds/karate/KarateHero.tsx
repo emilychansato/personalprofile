@@ -5,9 +5,10 @@ import { motion } from "framer-motion";
 import { ChevronDown, FolderOpen, Plus } from "lucide-react";
 import type { World } from "@/types";
 import type { KarateStat } from "@/types/karate";
-import { karateStats, archivePhotos } from "@/data/karate";
+import { karateStats } from "@/data/karate";
 import { useCountUp } from "@/hooks/useCountUp";
 import { KarateStatModal } from "@/components/worlds/karate/KarateStatModal";
+import { DotPhoto } from "@/components/ui/DotPhoto";
 import { ShinyPill } from "@/components/ui/ShinyPill";
 import { cn } from "@/lib/utils";
 
@@ -19,12 +20,6 @@ const HERO_STAT_IDS = ["national-titles", "national-medals", "provincial-titles"
 const heroStats = HERO_STAT_IDS.map((id) => karateStats.find((stat) => stat.id === id)).filter(
   (stat): stat is KarateStat => Boolean(stat)
 );
-
-// Real photo for the folder-card aside — same source archivePhotos already
-// feeds into KarateArchive below. Picked by id (not just "first Competition
-// shot") so swapping the cover photo doesn't depend on array order.
-const folderPhoto =
-  archivePhotos.find((p) => p.id === "competition-2") ?? archivePhotos.find((p) => p.category === "Competition");
 
 function StatSquare({ stat, index, onSelect }: { stat: KarateStat; index: number; onSelect: (stat: KarateStat) => void }) {
   const { ref, value } = useCountUp(stat.value, 2200);
@@ -151,8 +146,7 @@ export function KarateHero({ world }: { world: World }) {
             </div>
           </div>
 
-          {folderPhoto && (
-            <motion.div
+          <motion.div
               initial={{ opacity: 0, scale: 0.94, rotate: 3 }}
               animate={{ opacity: 1, scale: 1, rotate: 3 }}
               transition={{ duration: 0.9, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -171,9 +165,8 @@ export function KarateHero({ world }: { world: World }) {
                 <span className="font-caption text-[10px] text-primary">FILE_NO: EC-{world.number}-KRT</span>
                 <FolderOpen className="h-4 w-4 text-primary" />
               </div>
-              <div className="mt-4 aspect-square overflow-hidden border border-border-subtle grayscale">
-                {/* eslint-disable-next-line @next/next/no-img-element -- decorative archive thumbnail, not a content image */}
-                <img src={folderPhoto.src} alt={folderPhoto.alt} className="h-full w-full object-cover" />
+              <div className="mt-4 aspect-[72/86] overflow-hidden border border-border-subtle">
+                <DotPhoto />
               </div>
               <p className="font-caption mt-4 text-[9px] leading-relaxed text-foreground-subtle">
                 SUB-ARCHIVE: NATIONALS, EDMONTON, ALBERTA
@@ -183,7 +176,6 @@ export function KarateHero({ world }: { world: World }) {
                 STATUS: ARCHIVED
               </p>
             </motion.div>
-          )}
         </div>
       </div>
 
