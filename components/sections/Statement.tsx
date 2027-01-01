@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { SignatureBurst } from "@/components/sections/SignatureBurst";
 import { Fragment, type ReactNode } from "react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
@@ -130,7 +131,7 @@ export function Statement() {
             ));
           })}
         </p>
-        <p className="font-signature mt-10 text-2xl text-primary">Emily</p>
+        <SignatureBurst stickers={[Mountain, Books, Laptop, Friends, Dog]} />
       </motion.div>
     </section>
   );
