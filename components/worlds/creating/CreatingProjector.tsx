@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { CardFan } from "@/components/worlds/creating/CardFan";
 import { InViewVideo, VisitSiteButton } from "@/components/worlds/creating/CreatingPrimitives";
 import { ReadFullCaseButton } from "@/components/worlds/creating/ReadFullCaseButton";
 import type { CreatingProjectSlug } from "@/components/worlds/creating/CreatingProjectCard";
@@ -13,7 +14,6 @@ type Reel = {
   thumb: string;
   line: string;
   video?: string;
-  image?: string;
   poster?: string;
   site?: string;
 };
@@ -45,7 +45,6 @@ const REELS: Reel[] = [
     name: "Mind Over Media",
     status: "Completed",
     line: "A deck of 50 open-ended philosophy questions, built through Junior Achievement.",
-    image: "/worlds/creating/4D78E0C1-4CCE-444A-B6A1-469382182891.jpeg",
   },
   {
     slug: "karate-log",
@@ -109,7 +108,7 @@ export function CreatingProjector() {
       </div>
 
       <div className="relative mt-8">
-        <div className="relative aspect-video w-full overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
+        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-video border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={reel.slug}
@@ -123,12 +122,11 @@ export function CreatingProjector() {
                 <InViewVideo
                   src={reel.video}
                   poster={reel.poster}
-                  viewerControls={reel.slug === "homeroom"}
+                  viewerControls
                   className="h-full w-full object-contain"
                 />
               ) : (
-                // eslint-disable-next-line @next/next/no-img-element -- local static file
-                <img src={reel.image} alt={`${reel.name}, cover art`} className="h-full w-full object-contain" />
+                <CardFan />
               )}
             </motion.div>
           </AnimatePresence>
