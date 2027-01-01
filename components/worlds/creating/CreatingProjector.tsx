@@ -49,7 +49,7 @@ const REELS: Reel[] = [
   },
   {
     slug: "karate-log",
-    thumb: "/worlds/creating/karatetraininglog-poster.jpg",
+    thumb: "/worlds/creating/karateos-cover.jpg",
     name: "KarateOS",
     status: "In beta",
     line: "A training log for my club and teammates, built for a sport that didn’t have one.",
