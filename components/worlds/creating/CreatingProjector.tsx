@@ -41,10 +41,10 @@ const REELS: Reel[] = [
   },
   {
     slug: "mind-over-media",
-    thumb: "/worlds/creating/4D78E0C1-4CCE-444A-B6A1-469382182891.jpeg",
+    thumb: "/worlds/creating/AA0A0C40-1116-4762-A379-465DE8EB1177.jpeg",
     name: "Mind Over Media",
     status: "Completed",
-    line: "A deck of 50 open-ended philosophy questions, built through Junior Achievement.",
+    line: "A real card deck we designed, printed and sold: 50 open-ended philosophy questions, built through Junior Achievement.",
   },
   {
     slug: "karate-log",
@@ -99,7 +99,7 @@ export function CreatingProjector() {
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file */}
-              <img src={r.thumb} alt="" className="aspect-[4/3] w-full object-cover object-top" />
+              <img src={r.thumb} alt="" className={`aspect-[4/3] w-full object-cover ${r.slug === "mind-over-media" ? "object-center" : "object-top"}`} />
               <span className="font-serif mt-2 block text-base leading-tight italic sm:text-lg">{r.name}</span>
               <span className="mt-1 block text-xs opacity-70">{on ? "Now playing" : "▶ Play"}</span>
             </button>
@@ -146,6 +146,20 @@ export function CreatingProjector() {
 
       <div className="mt-8 border-t border-[#f6eeea]/20 pt-6">
         <p className="text-lg leading-relaxed sm:text-xl">{reel.line}</p>
+          {reel.slug === "mind-over-media" && (
+            <div className="mt-4 flex justify-center gap-3 sm:gap-5">
+              {[
+                { src: "/worlds/creating/IMG_3328.jpeg", caption: "Our production run" },
+                { src: "/worlds/creating/AA0A0C40-1116-4762-A379-465DE8EB1177.jpeg", caption: "A finished box" },
+              ].map((photo, i) => (
+                <figure key={photo.src} className={`w-32 bg-[#f6eeea] p-1.5 sm:w-44 ${i ? "rotate-2" : "-rotate-2"}`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local static file */}
+                  <img src={photo.src} alt={`Mind Over Media: ${photo.caption.toLowerCase()}`} className="aspect-[4/5] w-full object-cover" />
+                  <figcaption className="font-serif pt-1 text-xs text-[#590d2a] italic">{photo.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         <p className="mt-1 text-sm text-[#f6eeea]/60">{reel.status}</p>
         <div className="mt-6 flex flex-wrap items-center gap-4 [--border-strong:#f6eeea66] [--foreground-subtle:#f6eeeacc] [--primary-foreground:#590d2a] [--primary:#f6eeea]">
           <ReadFullCaseButton href={`/worlds/creating/${reel.slug}`} />

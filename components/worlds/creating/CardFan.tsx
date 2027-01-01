@@ -33,10 +33,10 @@ function Face({ question, big = false }: { question: string | null; big?: boolea
       className="absolute inset-0 block bg-cover bg-center"
       style={{ backgroundImage: "url(/worlds/creating/mind-over-media-card-back.jpg)" }}
     >
-      <span className="absolute inset-x-[14%] inset-y-[12%] flex items-center justify-center text-center">
+      <span className="absolute inset-x-[19%] inset-y-[16%] flex items-center justify-center text-center">
         <span
           aria-hidden={!question}
-          className={`font-signature block leading-snug text-[#241b16] italic ${big ? "text-base sm:text-xl" : "text-[7px] sm:text-[11px]"} ${
+          className={`font-signature block leading-snug text-[#241b16] italic ${big ? "text-sm sm:text-lg" : "text-[6px] sm:text-[9.5px]"} ${
             question ? "" : "select-none blur-[3px] sm:blur-[4px]"
           }`}
         >
@@ -54,7 +54,7 @@ export function CardFan() {
   return (
     <div className="absolute inset-0 overflow-hidden bg-[#f6eeea]">
       <p className="font-serif absolute inset-x-0 top-2 text-center text-sm text-[#590d2a] italic sm:top-4 sm:text-lg">
-        Pull a card
+        Pull a card from our printed deck
       </p>
       {HANDS.map((hand, row) =>
         hand.map((question, j) => {

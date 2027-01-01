@@ -26,7 +26,7 @@ const BASE_ROTATIONS = [-16, -8, 0, 8, 16];
 // the deck -- at the shared text-sm size they overflowed the blank panel
 // and ran into the striped border art. Sized down per-card instead of
 // shrinking all five, since the other three fit fine at the larger size.
-const QUESTION_TEXT_SIZE = ["text-sm", "text-sm", "text-sm", "text-xs", "text-xs"];
+const QUESTION_TEXT_SIZE = ["text-xs", "text-xs", "text-xs", "text-[10px]", "text-[10px]"];
 
 export function SampleQuestionDeck() {
   const [hoverCapable, setHoverCapable] = useState(true);
@@ -101,7 +101,7 @@ export function SampleQuestionDeck() {
                   getting covered up. Every card shows its real question at
                   rest now; lifting (hover/tap) is just for legibility/
                   focus. */}
-              <div className="absolute inset-x-[13%] inset-y-[11%] flex flex-col items-center justify-center text-center">
+              <div className="absolute inset-x-[19%] inset-y-[15%] flex flex-col items-center justify-center text-center">
                 <span className="font-caption block text-[8px] text-primary">Q{index + 1}</span>
                 <p className={`font-signature mt-2 leading-snug text-[#241b16] italic ${QUESTION_TEXT_SIZE[index]}`}>
                   &ldquo;{question}&rdquo;
