@@ -29,10 +29,7 @@ export function HomeroomCase() {
         and choose their languages, news topics, colours and mascot.
       </p>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-6">
-        <span className="font-caption text-[10px] text-foreground-subtle">
-          Making an account needs an invite code
-        </span>
+      <div className="flex flex-wrap items-center justify-end gap-4 border-t border-border-subtle pt-6">
         <VisitSiteButton href="https://homeroom-friends.vercel.app" label="Visit Homeroom" />
       </div>
     </CaseShell>
