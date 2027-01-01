@@ -175,6 +175,10 @@ export function KarateHero({ world }: { world: World }) {
                 <br />
                 STATUS: ARCHIVED
               </p>
+              <p className="font-caption mt-3 text-[9px] text-primary motion-reduce:hidden">
+                <span className="pointer-fine:hidden">TOUCH THE PHOTO</span>
+                <span className="hidden pointer-fine:inline">HOVER OVER THE PHOTO</span>
+              </p>
             </motion.div>
         </div>
       </div>
