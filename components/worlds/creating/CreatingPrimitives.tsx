@@ -176,7 +176,7 @@ export function InViewVideo({
   };
 
   const button =
-    "font-caption cursor-pointer bg-foreground/80 px-3 py-2 text-[10px] tracking-widest text-background uppercase hover:bg-foreground";
+    "font-caption cursor-pointer bg-foreground/80 px-2 py-1 text-[9px] sm:px-3 sm:py-2 sm:text-[10px] tracking-widest text-background uppercase hover:bg-foreground";
 
   return (
     <div

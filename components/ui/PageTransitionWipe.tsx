@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { worlds, momentsPreview } from "@/data/worlds";
 import { notifyPageRevealed } from "@/lib/pageTransition";
+import { WorldStamp, worldForPath } from "@/components/ui/WorldStamp";
 
 // A single manila panel slides across to cover the outgoing page, then
 // slides onward to reveal the new one -- like a folder sliding shut and
@@ -23,6 +24,8 @@ const STEP_MS = 550;
 // itself underneath, showing as a visible glitch/jump specifically on that
 // page (lighter pages had nothing to hide, so it went unnoticed there).
 const HOLD_MS = 250;
+// Longer on the way into a world, so the postmark can be seen.
+const STAMP_HOLD_MS = 900;
 
 // Always mounted (never returns null) so the CSS transition has a real
 // previous value to animate from -- an element that mounts already at its
@@ -48,6 +51,7 @@ export function PageTransitionWipe() {
   const [phase, setPhase] = useState<Phase>("parked");
   const [animated, setAnimated] = useState(false);
   const [label, setLabel] = useState(() => labelForPath(pathname));
+  const [stampPath, setStampPath] = useState<string | null>(null);
   // True once a click has already started the cover, so the pathname-change
   // effect below knows not to restart it from scratch.
   const coveredByClick = useRef(false);
@@ -88,6 +92,7 @@ export function PageTransitionWipe() {
 
       event.preventDefault();
       coveredByClick.current = true;
+      setStampPath(url.pathname);
       setAnimated(true);
       setPhase("covering");
 
@@ -123,6 +128,7 @@ export function PageTransitionWipe() {
     if (prevPathname.current === pathname) return;
     prevPathname.current = pathname;
 
+    const holdMs = worldForPath(pathname) ? STAMP_HOLD_MS : HOLD_MS;
     const wasCoveredByClick = coveredByClick.current;
     coveredByClick.current = false;
 
@@ -145,11 +151,11 @@ export function PageTransitionWipe() {
       const revealTimeout = setTimeout(() => {
         setPhase("revealed");
         notifyPageRevealed();
-      }, HOLD_MS);
+      }, holdMs);
       const parkTimeout = setTimeout(() => {
         setAnimated(false);
         setPhase("parked");
-      }, HOLD_MS + STEP_MS);
+      }, holdMs + STEP_MS);
       return () => {
         clearTimeout(revealTimeout);
         clearTimeout(parkTimeout);
@@ -160,15 +166,16 @@ export function PageTransitionWipe() {
     // programmatic router.push elsewhere) -- original reactive sequence.
     setAnimated(true);
     setPhase("covering");
+    setStampPath(pathname);
     const labelTimeout = setTimeout(() => setLabel(nextLabel), STEP_MS * 0.85);
     const revealTimeout = setTimeout(() => {
       setPhase("revealed");
       notifyPageRevealed();
-    }, STEP_MS + HOLD_MS);
+    }, STEP_MS + holdMs);
     const parkTimeout = setTimeout(() => {
       setAnimated(false);
       setPhase("parked");
-    }, STEP_MS * 2 + HOLD_MS);
+    }, STEP_MS * 2 + holdMs);
 
     return () => {
       clearTimeout(labelTimeout);
@@ -181,6 +188,7 @@ export function PageTransitionWipe() {
 
   const translate = phase === "covering" ? "0%" : phase === "revealed" ? "100%" : "-100%";
   const labelVisible = phase === "covering";
+  const stamp = stampPath ? worldForPath(stampPath) : undefined;
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[190] overflow-hidden">
@@ -191,17 +199,17 @@ export function PageTransitionWipe() {
           transition: animated ? `transform ${STEP_MS}ms ${WIPE_EASE}` : "none",
         }}
       >
-        {/* Leading-edge shadow -- gives the panel a sense of physical
-            thickness sliding over the page, instead of a flat color swap. */}
-        <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-black/15 to-transparent" />
-
         <div
           className="absolute inset-0 flex items-center justify-center transition-opacity duration-300"
-          style={{ opacity: labelVisible ? 1 : 0 }}
+          style={{ opacity: labelVisible || (stamp && phase === "revealed") ? 1 : 0 }}
         >
+          {stamp ? (
+            <WorldStamp key={stamp.slug} world={stamp} />
+          ) : (
           <div className="folder-tab font-caption border border-[#4a3d28]/20 bg-[#e8dcc8] px-6 py-2.5 text-[11px] tracking-[0.2em] text-[#4a3d28] uppercase shadow-sm">
             {label}
           </div>
+          )}
         </div>
       </div>
     </div>
