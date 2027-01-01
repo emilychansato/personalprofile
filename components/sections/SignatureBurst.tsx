@@ -15,15 +15,24 @@ const PIECES = Array.from({ length: 20 }, (_, i) => {
   return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach, spin: (i % 2 ? 1 : -1) * (40 + i * 9) };
 });
 
+// Computers have far more room than phones, so throw further there. The name
+// sits near the left edge, so most of the extra reach goes right and up.
+const WIDE = { left: 1.1, right: 2.6, up: 1.8 };
+const NARROW = { left: 1, right: 1, up: 1 };
+
 export function SignatureBurst({ stickers }: { stickers: ReactNode[] }) {
   const reduced = usePrefersReducedMotion();
   const [burst, setBurst] = useState(0);
+  const [spread, setSpread] = useState(NARROW);
 
   return (
     <div className="relative mt-10 w-fit">
       <button
         type="button"
-        onClick={() => setBurst((n) => n + 1)}
+        onClick={() => {
+          setSpread(window.matchMedia("(min-width: 1024px)").matches ? WIDE : NARROW);
+          setBurst((n) => n + 1);
+        }}
         aria-label="Emily. Throw some stickers"
         className="block cursor-pointer text-primary"
       >
@@ -47,21 +56,25 @@ export function SignatureBurst({ stickers }: { stickers: ReactNode[] }) {
       <p className="mt-1 text-sm text-foreground-muted">Tap my name</p>
 
       {burst > 0 && !reduced && (
-        <div key={burst} aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 text-[1.5rem] sm:text-[2rem]">
-          {PIECES.map((piece, i) => (
-            <motion.span
-              key={i}
-              className="absolute"
-              initial={{ x: 0, y: 0, scale: 0.2, rotate: 0, opacity: 1 }}
-              animate={{ x: piece.x, y: [0, piece.y, piece.y + 140], scale: 1, rotate: piece.spin, opacity: [1, 1, 0] }}
-              transition={{ duration: 2, ease: "easeOut", y: { duration: 2, times: [0, 0.4, 1] }, opacity: { duration: 2, times: [0, 0.75, 1] } }}
-            >
-              {/* Stickers wait for a "shown" cue from their parent, so give it here. */}
-              <motion.span className="block" initial="shown" animate="shown">
-                {stickers[i % stickers.length]}
+        <div key={burst} aria-hidden className="pointer-events-none absolute top-1/2 left-1/2 text-[1.5rem] sm:text-[2rem] lg:text-[2.75rem]">
+          {PIECES.map((piece, i) => {
+            const x = piece.x * (piece.x < 0 ? spread.left : spread.right);
+            const y = piece.y * spread.up;
+            return (
+              <motion.span
+                key={i}
+                className="absolute"
+                initial={{ x: 0, y: 0, scale: 0.2, rotate: 0, opacity: 1 }}
+                animate={{ x, y: [0, y, y + 140 * spread.up], scale: 1, rotate: piece.spin, opacity: [1, 1, 0] }}
+                transition={{ duration: 2, ease: "easeOut", y: { duration: 2, times: [0, 0.4, 1] }, opacity: { duration: 2, times: [0, 0.75, 1] } }}
+              >
+                {/* Stickers wait for a "shown" cue from their parent, so give it here. */}
+                <motion.span className="block" initial="shown" animate="shown">
+                  {stickers[i % stickers.length]}
+                </motion.span>
               </motion.span>
-            </motion.span>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
