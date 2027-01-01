@@ -10,6 +10,7 @@ type Reel = {
   slug: CreatingProjectSlug;
   name: string;
   status: string;
+  thumb: string;
   line: string;
   video?: string;
   image?: string;
@@ -20,6 +21,7 @@ type Reel = {
 const REELS: Reel[] = [
   {
     slug: "homeroom",
+    thumb: "/worlds/creating/homeroom-poster.jpg",
     name: "Homeroom",
     status: "Live",
     line: "One page for school, deadlines, email drafts, languages and news. Others can make their own.",
@@ -29,6 +31,7 @@ const REELS: Reel[] = [
   },
   {
     slug: "firstday",
+    thumb: "/worlds/creating/FirstDay-poster.jpg",
     name: "FirstDay",
     status: "Live",
     line: "A searchable place for trial days and drop-in sessions, built with my team at Ivey.",
@@ -38,6 +41,7 @@ const REELS: Reel[] = [
   },
   {
     slug: "mind-over-media",
+    thumb: "/worlds/creating/4D78E0C1-4CCE-444A-B6A1-469382182891.jpeg",
     name: "Mind Over Media",
     status: "Completed",
     line: "A deck of 50 open-ended philosophy questions, built through Junior Achievement.",
@@ -45,6 +49,7 @@ const REELS: Reel[] = [
   },
   {
     slug: "karate-log",
+    thumb: "/worlds/creating/karatetraininglog-poster.jpg",
     name: "KarateOS",
     status: "In beta",
     line: "A training log for my club and teammates, built for a sport that didn’t have one.",
@@ -54,20 +59,20 @@ const REELS: Reel[] = [
   },
 ];
 
-// Flat drawing: no gradients, the beam is a single translucent shape.
+// Flat drawing, no gradients. The lens sits on top and points at the screen.
 function Projector() {
   return (
-    <svg aria-hidden viewBox="0 0 150 100" className="w-28 sm:w-36">
-      <rect x="18" y="30" width="104" height="52" rx="14" fill="#f3ebe6" />
-      <rect x="18" y="66" width="104" height="16" rx="8" fill="#d8c9c3" />
-      <circle cx="46" cy="28" r="17" fill="#590d2a" stroke="#f3ebe6" strokeWidth="4" />
-      <circle cx="82" cy="24" r="13" fill="#590d2a" stroke="#f3ebe6" strokeWidth="4" />
-      <circle cx="46" cy="28" r="4" fill="#f3ebe6" />
-      <circle cx="82" cy="24" r="3" fill="#f3ebe6" />
-      <circle cx="118" cy="54" r="15" fill="#2a1118" stroke="#d8c9c3" strokeWidth="4" />
-      <circle cx="123" cy="49" r="4" fill="#fff" />
-      <path d="M32 46h42M32 54h30" stroke="#590d2a" strokeWidth="3" strokeLinecap="round" />
-      <path d="M34 82v9M106 82v9" stroke="#f3ebe6" strokeWidth="6" strokeLinecap="round" />
+    <svg aria-hidden viewBox="0 0 160 96" className="relative w-36 sm:w-44">
+      <circle cx="34" cy="36" r="17" fill="#590d2a" stroke="#f3ebe6" strokeWidth="4" />
+      <circle cx="126" cy="36" r="17" fill="#590d2a" stroke="#f3ebe6" strokeWidth="4" />
+      <circle cx="34" cy="36" r="4" fill="#f3ebe6" />
+      <circle cx="126" cy="36" r="4" fill="#f3ebe6" />
+      <rect x="14" y="34" width="132" height="52" rx="14" fill="#f3ebe6" />
+      <rect x="14" y="70" width="132" height="16" rx="8" fill="#d8c9c3" />
+      <path d="M58 36 64 8h32l6 28Z" fill="#d8c9c3" />
+      <ellipse cx="80" cy="8" rx="17" ry="7" fill="#fff" stroke="#f3ebe6" strokeWidth="3" />
+      <path d="M56 50h48M64 60h32" stroke="#590d2a" strokeWidth="3" strokeLinecap="round" />
+      <path d="M32 86v8M128 86v8" stroke="#f3ebe6" strokeWidth="6" strokeLinecap="round" />
     </svg>
   );
 }
@@ -78,26 +83,33 @@ export function CreatingProjector() {
 
   return (
     <div className="bg-[#1b0a10] px-5 py-8 text-[#f6eeea] sm:px-10 sm:py-12">
-      <div role="tablist" aria-label="Projects" className="flex flex-wrap gap-x-7 gap-y-2">
-        {REELS.map((r, i) => (
-          <button
-            key={r.slug}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            onClick={() => setIndex(i)}
-            style={{ borderBottomColor: i === index ? "#f6eeea" : "transparent" }}
-            className={`font-serif cursor-pointer border-b-2 pb-1 text-lg italic transition-colors sm:text-2xl ${
-              i === index ? "text-[#f6eeea]" : "text-[#f6eeea]/55 hover:text-[#f6eeea]"
-            }`}
-          >
-            {r.name}
-          </button>
-        ))}
+      <p className="font-serif text-2xl italic sm:text-3xl">Four projects. Pick one to play it.</p>
+      <div role="tablist" aria-label="Projects" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {REELS.map((r, i) => {
+          const on = i === index;
+          return (
+            <button
+              key={r.slug}
+              type="button"
+              role="tab"
+              aria-selected={on}
+              onClick={() => setIndex(i)}
+              style={{ borderColor: on ? "#f6eeea" : "rgba(246,238,234,0.25)" }}
+              className={`group cursor-pointer border-2 p-2 text-left transition-transform duration-300 hover:-translate-y-1 ${
+                on ? "bg-[#f6eeea] text-[#1b0a10]" : "bg-[#2a1118] text-[#f6eeea]"
+              }`}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- local static file */}
+              <img src={r.thumb} alt="" className="aspect-[4/3] w-full object-cover object-top" />
+              <span className="font-serif mt-2 block text-base leading-tight italic sm:text-lg">{r.name}</span>
+              <span className="mt-1 block text-xs opacity-70">{on ? "Now playing" : "▶ Play"}</span>
+            </button>
+          );
+        })}
       </div>
 
       <div className="relative mt-8">
-        <div className="relative aspect-video w-full overflow-hidden bg-[#2a1118] sm:ml-auto sm:w-[86%]">
+        <div className="relative aspect-video w-full overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={reel.slug}
@@ -121,15 +133,15 @@ export function CreatingProjector() {
             </motion.div>
           </AnimatePresence>
         </div>
-        <svg
+        {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
+        <motion.div
           aria-hidden
-          viewBox="0 0 100 40"
-          preserveAspectRatio="none"
-          className="pointer-events-none hidden h-20 w-full sm:block"
-        >
-          <polygon points="12,40 14,0 100,0" fill="#f6eeea" opacity="0.07" />
-        </svg>
-        <div className="mt-4 sm:-mt-10">
+          className="pointer-events-none h-24 w-full bg-[#f6eeea] sm:h-36"
+          style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
+          animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+        />
+        <div className="-mt-2 flex justify-center">
           <Projector />
         </div>
       </div>
