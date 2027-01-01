@@ -65,9 +65,6 @@ export function CreatingProjectCard({
           <ReadFullCaseButton href="/worlds/creating/homeroom" />
           <VisitSiteButton href="https://homeroom-friends.vercel.app" label="Visit Homeroom" />
         </div>
-        <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
-          Making an account needs an invite code
-        </p>
       </>
     );
   }
