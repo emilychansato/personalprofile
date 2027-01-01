@@ -36,7 +36,7 @@ export function WorkFunNote() {
         // was visible but the "Pro tip" text inside it basically wasn't.
         // dark:text-manila-foreground swaps in a light tan that actually
         // reads against the dark background.
-        className="font-caption block min-h-28 bg-manila py-4 pr-1 pl-2 text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28] dark:text-[#f3e5ab]/90 dark:hover:text-[#f3e5ab]"
+        className="font-caption block min-h-28 bg-manila py-4 pr-5 pl-3 text-[11px] sm:pr-1 sm:pl-2 sm:text-[10px] tracking-widest text-[#4a3d28]/80 uppercase shadow-md transition-colors hover:text-[#4a3d28] dark:text-[#f3e5ab]/90 dark:hover:text-[#f3e5ab]"
         style={{ writingMode: "vertical-rl" }}
       >
         Pro tip
