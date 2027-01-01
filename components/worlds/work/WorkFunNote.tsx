@@ -49,7 +49,9 @@ export function WorkFunNote() {
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 12, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-0 right-full mr-2 w-60 rotate-[-2deg] bg-manila p-3 text-[#241b16] shadow-lg sm:w-64 dark:text-[#f3e5ab]"
+            // Tapping anywhere on the note puts it away; the tab still works too.
+            onClick={() => setOpen(false)}
+            className="absolute top-0 right-full mr-2 w-60 cursor-pointer rotate-[-2deg] bg-manila p-3 text-[#241b16] shadow-lg sm:w-64 dark:text-[#f3e5ab]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element -- local static file, consistent with this project's existing plain-img convention */}
             <img
