@@ -22,7 +22,7 @@ function StaticGrid({ images, placeholder = false }: { images: DomeImage[]; plac
         // eslint-disable-next-line @next/next/no-img-element -- large local gallery set, plain img keeps this a simple static fallback
         <img
           key={img.src}
-          src={img.src}
+          src={img.thumb ?? img.src}
           alt={img.alt || `Moment ${i + 1}`}
           loading="lazy"
           decoding="async"

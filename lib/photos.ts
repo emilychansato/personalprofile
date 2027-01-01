@@ -75,6 +75,14 @@ export function photoHref(relativePath: string): string {
   return "/photos/" + relativePath.split("/").map(encodeURIComponent).join("/");
 }
 
+/**
+ * A small, compressed version of a photo for grids and trails, made on demand
+ * by Next's image optimizer. Newly added photos get one automatically.
+ */
+export function thumbHref(relativePath: string): string {
+  return `/_next/image?url=${encodeURIComponent(photoHref(relativePath))}&w=384&q=75`;
+}
+
 // Camera-default filenames (IMG_1234, DSCN0963, DSC_5678, PHOTO123, ...) —
 // anything matching this is NOT a real caption Emily typed, just what her
 // camera/phone named the file.

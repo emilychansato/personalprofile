@@ -6,7 +6,7 @@ import { ArchivalFragments } from "@/components/sections/ArchivalFragments";
 import { WeeklyDispatch } from "@/components/sections/WeeklyDispatch";
 import { Contact } from "@/components/sections/Contact";
 import { VisitorMap } from "@/components/sections/VisitorMap";
-import { listPhotoFiles, photoHref } from "@/lib/photos";
+import { listPhotoFiles, thumbHref } from "@/lib/photos";
 
 // The visitor map is stored, not deleted: set this to true to bring it back.
 // Its component, API routes and saved pins are all left as they were.
@@ -23,7 +23,7 @@ function sampleEvenly<T>(items: T[], count: number): T[] {
 export default function Home() {
   const momentsPhotoFiles = listPhotoFiles();
   const momentsPhotoCount = momentsPhotoFiles.length;
-  const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map(photoHref);
+  const momentsTrailPhotos = sampleEvenly(momentsPhotoFiles, 10).map(thumbHref);
 
   return (
     <>

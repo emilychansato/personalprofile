@@ -17,6 +17,8 @@ const MOMENTS_GRADE = "sepia(0.12) saturate(1.1) contrast(1.04) brightness(1.02)
 
 export interface DomeImage {
   src: string;
+  /** Small version for the tiles; the full photo loads when one is opened. */
+  thumb?: string;
   alt?: string;
   /** Brief label shown under the photo once it's opened — e.g. "June 2025". */
   caption?: string;
@@ -28,6 +30,7 @@ interface DomeItem {
   sizeX: number;
   sizeY: number;
   src: string;
+  thumb?: string;
   alt: string;
   caption: string;
 }
@@ -86,7 +89,7 @@ function buildItems(pool: (string | DomeImage)[], seg: number): DomeItem[] {
   const normalizedImages = pool.map((image) =>
     typeof image === "string"
       ? { src: image, alt: "", caption: "" }
-      : { src: image.src || "", alt: image.alt || "", caption: image.caption || "" }
+      : { src: image.src || "", thumb: image.thumb, alt: image.alt || "", caption: image.caption || "" }
   );
 
   const usedImages = Array.from({ length: totalSlots }, (_, i) => normalizedImages[i % normalizedImages.length]);
@@ -107,6 +110,7 @@ function buildItems(pool: (string | DomeImage)[], seg: number): DomeItem[] {
   return coords.map((c, i) => ({
     ...c,
     src: usedImages[i].src,
+    thumb: usedImages[i].thumb,
     alt: usedImages[i].alt,
     caption: usedImages[i].caption,
   }));
@@ -715,7 +719,7 @@ export default function DomeGallery({
                   onPointerUp={onTilePointerUp}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element -- tiles are cloned/re-parented via vanilla DOM APIs on open, incompatible with next/image's wrapper */}
-                  <img src={it.src} draggable={false} alt={it.alt} loading="lazy" decoding="async" />
+                  <img src={it.thumb ?? it.src} draggable={false} alt={it.alt} loading="lazy" decoding="async" />
                 </div>
               </div>
             ))}

@@ -9,7 +9,7 @@ import { Reveal } from "@/public/animations/Reveal";
 import { BlurText } from "@/components/ui/BlurText";
 import { MomentsGallery } from "@/components/sections/MomentsGallery";
 import type { DomeImage } from "@/components/ui/DomeGallery";
-import { listPhotoFiles, absolutePhotoPath, captionFromFilename, photoHref } from "@/lib/photos";
+import { listPhotoFiles, absolutePhotoPath, captionFromFilename, photoHref, thumbHref } from "@/lib/photos";
 
 export const metadata: Metadata = {
   title: momentsPreview.label,
@@ -55,6 +55,7 @@ async function getPhotos(): Promise<DomeImage[]> {
           : `A moment from Emily's archive, ${i + 1} of ${files.length}`;
       return {
         src: photoHref(file),
+        thumb: thumbHref(file),
         alt,
         caption,
       };
