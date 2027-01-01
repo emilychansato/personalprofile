@@ -93,6 +93,10 @@ export const metadata: Metadata = {
   creator: profile.name,
   icons: {
     icon: "/icon.svg",
+    apple: "/apple-icon.png",
+  },
+  appleWebApp: {
+    title: "ECS",
   },
   openGraph: {
     title: profile.name,
