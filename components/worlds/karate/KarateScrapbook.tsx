@@ -210,14 +210,14 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
       </div>
 
       <div className="mt-6 flex items-center justify-center gap-6">
-        <button type="button" aria-label="Previous page" onClick={() => go(-1)} disabled={here <= first} className="p-2 text-primary disabled:opacity-25">
-          <ChevronLeft className="h-5 w-5" />
+        <button type="button" aria-label="Previous page" onClick={() => go(-1)} disabled={here <= first} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#c9a25a] bg-[#590d2a] text-[#f6efe2] shadow-md transition-transform hover:scale-110 disabled:opacity-35 disabled:hover:scale-100">
+          <ChevronLeft className="h-7 w-7" />
         </button>
         <span className="font-caption text-[10px] tracking-widest text-foreground-subtle uppercase">
           {photos.length} photos
         </span>
-        <button type="button" aria-label="Next page" onClick={() => go(1)} disabled={here >= last} className="p-2 text-primary disabled:opacity-25">
-          <ChevronRight className="h-5 w-5" />
+        <button type="button" aria-label="Next page" onClick={() => go(1)} disabled={here >= last} className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-[#c9a25a] bg-[#590d2a] text-[#f6efe2] shadow-md transition-transform hover:scale-110 disabled:opacity-35 disabled:hover:scale-100">
+          <ChevronRight className="h-7 w-7" />
         </button>
       </div>
     </div>
