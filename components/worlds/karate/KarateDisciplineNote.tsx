@@ -21,7 +21,7 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 const TAKEAWAYS = [
   "Individual sports are still team sports.",
   "The best friendships don't always share a language.",
-  "[ PLACEHOLDER: third takeaway ]",
+  "Sometimes stepping away can remind you how much you love it.",
 ];
 
 export function KarateDisciplineNote({ world }: { world: World }) {
