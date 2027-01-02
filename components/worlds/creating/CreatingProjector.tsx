@@ -58,8 +58,21 @@ const REELS: Reel[] = [
   },
 ];
 
-// How the picture and its light leave the lens.
-const THROW = { duration: 1.5, delay: 0.15, ease: [0.45, 0, 0.15, 1] } as const;
+// A spark flies into the lens first, then the picture and its light leave it.
+const SPARK = 0.4;
+const THROW = { duration: 0.7, delay: SPARK, ease: [0.45, 0, 0.15, 1] } as const;
+
+function Spark({ from, to }: { from: { left: string; top: string }; to: { left: string; top: string } }) {
+  return (
+    <motion.span
+      aria-hidden
+      className="pointer-events-none absolute z-20 -mt-1 -ml-1 h-2 w-2 rounded-full bg-white shadow-[0_0_12px_5px_rgba(255,255,255,0.65)]"
+      initial={{ ...from, opacity: 0 }}
+      animate={{ ...to, opacity: [0, 1, 1, 0] }}
+      transition={{ duration: SPARK + 0.1, ease: "easeIn" }}
+    />
+  );
+}
 
 // Flat drawing, no gradients. The lens sits on top and points at the screen.
 function Projector() {
@@ -134,13 +147,14 @@ export function CreatingProjector() {
           <div className="absolute bottom-0 left-0 rotate-[35deg]">
             <Projector />
           </div>
+          {!still && <Spark key={`spark-${reel.slug}`} from={{ left: "100%", top: "25%" }} to={{ left: "55%", top: "75%" }} />}
         </div>
         {/* Keyed by reel, so every pick throws a fresh screen out of the lens: below it on phones, bottom left on desktop. */}
         <motion.div
           key={reel.slug}
-          initial={still ? false : { opacity: 0, scale: 0.04, filter: "brightness(2.2)" }}
-          animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
-          transition={{ ...THROW, opacity: { duration: 0.6, delay: 0.15 } }}
+          initial={still ? false : { opacity: 0, scale: 0.04, filter: "blur(14px) brightness(2.2)" }}
+          animate={{ opacity: 1, scale: 1, filter: "blur(0px) brightness(1)" }}
+          transition={{ ...THROW, opacity: { duration: 0.25, delay: SPARK } }}
           className="relative z-10 aspect-[4/3] w-full origin-[50%_calc(100%+96px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video sm:origin-[50%_calc(100%+144px)] lg:origin-[-76.5px_75%]"
         >
           {reel.video ? (
@@ -170,7 +184,8 @@ export function CreatingProjector() {
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           />
         </motion.div>
-        <div className="-mt-2 flex justify-center lg:hidden">
+        <div className="relative -mt-2 flex justify-center lg:hidden">
+          {!still && <Spark key={`spark-${reel.slug}`} from={{ left: "85%", top: "-60px" }} to={{ left: "50%", top: "4px" }} />}
           <Projector />
         </div>
 
