@@ -103,7 +103,7 @@ export const worlds: World[] = [
       heading: "Takeaways",
       points: [
         "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
-        "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
+        "Individual sports are still team sports.",
         "[ PLACEHOLDER: replace with a real takeaway from Karate ]",
       ],
     },
