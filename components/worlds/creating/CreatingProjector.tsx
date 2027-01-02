@@ -24,7 +24,7 @@ const REELS: Reel[] = [
     thumb: "/worlds/creating/karateos-cover.jpg",
     name: "KarateOS",
     status: "In beta",
-    line: "A training log for my club, plus Unfiltered, a journaling space for the mental side of the sport.",
+    line: "A training log, plus Unfiltered, a journaling space for the mental side of the sport.",
     video: "/worlds/creating/karatetraininglog.mp4",
     poster: "/worlds/creating/karatetraininglog-poster.jpg",
     site: "https://karate-os.com",
