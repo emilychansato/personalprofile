@@ -38,7 +38,7 @@ export function KarateDisciplineNote({ world }: { world: World }) {
                 <div className="mt-8 space-y-5 text-base leading-relaxed text-foreground-muted">
                   <p>
                     Beyond learning how to work hard, karate taught me how to lose. It also taught me the real
-                    definition of commitment: twelve years in, over two-thirds of my life, and hundreds of hours
+                    definition of commitment: twelve years in, over two-thirds of my life, and over a thousand hours
                     in exchange for thousands of memories.
                   </p>
                   <div className="space-y-3 pt-2">
