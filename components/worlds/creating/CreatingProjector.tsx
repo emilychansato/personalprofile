@@ -58,6 +58,9 @@ const REELS: Reel[] = [
   },
 ];
 
+// How the picture and its light leave the lens.
+const THROW = { duration: 1.5, delay: 0.15, ease: [0.45, 0, 0.15, 1] } as const;
+
 // Flat drawing, no gradients. The lens sits on top and points at the screen.
 function Projector() {
   return (
@@ -111,13 +114,34 @@ export function CreatingProjector() {
       </div>
 
       <div className="relative mt-8 lg:mt-5 lg:grid lg:grid-cols-[170px_minmax(0,1fr)_280px]">
+        {/* One box for screen, beam and lens, so the light and the picture grow from the same point at the same pace. */}
+        <div className="relative lg:col-start-2 lg:row-start-1 lg:self-start">
+        {/* Desktop: the projector sits bottom left and throws the picture up to the screen. */}
+        <div aria-hidden className="absolute inset-y-0 right-full hidden w-[170px] lg:block">
+          <motion.div
+            key={reel.slug}
+            className="pointer-events-none absolute inset-0"
+            initial={still ? false : { clipPath: "polygon(56.8% 72%, 56.8% 76%, 55% 75%)" }}
+            animate={{ clipPath: "polygon(100% 0%, 100% 100%, 55% 75%)" }}
+            transition={THROW}
+          >
+            <motion.div
+              className="absolute inset-0 bg-[#f6eeea]"
+              animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+            />
+          </motion.div>
+          <div className="absolute bottom-0 left-0 rotate-[35deg]">
+            <Projector />
+          </div>
+        </div>
         {/* Keyed by reel, so every pick throws a fresh screen out of the lens: below it on phones, bottom left on desktop. */}
         <motion.div
           key={reel.slug}
           initial={still ? false : { opacity: 0, scale: 0.04, filter: "brightness(2.2)" }}
           animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
-          transition={{ duration: 1.5, delay: 0.15, ease: [0.45, 0, 0.15, 1], opacity: { duration: 0.6, delay: 0.15 } }}
-          className="relative z-10 aspect-[4/3] w-full origin-[50%_calc(100%+150px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video lg:col-start-2 lg:row-start-1 lg:origin-[-55px_63%] lg:self-start"
+          transition={{ ...THROW, opacity: { duration: 0.6, delay: 0.15 } }}
+          className="relative z-10 aspect-[4/3] w-full origin-[50%_calc(100%+96px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video sm:origin-[50%_calc(100%+144px)] lg:origin-[-76.5px_75%]"
         >
           {reel.video ? (
             <InViewVideo
@@ -130,28 +154,24 @@ export function CreatingProjector() {
             <CardFan />
           )}
         </motion.div>
+        </div>
         {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
         <motion.div
+          key={`beam-${reel.slug}`}
           aria-hidden
-          className="pointer-events-none h-24 w-full bg-[#f6eeea] sm:h-36 lg:hidden"
-          style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
-          animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
-        />
-        <div className="-mt-2 flex justify-center lg:hidden">
-          <Projector />
-        </div>
-        {/* Desktop: the projector sits bottom left and throws the picture up to the screen. */}
-        <div aria-hidden className="relative hidden lg:col-start-1 lg:row-start-1 lg:block">
+          className="pointer-events-none h-24 w-full sm:h-36 lg:hidden"
+          initial={still ? false : { clipPath: "polygon(calc(50% - 2% - 16px) 96%, calc(50% + 2% + 16px) 96%, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
+          animate={{ clipPath: "polygon(calc(50% - 50% - 0px) 0%, calc(50% + 50% + 0px) 0%, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
+          transition={THROW}
+        >
           <motion.div
-            className="pointer-events-none absolute inset-0 bg-[#f6eeea]"
-            style={{ clipPath: "polygon(100% 0, 100% 100%, 55% 75%)" }}
+            className="h-full w-full bg-[#f6eeea]"
             animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           />
-          <div className="absolute bottom-0 left-0 rotate-[35deg]">
-            <Projector />
-          </div>
+        </motion.div>
+        <div className="-mt-2 flex justify-center lg:hidden">
+          <Projector />
         </div>
 
         <div className="mt-8 border-t border-[#f6eeea]/20 pt-6 lg:col-start-3 lg:row-start-1 lg:mt-0 lg:border-t-0 lg:pt-0 lg:pl-6">
