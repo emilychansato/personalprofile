@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { CardFan } from "@/components/worlds/creating/CardFan";
 import { InViewVideo, VisitSiteButton } from "@/components/worlds/creating/CreatingPrimitives";
@@ -79,6 +79,7 @@ function Projector() {
 export function CreatingProjector() {
   const [index, setIndex] = useState(0);
   const reel = REELS[index];
+  const still = useReducedMotion();
 
   return (
     <div className="bg-[#1b0a10] px-5 py-8 text-[#f6eeea] sm:px-10 sm:py-12 lg:px-8 lg:py-6">
@@ -110,29 +111,25 @@ export function CreatingProjector() {
       </div>
 
       <div className="relative mt-8 lg:mt-5 lg:grid lg:grid-cols-[170px_minmax(0,1fr)_280px]">
-        <div className="relative lg:col-start-2 lg:row-start-1 lg:self-start aspect-[4/3] w-full overflow-hidden sm:aspect-video border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={reel.slug}
-              initial={{ opacity: 0, scale: 1.04, filter: "brightness(2.2)" }}
-              animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0"
-            >
-              {reel.video ? (
-                <InViewVideo
-                  src={reel.video}
-                  poster={reel.poster}
-                  viewerControls
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <CardFan />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        {/* Keyed by reel, so every pick throws a fresh screen out of the lens: below it on phones, bottom left on desktop. */}
+        <motion.div
+          key={reel.slug}
+          initial={still ? false : { opacity: 0, scale: 0.04, filter: "brightness(2.2)" }}
+          animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
+          transition={{ duration: 1.5, delay: 0.15, ease: [0.45, 0, 0.15, 1], opacity: { duration: 0.6, delay: 0.15 } }}
+          className="relative z-10 aspect-[4/3] w-full origin-[50%_calc(100%+150px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video lg:col-start-2 lg:row-start-1 lg:origin-[-55px_63%] lg:self-start"
+        >
+          {reel.video ? (
+            <InViewVideo
+              src={reel.video}
+              poster={reel.poster}
+              viewerControls
+              className="h-full w-full object-contain"
+            />
+          ) : (
+            <CardFan />
+          )}
+        </motion.div>
         {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
         <motion.div
           aria-hidden
