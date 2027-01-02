@@ -7,121 +7,7 @@ import { Reveal } from "@/public/animations/Reveal";
 import { useToast } from "@/components/ui/Toast";
 import { TextMorph } from "@/components/ui/TextMorph";
 import { LinkPreview } from "@/components/ui/LinkPreview";
-
-// The "Combo" from the contact brainstorm: a casual chat-bubble composer
-// as the primary path ("shoot me a text" -> type -> send, no name/email
-// required), with a quiet "prefer email?" link underneath that reveals a
-// plain Name/Email/Message form for anyone who wants that register instead.
-// Both post to /api/contact -- see that route for the (currently
-// unconfigured) email-provider note.
-type BubblePhase = "idle" | "open" | "sending" | "sent";
-
-function TextBubbleComposer() {
-  const [phase, setPhase] = useState<BubblePhase>("idle");
-  const [message, setMessage] = useState("");
-  const [name, setName] = useState("");
-  const { showToast } = useToast();
-  const sendAudioRef = useRef<HTMLAudioElement>(null);
-
-  const send = async () => {
-    if (!message.trim()) return;
-    setPhase("sending");
-    // Playing this right on tap instead of after the fetch resolves --
-    // waiting on the network round-trip first made the sound noticeably lag
-    // behind the tap itself. A real text app's send sound isn't gated on
-    // server confirmation either; it's an immediate response to the action.
-    sendAudioRef.current?.play().catch(() => {});
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, name: name.trim() || undefined, source: "text" }),
-      });
-      if (!res.ok) throw new Error("Failed to send");
-      setTimeout(() => setPhase("sent"), 450);
-    } catch {
-      showToast("Couldn't send that, try again?");
-      setPhase("open");
-    }
-  };
-
-  return (
-    <div className="flex flex-col items-center">
-      <AnimatePresence mode="wait">
-        {phase === "idle" && (
-          <motion.button
-            key="trigger"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setPhase("open")}
-            className="border-2 border-primary bg-surface px-7 py-3.5 text-lg font-medium text-foreground italic shadow-[3px_3px_0_0_var(--primary)] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_0_var(--primary)]"
-          >
-            shoot me a text
-          </motion.button>
-        )}
-
-        {(phase === "open" || phase === "sending") && (
-          <motion.div
-            key="bubble"
-            initial={{ opacity: 0, scale: 0.85, y: 8 }}
-            animate={
-              phase === "sending"
-                ? { opacity: 0, y: -40, transition: { duration: 0.5, ease: "easeIn" } }
-                : { opacity: 1, scale: 1, y: 0 }
-            }
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.34, 1.56, 0.64, 1] }}
-            className="w-full max-w-sm rounded-[20px] rounded-bl-[4px] bg-background-alt p-4 shadow-premium"
-          >
-            <textarea
-              autoFocus
-              rows={2}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="hey emily..."
-              className="w-full resize-none border-none bg-transparent font-serif text-xl text-foreground outline-none placeholder:text-foreground-subtle placeholder:italic"
-            />
-            <div className="mt-2 flex items-center justify-between gap-3 border-t border-border-subtle pt-2">
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="who's this? (leave ur #)"
-                className="font-caption min-w-0 flex-1 border-none bg-transparent text-[10px] tracking-wide text-foreground-subtle normal-case outline-none placeholder:text-foreground-subtle/70"
-              />
-              <button
-                type="button"
-                aria-label="Send"
-                onClick={send}
-                disabled={phase === "sending"}
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform hover:scale-110 active:scale-90"
-              >
-                ↑
-              </button>
-            </div>
-          </motion.div>
-        )}
-
-        {phase === "sent" && (
-          <motion.p
-            key="sent"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="font-caption text-xs text-primary"
-          >
-            sent →
-          </motion.p>
-        )}
-      </AnimatePresence>
-      {/* Hidden, no visible player -- same click-to-play-a-real-<audio>
-          pattern already used for Miffy's song in ArchivalFragments.
-          Filename has spaces, so the src needs them percent-encoded. */}
-      <audio ref={sendAudioRef} src="/audio/shoot%20me%20a%20text.mp3" preload="auto" className="hidden" />
-    </div>
-  );
-}
+import { Typewriter } from "@/components/sections/Typewriter";
 
 function FormalFallback({ open }: { open: boolean }) {
   const [name, setName] = useState("");
@@ -132,7 +18,7 @@ function FormalFallback({ open }: { open: boolean }) {
   const [sent, setSent] = useState(false);
   const { showToast } = useToast();
   // Was firing on the "prefer email? →" reveal click -- moved to actually
-  // sending the form, same moment TextBubbleComposer plays its own sound.
+  // sending the form, same moment Typewriter plays its own sound.
   const sendAudioRef = useRef<HTMLAudioElement>(null);
 
   const submit = async (e: React.FormEvent) => {
@@ -229,11 +115,10 @@ function FormalFallback({ open }: { open: boolean }) {
 export function Contact() {
   const [showFormal, setShowFormal] = useState(false);
   // Bumped on a bfcache restore (see the pageshow effect below) so
-  // TextBubbleComposer remounts fresh -- a plain reload already resets React
+  // Typewriter remounts fresh -- a plain reload already resets React
   // state on its own, but the browser's back/forward cache can restore the
   // whole page, DOM and JS state included, exactly as it looked when the
-  // user navigated away (mid-conversation, bubble still open). This forces
-  // the composer back to its "shoot me a text" resting state either way.
+  // user navigated away. This gives the typewriter a fresh sheet.
   const [resetKey, setResetKey] = useState(0);
 
   useEffect(() => {
@@ -258,7 +143,7 @@ export function Contact() {
 
         <Reveal delay={0.1}>
           <div className="mt-10 flex flex-col items-center">
-            <TextBubbleComposer key={resetKey} />
+            <Typewriter key={resetKey} />
             <button
               type="button"
               onClick={() => setShowFormal((v) => !v)}
