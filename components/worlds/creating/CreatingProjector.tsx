@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 import { CardFan } from "@/components/worlds/creating/CardFan";
 import { InViewVideo, VisitSiteButton } from "@/components/worlds/creating/CreatingPrimitives";
@@ -58,6 +58,23 @@ const REELS: Reel[] = [
   },
 ];
 
+// A spark flies into the lens first, then the picture and its light leave it.
+// Only transform and opacity move, so the browser can keep it smooth.
+const SPARK = 0.15;
+const THROW = { duration: 0.5, delay: SPARK, ease: [0.22, 1, 0.36, 1] } as const;
+
+function Spark({ from, to }: { from: { left: string; top: string }; to: { left: string; top: string } }) {
+  return (
+    <motion.span
+      aria-hidden
+      className="pointer-events-none absolute z-20 -mt-1 -ml-1 h-2 w-2 rounded-full bg-white shadow-[0_0_12px_5px_rgba(255,255,255,0.65)]"
+      initial={{ ...from, opacity: 0 }}
+      animate={{ ...to, opacity: [0, 1, 1, 0] }}
+      transition={{ duration: SPARK + 0.05, ease: "linear" }}
+    />
+  );
+}
+
 // Flat drawing, no gradients. The lens sits on top and points at the screen.
 function Projector() {
   return (
@@ -79,6 +96,7 @@ function Projector() {
 export function CreatingProjector() {
   const [index, setIndex] = useState(0);
   const reel = REELS[index];
+  const still = useReducedMotion();
 
   return (
     <div className="bg-[#1b0a10] px-5 py-8 text-[#f6eeea] sm:px-10 sm:py-12 lg:px-8 lg:py-6">
@@ -110,51 +128,77 @@ export function CreatingProjector() {
       </div>
 
       <div className="relative mt-8 lg:mt-5 lg:grid lg:grid-cols-[170px_minmax(0,1fr)_280px]">
-        <div className="relative lg:col-start-2 lg:row-start-1 lg:self-start aspect-[4/3] w-full overflow-hidden sm:aspect-video border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={reel.slug}
-              initial={{ opacity: 0, scale: 1.04, filter: "brightness(2.2)" }}
-              animate={{ opacity: 1, scale: 1, filter: "brightness(1)" }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="absolute inset-0"
-            >
-              {reel.video ? (
-                <InViewVideo
-                  src={reel.video}
-                  poster={reel.poster}
-                  viewerControls
-                  className="h-full w-full object-contain"
-                />
-              ) : (
-                <CardFan />
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
-        {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
-        <motion.div
-          aria-hidden
-          className="pointer-events-none h-24 w-full bg-[#f6eeea] sm:h-36 lg:hidden"
-          style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
-          animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
-          transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
-        />
-        <div className="-mt-2 flex justify-center lg:hidden">
-          <Projector />
-        </div>
+        {/* One box for screen, beam and lens, so the light and the picture grow from the same point at the same pace. */}
+        <div className="relative lg:col-start-2 lg:row-start-1 lg:self-start">
         {/* Desktop: the projector sits bottom left and throws the picture up to the screen. */}
-        <div aria-hidden className="relative hidden lg:col-start-1 lg:row-start-1 lg:block">
+        <div aria-hidden className="absolute inset-y-0 right-full hidden w-[170px] lg:block">
           <motion.div
-            className="pointer-events-none absolute inset-0 bg-[#f6eeea]"
-            style={{ clipPath: "polygon(100% 0, 100% 100%, 55% 75%)" }}
-            animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
-            transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
-          />
+            key={reel.slug}
+            className="pointer-events-none absolute inset-0 origin-[55%_75%] will-change-transform"
+            initial={still ? false : { scale: 0.04 }}
+            animate={{ scale: 1 }}
+            transition={THROW}
+          >
+            <motion.div
+              className="absolute inset-0 bg-[#f6eeea]"
+              style={{ clipPath: "polygon(100% 0%, 100% 100%, 55% 75%)" }}
+              animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+            />
+          </motion.div>
           <div className="absolute bottom-0 left-0 rotate-[35deg]">
             <Projector />
           </div>
+          {!still && <Spark key={`spark-${reel.slug}`} from={{ left: "100%", top: "25%" }} to={{ left: "55%", top: "75%" }} />}
+        </div>
+        {/* Keyed by reel, so every pick throws a fresh screen out of the lens: below it on phones, bottom left on desktop. */}
+        <motion.div
+          key={reel.slug}
+          initial={still ? false : { opacity: 0, scale: 0.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...THROW, opacity: { duration: 0.15, delay: SPARK } }}
+          className="relative z-10 will-change-transform aspect-[4/3] w-full origin-[50%_calc(100%+96px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video sm:origin-[50%_calc(100%+144px)] lg:origin-[-76.5px_75%]"
+        >
+          {reel.video ? (
+            <InViewVideo
+              src={reel.video}
+              poster={reel.poster}
+              viewerControls
+              className="h-full w-full object-contain"
+            />
+          ) : (
+            <CardFan />
+          )}
+          {!still && (
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[#f6eeea]"
+              initial={{ opacity: 0.85 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 0.45, delay: SPARK + 0.1, ease: "easeOut" }}
+            />
+          )}
+        </motion.div>
+        </div>
+        {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
+        <motion.div
+          key={`beam-${reel.slug}`}
+          aria-hidden
+          className="pointer-events-none h-24 w-full origin-bottom will-change-transform sm:h-36 lg:hidden"
+          initial={still ? false : { scale: 0.04 }}
+          animate={{ scale: 1 }}
+          transition={THROW}
+        >
+          <motion.div
+            className="h-full w-full bg-[#f6eeea]"
+            style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
+            animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+          />
+        </motion.div>
+        <div className="relative -mt-2 flex justify-center lg:hidden">
+          {!still && <Spark key={`spark-${reel.slug}`} from={{ left: "85%", top: "-60px" }} to={{ left: "50%", top: "4px" }} />}
+          <Projector />
         </div>
 
         <div className="mt-8 border-t border-[#f6eeea]/20 pt-6 lg:col-start-3 lg:row-start-1 lg:mt-0 lg:border-t-0 lg:pt-0 lg:pl-6">
