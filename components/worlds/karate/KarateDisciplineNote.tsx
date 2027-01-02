@@ -20,7 +20,7 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // convention as everywhere else on the site pending real content.
 const TAKEAWAYS = [
   "The best friendships don't always share a language.",
-  "Individual sports can still be team sports.",
+  "Individual sports are still team sports.",
   "[ PLACEHOLDER: third takeaway ]",
 ];
 
