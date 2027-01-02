@@ -5,7 +5,6 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ArchivePhoto, ArchiveCategoryName } from "@/types/karate";
-import { Lightbox } from "@/components/ui/Lightbox";
 import { cn } from "@/lib/utils";
 import { labelFor, layoutPages, newestFirst, PAGE_H, PAGE_W } from "./scrapbookLayout";
 
@@ -72,7 +71,6 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
   const reduce = useReducedMotion();
   const [at, setAt] = useState(0); // page number on the left (wide) or shown (narrow); 0 is the cover
   const [turn, setTurn] = useState<{ to: number; dir: 1 | -1 } | null>(null);
-  const [zoom, setZoom] = useState<number | null>(null);
 
   // Page 0 is the cover, then three or four photos to a page.
   const pages = useMemo(() => layoutPages(photos), [photos]);
@@ -122,14 +120,9 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
             const p = photos[index];
             const label = labelFor(p);
             return (
-              <button
+              // Not a button: a tap on a photo should turn the page like anywhere else.
+              <div
                 key={p.id}
-                type="button"
-                aria-label={label ? `${p.alt}, ${label}` : p.alt}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setZoom(index);
-                }}
                 className="absolute bg-white p-1 shadow-md transition-transform duration-300 hover:z-10 hover:scale-105"
                 style={{
                   left: `${(left / PAGE_W) * 100}%`,
@@ -140,14 +133,14 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
                 }}
               >
                 <span className="relative block h-full w-full">
-                  <Image src={p.src} alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-contain" />
+                  <Image src={p.src} alt={label ? `${p.alt}, ${label}` : p.alt} fill sizes="(min-width: 768px) 420px, 90vw" className="object-contain" />
                 </span>
                 {label && (
                   <span className="font-serif absolute -bottom-1 left-1/2 max-w-[95%] -translate-x-1/2 truncate bg-white/95 px-2 text-[10px] whitespace-nowrap text-[#3a1420] italic">
                     {label}
                   </span>
                 )}
-              </button>
+              </div>
             );
           })}
         </div>
@@ -227,14 +220,6 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
           <ChevronRight className="h-5 w-5" />
         </button>
       </div>
-
-      {zoom !== null && (
-        <Lightbox
-          photos={photos.map((p) => ({ src: p.src, alt: p.alt, caption: labelFor(p) ?? p.subcategory }))}
-          startIndex={zoom}
-          onClose={() => setZoom(null)}
-        />
-      )}
     </div>
   );
 }

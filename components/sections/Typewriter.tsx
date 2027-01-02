@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useToast } from "@/components/ui/Toast";
 
 // A typewriter contact box, layered from photographic parts so each can move:
-// the desk scene, the paper, the roller (carriage) and the machine.
+// the paper, the roller (carriage) and the machine, on one flat colour.
 const LINE = 34; // rough characters per line, drives the carriage
 const CREAM = "#f1e7d0";
 const METAL = "#1d1a1b";
@@ -101,7 +101,7 @@ export function Typewriter() {
   const count = String(message.length).padStart(4, "0");
 
   return (
-    <div className="w-full max-w-2xl overflow-hidden rounded-lg pb-5 shadow-premium" style={{ background: `#140503 url(${ART}/desk.webp) top center / 100% auto no-repeat` }}>
+    <div className="w-full max-w-2xl overflow-hidden rounded-lg pb-5 shadow-premium" style={{ background: "#1c1013" }}>
       {/* Paper, fed into the carriage */}
       <div className="relative z-10 mx-auto flex min-h-[170px] w-[52%] items-end pt-8">
         {status === "sent" ? (
@@ -145,9 +145,11 @@ export function Typewriter() {
       </motion.div>
 
       {/* Machine */}
-      <div className="relative z-10 mx-auto -mt-[9%] w-[70%] drop-shadow-2xl" aria-hidden>
+      <div className="relative z-10 mx-auto -mt-[9%] w-[70%]" aria-hidden>
+        {/* Soft shadow the machine sits on */}
+        <span className="absolute inset-x-[3%] bottom-0 h-[8%] rounded-[50%]" style={{ boxShadow: "0 14px 22px 6px rgba(0,0,0,0.65)" }} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={`${ART}/body.webp`} alt="" width={W} height={H} className="block h-auto w-full" />
+        <img src={`${ART}/body.webp`} alt="" width={W} height={H} className="relative block h-auto w-full" />
         {KEY_ROWS.flatMap(([letters, cy, xs]) =>
           letters.split("").map((k, i) => {
             if (pressed !== k) return null;
