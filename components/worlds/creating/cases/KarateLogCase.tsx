@@ -5,10 +5,15 @@ import { KarateIndexTabs } from "@/components/worlds/creating/cases/KarateIndexT
 export function KarateLogCase() {
   return (
     <CaseShell fileId="P-04" title="KarateOS" subtitle="Personal project, a web app" status="In beta" slug="karate-log">
-      <InViewVideo
-        src="/worlds/creating/karatetraininglog.mp4"
-        className="mx-auto aspect-[496/886] max-h-[640px] w-full max-w-sm border border-border-subtle object-cover"
-      />
+      {/* Sized by this box so the speed and full screen buttons sit on the video's own corner. */}
+      <div className="mx-auto aspect-[540/1168] w-full max-w-[296px] border border-border-subtle">
+        <InViewVideo
+          src="/worlds/creating/karatetraininglog.mp4"
+          poster="/worlds/creating/karatetraininglog-poster.jpg"
+          viewerControls
+          className="h-full w-full object-contain"
+        />
+      </div>
 
       <p className="text-base leading-relaxed text-foreground-muted">
         Building this personal profile is what got me learning how to code (more like vibe coding, lol),
