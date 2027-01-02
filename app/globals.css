@@ -257,9 +257,6 @@ body {
    tab only (see Hero.tsx). Lighter/finer than `.noise` above (used broadly
    on cards) so this reads as one deliberate texture detail, not a repeat of
    the same effect. Do not reuse this class anywhere else on the site. */
-.folder-tab-grain {
-  position: relative;
-}
 .folder-tab-grain::after {
   content: "";
   position: absolute;

@@ -199,11 +199,12 @@ export function CreatingProjectCard({
         <span className="font-caption text-[10px] text-primary">In beta</span>
       </div>
 
-      <Media variant={variant} className="mx-auto mt-6 aspect-[496/886] w-full max-w-[280px] border border-border-subtle">
+      <Media variant={variant} className="mx-auto mt-6 aspect-[540/1168] w-full max-w-[280px] border border-border-subtle">
         <InViewVideo
           src="/worlds/creating/karatetraininglog.mp4"
           poster="/worlds/creating/karatetraininglog-poster.jpg"
-          className="h-full w-full object-cover"
+          viewerControls
+          className="h-full w-full object-contain"
         />
       </Media>
 
