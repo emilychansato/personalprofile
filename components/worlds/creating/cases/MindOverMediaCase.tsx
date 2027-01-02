@@ -9,7 +9,7 @@ import { ShinyText } from "@/components/ui/ShinyText";
 export function MindOverMediaCase() {
   return (
     <CaseShell
-      fileId="P-03"
+      fileId="P-02"
       title="Mind Over Media"
       subtitle="Junior Achievement Company Program, VP of Finance"
       status="Completed"

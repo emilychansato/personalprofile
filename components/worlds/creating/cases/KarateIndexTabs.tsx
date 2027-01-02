@@ -10,7 +10,7 @@ import { StaggerGroup, StaggerItem } from "@/public/animations/Reveal";
 const TABS = [
   {
     name: "Dashboard",
-    desc: "A quick overview of recent training, competition results, and mood, so you can see how things have been going without going through individual entries.",
+    desc: "A quick overview of recent training and competition results, so you can see how things have been going without going through individual entries.",
   },
   {
     name: "Logs",

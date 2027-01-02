@@ -2,13 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 // Cyclic order matching the file numbering (P-01 to P-04) -- each case
-// links forward to the next one in the drawer, wrapping back to Homeroom
-// after KarateOS.
+// links forward to the next one in the drawer, wrapping back to KarateOS
+// after FirstDay.
 const CASE_ORDER: { slug: string; title: string }[] = [
+  { slug: "karate-log", title: "KarateOS" },
+  { slug: "mind-over-media", title: "Mind Over Media" },
   { slug: "homeroom", title: "Homeroom" },
   { slug: "firstday", title: "FirstDay" },
-  { slug: "mind-over-media", title: "Mind Over Media" },
-  { slug: "karate-log", title: "KarateOS" },
 ];
 
 interface CaseShellProps {
