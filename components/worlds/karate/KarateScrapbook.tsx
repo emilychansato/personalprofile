@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ArchivePhoto, ArchiveCategoryName } from "@/types/karate";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { cn } from "@/lib/utils";
+import { labelFor, layoutPages, newestFirst, PAGE_H, PAGE_W } from "./scrapbookLayout";
 
 // One book per category. Flat colours only, no gradients.
 const BOOKS: { name: ArchiveCategoryName; cover: string; ink: string }[] = [
@@ -16,7 +17,6 @@ const BOOKS: { name: ArchiveCategoryName; cover: string; ink: string }[] = [
   { name: "Beginnings", cover: "#c9a87c", ink: "#3a1420" },
 ];
 
-const TILTS = [-2.5, 1.8, 1.2, -1.6];
 const PAPER = "#f6efe2";
 
 const QUERY = "(min-width: 768px)";
@@ -41,7 +41,7 @@ export function KarateScrapbook({
 }) {
   const [active, setActive] = useState(categories[0]);
   const book = BOOKS.find((b) => b.name === active) ?? BOOKS[0];
-  const inBook = photos.filter((p) => p.category === active);
+  const inBook = useMemo(() => newestFirst(photos.filter((p) => p.category === active)), [photos, active]);
 
   return (
     <div className="mt-10">
@@ -74,8 +74,9 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
   const [turn, setTurn] = useState<{ to: number; dir: 1 | -1 } | null>(null);
   const [zoom, setZoom] = useState<number | null>(null);
 
-  // Page 0 is the cover, then two photos to a page.
-  const pageCount = 1 + Math.ceil(photos.length / 2);
+  // Page 0 is the cover, then three or four photos to a page.
+  const pages = useMemo(() => layoutPages(photos), [photos]);
+  const pageCount = 1 + pages.length;
   const step = wide ? 2 : 1;
   // Wide: spreads start on odd page numbers, with the closed cover at -1.
   const first = wide ? -1 : 0;
@@ -91,12 +92,12 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
 
   useEffect(() => {
     // Fetch the next photos early so a turned page is never blank.
-    const from = Math.max(0, (here + step) * 2 - 2);
-    photos.slice(from, from + 4).forEach((p) => {
+    const next = pages.slice(Math.max(0, here + step - 1), here + step + 1).flat();
+    next.forEach(({ index }) => {
       const img = new window.Image();
-      img.src = `/_next/image?url=${encodeURIComponent(p.src)}&w=640&q=75`;
+      img.src = `/_next/image?url=${encodeURIComponent(photos[index].src)}&w=640&q=75`;
     });
-  }, [here, step, photos]);
+  }, [here, step, photos, pages]);
 
   const page = (n: number) => {
     if (n < 0 || n >= pageCount) return null;
@@ -114,28 +115,42 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
         </div>
       );
     }
-    const start = (n - 1) * 2;
     return (
-      <div className="flex h-full flex-col gap-3 p-3 sm:p-5" style={{ background: PAPER }}>
-        {photos.slice(start, start + 2).map((p, i) => (
-          <button
-            key={p.id}
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              setZoom(start + i);
-            }}
-            style={{ rotate: `${TILTS[(start + i) % TILTS.length]}deg` }}
-            className="flex min-h-0 flex-1 flex-col bg-white p-2 pb-1 shadow-md"
-          >
-            <span className="relative block min-h-0 w-full flex-1">
-              <Image src={p.src} alt={p.alt} fill sizes="(min-width: 768px) 420px, 90vw" className="object-cover" />
-            </span>
-            <span className="font-serif block truncate pt-1 text-center text-[11px] text-[#3a1420] italic">
-              {p.caption ?? p.subcategory ?? "\u00a0"}
-            </span>
-          </button>
-        ))}
+      <div className="flex h-full flex-col items-center justify-center gap-1 p-2" style={{ background: PAPER }}>
+        <div className="relative max-h-full w-full" style={{ aspectRatio: `${PAGE_W} / ${PAGE_H}` }}>
+          {pages[n - 1].map(({ index, left, top, width, height, tilt }) => {
+            const p = photos[index];
+            const label = labelFor(p);
+            return (
+              <button
+                key={p.id}
+                type="button"
+                aria-label={label ? `${p.alt}, ${label}` : p.alt}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setZoom(index);
+                }}
+                className="absolute bg-white p-1 shadow-md transition-transform duration-300 hover:z-10 hover:scale-105"
+                style={{
+                  left: `${(left / PAGE_W) * 100}%`,
+                  top: `${(top / PAGE_H) * 100}%`,
+                  width: `${(width / PAGE_W) * 100}%`,
+                  height: `${(height / PAGE_H) * 100}%`,
+                  rotate: `${tilt}deg`,
+                }}
+              >
+                <span className="relative block h-full w-full">
+                  <Image src={p.src} alt="" fill sizes="(min-width: 768px) 420px, 90vw" className="object-contain" />
+                </span>
+                {label && (
+                  <span className="font-serif absolute -bottom-1 left-1/2 max-w-[95%] -translate-x-1/2 truncate bg-white/95 px-2 text-[10px] whitespace-nowrap text-[#3a1420] italic">
+                    {label}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
         <span className="font-caption text-center text-[9px] text-[#817475]">{n}</span>
       </div>
     );
@@ -215,7 +230,7 @@ function Book({ book, photos }: { book: (typeof BOOKS)[number]; photos: ArchiveP
 
       {zoom !== null && (
         <Lightbox
-          photos={photos.map((p) => ({ src: p.src, alt: p.alt, caption: p.caption ?? p.subcategory }))}
+          photos={photos.map((p) => ({ src: p.src, alt: p.alt, caption: labelFor(p) ?? p.subcategory }))}
           startIndex={zoom}
           onClose={() => setZoom(null)}
         />

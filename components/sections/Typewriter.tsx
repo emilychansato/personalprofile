@@ -4,15 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useToast } from "@/components/ui/Toast";
 
-// A typewriter contact box, built from separate parts so each can move:
-// the desk scene, the paper, the carriage and the machine. Flat fills only.
-const ROWS = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM,."];
+// A typewriter contact box, layered from photographic parts so each can move:
+// the desk scene, the paper, the roller (carriage) and the machine.
 const LINE = 34; // rough characters per line, drives the carriage
-const BODY = "#590d2a";
-const BODY_DARK = "#3d081c";
 const CREAM = "#f1e7d0";
 const METAL = "#1d1a1b";
 const BRASS = "#c9a25a";
+const ART = "/typewriter";
+
+// Key centres on body.webp (1200 x 741), so each key can dip when typed.
+const W = 1200;
+const H = 741;
+const KEY = 68;
+const KEY_ROWS: [string, number, number[]][] = [
+  ["QWERTYUIOP", 263, [149, 239, 329, 419, 509, 601, 691, 782, 872, 962]],
+  ["ASDFGHJKL", 343, [188, 279, 370, 462, 553, 645, 740, 834, 928]],
+  ["ZXCVBNM.", 417, [229, 325, 420, 512, 609, 708, 807, 889]],
+];
+
+const faceOf = (cx: number, cy: number) => ({
+  left: `${((cx - KEY / 2) / W) * 100}%`,
+  top: `${((cy - KEY / 2) / H) * 100}%`,
+  width: `${(KEY / W) * 100}%`,
+  backgroundImage: `url(${ART}/body.webp)`,
+  backgroundSize: `${(W / KEY) * 100}% auto`,
+  backgroundPosition: `${((cx - KEY / 2) / (W - KEY)) * 100}% ${((cy - KEY / 2) / (H - KEY)) * 100}%`,
+});
 
 export function Typewriter() {
   const [message, setMessage] = useState("");
@@ -54,7 +71,7 @@ export function Typewriter() {
   const type = (next: string) => {
     const ch = next.length > message.length ? next.slice(-1) : "";
     setMessage(next);
-    setPressed(ch === " " ? "space" : ch.toUpperCase() || "back");
+    setPressed(ch === " " ? "space" : /[a-z]/i.test(ch) ? ch.toUpperCase() : ch ? "." : null);
     clearTimeout(release.current);
     release.current = setTimeout(() => setPressed(null), 110);
     play(ch === " " ? 110 : 170 + Math.random() * 60, 0.04);
@@ -84,26 +101,9 @@ export function Typewriter() {
   const count = String(message.length).padStart(4, "0");
 
   return (
-    <div className="w-full max-w-xl overflow-hidden rounded-lg px-4 pt-6 pb-5 shadow-premium" style={{ background: "#2a1512" }}>
-      {/* Lamp and candle */}
-      <div className="pointer-events-none relative h-0" aria-hidden>
-        <svg className="absolute -top-2 left-0 h-24 w-20" viewBox="0 0 80 96">
-          <path d="M18 92h30M33 92V52L52 26" stroke={BRASS} strokeWidth="4" fill="none" />
-          <path d="M40 14l30 18-9 14-30-18z" fill={BRASS} />
-        </svg>
-        <svg className="absolute top-2 right-1 h-16 w-8" viewBox="0 0 32 64">
-          <motion.path
-            d="M16 2c7 9 6 17 0 19-6-2-7-10 0-19z"
-            fill="#f0a63a"
-            animate={reduce ? undefined : { scaleY: [1, 1.12, 0.94, 1.06, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-          />
-          <rect x="8" y="23" width="16" height="38" fill={CREAM} />
-        </svg>
-      </div>
-
+    <div className="w-full max-w-2xl overflow-hidden rounded-lg pb-5 shadow-premium" style={{ background: `#140503 url(${ART}/desk.webp) top center / 100% auto no-repeat` }}>
       {/* Paper, fed into the carriage */}
-      <div className="relative z-10 mx-auto flex min-h-[150px] w-[68%] items-end">
+      <div className="relative z-10 mx-auto flex min-h-[170px] w-[52%] items-end pt-8">
         {status === "sent" ? (
           <div className="flex h-32 w-full flex-col items-center justify-center" style={{ background: "#fbf6ea" }}>
             <p className="font-serif text-lg text-[#3a1420] italic">Sent. Thank you.</p>
@@ -138,46 +138,38 @@ export function Typewriter() {
         )}
       </div>
 
-      {/* Carriage */}
-      <motion.svg viewBox="0 0 560 44" className="relative z-20 -mt-1 block w-full" animate={{ x: shift }} transition={{ type: "spring", stiffness: 420, damping: 30 }} aria-hidden>
-        <rect x="70" y="10" width="420" height="24" rx="12" fill={METAL} />
-        <rect x="90" y="15" width="380" height="3" fill="#4a4446" />
-        <rect x="52" y="6" width="22" height="32" rx="6" fill={BRASS} />
-        <rect x="486" y="6" width="22" height="32" rx="6" fill={BRASS} />
-        <path d="M52 16L20 6" stroke={BRASS} strokeWidth="6" strokeLinecap="round" />
-      </motion.svg>
+      {/* Roller */}
+      <motion.div className="relative z-20 mx-auto -mt-[9%] w-[78%]" animate={{ x: shift }} transition={{ type: "spring", stiffness: 420, damping: 30 }} aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${ART}/roller.webp`} alt="" width={1400} height={371} className="block h-auto w-full" />
+      </motion.div>
 
       {/* Machine */}
-      <svg viewBox="0 0 560 220" className="relative -mt-2 block w-full" aria-hidden>
-        <path d="M92 0h376l34 52H58z" fill={BODY_DARK} />
-        <path d="M58 40h444l34 162q2 14-14 14H38q-16 0-14-14z" fill={BODY} />
-        <path d="M200 8h160l14 24H186z" fill={METAL} />
-        <text x="280" y="58" textAnchor="middle" fill={BRASS} fontSize="13" letterSpacing="6" fontFamily="serif">EMILY</text>
-        {ROWS.map((row, r) =>
-          row.split("").map((k, i) => {
-            const x = 280 - ((row.length - 1) * 40) / 2 + i * 40;
-            const y = 82 + r * 31;
-            const down = pressed === k;
+      <div className="relative z-10 mx-auto -mt-[9%] w-[70%] drop-shadow-2xl" aria-hidden>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`${ART}/body.webp`} alt="" width={W} height={H} className="block h-auto w-full" />
+        {KEY_ROWS.flatMap(([letters, cy, xs]) =>
+          letters.split("").map((k, i) => {
+            if (pressed !== k) return null;
             return (
-              <g key={k} transform={`translate(${x} ${y + (down ? 4 : 0)})`}>
-                <circle r="14" fill={METAL} />
-                <circle r="11.5" fill={down ? BRASS : CREAM} />
-                <text y="4" textAnchor="middle" fontSize="11" fill={METAL} fontFamily="monospace">{k}</text>
-              </g>
+              <span key={k}>
+                <span className="absolute aspect-square rounded-full" style={{ left: faceOf(xs[i], cy).left, top: faceOf(xs[i], cy).top, width: faceOf(xs[i], cy).width, background: "#140508" }} />
+                <span className="absolute aspect-square translate-y-[10%] rounded-full brightness-90" style={faceOf(xs[i], cy)} />
+              </span>
             );
           })
         )}
-        <rect x="170" y={pressed === "space" ? 203 : 199} width="220" height="12" rx="6" fill={CREAM} />
-      </svg>
+        {pressed === "space" && <span className="absolute top-[65%] left-[17%] h-[10%] w-[58%] bg-black/30" />}
+      </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 px-4">
         <input
           value={name}
           maxLength={100}
           onChange={(e) => setName(e.target.value)}
           placeholder="from: (your name)"
           aria-label="Your name"
-          className="min-w-0 flex-1 border-b bg-transparent py-1 font-mono text-xs text-[#f1e7d0] outline-none placeholder:text-[#f1e7d0]/60"
+          className="w-full min-w-0 border-b bg-transparent py-1 sm:w-auto sm:flex-1 font-mono text-xs text-[#f1e7d0] outline-none placeholder:text-[#f1e7d0]/60"
           style={{ borderColor: BRASS }}
         />
         <span className="rounded-sm px-2 py-1 font-mono text-xs tracking-[0.3em]" style={{ background: METAL, color: CREAM }} aria-label={`${message.length} characters`}>
