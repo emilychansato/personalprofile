@@ -81,7 +81,7 @@ export function CreatingProjector() {
   const reel = REELS[index];
 
   return (
-    <div className="bg-[#1b0a10] px-5 py-8 text-[#f6eeea] sm:px-10 sm:py-12">
+    <div className="bg-[#1b0a10] px-5 py-8 text-[#f6eeea] sm:px-10 sm:py-12 lg:px-8 lg:py-6">
       <p className="font-serif text-2xl italic sm:text-3xl">Four projects. Pick one to play it.</p>
       <div role="tablist" aria-label="Projects" className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {REELS.map((r, i) => {
@@ -94,21 +94,23 @@ export function CreatingProjector() {
               aria-selected={on}
               onClick={() => setIndex(i)}
               style={{ borderColor: on ? "#f6eeea" : "rgba(246,238,234,0.25)" }}
-              className={`group cursor-pointer border-2 p-2 text-left transition-transform duration-300 hover:-translate-y-1 ${
+              className={`group cursor-pointer border-2 p-2 text-left transition-transform duration-300 hover:-translate-y-1 lg:flex lg:items-center lg:gap-3 ${
                 on ? "bg-[#f6eeea] text-[#1b0a10]" : "bg-[#2a1118] text-[#f6eeea]"
               }`}
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- local static file */}
-              <img src={r.thumb} alt="" className={`aspect-[4/3] w-full object-cover ${r.slug === "mind-over-media" ? "object-center" : "object-top"}`} />
-              <span className="font-serif mt-2 block text-base leading-tight italic sm:text-lg">{r.name}</span>
-              <span className="mt-1 block text-xs opacity-70">{on ? "Now playing" : "▶ Play"}</span>
+              <img src={r.thumb} alt="" className={`aspect-[4/3] w-full object-cover lg:w-20 lg:shrink-0 ${r.slug === "mind-over-media" ? "object-center" : "object-top"}`} />
+              <span className="block">
+                <span className="font-serif mt-2 block text-base leading-tight italic sm:text-lg lg:mt-0">{r.name}</span>
+                <span className="mt-1 block text-xs opacity-70">{on ? "Now playing" : "▶ Play"}</span>
+              </span>
             </button>
           );
         })}
       </div>
 
-      <div className="relative mt-8">
-        <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-video border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
+      <div className="relative mt-8 lg:mt-5 lg:grid lg:grid-cols-[170px_minmax(0,1fr)_280px]">
+        <div className="relative lg:col-start-2 lg:row-start-1 lg:self-start aspect-[4/3] w-full overflow-hidden sm:aspect-video border-4 border-[#f6eeea] bg-[#2a1118]" style={{ borderColor: "#f6eeea" }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={reel.slug}
@@ -134,18 +136,29 @@ export function CreatingProjector() {
         {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
         <motion.div
           aria-hidden
-          className="pointer-events-none h-24 w-full bg-[#f6eeea] sm:h-36"
+          className="pointer-events-none h-24 w-full bg-[#f6eeea] sm:h-36 lg:hidden"
           style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
           animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
         />
-        <div className="-mt-2 flex justify-center">
+        <div className="-mt-2 flex justify-center lg:hidden">
           <Projector />
         </div>
-      </div>
+        {/* Desktop: the projector sits bottom left and throws the picture up to the screen. */}
+        <div aria-hidden className="relative hidden lg:col-start-1 lg:row-start-1 lg:block">
+          <motion.div
+            className="pointer-events-none absolute inset-0 bg-[#f6eeea]"
+            style={{ clipPath: "polygon(100% 0, 100% 100%, 55% 75%)" }}
+            animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
+          />
+          <div className="absolute bottom-0 left-0 rotate-[35deg]">
+            <Projector />
+          </div>
+        </div>
 
-      <div className="mt-8 border-t border-[#f6eeea]/20 pt-6">
-        <p className="text-lg leading-relaxed sm:text-xl">{reel.line}</p>
+        <div className="mt-8 border-t border-[#f6eeea]/20 pt-6 lg:col-start-3 lg:row-start-1 lg:mt-0 lg:border-t-0 lg:pt-0 lg:pl-6">
+        <p className="text-lg leading-relaxed sm:text-xl lg:text-base lg:leading-normal">{reel.line}</p>
           {reel.slug === "mind-over-media" && (
             <div className="mt-4 flex justify-center gap-3 sm:gap-5">
               {[
@@ -161,9 +174,10 @@ export function CreatingProjector() {
             </div>
           )}
         <p className="mt-1 text-sm text-[#f6eeea]/60">{reel.status}</p>
-        <div className="mt-6 flex flex-wrap items-center gap-4 [--border-strong:#f6eeea66] [--foreground-subtle:#f6eeeacc] [--primary-foreground:#590d2a] [--primary:#f6eeea]">
+        <div className="mt-6 lg:mt-4 flex flex-wrap items-center gap-4 lg:gap-3 [--border-strong:#f6eeea66] [--foreground-subtle:#f6eeeacc] [--primary-foreground:#590d2a] [--primary:#f6eeea]">
           <ReadFullCaseButton href={`/worlds/creating/${reel.slug}`} />
           {reel.site && <VisitSiteButton key={reel.slug} href={reel.site} label={`Visit ${reel.name}`} />}
+        </div>
         </div>
       </div>
     </div>

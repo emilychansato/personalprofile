@@ -7,7 +7,7 @@ import { CreatingProjector } from "@/components/worlds/creating/CreatingProjecto
 
 export function CreatingHero({ world }: { world: World }) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28">
+    <section className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-16 lg:pb-16">
       {/* Vogue-critic flagged this watermark colliding with the real headline --
           this hero has no photo to counterbalance a giant background wordmark
           the way Karate/Speaking's photo-heavy heroes do, so it's shrunk down
@@ -19,7 +19,7 @@ export function CreatingHero({ world }: { world: World }) {
         {world.label}
       </span>
 
-      <div className="relative mx-auto max-w-4xl px-6 sm:px-8">
+      <div className="relative mx-auto max-w-4xl px-6 sm:px-8 lg:max-w-6xl">
         <div className="flex flex-wrap items-center gap-3">
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -46,7 +46,7 @@ export function CreatingHero({ world }: { world: World }) {
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           style={{ transformOrigin: "bottom", transformPerspective: 800 }}
-          className="font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:text-[5.5rem]"
+          className="font-serif mt-8 text-5xl leading-[0.95] font-semibold text-foreground sm:text-7xl lg:mt-4 lg:text-6xl"
         >
           {world.title}
         </motion.h1>
@@ -55,7 +55,7 @@ export function CreatingHero({ world }: { world: World }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.35 }}
-          className="mt-10"
+          className="mt-10 lg:mt-6"
         >
           <CreatingProjector />
         </motion.div>
