@@ -59,8 +59,9 @@ const REELS: Reel[] = [
 ];
 
 // A spark flies into the lens first, then the picture and its light leave it.
-const SPARK = 0.4;
-const THROW = { duration: 0.7, delay: SPARK, ease: [0.45, 0, 0.15, 1] } as const;
+// Only transform and opacity move, so the browser can keep it smooth.
+const SPARK = 0.15;
+const THROW = { duration: 0.5, delay: SPARK, ease: [0.22, 1, 0.36, 1] } as const;
 
 function Spark({ from, to }: { from: { left: string; top: string }; to: { left: string; top: string } }) {
   return (
@@ -69,7 +70,7 @@ function Spark({ from, to }: { from: { left: string; top: string }; to: { left: 
       className="pointer-events-none absolute z-20 -mt-1 -ml-1 h-2 w-2 rounded-full bg-white shadow-[0_0_12px_5px_rgba(255,255,255,0.65)]"
       initial={{ ...from, opacity: 0 }}
       animate={{ ...to, opacity: [0, 1, 1, 0] }}
-      transition={{ duration: SPARK + 0.1, ease: "easeIn" }}
+      transition={{ duration: SPARK + 0.05, ease: "linear" }}
     />
   );
 }
@@ -133,13 +134,14 @@ export function CreatingProjector() {
         <div aria-hidden className="absolute inset-y-0 right-full hidden w-[170px] lg:block">
           <motion.div
             key={reel.slug}
-            className="pointer-events-none absolute inset-0"
-            initial={still ? false : { clipPath: "polygon(56.8% 72%, 56.8% 76%, 55% 75%)" }}
-            animate={{ clipPath: "polygon(100% 0%, 100% 100%, 55% 75%)" }}
+            className="pointer-events-none absolute inset-0 origin-[55%_75%] will-change-transform"
+            initial={still ? false : { scale: 0.04 }}
+            animate={{ scale: 1 }}
             transition={THROW}
           >
             <motion.div
               className="absolute inset-0 bg-[#f6eeea]"
+              style={{ clipPath: "polygon(100% 0%, 100% 100%, 55% 75%)" }}
               animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
             />
@@ -152,10 +154,10 @@ export function CreatingProjector() {
         {/* Keyed by reel, so every pick throws a fresh screen out of the lens: below it on phones, bottom left on desktop. */}
         <motion.div
           key={reel.slug}
-          initial={still ? false : { opacity: 0, scale: 0.04, filter: "blur(14px) brightness(2.2)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px) brightness(1)" }}
-          transition={{ ...THROW, opacity: { duration: 0.25, delay: SPARK } }}
-          className="relative z-10 aspect-[4/3] w-full origin-[50%_calc(100%+96px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video sm:origin-[50%_calc(100%+144px)] lg:origin-[-76.5px_75%]"
+          initial={still ? false : { opacity: 0, scale: 0.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...THROW, opacity: { duration: 0.15, delay: SPARK } }}
+          className="relative z-10 will-change-transform aspect-[4/3] w-full origin-[50%_calc(100%+96px)] overflow-hidden border-4 border-[#f6eeea] bg-[#2a1118] shadow-[0_18px_40px_rgba(0,0,0,0.55)] sm:aspect-video sm:origin-[50%_calc(100%+144px)] lg:origin-[-76.5px_75%]"
         >
           {reel.video ? (
             <InViewVideo
@@ -167,19 +169,29 @@ export function CreatingProjector() {
           ) : (
             <CardFan />
           )}
+          {!still && (
+            <motion.div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[#f6eeea]"
+              initial={{ opacity: 0.85 }}
+              animate={{ opacity: 0 }}
+              transition={{ duration: 0.45, delay: SPARK + 0.1, ease: "easeOut" }}
+            />
+          )}
         </motion.div>
         </div>
         {/* The beam: narrow at the lens, as wide as the screen where it lands. */}
         <motion.div
           key={`beam-${reel.slug}`}
           aria-hidden
-          className="pointer-events-none h-24 w-full sm:h-36 lg:hidden"
-          initial={still ? false : { clipPath: "polygon(calc(50% - 2% - 16px) 96%, calc(50% + 2% + 16px) 96%, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
-          animate={{ clipPath: "polygon(calc(50% - 50% - 0px) 0%, calc(50% + 50% + 0px) 0%, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
+          className="pointer-events-none h-24 w-full origin-bottom will-change-transform sm:h-36 lg:hidden"
+          initial={still ? false : { scale: 0.04 }}
+          animate={{ scale: 1 }}
           transition={THROW}
         >
           <motion.div
             className="h-full w-full bg-[#f6eeea]"
+            style={{ clipPath: "polygon(0 0, 100% 0, calc(50% + 17px) 100%, calc(50% - 17px) 100%)" }}
             animate={{ opacity: [0.22, 0.3, 0.24, 0.32, 0.22] }}
             transition={{ duration: 2.4, repeat: Infinity, ease: "linear" }}
           />
