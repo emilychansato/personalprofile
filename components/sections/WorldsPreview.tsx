@@ -10,16 +10,6 @@ import { isWorldLocked } from "@/lib/access";
 import { Text3DFlip } from "@/components/ui/Text3DFlip";
 import { DishwasherReveal } from "@/components/worlds/work/DishwasherReveal";
 
-// Real photography only — worlds without a real photo yet simply have no
-// photo inset, matching the mockup's folders (none of which use a fake
-// stand-in image). Desktop-only now: the mobile card layout doesn't have
-// room for it without reintroducing the clipping/awkward-space issues that
-// got this pulled once already.
-const WORLD_PHOTO: Partial<Record<string, string>> = {
-  karate: "/worlds/karate-podium.jpg",
-  speaking: "/worlds/speaking/team-stage.jpg",
-};
-
 // Soft neutral-warm palette — light pink, beige, light brown, taupe, and a
 // warm off-white — chosen after several rounds of side-by-side comparison
 // (see the palette-comparison artifacts from that session). Deliberately
@@ -123,7 +113,6 @@ const cardItems: CardItem[] = worlds.map((world) => {
     title: world.title,
     kicker: world.kicker,
     description: world.slug === "work" ? workDescription(world.summary) : world.summary,
-    imgSrc: WORLD_PHOTO[world.slug],
     linkHref: `/worlds/${world.slug}`,
     theme: {
       panel: theme.panel,

@@ -19,9 +19,9 @@ import { MagneticLink } from "@/components/ui/MagneticLink";
 // didn't have one yet. Third slot left for her, same bracketed-placeholder
 // convention as everywhere else on the site pending real content.
 const TAKEAWAYS = [
-  "The best friendships don't always share a language.",
   "Individual sports are still team sports.",
-  "[ PLACEHOLDER: third takeaway ]",
+  "The best friendships don't always share a language.",
+  "Sometimes stepping away can remind you how much you love it.",
 ];
 
 export function KarateDisciplineNote({ world }: { world: World }) {
