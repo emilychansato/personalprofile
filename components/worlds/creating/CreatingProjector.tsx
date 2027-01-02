@@ -20,6 +20,23 @@ type Reel = {
 
 const REELS: Reel[] = [
   {
+    slug: "karate-log",
+    thumb: "/worlds/creating/karateos-cover.jpg",
+    name: "KarateOS",
+    status: "In beta",
+    line: "A training log for my club, plus Unfiltered, a journaling space for the mental side of the sport.",
+    video: "/worlds/creating/karatetraininglog.mp4",
+    poster: "/worlds/creating/karatetraininglog-poster.jpg",
+    site: "https://karate-os.com",
+  },
+  {
+    slug: "mind-over-media",
+    thumb: "/worlds/creating/AA0A0C40-1116-4762-A379-465DE8EB1177.jpeg",
+    name: "Mind Over Media",
+    status: "Completed",
+    line: "A real card deck we designed, printed and sold: 50 open-ended philosophy questions, built through Junior Achievement.",
+  },
+  {
     slug: "homeroom",
     thumb: "/worlds/creating/homeroom-poster.jpg",
     name: "Homeroom",
@@ -38,23 +55,6 @@ const REELS: Reel[] = [
     video: "/worlds/creating/FirstDay.mp4",
     poster: "/worlds/creating/FirstDay-poster.jpg",
     site: "https://www.firstday.space/",
-  },
-  {
-    slug: "mind-over-media",
-    thumb: "/worlds/creating/AA0A0C40-1116-4762-A379-465DE8EB1177.jpeg",
-    name: "Mind Over Media",
-    status: "Completed",
-    line: "A real card deck we designed, printed and sold: 50 open-ended philosophy questions, built through Junior Achievement.",
-  },
-  {
-    slug: "karate-log",
-    thumb: "/worlds/creating/karateos-cover.jpg",
-    name: "KarateOS",
-    status: "In beta",
-    line: "A training log for my club and teammates, built for a sport that didn’t have one.",
-    video: "/worlds/creating/karatetraininglog.mp4",
-    poster: "/worlds/creating/karatetraininglog-poster.jpg",
-    site: "https://karate-training-log.vercel.app/welcome",
   },
 ];
 

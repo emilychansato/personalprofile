@@ -6,7 +6,7 @@ import { ShinyText } from "@/components/ui/ShinyText";
 export function FirstDayCase() {
   return (
     <CaseShell
-      fileId="P-02"
+      fileId="P-04"
       title="FirstDay"
       subtitle="Western Ivey Summer Business Program, Team Capstone Project"
       status="Live"

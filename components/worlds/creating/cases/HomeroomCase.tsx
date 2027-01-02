@@ -5,7 +5,7 @@ const text = "text-base leading-relaxed text-foreground-muted";
 
 export function HomeroomCase() {
   return (
-    <CaseShell fileId="P-01" title="Homeroom" subtitle="Personal project, a web app" status="Live" slug="homeroom">
+    <CaseShell fileId="P-03" title="Homeroom" subtitle="Personal project, a web app" status="Live" slug="homeroom">
       <InViewVideo
         src="/worlds/creating/homeroom.mp4"
         poster="/worlds/creating/homeroom-poster.jpg"

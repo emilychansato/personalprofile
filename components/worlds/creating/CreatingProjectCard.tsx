@@ -36,7 +36,7 @@ export function CreatingProjectCard({
   if (slug === "homeroom") {
     return (
       <>
-        <FolderTab label="P-01: Homeroom" rotate="-rotate-1" />
+        <FolderTab label="P-03: Homeroom" rotate="-rotate-1" />
         <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h3 className="font-serif text-2xl text-foreground sm:text-3xl">Homeroom</h3>
@@ -72,7 +72,7 @@ export function CreatingProjectCard({
   if (slug === "firstday") {
     return (
       <>
-        <FolderTab label="P-02: FirstDay" rotate="rotate-1" />
+        <FolderTab label="P-04: FirstDay" rotate="rotate-1" />
         <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h3 className="font-serif text-2xl text-foreground sm:text-3xl">FirstDay</h3>
@@ -131,7 +131,7 @@ export function CreatingProjectCard({
   if (slug === "mind-over-media") {
     return (
       <>
-        <FolderTab label="P-03: Mind Over Media" rotate="-rotate-1" />
+        <FolderTab label="P-02: Mind Over Media" rotate="-rotate-1" />
         <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
           <div>
             <h3 className="font-serif text-2xl text-foreground">Mind Over Media</h3>
@@ -189,7 +189,7 @@ export function CreatingProjectCard({
 
   return (
     <>
-      <FolderTab label="P-04: KarateOS" rotate="-rotate-1" />
+      <FolderTab label="P-01: KarateOS" rotate="-rotate-1" />
       <div className="mt-4 flex items-start justify-between gap-4 border-b border-border-subtle pb-4">
         <div>
           <h3 className="font-serif text-2xl text-foreground">KarateOS</h3>
@@ -216,7 +216,7 @@ export function CreatingProjectCard({
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-4">
         <ReadFullCaseButton href="/worlds/creating/karate-log" />
-        <VisitSiteButton href="https://karate-training-log.vercel.app/welcome" label="Visit KarateOS" />
+        <VisitSiteButton href="https://karate-os.com" label="Visit KarateOS" />
       </div>
       <p className="font-caption mt-2 text-right text-[9px] text-foreground-subtle">
         Deployed, still actively edited
